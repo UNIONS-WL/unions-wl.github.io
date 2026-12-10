@@ -1,0 +1,94 @@
+{
+ "files": {
+  "MD5SUMS": {
+   "sha256": "8ceb50ebe91ee72c620f128ac5a66fd8313efde3f0bfb31f8991d08914314aa3",
+   "size": 1162
+  },
+  "README.md": {
+   "sha256": "875a6b9bf7a7cc327f41349e15f50964c4bfa795537fc224aba9154ed15a52f7",
+   "size": 2772
+  },
+  "covariance.py": {
+   "sha256": "6548681009ed1a6d7f8f18fa10360a9c3e4149b78b3abb34a124ef4459c921f2",
+   "size": 6514
+  },
+  "onecov/__init__.py": {
+   "sha256": "ff043d01776c5c3e64f208ab2efe2bed956b212f45ebced5f09a32047cf1e83b",
+   "size": 522
+  },
+  "onecov/ccov_discrete.cpp": {
+   "sha256": "8ea973dbb3881d4534687ba93ee414c0966fa3e43cc0587bafaad3fa341aa010",
+   "size": 23791
+  },
+  "onecov/ccov_discrete.h": {
+   "sha256": "a7497324c4da4d9c79c8e0811d4d2e4e2bc2340da9cb774e82aa829e34b4bafc",
+   "size": 1179
+  },
+  "onecov/cov_arbitrary_summary.py": {
+   "sha256": "47638d480687ae33da8efbd66562d14f0276d53b2b4ed789e37c137547d983ff",
+   "size": 127250
+  },
+  "onecov/cov_bandpowers.py": {
+   "sha256": "d4616a936ce61794bcfaeeb79a84c1bf47d93acdb133956da39be1e871e890b7",
+   "size": 124986
+  },
+  "onecov/cov_cosebis.py": {
+   "sha256": "6c8dcaeef08383086ae73bd943797891b3d7d15aaaefe53f0bd7408894fdcb4c",
+   "size": 110432
+  },
+  "onecov/cov_discrete.py": {
+   "sha256": "133f0d227560b6cb1c67782bd0730283abe7230486f2b96047f46f1844fb61bf",
+   "size": 60633
+  },
+  "onecov/cov_discrete_utils.py": {
+   "sha256": "74dfa1e4ef2c7a9580ca6dc775df787c85460a2dd8dc79f8d2912a60c66c9399",
+   "size": 13547
+  },
+  "onecov/cov_ell_space.py": {
+   "sha256": "326e883961fb626b93a677afbed8550a034d419976d0e627075e8ddd837d6660",
+   "size": 451609
+  },
+  "onecov/cov_halo_model.py": {
+   "sha256": "b3fe246bc20d1ee4ae8756522453fa39024e1e40f508482dec88a8b2f44816a5",
+   "size": 61815
+  },
+  "onecov/cov_hod.py": {
+   "sha256": "f7c536b1b087c6f0a7b7aabf7689ec5cb82e0d29da5bc1f499d8e0fd47616c33",
+   "size": 18116
+  },
+  "onecov/cov_input.py": {
+   "sha256": "f1ac844cf00d8d6cba9aaab36eb604fa3f907d5ee95768a8f133ddcd59fa8e8f",
+   "size": 453266
+  },
+  "onecov/cov_k_space.py": {
+   "sha256": "99494fe3e39a6149b4f373c8ca1b49b13813c76f00fc4a162650e32d5083d396",
+   "size": 26170
+  },
+  "onecov/cov_output.py": {
+   "sha256": "543cc69bf094cc2a523320cb1626392797bc2dccfa98e7f83cf575989c9ff762",
+   "size": 519432
+  },
+  "onecov/cov_polyspectra.py": {
+   "sha256": "e24bd354a82ea831a194e51376a0eb7154bf0959de3ef9327a7a621f34e3c0b1",
+   "size": 92959
+  },
+  "onecov/cov_setup.py": {
+   "sha256": "d4dbfad4e183edc627c0d68de66982dd48d13218245090494c21850530b10225",
+   "size": 97874
+  },
+  "onecov/cov_theta_space.py": {
+   "sha256": "374aa662f7333b897aac6c7a040947ca0501c23fbacdfece7083fffbc7d9fb2d",
+   "size": 100577
+  },
+  "pyproject.toml": {
+   "sha256": "cf0d4cb7882266b08c4f060dc0de74f237e27edddf6e9358a544cb43e787db53",
+   "size": 1659
+  },
+  "setup.py": {
+   "sha256": "fad5d698110b5edc9937e14e99d0f452092843c6bf5bfa58c9940c118f7e8ed7",
+   "size": 1870
+  }
+ },
+ "source": "${unions_products}/onecovariance/c8755d6d",
+ "version": "c8755d6de43aadaa1cd4fe132ecf1c1d534e61f8"
+}
