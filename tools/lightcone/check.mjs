@@ -1,0 +1,56 @@
+// Checks the site in one headless Chromium: every page answers 200 and carries the
+// robots meta, robots.txt disallows everything, each Studio's Overview and Graph
+// render without page errors, and the Report renders.
+//
+//   node check.mjs <base url> <screenshot dir>
+import { mkdir } from "node:fs/promises";
+import { chromium } from "playwright-core";
+
+const [base, shots] = process.argv.slice(2);
+await mkdir(shots, { recursive: true });
+const browser = await chromium.launch();
+const failures = [];
+const fail = (what) => { failures.push(what); console.log(`FAIL ${what}`); };
+
+const robots = await fetch(`${base}/robots.txt`);
+if (robots.status !== 200 || !/Disallow:\s*\/\s*$/m.test(await robots.text())) fail("robots.txt");
+
+async function visit(path, name, check) {
+  const page = await browser.newPage({ viewport: { width: 1440, height: 900 } });
+  const errors = [];
+  page.on("pageerror", (e) => errors.push(e.message));
+  const response = await page.goto(`${base}/${path}`, { waitUntil: "networkidle", timeout: 120_000 });
+  if (response.status() !== 200) fail(`${path}: HTTP ${response.status()}`);
+  const meta = await page.locator('meta[name="robots"]').getAttribute("content").catch(() => null);
+  if (!meta?.includes("noindex")) fail(`${path}: robots meta ${meta}`);
+  await check?.(page);
+  await page.screenshot({ path: `${shots}/${name}.png`, fullPage: false });
+  if (errors.length) fail(`${path}: page errors: ${errors.join(" | ")}`);
+  console.log(`ok   ${path}`);
+  await page.close();
+}
+
+const pages = ["", "production/status.html", "catalogue/status.html", "shapepipe/status.html"];
+for (const p of pages) await visit(p, p ? p.replace(/\W+/g, "-") : "landing");
+
+for (const repo of ["shapepipe", "sp_validation"]) {
+  await visit(`${repo}/studio/#/overview`, `${repo}-overview`, async (page) => {
+    await page.waitForTimeout(3000);
+    const text = await page.locator("body").innerText();
+    if (!text.includes("Overview")) fail(`${repo} studio: no Overview`);
+  });
+  await visit(`${repo}/studio/#/graph`, `${repo}-graph`, async (page) => {
+    await page.locator(".react-flow__node").first().waitFor({ timeout: 60_000 }).catch(() => fail(`${repo} studio: Graph has no nodes`));
+    await page.waitForTimeout(2000);
+  });
+}
+
+await visit("sp_validation/catalog/report/", "catalog-report", async (page) => {
+  await page.locator("h1").first().waitFor({ timeout: 60_000 }).catch(() => fail("report: no title"));
+  await page.waitForTimeout(3000);
+  if (!page.url().includes("/sp_validation/catalog/report")) fail(`report: navigated to ${page.url()}`);
+});
+
+await browser.close();
+console.log(failures.length ? `${failures.length} failure(s)` : "all checks passed");
+process.exit(failures.length ? 1 : 0);
