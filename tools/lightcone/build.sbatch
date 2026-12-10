@@ -86,7 +86,7 @@ node "$TOOLS/check.mjs" "http://127.0.0.1:$PORT" "$SHOTS" || FAILED="$FAILED che
 # 7. Publish: the Pages workflow deploys every push to master.
 if [ "${PUSH:-1}" != 0 ]; then
   cd "$PAGES"
-  git add -A index.html robots.txt .nojekyll shapepipe sp_validation tools
+  git add -A
   git diff --cached --quiet || git commit -q -m "Lightcone site: ShapePipe $(git -C "$SITE/src/shapepipe" rev-parse --short=8 HEAD), sp_validation $(git -C "$SPV" rev-parse --short=8 HEAD)"
   git push -q origin HEAD:master
 fi
