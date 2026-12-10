@@ -57,7 +57,7 @@ REPORT=$SPV/papers/tomographic/catalog
   || FAILED="$FAILED report"
 rm -rf "$REPORT/_build"
 
-# 5. Into the Pages checkout, then the patches every page needs.
+# 5. Into the Pages checkout, with the robots meta on every page.
 for d in shapepipe/studio sp_validation/studio sp_validation/catalog/report; do
   if [ -d "$BUILD/$d" ]; then mkdir -p "$PAGES/$d" && rsync -a --delete "$BUILD/$d/" "$PAGES/$d/"; fi
 done
@@ -71,14 +71,9 @@ for page in Path(sys.argv[1]).rglob("*.html"):
     if ".git" in page.parts or "node_modules" in page.parts:
         continue
     text = page.read_text()
-    new = text
     # Before </head>: at the start of <head> it breaks the Report's React hydration (#418).
-    if 'name="robots"' not in new and "</head>" in new:
-        new = new.replace("</head>", meta + "</head>", 1)
-    # Remix under a subpath reloads forever during hydration unless its URL is the page's own.
-    new = new.replace('window.__remixContext = {"url":"/index"', 'window.__remixContext = {"url":window.location.pathname')
-    if new != text:
-        page.write_text(new)
+    if 'name="robots"' not in text and "</head>" in text:
+        page.write_text(text.replace("</head>", meta + "</head>", 1))
 PY
 
 # 6. Check the site as it will be served, in one headless browser.
