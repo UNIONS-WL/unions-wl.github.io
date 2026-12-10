@@ -3,7 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>UNIONS Weak Lensing — code status</title>
+<meta name="robots" content="noindex, nofollow">
+<title>UNIONS weak lensing</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
@@ -72,10 +73,17 @@
     color:var(--ink-muted); border:1px solid var(--rule); }
   .arrow{ font-family:var(--mono); font-size:13px; color:var(--cobalt); }
   .entry.soon{ opacity:.7; } .entry.soon h2{ color:var(--ink-muted); }
-
+  .uni{ display:grid; grid-template-columns:repeat(auto-fill,minmax(280px,1fr)); gap:14px; }
+  .uni .card{ background:var(--rag); border:1px solid var(--rule); border-radius:10px; padding:16px 18px; }
+  .uni .who{ font-family:var(--mono); font-size:11px; letter-spacing:.08em; text-transform:uppercase; color:var(--ink-muted); }
+  .uni h3{ font-family:var(--serif); font-style:italic; font-weight:500; font-size:20px; margin:4px 0 6px; }
+  .uni h3 code{ font-family:var(--mono); font-style:normal; font-size:13px; color:var(--cinnabar); margin-left:6px; }
+  .uni p{ margin:0; color:var(--ink-muted); font-size:15px; }
+  .links{ display:flex; flex-direction:column; align-items:flex-end; gap:8px; min-width:110px; }
+  .links a{ font-family:var(--mono); font-size:13px; }
+  .b-lc{ background:var(--cobalt); }
   footer{ margin-top:54px; border-top:1px solid var(--rule); padding-top:18px;
-    color:var(--ink-muted); font-family:var(--mono); font-size:11px;
-    line-height:1.7; letter-spacing:.02em; }
+    color:var(--ink-muted); font-family:var(--mono); font-size:11px; line-height:1.7; letter-spacing:.02em; }
   footer a{ color:var(--cobalt); }
 </style>
 </head>
@@ -84,102 +92,127 @@
 
   <div class="stamp">
     <span class="dot"></span><span>UNIONS-WL</span>
-    <span class="sep">·</span><span>code status board</span>
+    <span class="sep">·</span><span>Lightcone Studio &middot; Report &middot; status boards</span>
   </div>
 
   <div class="masthead">
     <img src="logo.png" alt="UNIONS-WL logo">
-    <h1>UNIONS weak lensing &mdash;<br>code status.</h1>
+    <h1>UNIONS weak lensing</h1>
   </div>
 
-  <div class="disclaimer">
-    <b>&#9888; Preliminary</b>
-    <span>everything here is under rapid development. Tests, numbers, and layout are
-    being actively built and may change without notice.</span>
-  </div>
-
-  <p class="lede">A live status board for the <b>UNIONS weak-lensing codes</b> &mdash;
-  automated scientific checks on the pipelines that produce the shear catalogues.
-  The point is <b>code health</b>, not science results: a place to glance and see
-  whether the guardrails are green. The analyses themselves live on the
-  <a href="https://unions.skysurvey.cc" target="_blank" rel="noopener">collaboration wiki</a>.
-  For now there is one code, <b>ShapePipe</b>; <b>sp_validation</b> will follow.</p>
+  <p class="lede">Weak gravitational lensing from the <b>Ultraviolet Near-Infrared Optical
+  Northern Survey</b>. <b>ShapePipe</b> measures galaxy shapes on the CFIS <i>r</i>-band
+  images of DR6 and assembles the shear catalogue; <b>sp_validation</b> calibrates and
+  selects the sample, bins it in redshift, builds the footprints, measures PSF systematics
+  and the blinded cosmic-shear data vectors, and carries the tomographic papers. Each is an
+  <a href="https://github.com/astra-project">ASTRA</a> analysis: its decisions, inputs,
+  outputs and findings are recorded in an <code>astra.yaml</code> and browsable in
+  Lightcone Studio. The analyses themselves are discussed on the
+  <a href="https://unions.skysurvey.cc" target="_blank" rel="noopener">collaboration wiki</a>.</p>
 
   <section>
     <div class="section-mark">
-      <span>&sect; Codes</span>
-      <span class="note">automated checks, one page each</span>
+      <span>&sect; Analyses</span>
+      <span class="note">Lightcone Studio and Report, rebuilt from <code>develop</code></span>
     </div>
     <div class="row">
-      <a class="entry" href="shapepipe/status.html">
+      <div class="entry">
         <div class="body">
           <h2>ShapePipe</h2>
-          <p>Shape measurement &mdash; the ngmix metacal core. Scientific guardrails
-          run on documented test data: the multiplicative-bias and PSF-fit-prior
-          null tests (in-memory, ideal limit) and the star shear response on a
-          realistic SKiLLS star grid (current code). Each maps onto a decision in
-          the ShapePipe digital twin.</p>
-          <div class="meta">CosmoStat/shapepipe &middot; branch <code>ngmix_v2.0</code></div>
+          <p>Shape measurement, from the DR6 tiles to the shear catalogue: masking,
+          detection, star selection and PSF, preparation, metacalibration shape
+          measurement and catalogue assembly.</p>
+          <div class="meta">CosmoStat/shapepipe &middot; <code>develop</code> 4244bac3</div>
         </div>
-        <div class="status">
-          <span class="badge b-live">LIVE</span>
-          <span class="arrow">open &rarr;</span>
+        <div class="links">
+          <span class="badge b-lc">STUDIO</span>
+          <a href="shapepipe/studio/">open &rarr;</a>
         </div>
-      </a>
-      <div class="entry soon">
+      </div>
+      <div class="entry">
         <div class="body">
           <h2>sp_validation</h2>
-          <p>Catalogue validation and cosmology inference &mdash; the consumer side
-          that validates the shear catalogues ShapePipe produces. Status checks to
-          follow.</p>
-          <div class="meta">CosmoStat/sp_validation</div>
+          <p>Validation and cosmology downstream of ShapePipe. The top-level analysis holds
+          the pinned ShapePipe run, the shared decisions (fiducial cosmology, blinding) and
+          the universes; the tomographic catalogue paper and the 3&times;2pt analysis sit
+          under it.</p>
+          <div class="meta">CosmoStat/sp_validation &middot; <code>develop</code> 113f3b17 &middot; results not materialised yet</div>
         </div>
-        <div class="status"><span class="badge b-soon">SOON</span></div>
+        <div class="links">
+          <span class="badge b-lc">STUDIO</span>
+          <a href="sp_validation/studio/">open &rarr;</a>
+        </div>
+      </div>
+      <div class="entry">
+        <div class="body">
+          <h2>Tomographic shear catalogue</h2>
+          <p>The catalogue paper: the calibrated sample, shear calibration on image
+          simulations, tomographic bins and n(z), footprints and survey statistics, PSF
+          systematics and the cosmic-shear data vectors, in the order of the paper.</p>
+          <div class="meta">sp_validation &middot; <code>papers/tomographic/catalog</code></div>
+        </div>
+        <div class="links">
+          <span class="badge b-lc">REPORT</span>
+          <a href="sp_validation/catalog/report/">open &rarr;</a>
+        </div>
       </div>
     </div>
   </section>
 
   <section>
     <div class="section-mark">
-      <span>&sect; Catalogues</span>
-      <span class="note">data-product campaigns, one page each</span>
+      <span>&sect; Universes</span>
+      <span class="note">one choice for every decision, read from the specs</span>
+    </div>
+    <div class="uni">
+      <div class="card"><div class="who">ShapePipe</div><h3>Run 1 baseline (v2.0.0)<code>baseline_run1</code></h3><p>Run 1 of ShapePipe v2 as it ran, the pipeline behind run1-snap3 and the v2.0.0 catalogue: 22,901 DR6 tiles in 969 campaigns on Nibi and Fir, 10-27 Oct 2026, from ten integration/smk-g17..g19 commits (61b6255f for 11,767 tiles, then 7f68451e, aad8cbce, 5df1e79c, de2b00f5, a169b3dc, ab4c2934, 255d4392, ba0d7032, 84e842dd), each run on the image shapepipe-develop-240b37e4.sif with the run config blend_handling uberseg, defect_fill interpolate, defect_weighting fourfold_zero. The ten commits make the same choice on every decision here. They differ only in the N_EPOCH definition of the 237 smk-g17 tiles (rewritten afterwards to the PSF-validated count), the tile pairing guard (no tile lost) and older coverage-map fragments (rebuilt). The baseline differs from develop (universes.committed) in two decisions: run 1 predates the per-detection defect columns (shape_measurement.defect_flagging, #973), and it left PSFEx&#x27;s SAMPLE_* cuts at their compiled-in values, which develop pins to the same numbers (star_selection_psf.psfex_candidate_vetting, #919). Develop also renders PSFs through a native-pixel resampler that is the identity at run 1&#x27;s settings (#1012), offers a 0.7-sampled PSFEx config that run 1 did not use, and writes per-branch metacal shape errors (#1003), a column change outside the record.</p></div>
+      <div class="card"><div class="who">ShapePipe</div><h3>Committed on develop<code>committed</code></h3><p>The committed configuration on develop.</p></div>
+      <div class="card"><div class="who">sp_validation</div><h3>v2.0.0 as made<code>v2_0_0</code></h3><p>The choices that made the v2.0.0 catalogue release from ShapePipe&#x27;s run 1 (run1-snap3, ShapePipe universe baseline_run1): the calibrated sample, its four tomographic bins and n(z), the footprints and survey statistics, the PSF-systematics measurements and the cosmic-shear data vectors.</p></div>
+    </div>
+  </section>
+
+  <section>
+    <div class="section-mark">
+      <span>&sect; Status boards</span>
+      <span class="note">code checks and data-product campaigns</span>
     </div>
     <div class="row">
+      <a class="entry" href="shapepipe/status.html">
+        <div class="body">
+          <h2>ShapePipe code status</h2>
+          <p>Scientific guardrails on documented test data: the multiplicative-bias and
+          PSF-fit-prior null tests and the star shear response on a SKiLLS star grid.</p>
+          <div class="meta">CosmoStat/shapepipe &middot; branch <code>ngmix_v2.0</code></div>
+        </div>
+        <div class="links"><span class="badge b-live">LIVE</span><span class="arrow">open &rarr;</span></div>
+      </a>
       <a class="entry" href="production/status.html">
         <div class="body">
-          <h2>ShapePipe v2 production</h2>
-          <p>The DR6 shape catalogue being built on Nibi &mdash; live sky coverage,
-          tiles processed over time with a projected finish, and the compute and
-          fair-share history of the two allocations running it.</p>
-          <div class="meta">refreshed every 2 h &middot; <code>latest/</code> on Nibi</div>
+          <h2>Production and cosmo_val runs</h2>
+          <p>Run 1 of the DR6 shape catalogue on Nibi and Fir (sky coverage, tiles over
+          time, fair share), and the cosmo_val validation runs on the blinded data and the
+          GLASS mocks, 2D and tomographic. The catalogue paper's Studio and Report take
+          these results over as Lightcone materialises its data-vector outputs.</p>
+          <div class="meta">cells <code>data-2d</code> <code>data-tomo</code> <code>mock-2d</code> <code>mock-tomo</code></div>
         </div>
-        <div class="status">
-          <span class="badge b-live">LIVE</span>
-          <span class="arrow">open &rarr;</span>
-        </div>
+        <div class="links"><span class="badge b-live">LIVE</span><span class="arrow">open &rarr;</span></div>
       </a>
       <a class="entry" href="catalogue/status.html">
         <div class="body">
           <h2>UNIONS position sample</h2>
-          <p>The redshift catalogue campaign &mdash; Tractor forced-photometry
-          co-adds at UNIONS <i>r</i>-band-selected positions, then redshifts.
-          Live sky-coverage map and per-wave progress across the DR6 full
-          footprint.</p>
+          <p>The redshift catalogue campaign: Tractor forced-photometry co-adds at UNIONS
+          <i>r</i>-band-selected positions, then redshifts.</p>
           <div class="meta">issue <code>#10</code></div>
         </div>
-        <div class="status">
-          <span class="badge b-live">LIVE</span>
-          <span class="arrow">open &rarr;</span>
-        </div>
+        <div class="links"><span class="badge b-live">LIVE</span><span class="arrow">open &rarr;</span></div>
       </a>
     </div>
   </section>
 
   <footer>
-    UNIONS-WL &middot; weak-lensing umbrella (Papers I&ndash;V) &middot; served by
-    GitHub Pages from <code>unions-wl.github.io</code>. Each code's page is
-    regenerated automatically from its test artifacts; history lives in the commits.
-    Analyses &rarr; <a href="https://unions.skysurvey.cc" target="_blank" rel="noopener">wiki</a>.
+    UNIONS-WL &middot; served by GitHub Pages from <code>UNIONS-WL/unions-wl.github.io</code>,
+    rebuilt on the cluster by <code>tools/lightcone/build.sbatch</code>.
+    Built 10 Dec 2026 03:55 UTC.
   </footer>
 
 </main>
