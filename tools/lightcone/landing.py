@@ -25,6 +25,11 @@ def commit(repo):
                           capture_output=True, text=True, check=True).stdout.strip()
 
 
+def branch(repo):
+    return subprocess.run(["git", "-C", repo, "rev-parse", "--abbrev-ref", "HEAD"],
+                          capture_output=True, text=True, check=True).stdout.strip()
+
+
 def universes(repo, who):
     spec = yaml.safe_load((repo / "astra.yaml").read_text())
     for key, u in spec.get("universes", {}).items():
@@ -38,8 +43,9 @@ records = sum(1 for _ in spv.glob("**/.astra/records/**/*.json"))
 fill = {
     "status": "Lightcone Studio &middot; Report &middot; status boards",
     "shapepipe_commit": commit(shapepipe),
+    "sp_validation_branch": html.escape(branch(spv)),
     "sp_validation_commit": commit(spv),
-    "sp_validation_results": f"{records} materialised" if records else "not materialised yet",
+    "sp_validation_results": f"{records} results materialised" if records else "no results materialised yet",
     "universes": "\n".join([*universes(shapepipe, "ShapePipe"), *universes(spv, "sp_validation")]),
     "built": datetime.datetime.now(datetime.timezone.utc).strftime("%d %b %Y %H:%M UTC"),
 }

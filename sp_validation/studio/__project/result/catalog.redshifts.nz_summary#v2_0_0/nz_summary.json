@@ -1,0 +1,107 @@
+{
+  "name": "v2_DR6_BPZ_SOM_EGS_tomo",
+  "limitation": "EGS-only calibration (DEEP2/3) for validation and null tests; no independent-field variance or spectroscopic-selection model.",
+  "bins": [
+    {
+      "bin": 1,
+      "edges": [
+        0.1,
+        0.38
+      ],
+      "mean": 0.2926222953762953,
+      "weight_sum": 217647623.68854395,
+      "pre_gold_weight_sum": 234644347.50376722,
+      "gold_fraction": 0.9275638897930393,
+      "n_rows": 15693483,
+      "calibrators_in_bpZ_bin": 1653,
+      "calibrators_with_positive_weight": 1632,
+      "weight_fraction": 0.2633120893301801,
+      "weight_fraction_of_all": 0.14328324068700748
+    },
+    {
+      "bin": 2,
+      "edges": [
+        0.38,
+        0.55
+      ],
+      "mean": 0.4564429774138459,
+      "weight_sum": 206577315.5547419,
+      "pre_gold_weight_sum": 230935192.67939323,
+      "gold_fraction": 0.8945250533621901,
+      "n_rows": 17587808,
+      "calibrators_in_bpZ_bin": 1562,
+      "calibrators_with_positive_weight": 1560,
+      "weight_fraction": 0.24991912911844064,
+      "weight_fraction_of_all": 0.13599536132525183
+    },
+    {
+      "bin": 3,
+      "edges": [
+        0.55,
+        0.75
+      ],
+      "mean": 0.6089238239822005,
+      "weight_sum": 187848882.2170673,
+      "pre_gold_weight_sum": 225007226.92149967,
+      "gold_fraction": 0.8348571056457839,
+      "n_rows": 20176358,
+      "calibrators_in_bpZ_bin": 1902,
+      "calibrators_with_positive_weight": 1896,
+      "weight_fraction": 0.22726129886764493,
+      "weight_fraction_of_all": 0.12366593371131805
+    },
+    {
+      "bin": 4,
+      "edges": [
+        0.75,
+        1.2
+      ],
+      "mean": 0.9155490275140876,
+      "weight_sum": 214502824.68681565,
+      "pre_gold_weight_sum": 227946620.7668659,
+      "gold_fraction": 0.941022174249295,
+      "n_rows": 31348079,
+      "calibrators_in_bpZ_bin": 3617,
+      "calibrators_with_positive_weight": 3607,
+      "weight_fraction": 0.2595074826837344,
+      "weight_fraction_of_all": 0.14121293555506767
+    }
+  ],
+  "n_rows": 191016178,
+  "n_calibrators": 9917,
+  "total_weight": 1519002659.661924,
+  "match": {
+    "no_object_id": 0.0,
+    "unmatched_by_id": 0.0,
+    "tile_without_photopipe": 0.0072248030228854775,
+    "object_without_photopipe": 0.0,
+    "incomplete": 0.3090207550470318,
+    "complete": 0.6837544419300827,
+    "undetected": {
+      "u": 0.14761748528263088,
+      "g": 0.10787743174476784,
+      "r": 8.627182339986256e-05,
+      "i": 0.07007919084044871,
+      "z": 0.14832061585056067
+    }
+  },
+  "retention": {
+    "bpz_bounds": 0.6046950491027836,
+    "gold": 0.544157471278645
+  },
+  "tom_bin_counts": [
+    106210450,
+    15693483,
+    17587808,
+    20176358,
+    31348079
+  ],
+  "edges": [
+    0.1,
+    0.38,
+    0.55,
+    0.75,
+    1.2
+  ],
+  "gold_qc_threshold": 0.4657588601303103
+}

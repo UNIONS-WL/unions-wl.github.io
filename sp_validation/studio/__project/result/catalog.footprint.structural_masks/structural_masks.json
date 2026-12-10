@@ -1,0 +1,54 @@
+{
+ "files": {
+  "mask_r_nside131072_n1024.hsp": {
+   "sha256": "ce78c96734e504b1aee3675b4077821bf8234cdb66ba940c38e1807b3fbfb7a0",
+   "size": 865846080
+  },
+  "mask_ugriz_nside131072_n1.hsp": {
+   "sha256": "40c3272c8822f82db08eda2232706baeb54563f5cb2487adc34627ee1a704989",
+   "size": 175841280
+  },
+  "mask_ugriz_nside131072_n1024.hsp": {
+   "sha256": "e71e09e21aed1bbd2ae0282650909a1028cac6b78b2b2d2ee6065ebeebd226ea",
+   "size": 906874560
+  },
+  "mask_ugriz_nside131072_n128.hsp": {
+   "sha256": "e734741542d26ec23eea2d4a810c73bd473ec61b42378e86b2f14c2817b38484",
+   "size": 16467840
+  },
+  "mask_ugriz_nside131072_n16.hsp": {
+   "sha256": "5495aa6e1d43d39d47c0b0f057943dc3d23b89c2f5e194b134257b1de4d38118",
+   "size": 148337280
+  },
+  "mask_ugriz_nside131072_n2.hsp": {
+   "sha256": "646b574b147f0dbbafd0f1ac92c5710a7bec15545dfbf1ff32f10244a9ccabc2",
+   "size": 131065920
+  },
+  "mask_ugriz_nside131072_n2048.hsp": {
+   "sha256": "b4fd602014a60b431d4cde5b5f448c7c5ec13b367e2ec66fad4ada4da0315daa",
+   "size": 36665280
+  },
+  "mask_ugriz_nside131072_n256.hsp": {
+   "sha256": "65cacbe5e5199a487da0b61cd7a728b5fdf1f4f5dfd2150657f035e23a461096",
+   "size": 1563269760
+  },
+  "mask_ugriz_nside131072_n32.hsp": {
+   "sha256": "4e208ad1e7f1e8c2c55c8824bb2a68b7319145670efdf548917bc197d9a4197f",
+   "size": 717229440
+  },
+  "mask_ugriz_nside131072_n4.hsp": {
+   "sha256": "8433d515010257cd5c00e5a9b01d55512989d1edacc9efa287e8a095b5019730",
+   "size": 1079521920
+  },
+  "mask_ugriz_nside131072_n64.hsp": {
+   "sha256": "0a72eefa07e58dde11f7e21c8bc71a6d854ed03d41aed078171bb2a7a3a7ffb9",
+   "size": 178367040
+  },
+  "mask_ugriz_nside131072_n8.hsp": {
+   "sha256": "332fd73e186dfc9a131e4aa8e29a4d67058690f92c31dfa453acaa8a4a4a60e8",
+   "size": 55033920
+  }
+ },
+ "source": "${unions_v2}/v2.0.0/masks/structural",
+ "version": "v2.0.0"
+}

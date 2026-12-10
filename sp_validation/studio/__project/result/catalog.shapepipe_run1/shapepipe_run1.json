@@ -1,0 +1,54 @@
+{
+ "files": {
+  "BUILD.txt": {
+   "sha256": "1f0f2e28921f12e655a2eaba1abb3559fc1ed2fc80bcdbc56aea108fbfca3c7f",
+   "size": 298
+  },
+  "MANIFEST.json": {
+   "sha256": "44884ea3e8ecff0786ab5b911c911d685efb55932b84f9540bc9c443283f90c7",
+   "size": 24072387
+  },
+  "MANIFEST.md": {
+   "sha256": "a057fc78afd23f310926c4ccd2af9506e1e71a328f144d01be6b9adce72c44b1",
+   "size": 77904
+  },
+  "PRE-VALIDATION": {
+   "sha256": "c0683ee33862a54babc9b6e3d48dc4c51112bef37e04eafdf1aead8d3b890d3e",
+   "size": 66
+  },
+  "SHA256SUMS": {
+   "sha256": "41d24ca8511d8e101b63e9764994720401ddd7763d9c6eb9a3bc5bf459bd576d",
+   "size": 910
+  },
+  "campaigns.txt": {
+   "sha256": "eba662e57816e421b15f21caefd16fadc07de10019cc9f5a0b93093bd5a114c9",
+   "size": 9071
+  },
+  "final_cat_latest.hdf5": {
+   "sha256": "320576919d223856774fabfb727434f90b16eaaa56b8e3617691d82f34faa123",
+   "size": 448998975703
+  },
+  "full_starcat_latest.hdf5": {
+   "sha256": "f434b4e8ecb83bee54d09732cea1ca7d517f5f179f27288c4873ad0319985fd9",
+   "size": 1678979749
+  },
+  "nexp_latest.hsp": {
+   "sha256": "e07b8b3c66744c0d5ab72de7cb0b8171cd9ab16b0a189370062e8ce5c5910551",
+   "size": 1520904960
+  },
+  "nflagged_latest.hsp": {
+   "sha256": "cf67c2dd54164fb4a1216b60b55c308980fe8079932db18a89c865c4b9d4c920",
+   "size": 5285612160
+  },
+  "npoint_latest.hsp": {
+   "sha256": "372e0f9bb3a140c6cc88fed7b9d586297fcb6685ba9c6f70bbaca5f39f00bae1",
+   "size": 541344960
+  },
+  "ntaken_latest.hsp": {
+   "sha256": "1a954cf6159385bc654097003c55afe48b3b332ba5e9d7a397333cc5af18a1ed",
+   "size": 1535999040
+  }
+ },
+ "source": "${unions_data}/v2.x/run1-snap3",
+ "version": "run1-snap3"
+}

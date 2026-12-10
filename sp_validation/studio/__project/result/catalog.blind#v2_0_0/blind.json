@@ -1,0 +1,10 @@
+{
+ "files": {
+  "unions.blind.json": {
+   "sha256": "22e223e6c2c19736b8fa1362a03873bd96dc9c69afb2d2652870d6db7e0d7624",
+   "size": 329
+  }
+ },
+ "source": "${unions_v2}/v2.0.0/blind/unions.blind.json",
+ "version": "v2.0.0"
+}
