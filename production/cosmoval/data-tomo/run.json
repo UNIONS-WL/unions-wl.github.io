@@ -11,19 +11,19 @@
  "provenance": [
   [
    "catalogue",
-   "ShapePipe v2.0.0 calibrated sample, on all 22,901 run-1 tiles; 191.0M galaxies, 5,223 deg²; tomographic footprint (tiles with z-band photometry) 19,035 tiles, 4,582 deg²"
+   "ShapePipe v2.0.1 calibrated sample (606 broken-PSF CCDs removed); 190.5M galaxies, 5,210 deg²; tomographic footprint (tiles with z-band photometry) 19,032 tiles, 4,574 deg²"
   ],
   [
    "n(z)",
-   "recalibrated DR6 BPZ+SOM four-bin n(z) and bins of CosmoStat/sp_validation#468, on a dz = 0.05 grid; validation and null tests only; ⟨z⟩ = 0.283, 0.451, 0.618, 0.923"
+   "v2.0.1 DR6 BPZ+SOM four-bin n(z) (nz_tomo.txt, with specz_selection, dz = 0.05); ⟨z⟩ = 0.293, 0.456, 0.609, 0.916"
   ],
   [
    "code",
-   "sp_validation run/tomo-nz468 @ 7081c2d0"
+   "sp_validation feat/v2.0.1-astra-and-plots @ 05d7a027"
   ],
   [
    "date",
-   "2026-11-11"
+   "2026-12-12"
   ],
   [
    "blind",
@@ -31,7 +31,7 @@
   ],
   [
    "n_eff per bin",
-   "0.75, 0.94, 1.02, 1.38 arcmin⁻² on the tomographic footprint"
+   "0.82, 0.87, 0.94, 1.45 arcmin⁻² on the tomographic footprint"
   ]
  ],
  "headline": [],
@@ -48,7 +48,7 @@
    "size": "full",
    "caption": "Pure-mode B-mode correlation functions θξ₊ᴮ (circles) and θξ₋ᴮ (squares) for each pair of tomographic bins, with errors from the analytic covariance. Shaded scales lie outside the 12–83′ range of the test.",
    "alt": "Pure-mode B-mode correlation functions θξ₊ᴮ (circles) and θξ₋ᴮ (squares) for each pair of tomographic bins, with errors from the analytic covariance. Shaded scales lie outside the 12–83′ range of the test.",
-   "url": "cosmoval/data-tomo/xi_B-f04cadbc178b.png",
+   "url": "cosmoval/data-tomo/xi_B-efce6c55fcf5.png",
    "width": 1583,
    "height": 1363
   },
@@ -59,7 +59,7 @@
    "size": "full",
    "caption": "COSEBIs B modes Bₙ (n ≤ 20, 12–83′) for each pair of tomographic bins, in units of their own standard deviation, over bands at ±1σ and ±2σ. The modes are correlated, so single points say little.",
    "alt": "COSEBIs B modes Bₙ (n ≤ 20, 12–83′) for each pair of tomographic bins, in units of their own standard deviation, over bands at ±1σ and ±2σ. The modes are correlated, so single points say little.",
-   "url": "cosmoval/data-tomo/cosebis_B-946ceda889f3.png",
+   "url": "cosmoval/data-tomo/cosebis_B-e5e7e42bf6b2.png",
    "width": 1583,
    "height": 1363
   },
@@ -70,7 +70,7 @@
    "size": "full",
    "caption": "Pseudo-Cℓ BB (filled circles) and EB (open diamonds) for each pair of tomographic bins, in units of their own standard deviation from a Gaussian NaMaster covariance, over bands at ±1σ and ±2σ. The ℓ axis is linear in √ℓ, on which the 32 bandpowers are evenly spaced; BB and EB are offset slightly in ℓ to keep them apart.",
    "alt": "Pseudo-Cℓ BB (filled circles) and EB (open diamonds) for each pair of tomographic bins, in units of their own standard deviation from a Gaussian NaMaster covariance, over bands at ±1σ and ±2σ. The ℓ axis is linear in √ℓ, on which the 32 bandpowers are evenly spaced; BB and EB are offset slightly in ℓ to keep them apart.",
-   "url": "cosmoval/data-tomo/cl_BB-8613ce3fda97.png",
+   "url": "cosmoval/data-tomo/cl_BB-a5626cad5056.png",
    "width": 1583,
    "height": 1363
   },
@@ -81,7 +81,7 @@
    "size": "full",
    "caption": "Blinded shear correlation functions θξ₊ (filled) and θξ₋ (open) for each pair of tomographic bins, with errors from the analytic covariance. The blinding shifts these data by an unknown cosmology, so they are shown alone, without a prediction to compare against.",
    "alt": "Blinded shear correlation functions θξ₊ (filled) and θξ₋ (open) for each pair of tomographic bins, with errors from the analytic covariance. The blinding shifts these data by an unknown cosmology, so they are shown alone, without a prediction to compare against.",
-   "url": "cosmoval/data-tomo/xi_E-d00f0c259d3b.png",
+   "url": "cosmoval/data-tomo/xi_E-e6eacbc82648.png",
    "width": 1584,
    "height": 1365
   },
@@ -92,7 +92,7 @@
    "size": "full",
    "caption": "Blinded pseudo-Cℓ EE power spectra ℓCℓ for each pair of tomographic bins, on one y range and an axis linear in √ℓ, with errors from the Gaussian NaMaster covariance; shown alone for the same reason.",
    "alt": "Blinded pseudo-Cℓ EE power spectra ℓCℓ for each pair of tomographic bins, on one y range and an axis linear in √ℓ, with errors from the Gaussian NaMaster covariance; shown alone for the same reason.",
-   "url": "cosmoval/data-tomo/cl_EE-6539e3b38b70.png",
+   "url": "cosmoval/data-tomo/cl_EE-c54330b88844.png",
    "width": 1584,
    "height": 1365
   },
@@ -103,7 +103,7 @@
    "size": "half",
    "caption": "ρ statistics of the PSF stars, which measure the PSF model residuals; all four bins share them.",
    "alt": "ρ statistics of the PSF stars, which measure the PSF model residuals; all four bins share them.",
-   "url": "cosmoval/data-tomo/rho-36951ca791cd.png",
+   "url": "cosmoval/data-tomo/rho-5de84f00761b.png",
    "width": 1583,
    "height": 593
   },
@@ -114,7 +114,7 @@
    "size": "full",
    "caption": "Correlations between galaxy shapes and PSF quantities for each tomographic bin (one row per bin): τ₀, and τ₂ and τ₅ multiplied by θ, with each bin's fitted leakage model as a line.",
    "alt": "Correlations between galaxy shapes and PSF quantities for each tomographic bin (one row per bin): τ₀, and τ₂ and τ₅ multiplied by θ, with each bin's fitted leakage model as a line.",
-   "url": "cosmoval/data-tomo/tau-08c2df29c65a.png",
+   "url": "cosmoval/data-tomo/tau-95fb6a5ddc5c.png",
    "width": 1583,
    "height": 1469
   },
@@ -125,31 +125,31 @@
    "size": "full",
    "caption": "PSF-leakage coefficients α, β and η per bin, from a fit of the τ statistics to the ρ templates with ρ held fixed. The τ estimator biases α low by about 25% on a simulation with known leakage (CosmoStat/shear_psf_leakage#58), so read these α as lower limits.",
    "alt": "PSF-leakage coefficients α, β and η per bin, from a fit of the τ statistics to the ρ templates with ρ held fixed. The τ estimator biases α low by about 25% on a simulation with known leakage (CosmoStat/shear_psf_leakage#58), so read these α as lower limits.",
-   "url": "cosmoval/data-tomo/leakage-227df323926f.png",
+   "url": "cosmoval/data-tomo/leakage-b6331a23ae20.png",
    "width": 1583,
-   "height": 417
+   "height": 450
   },
   {
    "id": "nz",
    "section": "survey",
    "group": null,
    "size": "half",
-   "caption": "The four-bin redshift distributions of this run: recalibrated DR6 BPZ+SOM four-bin n(z) and bins of CosmoStat/sp_validation#468, on a dz = 0.05 grid; validation and null tests only.",
-   "alt": "The four-bin redshift distributions of this run: recalibrated DR6 BPZ+SOM four-bin n(z) and bins of CosmoStat/sp_validation#468, on a dz = 0.05 grid; validation and null tests only.",
-   "url": "cosmoval/data-tomo/nz-dfc6fe7ff1f8.png",
+   "caption": "The four-bin redshift distributions of this run: v2.0.1 DR6 BPZ+SOM four-bin n(z) (nz_tomo.txt, with specz_selection, dz = 0.05).",
+   "alt": "The four-bin redshift distributions of this run: v2.0.1 DR6 BPZ+SOM four-bin n(z) (nz_tomo.txt, with specz_selection, dz = 0.05).",
+   "url": "cosmoval/data-tomo/nz-606b4733705f.png",
    "width": 791,
-   "height": 505
+   "height": 503
   },
   {
    "id": "cov_jk",
    "section": "survey",
    "group": "covariances",
    "size": "full",
-   "caption": "Analytic (OneCovariance) ξ± variance divided by the data's 100-patch jackknife variance, per bin pair (auto-correlations coloured, cross-correlations grey); the band is the jackknife's own ±14% scatter. The median ratio is 0.98 below 10′ (required within 15% of 1) and 1.03 at 12–83′.",
-   "alt": "Analytic (OneCovariance) ξ± variance divided by the data's 100-patch jackknife variance, per bin pair (auto-correlations coloured, cross-correlations grey); the band is the jackknife's own ±14% scatter. The median ratio is 0.98 below 10′ (required within 15% of 1) and 1.03 at 12–83′.",
-   "url": "cosmoval/data-tomo/cov_jk-fedcf7ab8196.png",
+   "caption": "Analytic (OneCovariance) ξ± variance divided by the data's 100-patch jackknife variance, per bin pair (auto-correlations coloured, cross-correlations grey); the band is the jackknife's own ±14% scatter. The median ratio is 0.99 below 10′ (required within 15% of 1) and 1.02 at 12–83′.",
+   "alt": "Analytic (OneCovariance) ξ± variance divided by the data's 100-patch jackknife variance, per bin pair (auto-correlations coloured, cross-correlations grey); the band is the jackknife's own ±14% scatter. The median ratio is 0.99 below 10′ (required within 15% of 1) and 1.02 at 12–83′.",
+   "url": "cosmoval/data-tomo/cov_jk-0b6b79cf48ae.png",
    "width": 1583,
-   "height": 545
+   "height": 556
   },
   {
    "id": "cov_xi",
@@ -158,7 +158,7 @@
    "size": "half",
    "caption": "Correlation matrix of the analytic covariance of the tomographic ξ±, in data-file order.",
    "alt": "Correlation matrix of the analytic covariance of the tomographic ξ±, in data-file order.",
-   "url": "cosmoval/data-tomo/cov_xi-484a65df3a59.png",
+   "url": "cosmoval/data-tomo/cov_xi-aa88e34b2b04.png",
    "width": 790,
    "height": 680
   },
@@ -169,7 +169,7 @@
    "size": "half",
    "caption": "Correlation matrix of the Gaussian covariance of pseudo-Cℓ BB: ten bin pairs × 32 bandpowers.",
    "alt": "Correlation matrix of the Gaussian covariance of pseudo-Cℓ BB: ten bin pairs × 32 bandpowers.",
-   "url": "cosmoval/data-tomo/cov_cl-6391b6db6008.png",
+   "url": "cosmoval/data-tomo/cov_cl-8af9f37f09a2.png",
    "width": 790,
    "height": 680
   }

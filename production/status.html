@@ -201,8 +201,8 @@
       <div class="no">Plate I</div>
       <h2>The UNIONS sky, and the analysis drawn on it</h2>
       <p><i class="sw" style="background:#C3DDD0;border:1px solid #2F5F56"></i>Outlined in pen, the 22,901 tiles (about 5,700 deg²) where ShapePipe v2 run 1 measured shapes.
-      <i class="sw" style="background:#5FA597"></i>In green, the calibrated lensing sample: 191 million galaxies on 5,223 deg², drawn from all of those tiles.
-      <i class="sw" style="background:#3F6E9E"></i>In blue, the 4,582 deg² of it with <i>z</i>-band photometry, which carry tomographic bins.
+      <i class="sw" style="background:#5FA597"></i>In green, the calibrated lensing sample: 190.5 million galaxies on 5,210 deg², drawn from all of those tiles.
+      <i class="sw" style="background:#3F6E9E"></i>In blue, the 4,574 deg² of it with <i>z</i>-band photometry, which carry tomographic bins.
       The survey keeps clear of the Milky Way.</p>
       <p>In red, the validation. The <b>pipeline</b> must recover known inputs from <b>mocks</b>, the mocks must
       look like the <b>data</b>, and the data are measured blinded. Each small star is one run of the validation.</p>
@@ -221,7 +221,7 @@
         <li><a href="#data-tomo/data_vectors">Data vectors<small>ξ±, Cℓ, COSEBIs, blinded</small></a></li>
         <li><a href="#data-tomo/bmodes">Null tests<small>B modes, PSF leakage</small></a></li>
         <li><a href="#mock-tomo">Mocks<small id="idx-mock">GLASS, data inside the ensemble</small></a></li>
-        <li><a href="https://www.canfar.net/storage/vault/list/cfis/weak_lensing/ShapePipe/v2.x/v2.0.0">Release v2.0.0 ↗<small>the catalogue on VOSpace</small></a></li>
+        <li><a href="https://www.canfar.net/storage/vault/list/cfis/weak_lensing/ShapePipe/v2.x/v2.0.1">Release v2.0.1 ↗<small>the catalogue on VOSpace</small></a></li>
         <li><a href="#production">ShapePipe run 1<small>the finished production</small></a></li>
       </ol>
     </nav>
@@ -256,15 +256,15 @@
 
   <section id="release">
     <div class="mark"><span>§ Release</span></div>
-    <h2>UNIONS v2.0.0 on VOSpace</h2>
+    <h2>UNIONS v2.0.1 on VOSpace</h2>
     <p class="lede">One version names the whole bundle: shapes, photometry, masks, tomographic bins and n(z).
-    It is at <code>vos:cfis/weak_lensing/ShapePipe/v2.x/v2.0.0/</code>, readable by the <code>cfis-read</code> group.
+    It is at <code>vos:cfis/weak_lensing/ShapePipe/v2.x/v2.0.1/</code>, readable by the <code>cfis-read</code> group.
     Log in with your CADC account first; the directory link only opens once you are logged in.
-    Start with the <code>README.md</code> in <a href="https://www.canfar.net/storage/vault/list/cfis/weak_lensing/ShapePipe/v2.x/v2.0.0">its directory</a>.</p>
+    Start with the <code>README.md</code> in <a href="https://www.canfar.net/storage/vault/list/cfis/weak_lensing/ShapePipe/v2.x/v2.0.1">its directory</a>.</p>
     <div class="release">
-      <div><code>catalogs/</code>The ShapePipe v2 run 1 shapes (22,901 tiles) and PhotoPipe DR6 photometry and photo-z as HATS catalogues, the calibrated lensing sample with its tomographic bin per galaxy, and the PSF and star catalogues.</div>
+      <div><code>catalogs/</code>The ShapePipe v2 run 1 shapes (22,901 tiles) and PhotoPipe DR6 photometry and photo-z as HATS catalogues, the calibrated lensing sample (606 broken-PSF CCDs removed) with its tomographic bin per galaxy, and the PSF and star catalogues.</div>
       <div><code>masks/</code>HEALPix footprints of the lensing sample and of its tomographic part.</div>
-      <div><code>nz/</code>The recalibrated four-bin n(z) (calibration: <a href="https://github.com/CosmoStat/sp_validation/pull/468">CosmoStat/sp_validation#468</a>) and the bin assignment.</div>
+      <div><code>nz/</code>The v2.0.1 DR6 BPZ+SOM four-bin and non-tomographic n(z) (calibration: <a href="https://github.com/CosmoStat/sp_validation/pull/468">CosmoStat/sp_validation#468</a>) and the bin assignment.</div>
       <div><code>data_vector/</code>The blinded tomographic data vectors as SACC files: ξ±, COSEBIs, pure E/B and pseudo-Cℓ for the ten bin pairs.</div>
       <div><code>provenance/</code>Build records of the shape catalogue and of PhotoPipe.</div>
     </div>
