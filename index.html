@@ -136,7 +136,7 @@
           the pinned ShapePipe run, the shared decisions (fiducial cosmology, blinding) and
           the universes; the tomographic catalogue paper and the 3&times;2pt analysis sit
           under it.</p>
-          <div class="meta">CosmoStat/sp_validation &middot; <code>lc/v2_0_0</code> 543973c5 &middot; 44 results materialised</div>
+          <div class="meta">CosmoStat/sp_validation &middot; <code>lc/v2_0_1</code> 7c20aba3 &middot; 89 results materialised</div>
         </div>
         <div class="links">
           <span class="badge b-lc">STUDIO</span>
@@ -168,6 +168,7 @@
       <div class="card"><div class="who">ShapePipe</div><h3>Run 1 baseline (v2.0.0)<code>baseline_run1</code></h3><p>Run 1 of ShapePipe v2 as it ran, the pipeline behind run1-snap3 and the v2.0.0 catalogue: 22,901 DR6 tiles in 969 campaigns on Nibi and Fir, 10-27 Oct 2026, from ten integration/smk-g17..g19 commits (61b6255f for 11,767 tiles, then 7f68451e, aad8cbce, 5df1e79c, de2b00f5, a169b3dc, ab4c2934, 255d4392, ba0d7032, 84e842dd), each run on the image shapepipe-develop-240b37e4.sif with the run config blend_handling uberseg, defect_fill interpolate, defect_weighting fourfold_zero. The ten commits make the same choice on every decision here. They differ only in the N_EPOCH definition of the 237 smk-g17 tiles (rewritten afterwards to the PSF-validated count), the tile pairing guard (no tile lost) and older coverage-map fragments (rebuilt). The baseline differs from develop (universes.committed) in two decisions: run 1 predates the per-detection defect columns (shape_measurement.defect_flagging, #973), and it left PSFEx&#x27;s SAMPLE_* cuts at their compiled-in values, which develop pins to the same numbers (star_selection_psf.psfex_candidate_vetting, #919). Develop also renders PSFs through a native-pixel resampler that is the identity at run 1&#x27;s settings (#1012), offers a 0.7-sampled PSFEx config that run 1 did not use, and writes per-branch metacal shape errors (#1003), a column change outside the record.</p></div>
       <div class="card"><div class="who">ShapePipe</div><h3>Committed on develop<code>committed</code></h3><p>The committed configuration on develop.</p></div>
       <div class="card"><div class="who">sp_validation</div><h3>v2.0.0 as made<code>v2_0_0</code></h3><p>The choices that made the v2.0.0 catalogue release from ShapePipe&#x27;s run 1 (run1-snap3, ShapePipe universe baseline_run1): the calibrated sample, its four tomographic bins and n(z), the footprints and survey statistics, the PSF-systematics measurements and the cosmic-shear data vectors.</p></div>
+      <div class="card"><div class="who">sp_validation</div><h3>v2.0.1<code>v2_0_1</code></h3><p>v2.0.0 without the galaxies, stars and PSF stars on the exposure CCDs whose PSF model is not used (config/calibration/psf_ccds_run1.csv), with the star size-residual cut and galaxy-matched ρ sky weighting, the non-tomographic data vector on the union of the four tomographic bins, and every product measured at the one analysis cosmology.</p></div>
     </div>
   </section>
 
@@ -212,7 +213,7 @@
   <footer>
     UNIONS-WL &middot; served by GitHub Pages from <code>UNIONS-WL/unions-wl.github.io</code>,
     rebuilt on the cluster by <code>tools/lightcone/build.sbatch</code>.
-    Built 10 Dec 2026 17:43 UTC.
+    Built 12 Dec 2026 21:26 UTC.
   </footer>
 
 </main>

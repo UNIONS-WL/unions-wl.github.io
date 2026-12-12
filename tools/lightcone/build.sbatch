@@ -47,7 +47,7 @@ python3 "$TOOLS/landing.py" src/shapepipe "$SPV" "$PAGES/index.html"
 # 3. Each Studio, Studio's own static export.
 rm -rf "$BUILD"
 node studio-app/bin/lightcone-studio.mjs src/shapepipe --export "$BUILD/shapepipe/studio" --max-file-mb 50
-node studio-app/bin/lightcone-studio.mjs "$SPV" --export "$BUILD/sp_validation/studio" --max-file-mb 50
+node studio-app/bin/lightcone-studio.mjs "$SPV" --export "$BUILD/sp_validation/studio" ${SPV_UNIVERSE:+--universe "$SPV_UNIVERSE"} --max-file-mb 50
 
 # 4. The catalogue paper's Report, built beside its astra.yaml; no build output stays there.
 # A failed Report leaves the published one in place and fails the job at the end.
