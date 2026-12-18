@@ -2,186 +2,157 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
+<meta name="robots" content="noindex, nofollow">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>UNIONS Weak Lensing — code status</title>
+<title>UNIONS weak lensing</title>
+<meta name="theme-color" content="#F2EDE3">
+<link rel="icon" type="image/png" href="logo.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400;0,500;0,600;1,400&display=swap" rel="stylesheet">
 <style>
-  :root{
-    --parchment:#EDE2CE; --rag:#FBF6E9; --ink:#1B1611; --ink-muted:#7A6F5C;
-    --cinnabar:#BC4538; --teal:#3F8278; --cobalt:#3D5BA0; --ochre:#C49333;
-    --rule:#C5B89E; --tooth:rgba(197,184,158,0.45);
-    --serif:'EB Garamond',Georgia,serif;
-    --mono:'IBM Plex Mono','JetBrains Mono',ui-monospace,monospace;
-  }
-  html,body{ margin:0; padding:0; }
-  body{ background:var(--parchment); color:var(--ink); font-family:var(--serif);
-    font-size:18px; line-height:1.5; -webkit-font-smoothing:antialiased; }
-  .page{ max-width:980px; margin:0 auto; padding:52px 32px 72px; }
-  a{ color:var(--cobalt); text-decoration:none; }
-  a:hover{ text-decoration:underline; }
+:root {
+  --paper: #F2EDE3; --sheet: #FBF7EE; --paper-deep: #E8E0D2;
+  --text-primary: #2E2A26; --text-secondary: #4A4540; --text-muted: #6E675F;
+  --border-light: #D9CFBF;
+  --creek-wet: #34544F; --ochre: #9A7230;
+  --font-serif: 'EB Garamond', Garamond, Georgia, serif;
+  --font-mono: ui-monospace, 'SFMono-Regular', Menlo, Consolas, monospace;
+}
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html { font-size: 18px; background: var(--paper); }
+body { font-family: var(--font-serif); color: var(--text-primary); line-height: 1.6;
+  font-variant-numeric: oldstyle-nums proportional-nums; -webkit-font-smoothing: antialiased; }
+a { color: var(--creek-wet); text-decoration: none; }
+a:hover { color: var(--text-primary); }
+code { font-family: var(--font-mono); font-size: 0.8em; }
 
-  .stamp{ font-family:var(--mono); font-size:11px; letter-spacing:.12em;
-    text-transform:uppercase; color:var(--ink-muted); margin-bottom:26px;
-    display:flex; gap:12px; align-items:center; flex-wrap:wrap; }
-  .stamp .dot{ width:6px; height:6px; border-radius:50%; background:var(--cinnabar); }
-  .stamp .sep{ color:var(--rule); }
+.container { max-width: 86ch; margin: clamp(2rem, 6vh, 4rem) auto 4rem; padding: 1.4rem 3.2rem 2.6rem;
+  background: var(--sheet); border-radius: 2px;
+  box-shadow: 0 0 0 1px rgba(110,100,88,.08), 0 1px 2px rgba(46,42,38,.06), 0 10px 40px -12px rgba(46,42,38,.22); }
+nav { display: flex; flex-wrap: wrap; gap: .25rem 2rem; padding: .45rem 0 .7rem; margin-bottom: 2rem;
+  border-bottom: 1px solid var(--border-light); }
+nav a { font-size: 1.05rem; font-variant-caps: all-small-caps; letter-spacing: .1em; color: var(--text-secondary); }
 
-  .masthead{ display:flex; gap:22px; align-items:center; }
-  .masthead img{ width:74px; height:74px; border-radius:12px;
-    border:1px solid var(--rule); background:var(--rag); }
-  h1{ font-family:var(--serif); font-style:italic; font-weight:500;
-    font-size:42px; line-height:1.08; margin:0; }
+header { display: flex; gap: 1.4rem; align-items: center; margin-bottom: 1rem; }
+header img { width: 72px; height: 72px; border-radius: 12px; border: 1px solid var(--border-light); }
+h1 { font-size: 2.3rem; font-weight: 500; line-height: 1.15; }
+.status { color: var(--text-secondary); font-size: 1.05rem; margin-bottom: .75rem; }
+.abstract { color: var(--text-muted); max-width: 70ch; }
 
-  .disclaimer{ margin:26px 0 0; padding:12px 18px; border-radius:8px;
-    background:rgba(196,147,51,0.12); border:1px solid var(--ochre);
-    color:#8a6a1f; font-family:var(--mono); font-size:12.5px; letter-spacing:.02em;
-    display:flex; gap:10px; align-items:baseline; }
-  .disclaimer b{ color:var(--ochre); }
+h2.section { font-size: 1.3rem; font-weight: 600; letter-spacing: .04em; color: var(--text-secondary);
+  margin: 2.4rem 0 .3rem; padding-bottom: .35rem; border-bottom: 1px solid var(--border-light); }
+.section-note { color: var(--text-muted); font-size: .95rem; margin: .5rem 0 0; }
 
-  .lede{ color:var(--ink-muted); font-size:18px; margin:24px 0 0; max-width:72ch; }
-  .lede b{ color:var(--ink); font-weight:500; }
+.cards { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.2rem; margin: 1.1rem 0 .4rem; }
+a.card { --wash: 58, 118, 112; display: flex; flex-direction: column; color: inherit; padding: 1.2rem 1.35rem 1.15rem;
+  background: radial-gradient(ellipse 70% 50% at 22% 8%, rgba(255,252,245,.48), transparent 70%),
+    linear-gradient(172deg, rgba(var(--wash),.10), rgba(var(--wash),.032) 50%, rgba(var(--wash),.075));
+  border-radius: 10px 14px 9px 13px / 13px 9px 14px 10px;
+  box-shadow: inset 0 0 0 1px rgba(var(--wash),.22), inset 0 0 7px rgba(var(--wash),.09);
+  transition: box-shadow .2s ease, transform .2s ease; }
+a.card.ochre { --wash: 196, 154, 74; }
+a.card:hover { transform: translateY(-1px);
+  box-shadow: inset 0 0 0 1px rgba(var(--wash),.40), 0 6px 20px -10px rgba(46,42,38,.18); }
+.kicker { font-variant-caps: all-small-caps; letter-spacing: .1em; font-size: .92rem; color: var(--creek-wet); }
+a.card.ochre .kicker, a.card.ochre .cta { color: var(--ochre); }
+.card h3 { font-size: 1.35rem; font-weight: 600; line-height: 1.2; margin: .2rem 0 .45rem; }
+.card p { font-size: .95rem; color: var(--text-secondary); line-height: 1.5; flex: 1; }
+.cta { margin-top: .9rem; font-variant-caps: all-small-caps; letter-spacing: .09em; font-weight: 600; color: var(--creek-wet); }
 
-  section{ margin-top:44px; }
-  .section-mark{ font-family:var(--mono); font-size:11px; letter-spacing:.15em;
-    text-transform:uppercase; color:var(--cinnabar); margin-bottom:14px;
-    display:flex; gap:14px; align-items:baseline; }
-  .section-mark .note{ color:var(--ink-muted); font-size:10px; letter-spacing:.06em;
-    text-transform:none; }
+dl { display: grid; grid-template-columns: max-content 1fr; gap: .45rem 1.3rem; margin-top: 1rem; }
+dt { font-family: var(--font-mono); font-size: .8rem; padding-top: .2rem; color: var(--text-primary); }
+dd { color: var(--text-secondary); font-size: .97rem; }
+dd .where { color: var(--text-muted); font-size: .85rem; }
 
-  .row{ display:grid; grid-template-columns:1fr; gap:16px; }
-  .entry{ background:var(--rag); border:1px solid var(--rule); border-radius:10px;
-    padding:22px 24px; display:flex; gap:22px; align-items:flex-start;
-    transition:border-color .15s; }
-  a.entry:hover{ border-color:var(--cobalt); text-decoration:none; }
-  .entry .body{ flex:1; }
-  .entry h2{ font-family:var(--serif); font-style:italic; font-weight:500;
-    font-size:25px; margin:0 0 6px; color:var(--ink); }
-  .entry p{ margin:0; color:var(--ink-muted); font-size:16px; max-width:62ch; }
-  .entry .meta{ font-family:var(--mono); font-size:11px; color:var(--ink-muted);
-    letter-spacing:.04em; margin-top:10px; }
-  .entry .meta code{ font-family:var(--mono); font-size:.92em;
-    background:rgba(196,147,51,0.13); padding:1px 5px; border-radius:2px; }
+ul.boards { list-style: none; margin-top: .9rem; }
+ul.boards li { padding: .35rem 0; color: var(--text-secondary); font-size: .97rem; }
+ul.boards a { font-weight: 600; }
 
-  .status{ display:flex; flex-direction:column; align-items:flex-end; gap:8px;
-    min-width:110px; }
-  .badge{ color:#fff; font-family:var(--mono); font-weight:500; font-size:11px;
-    line-height:1; padding:6px 10px; border-radius:4px; letter-spacing:.08em; }
-  .b-live{ background:var(--teal); } .b-soon{ background:transparent;
-    color:var(--ink-muted); border:1px solid var(--rule); }
-  .arrow{ font-family:var(--mono); font-size:13px; color:var(--cobalt); }
-  .entry.soon{ opacity:.7; } .entry.soon h2{ color:var(--ink-muted); }
-
-  footer{ margin-top:54px; border-top:1px solid var(--rule); padding-top:18px;
-    color:var(--ink-muted); font-family:var(--mono); font-size:11px;
-    line-height:1.7; letter-spacing:.02em; }
-  footer a{ color:var(--cobalt); }
+footer { margin-top: 2.6rem; padding-top: 1rem; border-top: 1px solid var(--border-light);
+  display: flex; justify-content: space-between; flex-wrap: wrap; gap: .5rem;
+  color: var(--text-muted); font-size: .9rem; }
+@media (max-width: 720px) { .container { padding: 1rem 1.3rem 2rem; } .cards { grid-template-columns: 1fr; } }
 </style>
 </head>
 <body>
-<main class="page">
+<div class="container">
+  <nav aria-label="Links">
+    <a href="https://github.com/UNIONS-WL">UNIONS-WL</a>
+    <a href="https://github.com/orgs/UNIONS-WL/projects/1">Project board</a>
+    <a href="https://unions.skysurvey.cc">Wiki</a>
+    <a href="https://github.com/CosmoStat/sp_validation">sp_validation</a>
+    <a href="https://github.com/CosmoStat/shapepipe">ShapePipe</a>
+  </nav>
 
-  <div class="stamp">
-    <span class="dot"></span><span>UNIONS-WL</span>
-    <span class="sep">·</span><span>code status board</span>
-  </div>
-
-  <div class="masthead">
+  <header>
     <img src="logo.png" alt="UNIONS-WL logo">
-    <h1>UNIONS weak lensing &mdash;<br>code status.</h1>
+    <h1>UNIONS weak lensing</h1>
+  </header>
+  <p class="status">Tomographic cosmic shear on the DR6 footprint &middot; shear catalogue v2.0.0 &middot; blinded</p>
+  <p class="abstract">The UNIONS weak-lensing analyses, each recorded as an
+  <a href="https://astra-spec.org/">ASTRA</a> spec of its inputs, decisions, outputs and findings
+  and run with <a href="https://docs.lightconeresearch.org/">Lightcone</a>.
+  ShapePipe measures the galaxy shapes; sp_validation turns them into the calibrated shear
+  catalogue, its redshift distributions, footprints and PSF systematics, and the
+  cosmic-shear data vectors, which the papers under it analyse. Studio shows each
+  analysis's decisions beside its results; the Report is a paper read from its spec.</p>
+
+  <h2 class="section">Shear catalogue and release</h2>
+  <p class="section-note">CosmoStat/sp_validation &middot; <code>papers/tomographic/catalog</code></p>
+  <div class="cards">
+    <a class="card" href="sp_validation/studio/">
+      <span class="kicker">Analysis explorer</span>
+      <h3>sp_validation Studio</h3>
+      <p>The whole tree: the top-level spec with the pinned ShapePipe analysis, the fiducial
+      cosmology and the blinding; the catalogue paper's six sections, from calibrated sample to
+      data vectors; and the 3&times;2pt analysis.</p>
+      <span class="cta">Open Studio &rarr;</span>
+    </a>
+    <a class="card ochre" href="sp_validation/catalog/report/">
+      <span class="kicker">Paper</span>
+      <h3>Catalogue paper Report</h3>
+      <p>The tomographic catalogue paper's sections, with their decisions, findings and
+      figures read from the spec.</p>
+      <span class="cta">Read Report &rarr;</span>
+    </a>
   </div>
 
-  <div class="disclaimer">
-    <b>&#9888; Preliminary</b>
-    <span>everything here is under rapid development. Tests, numbers, and layout are
-    being actively built and may change without notice.</span>
+  <h2 class="section">Shape measurement</h2>
+  <p class="section-note">CosmoStat/shapepipe &middot; <code>develop</code></p>
+  <div class="cards">
+    <a class="card" href="shapepipe/studio/">
+      <span class="kicker">Analysis explorer</span>
+      <h3>ShapePipe Studio</h3>
+      <p>ShapePipe's decisions, stage by stage: masking, detection, star selection and PSF,
+      preparation, shape measurement and catalogue assembly, with the survey inputs they start
+      from.</p>
+      <span class="cta">Open Studio &rarr;</span>
+    </a>
   </div>
 
-  <p class="lede">A live status board for the <b>UNIONS weak-lensing codes</b> &mdash;
-  automated scientific checks on the pipelines that produce the shear catalogues.
-  The point is <b>code health</b>, not science results: a place to glance and see
-  whether the guardrails are green. The analyses themselves live on the
-  <a href="https://unions.skysurvey.cc" target="_blank" rel="noopener">collaboration wiki</a>.
-  For now there is one code, <b>ShapePipe</b>; <b>sp_validation</b> will follow.</p>
+  <h2 class="section">Universes</h2>
+  <dl>
+<!-- universes: written by tools/lightcone/build.sbatch from each repository's astra.yaml -->
+    <dt>v2_0_0</dt>
+    <dd><b>v2.0.0 as made</b> &mdash; The choices that made the v2.0.0 catalogue release from ShapePipe&#x27;s run 1. <span class="where">sp_validation</span></dd>
+    <dt>baseline_run1</dt>
+    <dd><b>Run 1 baseline (v2.0.0)</b> &mdash; Run 1 of ShapePipe v2 as it ran, the pipeline behind run1-snap3 and the v2.0.0 catalogue. <span class="where">ShapePipe</span></dd>
+    <dt>committed</dt>
+    <dd><b>Committed on develop</b> &mdash; The committed configuration on develop. <span class="where">ShapePipe</span></dd>
+  </dl>
 
-  <section>
-    <div class="section-mark">
-      <span>&sect; Codes</span>
-      <span class="note">automated checks, one page each</span>
-    </div>
-    <div class="row">
-      <a class="entry" href="shapepipe/status.html">
-        <div class="body">
-          <h2>ShapePipe</h2>
-          <p>Shape measurement &mdash; the ngmix metacal core. Scientific guardrails
-          run on documented test data: the multiplicative-bias and PSF-fit-prior
-          null tests (in-memory, ideal limit) and the star shear response on a
-          realistic SKiLLS star grid (current code). Each maps onto a decision in
-          the ShapePipe digital twin.</p>
-          <div class="meta">CosmoStat/shapepipe &middot; branch <code>ngmix_v2.0</code></div>
-        </div>
-        <div class="status">
-          <span class="badge b-live">LIVE</span>
-          <span class="arrow">open &rarr;</span>
-        </div>
-      </a>
-      <div class="entry soon">
-        <div class="body">
-          <h2>sp_validation</h2>
-          <p>Catalogue validation and cosmology inference &mdash; the consumer side
-          that validates the shear catalogues ShapePipe produces. Status checks to
-          follow.</p>
-          <div class="meta">CosmoStat/sp_validation</div>
-        </div>
-        <div class="status"><span class="badge b-soon">SOON</span></div>
-      </div>
-    </div>
-  </section>
-
-  <section>
-    <div class="section-mark">
-      <span>&sect; Catalogues</span>
-      <span class="note">data-product campaigns, one page each</span>
-    </div>
-    <div class="row">
-      <a class="entry" href="production/status.html">
-        <div class="body">
-          <h2>ShapePipe v2 production</h2>
-          <p>The DR6 shape catalogue being built on Nibi &mdash; live sky coverage,
-          tiles processed over time with a projected finish, and the compute and
-          fair-share history of the two allocations running it.</p>
-          <div class="meta">refreshed every 2 h &middot; <code>latest/</code> on Nibi</div>
-        </div>
-        <div class="status">
-          <span class="badge b-live">LIVE</span>
-          <span class="arrow">open &rarr;</span>
-        </div>
-      </a>
-      <a class="entry" href="catalogue/status.html">
-        <div class="body">
-          <h2>UNIONS position sample</h2>
-          <p>The redshift catalogue campaign &mdash; Tractor forced-photometry
-          co-adds at UNIONS <i>r</i>-band-selected positions, then redshifts.
-          Live sky-coverage map and per-wave progress across the DR6 full
-          footprint.</p>
-          <div class="meta">issue <code>#10</code></div>
-        </div>
-        <div class="status">
-          <span class="badge b-live">LIVE</span>
-          <span class="arrow">open &rarr;</span>
-        </div>
-      </a>
-    </div>
-  </section>
+  <h2 class="section">Status boards</h2>
+  <ul class="boards">
+    <li><a href="shapepipe/status.html">ShapePipe code checks</a> &mdash; scientific guardrails on the metacal core, run on test data.</li>
+    <li><a href="production/status.html">ShapePipe v2 production</a> &mdash; run 1 on the DR6 footprint: coverage, tiles over time, compute.</li>
+    <li><a href="catalogue/status.html">UNIONS position sample</a> &mdash; forced-photometry and redshift campaign across DR6.</li>
+  </ul>
 
   <footer>
-    UNIONS-WL &middot; weak-lensing umbrella (Papers I&ndash;V) &middot; served by
-    GitHub Pages from <code>unions-wl.github.io</code>. Each code's page is
-    regenerated automatically from its test artifacts; history lives in the commits.
-    Analyses &rarr; <a href="https://unions.skysurvey.cc" target="_blank" rel="noopener">wiki</a>.
+    <span>Built with <a href="https://docs.lightconeresearch.org/">Lightcone</a> &amp; <a href="https://astra-spec.org/">ASTRA</a></span>
+    <span><a href="https://github.com/UNIONS-WL/unions-wl.github.io">unions-wl.github.io</a></span>
   </footer>
-
-</main>
+</div>
 </body>
 </html>
