@@ -51,6 +51,22 @@ await visit("sp_validation/catalog/report/", "catalog-report", async (page) => {
   if (!page.url().includes("/sp_validation/catalog/report")) fail(`report: navigated to ${page.url()}`);
 });
 
+const explainerPages = [
+  "explainers/index.html",
+  "explainers/chromatic_megacam.html",
+  "explainers/jax_pixel_psf.html",
+  "explainers/star_split_bmodes.html",
+  "explainers/pixels_to_3x2pt.html",
+];
+const hasExplainers = (await fetch(`${base}/explainers/index.html`)).status === 200;
+if (hasExplainers) {
+  for (const p of explainerPages) {
+    await visit(p, p.replace(/\W+/g, "-"), async (page) => {
+      await page.locator("h1").first().waitFor({ timeout: 30_000 }).catch(() => fail(`${p}: no title`));
+    });
+  }
+}
+
 await browser.close();
 console.log(failures.length ? `${failures.length} failure(s)` : "all checks passed");
 process.exit(failures.length ? 1 : 0);

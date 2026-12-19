@@ -11,8 +11,9 @@
 #
 #   sbatch --account=<account> tools/lightcone/build.sbatch
 #
-# SPV=<sp_validation checkout> shows that checkout's results (an lc checkout once
-# it has materialised); by default both repositories are fresh clones of develop.
+# SP=<shapepipe checkout> and SPV=<sp_validation checkout> override the
+# default fresh clones of SP_BRANCH/SPV_BRANCH (default: develop) — e.g. an lc
+# checkout once it has materialised or an edge/feature branch.
 # PUSH=0 builds and checks without publishing. Sources, builds and node tools live
 # beside this checkout, in $SITE (default: its parent directory).
 set -euo pipefail
@@ -33,20 +34,25 @@ update() {  # <dir> <url> <branch>
   git -C "$1" fetch -q --depth 1 origin "$3" && git -C "$1" reset -q --hard FETCH_HEAD
 }
 update studio-app git@github.com:LightconeResearch/ui-prototype.git daley/cail-astra01
-update src/shapepipe git@github.com:CosmoStat/shapepipe.git develop
-update src/sp_validation git@github.com:CosmoStat/sp_validation.git develop
-SPV=${SPV:-$SITE/src/sp_validation}
+if [ -z "${SP:-}" ]; then
+  update src/shapepipe git@github.com:CosmoStat/shapepipe.git "${SP_BRANCH:-develop}"
+  SP=$SITE/src/shapepipe
+fi
+if [ -z "${SPV:-}" ]; then
+  update src/sp_validation git@github.com:CosmoStat/sp_validation.git "${SPV_BRANCH:-develop}"
+  SPV=$SITE/src/sp_validation
+fi
 (cd studio-app && npm ci --no-audit --no-fund --loglevel=error)
 (cd "$TOOLS" && npm install --no-audit --no-fund --loglevel=error \
   && node node_modules/playwright-core/cli.js install chromium-headless-shell >/dev/null)
 export PATH=$TOOLS/node_modules/.bin:$PATH
 
 # 2. The landing page, with the universes of both specs.
-python3 "$TOOLS/landing.py" src/shapepipe "$SPV" "$PAGES/index.html"
+python3 "$TOOLS/landing.py" "$SP" "$SPV" "$PAGES/index.html"
 
 # 3. Each Studio, Studio's own static export.
 rm -rf "$BUILD"
-node studio-app/bin/lightcone-studio.mjs src/shapepipe --export "$BUILD/shapepipe/studio" --max-file-mb 50
+node studio-app/bin/lightcone-studio.mjs "$SP" --export "$BUILD/shapepipe/studio" --max-file-mb 50
 node studio-app/bin/lightcone-studio.mjs "$SPV" --export "$BUILD/sp_validation/studio" ${SPV_UNIVERSE:+--universe "$SPV_UNIVERSE"} --max-file-mb 50
 
 # 4. The catalogue paper's Report, built beside its astra.yaml; no build output stays there.
@@ -57,8 +63,14 @@ REPORT=$SPV/papers/tomographic/catalog
   || FAILED="$FAILED report"
 rm -rf "$REPORT/_build"
 
+# 4b. Interactive visual science explainers (zero-dependency stdlib HTML builder).
+EXPLAINERS=$SPV/papers/tomographic/catalog/explainers/build_explainers.py
+if [ -f "$EXPLAINERS" ]; then
+  python3 "$EXPLAINERS" --out-dir "$BUILD/explainers" || FAILED="$FAILED explainers"
+fi
+
 # 5. Into the Pages checkout, with the robots meta on every page.
-for d in shapepipe/studio sp_validation/studio sp_validation/catalog/report; do
+for d in shapepipe/studio sp_validation/studio sp_validation/catalog/report explainers; do
   if [ -d "$BUILD/$d" ]; then mkdir -p "$PAGES/$d" && rsync -a --delete "$BUILD/$d/" "$PAGES/$d/"; fi
 done
 printf 'User-agent: *\nDisallow: /\n' > "$PAGES/robots.txt"
@@ -87,7 +99,7 @@ node "$TOOLS/check.mjs" "http://127.0.0.1:$PORT" "$SHOTS" || FAILED="$FAILED che
 if [ "${PUSH:-1}" != 0 ]; then
   cd "$PAGES"
   git add -A
-  git diff --cached --quiet || git commit -q -m "Lightcone site: ShapePipe $(git -C "$SITE/src/shapepipe" rev-parse --short=8 HEAD), sp_validation $(git -C "$SPV" rev-parse --short=8 HEAD)"
+  git diff --cached --quiet || git commit -q -m "Lightcone site: ShapePipe $(git -C "$SP" rev-parse --short=8 HEAD), sp_validation $(git -C "$SPV" rev-parse --short=8 HEAD)"
   git push -q origin HEAD:master
 fi
 [ -z "$FAILED" ] || { echo "failed:$FAILED"; exit 1; }

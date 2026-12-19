@@ -41,7 +41,8 @@ def universes(repo, who):
 
 records = sum(1 for _ in spv.glob("**/.astra/records/**/*.json"))
 fill = {
-    "status": "Lightcone Studio &middot; Report &middot; status boards",
+    "status": "Lightcone Studio &middot; Report &middot; Visual Explainers &middot; status boards",
+    "shapepipe_branch": html.escape(branch(shapepipe)),
     "shapepipe_commit": commit(shapepipe),
     "sp_validation_branch": html.escape(branch(spv)),
     "sp_validation_commit": commit(spv),
