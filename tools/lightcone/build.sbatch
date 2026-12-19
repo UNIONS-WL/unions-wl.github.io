@@ -69,6 +69,11 @@ if [ -f "$EXPLAINERS" ]; then
   python3 "$EXPLAINERS" --out-dir "$BUILD/explainers" || FAILED="$FAILED explainers"
 fi
 
+# 4c. Living progress narrative (optional override; otherwise preserves committed progress.html).
+if [ -n "${PROGRESS_HTML:-}" ] && [ -f "$PROGRESS_HTML" ]; then
+  cp "$PROGRESS_HTML" "$PAGES/progress.html"
+fi
+
 # 5. Into the Pages checkout, with the robots meta on every page.
 for d in shapepipe/studio sp_validation/studio sp_validation/catalog/report explainers; do
   if [ -d "$BUILD/$d" ]; then mkdir -p "$PAGES/$d" && rsync -a --delete "$BUILD/$d/" "$PAGES/$d/"; fi

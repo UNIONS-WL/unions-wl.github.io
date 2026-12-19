@@ -8,7 +8,8 @@ import { chromium } from "playwright-core";
 
 const [base, shots] = process.argv.slice(2);
 await mkdir(shots, { recursive: true });
-const browser = await chromium.launch();
+const executablePath = process.env.PLAYWRIGHT_EXECUTABLE_PATH || undefined;
+const browser = await chromium.launch(executablePath ? { executablePath } : {});
 const failures = [];
 const fail = (what) => { failures.push(what); console.log(`FAIL ${what}`); };
 
@@ -50,6 +51,13 @@ await visit("sp_validation/catalog/report/", "catalog-report", async (page) => {
   await page.waitForTimeout(3000);
   if (!page.url().includes("/sp_validation/catalog/report")) fail(`report: navigated to ${page.url()}`);
 });
+
+const hasProgress = (await fetch(`${base}/progress.html`)).status === 200;
+if (hasProgress) {
+  await visit("progress.html", "progress-narrative", async (page) => {
+    await page.locator("h1").first().waitFor({ timeout: 30_000 }).catch(() => fail("progress.html: no title"));
+  });
+}
 
 const explainerPages = [
   "explainers/index.html",

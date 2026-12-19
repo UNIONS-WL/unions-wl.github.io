@@ -1,0 +1,1678 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Finite-Star B-Modes and 50/50 Star-Split Cancellation — UNIONS Weak Lensing</title>
+<style>
+/* UNIONS Visual Science Explainers — shared stylesheet
+ * Editorial Lightcone palette (parchment / rag / ink / cinnabar / cobalt / teal / ochre)
+ * paired with deep-sky observatory viewports for pixel & focal-plane laboratories.
+ * Self-contained: system font stacks only, zero external network fetches.
+ */
+
+:root {
+  --parchment: #efe6d5;
+  --rag: #fbf7ee;
+  --rag-alt: #f4ecdc;
+  --ink: #1b1712;
+  --ink-soft: #4c4337;
+  --ink-muted: #756957;
+  --rule: #cfc3ab;
+  --rule-soft: #e3d9c5;
+
+  --cinnabar: #b93d32;
+  --cinnabar-bg: rgba(185, 61, 50, 0.10);
+  --cobalt: #28529e;
+  --cobalt-bg: rgba(40, 82, 158, 0.10);
+  --teal: #217368;
+  --teal-bg: rgba(33, 115, 104, 0.11);
+  --ochre: #ad771b;
+  --ochre-bg: rgba(173, 119, 27, 0.12);
+  --plum: #6d4785;
+
+  /* Deep Maunakea sky viewport tokens for star/PSF/CCD labs */
+  --sky-bg: #0b101b;
+  --sky-panel: #121929;
+  --sky-border: #25324a;
+  --sky-ink: #e8eef9;
+  --sky-muted: #93a4c3;
+  --sky-blue: #60a5fa;
+  --sky-red: #f87171;
+  --sky-teal: #34d399;
+  --sky-gold: #fbbf24;
+
+  --serif: "Iowan Old Style", "Palatino Linotype", "Book Antiqua", Georgia, Cambria, serif;
+  --sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  --mono: ui-monospace, "SFMono-Regular", Menlo, Monaco, Consolas, "Liberation Mono", monospace;
+
+  --radius: 10px;
+  --radius-sm: 6px;
+  --shadow: 0 2px 10px rgba(27, 23, 18, 0.06);
+  --shadow-lg: 0 8px 28px rgba(11, 16, 27, 0.14);
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+
+html, body {
+  margin: 0;
+  padding: 0;
+  background: var(--parchment);
+  color: var(--ink);
+  font-family: var(--sans);
+  font-size: 16px;
+  line-height: 1.62;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* Top navigation bar */
+.topbar {
+  background: var(--rag);
+  border-bottom: 1px solid var(--rule);
+  position: sticky;
+  top: 0;
+  z-index: 40;
+}
+.topbar-inner {
+  max-width: 1180px;
+  margin: 0 auto;
+  padding: 10px 24px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  flex-wrap: wrap;
+}
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-family: var(--mono);
+  font-size: 12px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--ink-soft);
+  text-decoration: none;
+  font-weight: 600;
+}
+.brand .dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--cinnabar);
+  display: inline-block;
+}
+.nav-links {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+.nav-links a {
+  font-family: var(--mono);
+  font-size: 11.5px;
+  padding: 5px 10px;
+  border-radius: 999px;
+  color: var(--ink-soft);
+  text-decoration: none;
+  border: 1px solid transparent;
+  transition: background 0.15s, border-color 0.15s, color 0.15s;
+}
+.nav-links a:hover {
+  background: var(--rag-alt);
+  border-color: var(--rule);
+  color: var(--ink);
+}
+.nav-links a.active {
+  background: var(--ink);
+  color: var(--rag);
+  border-color: var(--ink);
+}
+
+/* Main editorial column */
+.page {
+  max-width: 1180px;
+  margin: 0 auto;
+  padding: 36px 24px 72px;
+}
+
+/* Header block */
+.kicker {
+  font-family: var(--mono);
+  font-size: 11.5px;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--cinnabar);
+  margin: 0 0 10px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+.pill {
+  display: inline-block;
+  font-family: var(--mono);
+  font-size: 10.5px;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  padding: 2px 8px;
+  border-radius: 999px;
+  border: 1px solid var(--rule);
+  background: var(--rag);
+  color: var(--ink-soft);
+  font-weight: 600;
+}
+.pill.blind { border-color: var(--ochre); background: var(--ochre-bg); color: #7a520d; }
+.pill.teal { border-color: var(--teal); background: var(--teal-bg); color: var(--teal); }
+.pill.cobalt { border-color: var(--cobalt); background: var(--cobalt-bg); color: var(--cobalt); }
+.pill.cinnabar { border-color: var(--cinnabar); background: var(--cinnabar-bg); color: var(--cinnabar); }
+
+h1 {
+  font-family: var(--serif);
+  font-size: clamp(30px, 4.2vw, 44px);
+  line-height: 1.12;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+  margin: 0 0 14px;
+  color: var(--ink);
+  max-width: 28ch;
+}
+.subtitle {
+  font-size: 18px;
+  line-height: 1.55;
+  color: var(--ink-soft);
+  max-width: 74ch;
+  margin: 0 0 24px;
+}
+.subtitle strong { color: var(--ink); }
+
+/* Headline KPI strip */
+.kpi-strip {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 12px;
+  margin: 0 0 32px;
+}
+.kpi {
+  background: var(--rag);
+  border: 1px solid var(--rule);
+  border-radius: var(--radius);
+  padding: 14px 16px;
+  box-shadow: var(--shadow);
+}
+.kpi-label {
+  font-family: var(--mono);
+  font-size: 11px;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--ink-muted);
+  margin-bottom: 4px;
+}
+.kpi-val {
+  font-family: var(--mono);
+  font-size: 22px;
+  font-weight: 700;
+  color: var(--ink);
+  line-height: 1.2;
+}
+.kpi-val.good { color: var(--teal); }
+.kpi-val.accent { color: var(--cobalt); }
+.kpi-val.warn { color: var(--cinnabar); }
+.kpi-sub {
+  font-size: 12.5px;
+  color: var(--ink-soft);
+  margin-top: 4px;
+  line-height: 1.35;
+}
+
+/* Editorial sections */
+section.chapter {
+  margin-top: 44px;
+}
+.sec-tag {
+  font-family: var(--mono);
+  font-size: 11px;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--cinnabar);
+  margin-bottom: 6px;
+  font-weight: 600;
+}
+h2 {
+  font-family: var(--serif);
+  font-size: clamp(23px, 2.8vw, 30px);
+  line-height: 1.2;
+  font-weight: 600;
+  margin: 0 0 12px;
+  color: var(--ink);
+}
+h3 {
+  font-family: var(--sans);
+  font-size: 16.5px;
+  font-weight: 700;
+  margin: 0 0 8px;
+  color: var(--ink);
+}
+.prose {
+  max-width: 76ch;
+  color: var(--ink-soft);
+  margin: 0 0 16px;
+}
+.prose strong { color: var(--ink); }
+.prose code {
+  font-family: var(--mono);
+  font-size: 0.88em;
+  background: var(--rag-alt);
+  border: 1px solid var(--rule-soft);
+  padding: 1px 5px;
+  border-radius: 4px;
+  color: var(--ink);
+}
+
+/* Interactive Laboratory Shell (Dark observatory viewport + tactile controls) */
+.lab {
+  background: var(--sky-bg);
+  color: var(--sky-ink);
+  border: 1px solid var(--sky-border);
+  border-radius: 14px;
+  padding: 20px;
+  box-shadow: var(--shadow-lg);
+  margin: 18px 0 22px;
+}
+.lab-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 16px;
+  flex-wrap: wrap;
+  padding-bottom: 14px;
+  border-bottom: 1px solid var(--sky-border);
+  margin-bottom: 16px;
+}
+.lab-title {
+  font-family: var(--serif);
+  font-size: 21px;
+  font-weight: 600;
+  color: #ffffff;
+  margin: 0 0 4px;
+}
+.lab-desc {
+  font-size: 13.5px;
+  color: var(--sky-muted);
+  margin: 0;
+  max-width: 66ch;
+}
+.lab-controls {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 14px;
+  background: var(--sky-panel);
+  border: 1px solid var(--sky-border);
+  border-radius: var(--radius);
+  padding: 14px 16px;
+  margin-bottom: 16px;
+}
+.ctrl-group {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+.ctrl-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 8px;
+}
+.ctrl-label {
+  font-size: 12.5px;
+  font-weight: 600;
+  color: var(--sky-ink);
+}
+.ctrl-val {
+  font-family: var(--mono);
+  font-size: 12.5px;
+  font-weight: 700;
+  color: var(--sky-gold);
+}
+.ctrl-hint {
+  font-size: 11px;
+  color: var(--sky-muted);
+  line-height: 1.3;
+}
+input[type="range"] {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 100%;
+  height: 6px;
+  background: #25324a;
+  border-radius: 999px;
+  outline: none;
+  cursor: pointer;
+}
+input[type="range"]::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  background: var(--sky-gold);
+  border: 2px solid #0b101b;
+  box-shadow: 0 0 0 2px rgba(251, 191, 36, 0.35);
+  cursor: pointer;
+}
+input[type="range"]::-moz-range-thumb {
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  background: var(--sky-gold);
+  border: 2px solid #0b101b;
+  cursor: pointer;
+}
+
+/* Segmented buttons (both dark lab and light paper themes) */
+.btn-row {
+  display: flex;
+  gap: 6px;
+  flex-wrap: wrap;
+  align-items: center;
+}
+.seg-btn {
+  font-family: var(--mono);
+  font-size: 11.5px;
+  padding: 5px 10px;
+  border-radius: 6px;
+  border: 1px solid var(--sky-border);
+  background: #182235;
+  color: var(--sky-muted);
+  cursor: pointer;
+  transition: all 0.14s;
+  font-weight: 500;
+}
+.seg-btn:hover { color: #ffffff; border-color: #465d85; }
+.seg-btn.active {
+  background: var(--sky-gold);
+  color: #0b101b;
+  border-color: var(--sky-gold);
+  font-weight: 700;
+}
+
+.paper-btn {
+  font-family: var(--mono);
+  font-size: 11.5px;
+  padding: 6px 11px;
+  border-radius: 6px;
+  border: 1px solid var(--rule);
+  background: var(--rag);
+  color: var(--ink-soft);
+  cursor: pointer;
+  transition: all 0.14s;
+  font-weight: 500;
+}
+.paper-btn:hover { background: var(--rag-alt); color: var(--ink); border-color: var(--ink-muted); }
+.paper-btn.active {
+  background: var(--ink);
+  color: var(--rag);
+  border-color: var(--ink);
+  font-weight: 600;
+}
+
+/* Lab grids & panels */
+.lab-grid-2 {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 14px;
+}
+.lab-grid-3 {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 14px;
+}
+.lab-box {
+  background: var(--sky-panel);
+  border: 1px solid var(--sky-border);
+  border-radius: var(--radius);
+  padding: 14px;
+  min-width: 0;
+}
+.lab-box-title {
+  font-family: var(--mono);
+  font-size: 11px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--sky-muted);
+  margin: 0 0 10px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+}
+.lab-readout {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+  gap: 10px;
+  margin-top: 14px;
+  padding-top: 12px;
+  border-top: 1px solid var(--sky-border);
+}
+.metric-tile {
+  background: rgba(255, 255, 255, 0.03);
+  border: 1px solid var(--sky-border);
+  border-radius: var(--radius-sm);
+  padding: 8px 10px;
+}
+.metric-tile .m-k {
+  font-family: var(--mono);
+  font-size: 10.5px;
+  color: var(--sky-muted);
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+.metric-tile .m-v {
+  font-family: var(--mono);
+  font-size: 15px;
+  font-weight: 700;
+  color: #ffffff;
+  margin-top: 2px;
+}
+.metric-tile .m-s {
+  font-size: 11px;
+  color: var(--sky-muted);
+  margin-top: 2px;
+}
+
+/* Paper cards & figure panels */
+.card {
+  background: var(--rag);
+  border: 1px solid var(--rule);
+  border-radius: var(--radius);
+  padding: 20px;
+  box-shadow: var(--shadow);
+  margin: 16px 0;
+  min-width: 0;
+}
+.card-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 14px;
+  flex-wrap: wrap;
+  margin-bottom: 14px;
+}
+.card-caption {
+  font-size: 13.5px;
+  color: var(--ink-soft);
+  margin: 10px 0 0;
+  line-height: 1.5;
+}
+.card-caption strong { color: var(--ink); }
+
+.grid-2 {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+}
+.grid-3 {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 16px;
+}
+
+/* Glossary / intuition callout */
+.intuition-box {
+  background: var(--rag-alt);
+  border-left: 3px solid var(--cobalt);
+  border-radius: 0 var(--radius-sm) var(--radius-sm) 0;
+  padding: 13px 16px;
+  margin: 14px 0 18px;
+  max-width: 78ch;
+  font-size: 14.5px;
+  color: var(--ink-soft);
+}
+.intuition-box strong { color: var(--ink); }
+
+/* Clean data tables */
+.table-wrap {
+  overflow-x: auto;
+  margin-top: 10px;
+}
+table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 13.5px;
+}
+th, td {
+  padding: 8px 10px;
+  text-align: left;
+  border-bottom: 1px solid var(--rule-soft);
+}
+th {
+  font-family: var(--mono);
+  font-size: 11px;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--ink-muted);
+  border-bottom: 1.5px solid var(--rule);
+  white-space: nowrap;
+}
+td.num, th.num {
+  text-align: right;
+  font-family: var(--mono);
+  font-variant-numeric: tabular-nums;
+}
+tr.highlight td {
+  background: var(--teal-bg);
+  font-weight: 600;
+}
+
+/* Canvas & SVG responsiveness */
+canvas.viz-canvas {
+  display: block;
+  width: 100%;
+  border-radius: var(--radius-sm);
+}
+svg.viz-svg {
+  display: block;
+  width: 100%;
+  height: auto;
+  overflow: visible;
+}
+
+/* Hover tooltip */
+.tooltip {
+  position: fixed;
+  pointer-events: none;
+  z-index: 90;
+  background: #121929;
+  color: #f3f6fc;
+  border: 1px solid #354769;
+  border-radius: 8px;
+  padding: 8px 11px;
+  font-size: 12px;
+  line-height: 1.45;
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.35);
+  max-width: 280px;
+  opacity: 0;
+  transition: opacity 0.1s;
+}
+.tooltip.show { opacity: 1; }
+.tooltip .tt-h {
+  font-family: var(--mono);
+  font-weight: 700;
+  color: var(--sky-gold);
+  margin-bottom: 3px;
+}
+.tooltip .tt-m { font-family: var(--mono); font-size: 11.5px; }
+
+/* Footer / provenance */
+footer.provenance {
+  margin-top: 56px;
+  padding-top: 20px;
+  border-top: 1px solid var(--rule);
+  font-family: var(--mono);
+  font-size: 11.5px;
+  color: var(--ink-muted);
+  line-height: 1.6;
+}
+footer.provenance code {
+  background: var(--rag);
+  padding: 1px 5px;
+  border-radius: 4px;
+  border: 1px solid var(--rule-soft);
+  color: var(--ink-soft);
+}
+
+/* Responsive breakpoints (768px tablet/narrow and mobile) */
+@media (max-width: 960px) {
+  .kpi-strip {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+@media (max-width: 900px) {
+  .lab-grid-2, .lab-grid-3, .grid-2, .grid-3 {
+    grid-template-columns: 1fr;
+  }
+}
+@media (max-width: 520px) {
+  .kpi-strip {
+    grid-template-columns: 1fr;
+  }
+}
+@media (max-width: 640px) {
+  .page { padding: 22px 14px 52px; }
+  .lab { padding: 14px; }
+  .card { padding: 14px; }
+  .topbar-inner { padding: 8px 14px; }
+}
+
+</style>
+</head>
+<body>
+<header class="topbar"><div class="topbar-inner"><a class="brand" href="index.html"><span class="dot"></span>UNIONS Weak Lensing: Visual Explainers</a><nav class="nav-links" aria-label="Explainers"><a href="index.html" class="">Overview</a><a href="chromatic_megacam.html" class="">1. Chromatic PSF</a><a href="jax_pixel_psf.html" class="">2. Pixel JAX PSF</a><a href="star_split_bmodes.html" class="active">3. Star-Split B-Modes</a><a href="pixels_to_3x2pt.html" class="">4. Pixels to 3×2pt</a></nav></div></header>
+<main class="page">
+<div class="kicker">
+  <span>Explainer 3 of 4</span>
+  <span class="pill cobalt">50/50 KD-Tree Star Split</span>
+  <span class="pill teal">106.1 deg² / 6.52M Real Galaxies</span>
+  <span class="pill blind">Strictly Blinded</span>
+</div>
+
+<h1>Finite-Star B-Modes and 50/50 Star-Split Cancellation</h1>
+<p class="subtitle">
+  Gravitational lensing produces curl-free shear patterns (E-modes) and virtually zero curl-like patterns (B-modes), making B-modes our sharpest alarm for residual systematics.
+  Even with an unbiased PSF model, fitting a finite number of noisy stars on each CCD stamps one shared random error onto every galaxy on that chip, injecting equal fake power into both E-modes and B-modes.
+  Splitting each CCD's stars into two disjoint 50/50 halves and crossing the resulting multi-epoch galaxy shapes (<code>e_A × e_B</code>) cancels that PSF-fit noise identically at 0.084% variance cost.
+</p>
+
+<div class="kpi-strip">
+  <div class="kpi">
+    <div class="kpi-label">Same-CCD B-mode cancellation</div>
+    <div class="kpi-val good">18.2σ</div>
+    <div class="kpi-sub">High-S/N 1k–2k drops +0.330 → +0.162 × 10⁻¹¹ onto the +0.107 physical PSF floor</div>
+  </div>
+  <div class="kpi">
+    <div class="kpi-label">Small-scale E-mode bias removed</div>
+    <div class="kpi-val good">−4.3σ (ΔE = ΔB)</div>
+    <div class="kpi-sub">Joint-fit Δξ_+ drops −2.05, −1.18, −0.67 × 10⁻⁶ at 0.83′–3.91′; zero for θ ≥ 8.5′</div>
+  </div>
+  <div class="kpi">
+    <div class="kpi-label">Spin-2 4th-moment dM₄_PSF</div>
+    <div class="kpi-val accent">+44.1% R² gain</div>
+    <div class="kpi-sub">Rises +30% → +79% with galaxy size, explaining the 1.27× galaxy transfer excess</div>
+  </div>
+  <div class="kpi">
+    <div class="kpi-label">Bias, variance, and GPU cost</div>
+    <div class="kpi-val good">0.084% variance</div>
+    <div class="kpi-sub">Δm = +0.00007 ± 0.00017 (narcissus#16); +0.0272 H100 GPU-h/tile with shared prep</div>
+  </div>
+</div>
+
+<!-- ========================================================= -->
+<!-- SECTION 1: HERO INTERACTIVE 50/50 CCD SIMULATOR           -->
+<!-- ========================================================= -->
+<section class="chapter" id="split-lab">
+  <div class="sec-tag">Interactive CCD Mechanism Lab</div>
+  <h2>Shared Star-Fit Noise Stamps Equal E- and B-Modes, and e_A × e_B Cancels It</h2>
+  <p class="prose">
+    In every MegaCam exposure, each CCD holds roughly 50 to 100 usable PSF stars.
+    Each star image has photon noise, so the fitted PSF surface carries a small random error <code>δe_PSF(x)</code> that averages to zero over many exposures.
+    Inside any single exposure, however, every pair of galaxies on the same CCD inherits the <strong>same</strong> random PSF error, so their squared correlation <code>⟨δe_PSF(i) · δe_PSF(j)⟩</code> is strictly positive, adding spurious power equally to E-modes and B-modes.
+  </p>
+
+  <div class="lab">
+    <div class="lab-header">
+      <div>
+        <div class="lab-title">Live 50/50 KD-Tree Star-Split CCD Simulator</div>
+        <p class="lab-desc">
+          Switch between Single Pass (e_full × e_full), 50/50 KD-Tree Split (e_A × e_B), and Null Difference ((e_A − e_B)/2).
+          Click <em>Average 40 Exposures</em> to watch single-pass fit noise accumulate a positive bias floor while e_A × e_B averages straight to zero.
+        </p>
+      </div>
+      <div class="btn-row">
+        <button class="seg-btn active" data-ssmode="single">Single Pass (e_full × e_full)</button>
+        <button class="seg-btn" data-ssmode="split">50/50 Split (e_A × e_B)</button>
+        <button class="seg-btn" data-ssmode="diff">Null Diff (e_A − e_B)/2</button>
+      </div>
+    </div>
+
+    <div class="lab-controls">
+      <div class="ctrl-group">
+        <div class="ctrl-top">
+          <span class="ctrl-label">PSF Stars on This CCD (N_star)</span>
+          <span class="ctrl-val" id="ss-nstar-val">56 stars (28 A + 28 B)</span>
+        </div>
+        <input type="range" id="ss-nstar" min="24" max="140" step="4" value="56">
+        <div class="ctrl-hint">Fewer stars (like sparse patch fp-p170) amplify the random PSF-fit noise ripples ∝ 1/N_star</div>
+      </div>
+      <div class="ctrl-group">
+        <div class="ctrl-top">
+          <span class="ctrl-label">Exposure Ensemble Controls</span>
+          <span class="ctrl-val" id="ss-nexp-val">1 exposure</span>
+        </div>
+        <div class="btn-row">
+          <button class="seg-btn" id="btn-draw1">Draw New Exposure</button>
+          <button class="seg-btn" id="btn-avg40" style="border-color:var(--sky-teal); color:var(--sky-teal);">Average 40 Exposures</button>
+          <button class="seg-btn" id="btn-reset">Reset</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="lab-grid-2">
+      <div class="lab-box">
+        <div class="lab-box-title">
+          <span id="ss-ccd-title">Single-Pass PSF-Fit Noise Field δe_PSF(x) on One CCD</span>
+          <span id="ss-overlap-badge" style="color:var(--sky-teal);">S_A ∩ S_B = ∅</span>
+        </div>
+        <canvas id="cv-ccd" class="viz-canvas" height="275"></canvas>
+      </div>
+      <div class="lab-box">
+        <div class="lab-box-title">
+          <span>Running Mean Two-Point Fit-Noise Bias ⟨δe(i) · δe(j)⟩ Over Exposures</span>
+          <span id="ss-bias-badge" style="color:var(--sky-red);">BIAS > 0 (E &amp; B)</span>
+        </div>
+        <canvas id="cv-conv" class="viz-canvas" height="275"></canvas>
+      </div>
+    </div>
+
+    <div class="lab-readout">
+      <div class="metric-tile">
+        <div class="m-k">Single-Pass Fit-Noise Bias</div>
+        <div class="m-v" id="ss-rd-single" style="color:var(--sky-red);">+0.34 × 10⁻¹¹</div>
+        <div class="m-s">Positive in BOTH E and B (ΔE = ΔB)</div>
+      </div>
+      <div class="metric-tile">
+        <div class="m-k">50/50 Cross e_A × e_B Bias</div>
+        <div class="m-v" id="ss-rd-split" style="color:var(--sky-teal);">+0.01 × 10⁻¹¹</div>
+        <div class="m-s">Independent star errors cancel: ⟨δe_A δe_B⟩ = 0</div>
+      </div>
+      <div class="metric-tile">
+        <div class="m-k">Null Diff (e_A − e_B)/2</div>
+        <div class="m-v" id="ss-rd-diff" style="color:var(--sky-gold);">Pure PSF noise</div>
+        <div class="m-s">Cosmic shear &amp; shape noise cancel identically</div>
+      </div>
+      <div class="metric-tile">
+        <div class="m-k">Extra 2-pt Variance Penalty</div>
+        <div class="m-v" style="color:var(--sky-teal);">0.0843%</div>
+        <div class="m-s">2× tiny PSF error (~2×10⁻⁵) ≪ σ_e² (~0.07)</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="intuition-box">
+    <strong>Zero overlap across all 19,280 CCD-exposures:</strong>
+    A deterministic 2D KD-tree recursively pairs nearby stars on each CCD into balanced halves <code>S_A</code> and <code>S_B</code>, and sets <code>star_field(train_only=True)</code> so neither pass touches the other half's stars.
+    Multi-epoch shape fitting stays completely intact: exposure staging, SExtractor, and galaxy vignette extraction run once, while only the PSF fit and GPU shape finish run twice (<code>+0.0272 H100 GPU-h/tile</code>).
+  </div>
+</section>
+
+<!-- ========================================================= -->
+<!-- SECTION 2: REAL 106.1 DEG^2 SKY PROOF                     -->
+<!-- ========================================================= -->
+<section class="chapter" id="sky-proof">
+  <div class="sec-tag">Real Sky Proof / 106.1 deg² / 6.52M Galaxies / 20.2M Single-Epoch Fits</div>
+  <h2>Real UNIONS Sky Confirms 18.2σ B-Mode Removal and Identical E-Mode Debiasing</h2>
+  <p class="prose">
+    We ran the full zero-leakage star-split pipeline across two complete UNIONS patches totalling 106.1 deg² (427 tiles, 479 exposures): sparse patch <code>fp-p170</code> (53.1 deg²) and medium-density patch <code>fp-p168</code> (53.0 deg²).
+    Galaxy E-modes stay strictly blinded; only paired differences <code>ΔE = E_AB − E_full</code> and blinded ratios are shown.
+  </p>
+
+  <div class="grid-2">
+    <div class="card">
+      <div class="card-head">
+        <div>
+          <h3>Same-CCD B-Modes: Full vs AA/BB vs Cross AB</h3>
+          <div style="font-size:12.5px; color:var(--ink-muted);" id="sc-sub">
+            Combined 106.1 deg² · High-S/N galaxies (units of 10⁻¹¹)
+          </div>
+        </div>
+        <div class="btn-row">
+          <button class="paper-btn active" data-sspatch="combined">106 deg²</button>
+          <button class="paper-btn" data-sspatch="fp-p170">fp-p170</button>
+          <button class="paper-btn" data-sspatch="fp-p168">fp-p168</button>
+          <button class="paper-btn active" data-ssamp="snr_high" style="margin-left:6px;">High-S/N</button>
+          <button class="paper-btn" data-ssamp="all">All Gals</button>
+        </div>
+      </div>
+      <svg id="svg-sameccd" class="viz-svg" viewBox="0 0 520 280"></svg>
+      <p class="card-caption" id="sc-cap">
+        <strong>Exact match to the physical-PSF floor:</strong>
+        At <code>ℓ = 1000–2048</code>, high-S/N same-CCD B drops from <code>+0.330</code> to <code>+0.162 ± 0.068</code> (paired <code>ΔB = −0.168 ± 0.009</code>, <code>−18.2σ</code>, matching <code>ΔE = −0.160 ± 0.009</code>), landing directly on the predicted unresolved physical PSF floor (<code>ab_field = +0.107</code>).
+      </p>
+    </div>
+
+    <div class="card">
+      <div class="card-head">
+        <div>
+          <h3>Joint-Fit Configuration-Space Δξ_+(θ) = ξ_+(AB) − ξ_+(full)</h3>
+          <div style="font-size:12.5px; color:var(--ink-muted);">
+            Real-space paired E+B additive bias removed across 106.1 deg² (6.52M galaxies)
+          </div>
+        </div>
+      </div>
+      <svg id="svg-dxip" class="viz-svg" viewBox="0 0 520 280"></svg>
+      <p class="card-caption">
+        <strong>Small-scale additive bias removed, large scales untouched:</strong>
+        Crossing <code>e_A × e_B</code> removes <code>−2.05 ± 0.47</code>, <code>−1.18 ± 0.27</code>, and <code>−0.67 ± 0.16 × 10⁻⁶</code> (<code>−4.3σ</code> each) across <code>0.83′–3.91′</code> where galaxy pairs share a CCD, while leaving all cosmological scales (<code>θ ≥ 8.5′</code>) consistent with zero to <code>~10⁻⁸</code>.
+      </p>
+    </div>
+  </div>
+</section>
+
+<!-- ========================================================= -->
+<!-- SECTION 3: SPIN-2 FOURTH-MOMENT DISCOVERY                 -->
+<!-- ========================================================= -->
+<section class="chapter" id="m4-section">
+  <div class="sec-tag">Null-Difference Microscope / (e_A − e_B)/2</div>
+  <h2>Spin-2 Fourth Moments (dM₄_PSF) Drive the 1.27× Galaxy Transfer Excess</h2>
+  <p class="prose">
+    Earlier UNIONS scorecards noticed a puzzle: real galaxies exhibited <code>1.13–1.44×</code> more PSF-fit-noise B-mode power than predicted by second-moment PSF ellipticity templates alone.
+    Using the exact null difference <code>d = (e_A − e_B)/2</code> across 5.68 million matched galaxies — where cosmic shear, intrinsic shapes, and galaxy pixel noise all cancel identically — we solved the puzzle.
+    Larger galaxies probe the outer wings of the PSF, where <strong>spin-2 fourth-moment PSF fit noise</strong> (<code>dM₄_PSF</code>) lives; subtracting linear second-moment leakage still leaves a <code>28.3σ</code> coherent same-CCD residual carrying <strong>48.5%</strong> of the fit-noise power.
+  </p>
+
+  <div class="card">
+    <div class="card-head">
+      <div>
+        <h3>Galaxy-over-PSF Transfer Excess Tracks Spin-2 Fourth-Moment dM₄_PSF R² Gain in Lockstep</h3>
+        <div style="font-size:12.5px; color:var(--ink-muted);">
+          Measured across four galaxy size-ratio bins (T_gal / T_PSF) on 5.68M real galaxies (106.1 deg²)
+        </div>
+      </div>
+    </div>
+    <svg id="svg-m4" class="viz-svg" viewBox="0 0 920 265"></svg>
+    <p class="card-caption">
+      <strong>Direct physical lockstep across galaxy size:</strong>
+      As galaxy size increases from <code>T/T_PSF = 0.4–0.8</code> to <code>≥ 2.0</code>, the galaxy-over-PSF transfer excess climbs monotonically from <code>1.12×</code> to <code>1.51×</code> in exact lockstep with the fractional <code>R²</code> gain from adding spin-2 PSF fourth moments <code>dM₄_PSF</code> (<code>+30.1% → +78.6%</code>; <code>+44.1%</code> overall).
+      This also explains why pixel-level PSF modelling (Explainer 2, cutting 4th-moment variance at <code>−25.5σ</code>) pairs so naturally with star-splitting.
+    </p>
+  </div>
+</section>
+
+<!-- ========================================================= -->
+<!-- SECTION 4: IRREDUCIBILITY LADDER & FORENSICS              -->
+<!-- ========================================================= -->
+<section class="chapter" id="ladder-section">
+  <div class="sec-tag">Exact Multi-Epoch Theory (569 deg²) &amp; Full-Area Forensics (4,356 deg²)</div>
+  <h2>The Multi-Epoch B-Mode Irreducibility Ladder: From v2.0.1 to 93% Cancellation</h2>
+  <p class="prose">
+    How low can multi-epoch PSF-induced B-modes possibly go without giving up multi-epoch shape measurement?
+    Using UNIONS's real star catalogue, real atmospheric turbulence spectrum, and real survey exposure-overlap geometry across 12 complete <code>rc.2</code> patches (569 deg²), we derived the exact Wiener / Cramér–Rao irreducibility bound for every single-pass and star-split strategy.
+    Switch ℓ-bands below to step down the complete ladder.
+  </p>
+
+  <div class="card">
+    <div class="card-head">
+      <div>
+        <h3>Multi-Epoch PSF B-Mode Irreducibility Bound Across ℓ-Bands</h3>
+        <div style="font-size:12.5px; color:var(--ink-muted);" id="lad-sub">
+          Exact multi-epoch C_ℓ^BB at ℓ = 1000–2048 [10⁻¹¹] across 12 real UNIONS units (569 deg²)
+        </div>
+      </div>
+      <div class="btn-row">
+        <button class="paper-btn" data-ladband="b_300_1000">ℓ = 300–1000</button>
+        <button class="paper-btn active" data-ladband="b_1000_2048">ℓ = 1000–2048</button>
+        <button class="paper-btn" data-ladband="b_2048_2700">ℓ = 2048–2700</button>
+      </div>
+    </div>
+    <svg id="svg-ladder" class="viz-svg" viewBox="0 0 920 315"></svg>
+    <p class="card-caption">
+      <strong>Breaking past the single-pass wall:</strong>
+      Production <code>v2.1.0-rc.2</code> (<code>0.202</code>) already sits within 19% of the exact single-pass star-moment Cramér–Rao floor (<code>0.164</code>: 51% star noise, 30% unresolved PSF field).
+      Only two moves break past that floor: pixel-level PSF modelling (<code>−48.5%</code> to <code>0.104</code>) and 50/50 star-splitting with relaxed GP noise regularization (<code>ε = 0.1</code>, reaching <code>0.0137</code> — <strong>−93.2%</strong> at 1k–2k and <strong>−98.7%</strong> at 300–1k!).
+    </p>
+  </div>
+
+  <div class="grid-2">
+    <div class="card">
+      <h3>Zero Calibration Bias &amp; Negligible Cost</h3>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>Check (106.1 deg² + Narcissus #16)</th><th class="num">Measured Value</th></tr></thead>
+          <tbody>
+            <tr class="highlight"><td>Blinded shear ratio ξ_+(A×B) / ξ_+(full)</td><td class="num">1.0057 ± 0.0098 (+0.58σ)</td></tr>
+            <tr><td>Independent-selection ratio (sel_A × sel_B)</td><td class="num">1.0148 ± 0.0209 (+0.71σ)</td></tr>
+            <tr class="highlight"><td>Narcissus #16 ground-truth Δm</td><td class="num">+0.00007 ± 0.00017 (+0.4σ)</td></tr>
+            <tr><td>Extra 2-pt variance penalty</td><td class="num">0.0843%</td></tr>
+            <tr><td>Extra H100 GPU cost (shared prep)</td><td class="num">+0.0272 GPU-h / tile (−53% Pass B)</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <div class="card">
+      <h3>Full-Area Forensics (98 Patches, 4,356 deg²)</h3>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>Non-PSF Candidate Investigated</th><th class="num">Verdict</th></tr></thead>
+          <tbody>
+            <tr><td>Bright × faint bins 1–2 (98 patches)</td><td class="num">Closed: +1.38σ fluctuation</td></tr>
+            <tr><td>Sky-background pedestal (+0.235 ADU)</td><td class="num">Ruled out (&lt; 2.1% of signal)</td></tr>
+            <tr><td>100-step ngmix LM cap (0.81% of gals)</td><td class="num">Flag niter ≥ 100 (drops α = −5.6)</td></tr>
+            <tr class="highlight"><td>Faint ℓ = 300–1000 surviving B_AB</td><td class="num">+0.712 ± 0.160 (4.5σ; low-S/N)</td></tr>
+            <tr><td>High-S/N ℓ = 300–1000 B_AB</td><td class="num">+0.243 ± 0.109 (near floor)</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer class="provenance">
+  <div><strong>Provenance &amp; Reproducibility:</strong> Generated deterministically from <code>papers/tomographic/catalog/explainers/data/star_split_bmodes.json</code> via <code>build_explainers.py</code>.</div>
+  <div><strong>Sources:</strong> <code>unions/v2-1-0-run/star-split-bmodes</code> (<code>CosmoStat/shapepipe:feat/star-split-psf@251e07c7</code>, 106.1 deg²), <code>unions/v2-1-0-run/residual-bmode-forensics</code> (98 patches / 4,356 deg² and 12-unit / 569 deg² theory bound). Strictly blinded.</div>
+</footer>
+
+<script>
+window.__INIT_EXPLAINER__ = function (D) {
+  "use strict";
+  const U = window.U;
+
+  // =========================================================
+  // HERO LAB: LIVE 50/50 KD-TREE STAR-SPLIT CCD SIMULATOR
+  // =========================================================
+  let ssMode = "single";
+  let nStar = 56;
+  let expHistory = []; // array of { single, split, diff }
+  let curStars = [];
+  let rngState = 1337;
+
+  function rand() {
+    rngState = (rngState * 1664525 + 1013904223) >>> 0;
+    return rngState / 4294967296;
+  }
+  function randn() {
+    const u1 = Math.max(1e-7, rand()), u2 = rand();
+    return Math.sqrt(-2 * Math.log(u1)) * Math.cos(2 * Math.PI * u2);
+  }
+
+  // Deterministic 2D KD-tree pairing into balanced disjoint halves A and B
+  function kdSplit(pts, depth) {
+    if (pts.length <= 2) {
+      if (pts.length === 1) pts[0].half = "A";
+      if (pts.length === 2) { pts[0].half = "A"; pts[1].half = "B"; }
+      return;
+    }
+    const axis = depth % 2 === 0 ? "x" : "y";
+    pts.sort((a, b) => a[axis] - b[axis]);
+    let mid = Math.floor(pts.length / 2);
+    if (mid % 2 === 1 && mid < pts.length - 1) mid += 1;
+    kdSplit(pts.slice(0, mid), depth + 1);
+    kdSplit(pts.slice(mid), depth + 1);
+  }
+
+  function makeExposure() {
+    const stars = [];
+    const sigmaNoise = 0.032; // per-star measurement noise
+    for (let i = 0; i < nStar; i++) {
+      stars.push({
+        x: 0.05 + 0.90 * rand(),
+        y: 0.05 + 0.90 * rand(),
+        n1: randn() * sigmaNoise,
+        n2: randn() * sigmaNoise,
+        half: "A",
+      });
+    }
+    kdSplit(stars.slice(), 0);
+    curStars = stars;
+
+    // Evaluate smooth Gaussian-kernel interpolated fit-noise fields on a 12x12 galaxy grid
+    const ellLen = 0.24;
+    function interpField(gx, gy, subset) {
+      let sw = 0, s1 = 0, s2 = 0;
+      for (const st of subset) {
+        const d2 = (gx - st.x) ** 2 + (gy - st.y) ** 2;
+        const w = Math.exp(-0.5 * d2 / (ellLen * ellLen));
+        sw += w;
+        s1 += w * st.n1;
+        s2 += w * st.n2;
+      }
+      return [s1 / (sw + 1e-6), s2 / (sw + 1e-6)];
+    }
+
+    const starsA = stars.filter((s) => s.half === "A");
+    const starsB = stars.filter((s) => s.half === "B");
+    let sumFull = 0, sumAB = 0, sumDiff = 0, cnt = 0;
+    const grid = 8;
+    const fFull = [], fA = [], fB = [];
+    for (let j = 0; j < grid; j++) {
+      for (let i = 0; i < grid; i++) {
+        const gx = (i + 0.5) / grid, gy = (j + 0.5) / grid;
+        fFull.push(interpField(gx, gy, stars));
+        fA.push(interpField(gx, gy, starsA));
+        fB.push(interpField(gx, gy, starsB));
+      }
+    }
+    // Same-CCD pair correlation across galaxy pairs separated by < 0.35 CCD widths
+    for (let p = 0; p < fFull.length; p++) {
+      const x1 = (p % grid + 0.5) / grid, y1 = (Math.floor(p / grid) + 0.5) / grid;
+      for (let q = p + 1; q < fFull.length; q++) {
+        const x2 = (q % grid + 0.5) / grid, y2 = (Math.floor(q / grid) + 0.5) / grid;
+        if (Math.hypot(x1 - x2, y1 - y2) < 0.35) {
+          sumFull += fFull[p][0] * fFull[q][0] + fFull[p][1] * fFull[q][1];
+          sumAB += 0.5 * (
+            fA[p][0] * fB[q][0] + fA[p][1] * fB[q][1] +
+            fB[p][0] * fA[q][0] + fB[p][1] * fA[q][1]
+          );
+          const d1p = 0.5 * (fA[p][0] - fB[p][0]), d2p = 0.5 * (fA[p][1] - fB[p][1]);
+          const d1q = 0.5 * (fA[q][0] - fB[q][0]), d2q = 0.5 * (fA[q][1] - fB[q][1]);
+          sumDiff += d1p * d1q + d2p * d2q;
+          cnt++;
+        }
+      }
+    }
+    // Scale into realistic UNIONS 1e-11 bandpower units (~0.33 at N=56)
+    const scale = 5600.0;
+    expHistory.push({
+      single: (sumFull / cnt) * scale,
+      split: (sumAB / cnt) * scale,
+      diff: (sumDiff / cnt) * scale,
+    });
+  }
+
+  function renderCCD() {
+    const cv = document.getElementById("cv-ccd");
+    const { ctx, w, h } = U.setupCanvas(cv, cv.clientWidth || 480, 275);
+    ctx.fillStyle = "#080c15";
+    ctx.fillRect(0, 0, w, h);
+
+    const pad = 16;
+    const cw = w - pad * 2, ch = h - pad * 2 - 22;
+    const starsA = curStars.filter((s) => s.half === "A");
+    const starsB = curStars.filter((s) => s.half === "B");
+    const ellLen = 0.24;
+
+    function evalF(nx, ny, sub) {
+      let sw = 0, s1 = 0, s2 = 0;
+      for (const st of sub) {
+        const d2 = (nx - st.x) ** 2 + (ny - st.y) ** 2;
+        const ww = Math.exp(-0.5 * d2 / (ellLen * ellLen));
+        sw += ww; s1 += ww * st.n1; s2 += ww * st.n2;
+      }
+      return [s1 / (sw + 1e-6), s2 / (sw + 1e-6)];
+    }
+
+    // Heatmap of reconstructed PSF-fit noise field on CCD
+    const nxG = 28, nyG = 16;
+    const dx = cw / nxG, dy = ch / nyG;
+    for (let j = 0; j < nyG; j++) {
+      for (let i = 0; i < nxG; i++) {
+        const u = (i + 0.5) / nxG, v = (j + 0.5) / nyG;
+        let val = 0;
+        if (ssMode === "single") {
+          val = evalF(u, v, curStars)[0] / 0.018;
+        } else if (ssMode === "split") {
+          // Product e_A(x) * e_B(x): fluctuates equally positive and negative!
+          const a = evalF(u, v, starsA), b = evalF(u, v, starsB);
+          val = (a[0] * b[0] + a[1] * b[1]) / 0.00025;
+        } else {
+          const a = evalF(u, v, starsA), b = evalF(u, v, starsB);
+          val = 0.5 * (a[0] - b[0]) / 0.018;
+        }
+        const [r, g, b] = U.darkDivergingRGB(val);
+        ctx.fillStyle = `rgb(${r},${g},${b})`;
+        ctx.fillRect(pad + i * dx, pad + j * dy, dx + 0.6, dy + 0.6);
+      }
+    }
+
+    // Draw whisker grid showing correlated galaxy error ticks
+    for (let j = 0; j < 6; j++) {
+      for (let i = 0; i < 10; i++) {
+        const u = (i + 0.5) / 10, v = (j + 0.5) / 6;
+        const cx = pad + u * cw, cy = pad + v * ch;
+        if (ssMode === "split") {
+          // Draw BOTH pass A (blue) and pass B (gold) whiskers — visibly independent!
+          const a = evalF(u, v, starsA), b = evalF(u, v, starsB);
+          [ [a, "#60a5fa"], [b, "#fbbf24"] ].forEach(([vec, col]) => {
+            const len = Math.min(13, Math.hypot(vec[0], vec[1]) * 620);
+            const ang = 0.5 * Math.atan2(vec[1], vec[0]);
+            ctx.strokeStyle = col;
+            ctx.lineWidth = 1.6;
+            ctx.beginPath();
+            ctx.moveTo(cx - Math.cos(ang) * len, cy + Math.sin(ang) * len);
+            ctx.lineTo(cx + Math.cos(ang) * len, cy - Math.sin(ang) * len);
+            ctx.stroke();
+          });
+        } else {
+          const vec = ssMode === "single"
+            ? evalF(u, v, curStars)
+            : (() => { const a = evalF(u, v, starsA), b = evalF(u, v, starsB); return [0.5 * (a[0] - b[0]), 0.5 * (a[1] - b[1])]; })();
+          const len = Math.min(14, Math.hypot(vec[0], vec[1]) * 660);
+          const ang = 0.5 * Math.atan2(vec[1], vec[0]);
+          ctx.strokeStyle = "rgba(255,255,255,0.85)";
+          ctx.lineWidth = 1.5;
+          ctx.beginPath();
+          ctx.moveTo(cx - Math.cos(ang) * len, cy + Math.sin(ang) * len);
+          ctx.lineTo(cx + Math.cos(ang) * len, cy - Math.sin(ang) * len);
+          ctx.stroke();
+        }
+      }
+    }
+
+    // Draw stars colored by KD-tree half A (blue) vs B (gold)
+    curStars.forEach((st) => {
+      const sx = pad + st.x * cw, sy = pad + st.y * ch;
+      ctx.fillStyle = ssMode === "single" ? "#ffffff" : (st.half === "A" ? "#60a5fa" : "#fbbf24");
+      ctx.strokeStyle = "#080c15";
+      ctx.lineWidth = 1.2;
+      ctx.beginPath();
+      ctx.arc(sx, sy, 3.6, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.stroke();
+    });
+
+    ctx.strokeStyle = "#334766";
+    ctx.lineWidth = 1.4;
+    ctx.strokeRect(pad, pad, cw, ch);
+
+    ctx.fillStyle = "#93a4c3";
+    ctx.font = "10.5px ui-monospace, monospace";
+    ctx.textAlign = "center";
+    const foot = ssMode === "single"
+      ? "White dots = all stars. Every nearby galaxy pair inherits the SAME error whisker → positive bias!"
+      : ssMode === "split"
+      ? "Blue dots/ticks = Half A · Gold dots/ticks = Half B (0 overlap). Independent orientations cancel!"
+      : "Difference (e_A − e_B)/2 isolates pure PSF-fit noise; cosmic shear and galaxy noise vanish.";
+    ctx.fillText(foot, w / 2, h - 8);
+  }
+
+  function renderConvergence() {
+    const cv = document.getElementById("cv-conv");
+    const { ctx, w, h } = U.setupCanvas(cv, cv.clientWidth || 480, 275);
+    ctx.fillStyle = "#0e1524";
+    ctx.fillRect(0, 0, w, h);
+
+    const pL = 48, pR = 16, pT = 24, pB = 34;
+    const pw = w - pL - pR, ph = h - pT - pB;
+    const N = expHistory.length;
+    const maxN = Math.max(10, N);
+
+    // Compute running means
+    let s1 = 0, s2 = 0, s3 = 0;
+    const mSingle = [], mSplit = [], mDiff = [];
+    for (let i = 0; i < N; i++) {
+      s1 += expHistory[i].single;
+      s2 += expHistory[i].split;
+      s3 += expHistory[i].diff;
+      mSingle.push(s1 / (i + 1));
+      mSplit.push(s2 / (i + 1));
+      mDiff.push(s3 / (i + 1));
+    }
+
+    const yMin = -0.35, yMax = 0.95;
+    const xM = (i) => pL + (i / Math.max(1, maxN - 1)) * pw;
+    const yM = (v) => pT + ph * (1 - (U.clamp(v, yMin, yMax) - yMin) / (yMax - yMin));
+    const y0 = yM(0);
+
+    // Grid
+    [-0.2, 0.0, 0.2, 0.4, 0.6, 0.8].forEach((t) => {
+      const y = yM(t);
+      ctx.strokeStyle = t === 0 ? "#93a4c3" : "#1d293e";
+      ctx.lineWidth = t === 0 ? 1.4 : 1;
+      ctx.beginPath(); ctx.moveTo(pL, y); ctx.lineTo(pL + pw, y); ctx.stroke();
+      ctx.fillStyle = "#93a4c3";
+      ctx.font = "10px ui-monospace, monospace";
+      ctx.textAlign = "right";
+      ctx.fillText(t.toFixed(1), pL - 6, y + 3);
+    });
+
+    function drawSeries(arr, col, lw) {
+      if (arr.length < 1) return;
+      ctx.strokeStyle = col;
+      ctx.lineWidth = lw;
+      ctx.beginPath();
+      arr.forEach((v, i) => {
+        const x = xM(i), y = yM(v);
+        i === 0 ? ctx.moveTo(x, y) : ctx.lineTo(x, y);
+      });
+      ctx.stroke();
+      const lx = xM(arr.length - 1), ly = yM(arr[arr.length - 1]);
+      ctx.fillStyle = col;
+      ctx.beginPath(); ctx.arc(lx, ly, 4, 0, Math.PI * 2); ctx.fill();
+    }
+
+    drawSeries(mSingle, "#f87171", ssMode === "single" ? 2.8 : 1.7);
+    drawSeries(mSplit, "#34d399", ssMode === "split" ? 2.8 : 1.8);
+    if (ssMode === "diff") drawSeries(mDiff, "#fbbf24", 2.4);
+
+    // Legend
+    ctx.font = "600 10.5px ui-monospace, monospace";
+    ctx.textAlign = "left";
+    ctx.fillStyle = "#f87171";
+    ctx.fillText("Single pass ⟨e_full·e_full⟩ > 0", pL + 6, pT + 12);
+    ctx.fillStyle = "#34d399";
+    ctx.fillText("50/50 split ⟨e_A·e_B⟩ → 0", pL + 6, pT + 27);
+    if (ssMode === "diff") {
+      ctx.fillStyle = "#fbbf24";
+      ctx.fillText("Null diff ⟨d·d⟩ = pure fit noise", pL + 6, pT + 42);
+    }
+
+    ctx.fillStyle = "#93a4c3";
+    ctx.font = "10px ui-monospace, monospace";
+    ctx.textAlign = "center";
+    ctx.fillText(`Running average over ${N} simulated exposure${N > 1 ? "s" : ""} (units 10⁻¹¹)`, pL + pw / 2, h - 10);
+
+    // Update readouts
+    document.getElementById("ss-nexp-val").textContent = `${N} exposure${N > 1 ? "s" : ""}`;
+    document.getElementById("ss-nstar-val").textContent = `${nStar} stars (${nStar / 2} A + ${nStar / 2} B)`;
+    document.getElementById("ss-rd-single").textContent = U.signed(mSingle[N - 1], 2) + " × 10⁻¹¹";
+    document.getElementById("ss-rd-split").textContent = U.signed(mSplit[N - 1], 2) + " × 10⁻¹¹";
+    document.getElementById("ss-rd-diff").textContent = U.signed(mDiff[N - 1], 2) + " × 10⁻¹¹";
+
+    const bdg = document.getElementById("ss-bias-badge");
+    const ttl = document.getElementById("ss-ccd-title");
+    if (ssMode === "single") {
+      bdg.textContent = "SINGLE PASS: BIAS > 0 (E & B)";
+      bdg.style.color = "#f87171";
+      ttl.textContent = "Single-Pass PSF-Fit Noise Field δe_PSF(x) on One CCD";
+    } else if (ssMode === "split") {
+      bdg.textContent = "50/50 CROSS: FIT-NOISE BIAS → 0";
+      bdg.style.color = "#34d399";
+      ttl.textContent = "50/50 KD-Tree Split: Independent Whiskers (A Blue, B Gold)";
+    } else {
+      bdg.textContent = "NULL DIFF: PURE FIT-NOISE MICROSCOPE";
+      bdg.style.color = "#fbbf24";
+      ttl.textContent = "Null Difference (e_A − e_B)/2: Cosmic Shear Cancels Exactly";
+    }
+  }
+
+  function resetSim(initN) {
+    expHistory = [];
+    for (let i = 0; i < (initN || 12); i++) makeExposure();
+    renderCCD();
+    renderConvergence();
+  }
+
+  U.wireGroup("[data-ssmode]", (v) => { ssMode = v; renderCCD(); renderConvergence(); });
+  document.getElementById("ss-nstar").addEventListener("input", (e) => { nStar = +e.target.value; resetSim(12); });
+  document.getElementById("btn-draw1").addEventListener("click", () => { makeExposure(); renderCCD(); renderConvergence(); });
+  document.getElementById("btn-reset").addEventListener("click", () => resetSim(1));
+  let animId = null;
+  document.getElementById("btn-avg40").addEventListener("click", () => {
+    if (animId) clearInterval(animId);
+    let left = 40;
+    animId = setInterval(() => {
+      makeExposure();
+      renderCCD();
+      renderConvergence();
+      if (--left <= 0) { clearInterval(animId); animId = null; }
+    }, 35);
+  });
+
+  // =========================================================
+  // SECTION 2A: SAME-CCD BANDPOWER CANCELLATION
+  // =========================================================
+  let ssPatch = "combined", ssAmp = "snr_high";
+  function renderSameCCD() {
+    const svg = document.getElementById("svg-sameccd");
+    svg.innerHTML = "";
+    const sc = D.same_ccd[ssPatch][ssAmp];
+    const W = 520, H = 280, pL = 54, pR = 16, pT = 32, pB = 46;
+    const pw = W - pL - pR, ph = H - pT - pB;
+
+    const bands = [
+      { k: "B_300-1000", ek: "E_300-1000", lbl: "300–1000" },
+      { k: "B_1000-2048", ek: "E_1000-2048", lbl: "1000–2048" },
+      { k: "B_2048-2700", ek: "E_2048-2700", lbl: "2048–2700" },
+    ];
+    const yMax = ssAmp === "all" ? 1.85 : 1.05;
+    const yMin = -0.15;
+    const yM = (v) => pT + ph * (1 - (v - yMin) / (yMax - yMin));
+    const y0 = yM(0);
+
+    const yTicks = ssAmp === "all" ? [0, 0.5, 1.0, 1.5] : [0, 0.2, 0.4, 0.6, 0.8];
+    yTicks.forEach((t) => {
+      const y = yM(t);
+      svg.appendChild(U.svgEl("line", { x1: pL, y1: y, x2: pL + pw, y2: y, stroke: t === 0 ? "#1b1712" : "#e3d9c5", "stroke-width": t === 0 ? 1.4 : 1, "stroke-dasharray": t === 0 ? "none" : "3,3" }));
+      svg.appendChild(U.svgEl("text", { x: pL - 8, y: y + 4, "text-anchor": "end", fill: "#756957", "font-family": "monospace", "font-size": 10.5 }, t.toFixed(1)));
+    });
+    svg.appendChild(U.svgEl("text", { x: 14, y: pT + ph / 2, "text-anchor": "middle", fill: "#4c4337", "font-family": "monospace", "font-size": 11, transform: `rotate(-90 14 ${pT + ph / 2})` }, "Same-CCD B-mode [10⁻¹¹]"));
+
+    const series = [
+      { k: "AA", lbl: "Half A×A", col: "#c49333" },
+      { k: "full", lbl: "Full rc.2", col: "#b93d32" },
+      { k: "AB", lbl: "Cross A×B", col: "#217368" },
+    ];
+    series.forEach((s, si) => {
+      const lx = pL + si * 116;
+      svg.appendChild(U.svgEl("rect", { x: lx, y: 8, width: 11, height: 11, rx: 2, fill: s.col }));
+      svg.appendChild(U.svgEl("text", { x: lx + 15, y: 17, fill: "#1b1712", "font-family": "monospace", "font-size": 10.5 }, s.lbl));
+    });
+    svg.appendChild(U.svgEl("line", { x1: pL + 350, y1: 13, x2: pL + 372, y2: 13, stroke: "#28529e", "stroke-width": 2, "stroke-dasharray": "4,3" }));
+    svg.appendChild(U.svgEl("text", { x: pL + 377, y: 17, fill: "#28529e", "font-family": "monospace", "font-size": 10.5 }, "PSF floor"));
+
+    const step = pw / bands.length;
+    const bw = 32;
+    bands.forEach((b, bi) => {
+      const cx = pL + step * (bi + 0.5);
+      const abF = sc.ab_field[b.k];
+      series.forEach((s, si) => {
+        const [v, se] = sc[s.k][b.k];
+        const bx = cx - 52 + si * 36;
+        const top = Math.min(y0, yM(v)), bh = Math.max(2, Math.abs(yM(v) - y0));
+        const rect = U.svgEl("rect", { x: bx, y: top, width: bw, height: bh, rx: 3, fill: s.col, style: "cursor:pointer" });
+        const dB = sc.delta_B[b.k], dE = sc.delta_E[b.ek];
+        rect.addEventListener("mousemove", (ev) => {
+          U.showTip(ev, `ℓ = ${b.lbl} · ${s.lbl}`, [
+            `B = ${U.signed(v, 3)} ± ${se.toFixed(3)} × 10⁻¹¹`,
+            `Paired ΔB(AB−full) = ${U.signed(dB[0], 3)} ± ${dB[1].toFixed(3)}`,
+            `Paired ΔE(AB−full) = ${U.signed(dE[0], 3)} ± ${dE[1].toFixed(3)}`,
+            `Predicted physical PSF floor: +${abF.toFixed(3)}`,
+          ]);
+        });
+        rect.addEventListener("mouseleave", U.hideTip);
+        svg.appendChild(rect);
+        svg.appendChild(U.svgEl("line", { x1: bx + bw / 2, y1: yM(v - se), x2: bx + bw / 2, y2: yM(v + se), stroke: "#1b1712", "stroke-width": 1.4 }));
+      });
+      // Unresolved physical PSF floor line across this band
+      svg.appendChild(U.svgEl("line", {
+        x1: cx - 56, y1: yM(abF), x2: cx + 56, y2: yM(abF),
+        stroke: "#28529e", "stroke-width": 2, "stroke-dasharray": "5,3",
+      }));
+      svg.appendChild(U.svgEl("text", { x: cx, y: H - 22, "text-anchor": "middle", fill: "#1b1712", "font-family": "monospace", "font-size": 11, "font-weight": 700 }, "ℓ = " + b.lbl));
+    });
+    const pLbl = ssPatch === "combined" ? "Combined 106.1 deg²" : ssPatch;
+    const sLbl = ssAmp === "snr_high" ? "High-S/N galaxies" : "All selected galaxies";
+    document.getElementById("sc-sub").textContent = `${pLbl} · ${sLbl} (units of 10⁻¹¹)`;
+  }
+  U.wireGroup("[data-sspatch]", (v) => { ssPatch = v; renderSameCCD(); });
+  U.wireGroup("[data-ssamp]", (v) => { ssAmp = v; renderSameCCD(); });
+
+  // =========================================================
+  // SECTION 2B: JOINT-FIT DELTA XI_+ (THETA)
+  // =========================================================
+  function renderDeltaXip() {
+    const svg = document.getElementById("svg-dxip");
+    svg.innerHTML = "";
+    const dx = D.delta_xip_joint;
+    const W = 520, H = 280, pL = 56, pR = 18, pT = 26, pB = 46;
+    const pw = W - pL - pR, ph = H - pT - pB;
+
+    const xM = (th) => pL + ((Math.log10(th) - Math.log10(0.6)) / (Math.log10(250) - Math.log10(0.6))) * pw;
+    const yM = (v) => pT + ph * (1 - (v + 3.0) / 3.8);
+    const y0 = yM(0);
+
+    // Shaded intra-CCD scale region (< 6 arcmin)
+    svg.appendChild(U.svgEl("rect", { x: pL, y: pT, width: xM(6.5) - pL, height: ph, fill: "rgba(185,61,50,0.07)" }));
+    svg.appendChild(U.svgEl("text", { x: (pL + xM(6.5)) / 2, y: pT + 14, "text-anchor": "middle", fill: "#b93d32", "font-family": "monospace", "font-size": 10, "font-weight": 700 }, "Intra-CCD (<6′): −4.3σ removed"));
+    svg.appendChild(U.svgEl("text", { x: (xM(8.5) + pL + pw) / 2, y: pT + 14, "text-anchor": "middle", fill: "#217368", "font-family": "monospace", "font-size": 10, "font-weight": 700 }, "Cosmological scales (≥8.5′): exact zero"));
+
+    [-2.5, -2.0, -1.5, -1.0, -0.5, 0, 0.5].forEach((t) => {
+      const y = yM(t);
+      svg.appendChild(U.svgEl("line", { x1: pL, y1: y, x2: pL + pw, y2: y, stroke: t === 0 ? "#1b1712" : "#e3d9c5", "stroke-width": t === 0 ? 1.5 : 1, "stroke-dasharray": t === 0 ? "none" : "3,3" }));
+      svg.appendChild(U.svgEl("text", { x: pL - 8, y: y + 4, "text-anchor": "end", fill: "#756957", "font-family": "monospace", "font-size": 10.5 }, t.toFixed(1)));
+    });
+    [1, 3, 10, 30, 100, 200].forEach((th) => {
+      const x = xM(th);
+      svg.appendChild(U.svgEl("text", { x, y: H - 24, "text-anchor": "middle", fill: "#756957", "font-family": "monospace", "font-size": 10.5 }, th + "′"));
+    });
+    svg.appendChild(U.svgEl("text", { x: pL + pw / 2, y: H - 7, "text-anchor": "middle", fill: "#4c4337", "font-family": "monospace", "font-size": 11 }, "Angular separation θ [arcmin]"));
+    svg.appendChild(U.svgEl("text", { x: 15, y: pT + ph / 2, "text-anchor": "middle", fill: "#4c4337", "font-family": "monospace", "font-size": 11, transform: `rotate(-90 15 ${pT + ph / 2})` }, "Δξ_+(AB − full)  [10⁻⁶]"));
+
+    const pts = dx.theta_arcmin.map((th, i) => [xM(th), yM(dx.dxip_1e6[i])]);
+    svg.appendChild(U.svgEl("path", {
+      d: pts.map((p, i) => (i === 0 ? "M" : "L") + p[0].toFixed(1) + "," + p[1].toFixed(1)).join(" "),
+      fill: "none", stroke: "#28529e", "stroke-width": 2.2,
+    }));
+    dx.theta_arcmin.forEach((th, i) => {
+      const v = dx.dxip_1e6[i], e = dx.sdxip_1e6[i];
+      const x = xM(th), y = yM(v);
+      svg.appendChild(U.svgEl("line", { x1: x, y1: yM(v - e), x2: x, y2: yM(v + e), stroke: "#28529e", "stroke-width": 1.8 }));
+      const dot = U.svgEl("circle", { cx: x, cy: y, r: 5, fill: th < 6 ? "#b93d32" : "#217368", stroke: "#fbf7ee", "stroke-width": 1.6, style: "cursor:pointer" });
+      dot.addEventListener("mousemove", (ev) => {
+        U.showTip(ev, `θ = ${th.toFixed(2)}′ (106.1 deg² joint-fit)`, [
+          `Δξ_+ = ${U.signed(v, 3)} ± ${e.toFixed(3)} × 10⁻⁶`,
+          `Significance: ${U.signed(v / e, 1)}σ`,
+        ]);
+      });
+      dot.addEventListener("mouseleave", U.hideTip);
+      svg.appendChild(dot);
+    });
+  }
+
+  // =========================================================
+  // SECTION 3: FOURTH-MOMENT LOCKSTEP CHART
+  // =========================================================
+  function renderM4Lockstep() {
+    const svg = document.getElementById("svg-m4");
+    svg.innerHTML = "";
+    const bins = D.fourth_moment_lockstep.size_bins;
+    const W = 920, H = 265, pL = 68, pR = 72, pT = 30, pB = 48;
+    const pw = W - pL - pR, ph = H - pT - pB;
+
+    const yBar = (pct) => pT + ph * (1 - pct / 104);
+    const yLine = (rat) => pT + ph * (1 - (rat - 0.95) / 0.72);
+
+    [0, 20, 40, 60, 80].forEach((t) => {
+      const y = yBar(t);
+      svg.appendChild(U.svgEl("line", { x1: pL, y1: y, x2: pL + pw, y2: y, stroke: "#e3d9c5", "stroke-dasharray": "3,3" }));
+      svg.appendChild(U.svgEl("text", { x: pL - 8, y: y + 4, "text-anchor": "end", fill: "#28529e", "font-family": "monospace", "font-size": 10.5 }, "+" + t + "%"));
+    });
+    [1.0, 1.2, 1.4, 1.6].forEach((r) => {
+      const y = yLine(r);
+      svg.appendChild(U.svgEl("text", { x: pL + pw + 8, y: y + 4, "text-anchor": "start", fill: "#b93d32", "font-family": "monospace", "font-size": 10.5 }, r.toFixed(1) + "×"));
+    });
+    svg.appendChild(U.svgEl("text", { x: 16, y: pT + ph / 2, "text-anchor": "middle", fill: "#28529e", "font-family": "monospace", "font-size": 11, transform: `rotate(-90 16 ${pT + ph / 2})` }, "dM₄_PSF R² Gain [%]"));
+    svg.appendChild(U.svgEl("text", { x: W - 16, y: pT + ph / 2, "text-anchor": "middle", fill: "#b93d32", "font-family": "monospace", "font-size": 11, transform: `rotate(90 ${W - 16} ${pT + ph / 2})` }, "Galaxy / PSF Transfer"));
+
+    // Legend
+    svg.appendChild(U.svgEl("rect", { x: pL, y: 8, width: 12, height: 12, rx: 2, fill: "#28529e", opacity: 0.75 }));
+    svg.appendChild(U.svgEl("text", { x: pL + 17, y: 18, fill: "#28529e", "font-family": "monospace", "font-size": 11, "font-weight": 600 }, "Fractional R² gain from spin-2 4th moments dM₄_PSF"));
+    svg.appendChild(U.svgEl("circle", { cx: pL + 420, cy: 14, r: 5, fill: "#b93d32" }));
+    svg.appendChild(U.svgEl("text", { x: pL + 431, y: 18, fill: "#b93d32", "font-family": "monospace", "font-size": 11, "font-weight": 600 }, "Measured galaxy-over-PSF fit-noise transfer excess"));
+
+    const step = pw / bins.length;
+    const bw = 64;
+    const linePts = [];
+    bins.forEach((b, i) => {
+      const cx = pL + step * (i + 0.5);
+      const top = yBar(b.m4_r2_gain_pct);
+      const bh = yBar(0) - top;
+      const rect = U.svgEl("rect", { x: cx - bw / 2, y: top, width: bw, height: bh, rx: 4, fill: "#28529e", opacity: 0.72, style: "cursor:pointer" });
+      rect.addEventListener("mousemove", (ev) => {
+        U.showTip(ev, `Size bin T_gal / T_PSF = ${b.bin}`, [
+          `Galaxies: ${b.n_gal.toLocaleString()}`,
+          `dM₄_PSF R² gain: +${b.m4_r2_gain_pct.toFixed(1)}%`,
+          `Galaxy / PSF transfer: ${b.gal_over_psf_transfer.toFixed(2)}×`,
+        ]);
+      });
+      rect.addEventListener("mouseleave", U.hideTip);
+      svg.appendChild(rect);
+      svg.appendChild(U.svgEl("text", { x: cx, y: top + 18, "text-anchor": "middle", fill: "#ffffff", "font-family": "monospace", "font-size": 11, "font-weight": 700 }, `+${b.m4_r2_gain_pct.toFixed(1)}%`));
+
+      const ly = yLine(b.gal_over_psf_transfer);
+      linePts.push([cx, ly]);
+      svg.appendChild(U.svgEl("text", { x: cx, y: H - 24, "text-anchor": "middle", fill: "#1b1712", "font-family": "monospace", "font-size": 11.5, "font-weight": 700 }, `T/T_PSF: ${b.bin}`));
+      svg.appendChild(U.svgEl("text", { x: cx, y: H - 9, "text-anchor": "middle", fill: "#756957", "font-family": "monospace", "font-size": 9.5 }, `${(b.n_gal / 1e6).toFixed(2)}M gals`));
+    });
+
+    svg.appendChild(U.svgEl("path", {
+      d: linePts.map((p, i) => (i === 0 ? "M" : "L") + p[0].toFixed(1) + "," + p[1].toFixed(1)).join(" "),
+      fill: "none", stroke: "#b93d32", "stroke-width": 2.8,
+    }));
+    linePts.forEach((p, i) => {
+      svg.appendChild(U.svgEl("circle", { cx: p[0], cy: p[1], r: 6, fill: "#b93d32", stroke: "#fbf7ee", "stroke-width": 2 }));
+      svg.appendChild(U.svgEl("text", { x: p[0], y: p[1] - 11, "text-anchor": "middle", fill: "#b93d32", "font-family": "monospace", "font-size": 11.5, "font-weight": 700 }, bins[i].gal_over_psf_transfer.toFixed(2) + "×"));
+    });
+  }
+
+  // =========================================================
+  // SECTION 4: MULTI-EPOCH IRREDUCIBILITY LADDER
+  // =========================================================
+  let ladBand = "b_1000_2048";
+  function renderLadder() {
+    const svg = document.getElementById("svg-ladder");
+    svg.innerHTML = "";
+    const steps = D.irreducibility_ladder.steps;
+    const W = 920, H = 315, pL = 240, pR = 130, pT = 18;
+    const maxW = W - pL - pR;
+    const refVal = steps[2][ladBand]; // rc.2 baseline
+    const maxV = Math.max(...steps.map((s) => s[ladBand])) * 1.06;
+    const colMap = { single: "#b93d32", bound: "#ad771b", split: "#217368" };
+
+    steps.forEach((s, idx) => {
+      const y = pT + idx * 35;
+      const val = s[ladBand];
+      const bw = Math.max(4, (val / maxV) * maxW);
+      const pctOfRc2 = (val / refVal) * 100;
+
+      svg.appendChild(U.svgEl("text", { x: pL - 12, y: y + 17, "text-anchor": "end", fill: "#1b1712", "font-family": "monospace", "font-size": 11, "font-weight": s.group === "split" ? 700 : 500 }, s.label));
+      svg.appendChild(U.svgEl("rect", { x: pL, y: y + 3, width: maxW, height: 22, rx: 4, fill: "#efe6d5" }));
+      const bar = U.svgEl("rect", { x: pL, y: y + 3, width: bw, height: 22, rx: 4, fill: colMap[s.group], opacity: 0.9, style: "cursor:pointer" });
+      bar.addEventListener("mousemove", (ev) => {
+        U.showTip(ev, s.label, [
+          `C_ℓ^BB = ${val.toFixed(4)} × 10⁻¹¹`,
+          `${pctOfRc2.toFixed(1)}% of v2.1.0-rc.2`,
+        ]);
+      });
+      bar.addEventListener("mouseleave", U.hideTip);
+      svg.appendChild(bar);
+      svg.appendChild(U.svgEl("text", { x: pL + bw + 8, y: y + 18, fill: colMap[s.group], "font-family": "monospace", "font-size": 11, "font-weight": 700 }, `${val.toFixed(4)}  (${pctOfRc2.toFixed(0)}% of rc.2)`));
+    });
+
+    // Vertical marker for single-pass Wiener CRB floor
+    const crbX = pL + (steps[3][ladBand] / maxV) * maxW;
+    svg.appendChild(U.svgEl("line", { x1: crbX, y1: 10, x2: crbX, y2: 296, stroke: "#ad771b", "stroke-width": 1.6, "stroke-dasharray": "5,3" }));
+    svg.appendChild(U.svgEl("text", { x: crbX + 5, y: 309, fill: "#ad771b", "font-family": "monospace", "font-size": 10, "font-weight": 700 }, "Single-pass star-moment wall"));
+
+    const bLbl = ladBand === "b_300_1000" ? "300–1000" : ladBand === "b_1000_2048" ? "1000–2048" : "2048–2700";
+    document.getElementById("lad-sub").textContent = `Exact multi-epoch C_ℓ^BB at ℓ = ${bLbl} [10⁻¹¹] across 12 real UNIONS units (569 deg²)`;
+  }
+  U.wireGroup("[data-ladband]", (v) => { ladBand = v; renderLadder(); });
+
+  resetSim(14);
+  renderSameCCD();
+  renderDeltaXip();
+  renderM4Lockstep();
+  renderLadder();
+
+  let rt = null;
+  window.addEventListener("resize", () => {
+    clearTimeout(rt);
+    rt = setTimeout(() => { renderCCD(); renderConvergence(); }, 120);
+  });
+};
+</script>
+
+</main>
+<script>
+window.__DATA__ = {"provenance":{"slug":"star_split_bmodes","fibers":["unions/v2-1-0-run/star-split-bmodes","unions/v2-1-0-run/star-split-bmodes/results-106deg2","unions/v2-1-0-run/residual-bmode-forensics"],"shapepipe_branch":"CosmoStat/shapepipe:feat/star-split-psf@251e07c7","area_deg2":106.1,"n_gal_matched":6518712,"n_epochs_matched":20210884,"n_ccds":19280,"overlapping_stars":0,"blinded":true},"same_ccd":{"combined":{"all":{"full":{"B_300-1000":[1.06323,0.1617],"B_1000-2048":[0.47429,0.09555],"B_2048-2700":[0.10339,0.08413]},"AA":{"B_300-1000":[1.34822,0.16805],"B_1000-2048":[0.63848,0.09473],"B_2048-2700":[0.1808,0.08621]},"BB":{"B_300-1000":[1.3403,0.16236],"B_1000-2048":[0.64138,0.09896],"B_2048-2700":[0.17497,0.0858]},"AB":{"B_300-1000":[0.7118,0.16002],"B_1000-2048":[0.29031,0.09512],"B_2048-2700":[0.03943,0.08475]},"delta_B":{"B_300-1000":[-0.34482,0.02583],"B_1000-2048":[-0.18437,0.01565],"B_2048-2700":[-0.0676,0.01269]},"delta_E":{"E_300-1000":[-0.34128,0.02585],"E_1000-2048":[-0.1608,0.01616],"E_2048-2700":[-0.03942,0.01169]},"ab_field":{"B_300-1000":0.0646,"B_1000-2048":0.1067,"B_2048-2700":0.0984}},"snr_high":{"full":{"B_300-1000":[0.53588,0.11001],"B_1000-2048":[0.32959,0.06883],"B_2048-2700":[0.16856,0.06661]},"AA":{"B_300-1000":[0.84493,0.1154],"B_1000-2048":[0.51288,0.06936],"B_2048-2700":[0.24631,0.06671]},"BB":{"B_300-1000":[0.85398,0.11129],"B_1000-2048":[0.51116,0.069],"B_2048-2700":[0.2447,0.06634]},"AB":{"B_300-1000":[0.2435,0.10948],"B_1000-2048":[0.16228,0.06834],"B_2048-2700":[0.10587,0.06619]},"delta_B":{"B_300-1000":[-0.29837,0.01825],"B_1000-2048":[-0.1681,0.00924],"B_2048-2700":[-0.06223,0.00674]},"delta_E":{"E_300-1000":[-0.29718,0.01823],"E_1000-2048":[-0.15977,0.00932],"E_2048-2700":[-0.06053,0.00762]},"ab_field":{"B_300-1000":0.0646,"B_1000-2048":0.1067,"B_2048-2700":0.0984}},"snr_low":{"full":{"B_300-1000":[5.47364,1.49639],"B_1000-2048":[1.23291,0.9074],"B_2048-2700":[-0.53919,0.7894]},"AA":{"B_300-1000":[5.32819,1.4976],"B_1000-2048":[1.36614,0.91403],"B_2048-2700":[-0.21845,0.80446]},"BB":{"B_300-1000":[5.24422,1.49107],"B_1000-2048":[1.13906,0.91299],"B_2048-2700":[-0.4432,0.78836]},"AB":{"B_300-1000":[4.63015,1.47776],"B_1000-2048":[0.87458,0.90809],"B_2048-2700":[-0.48773,0.78888]},"delta_B":{"B_300-1000":[-0.80403,0.21814],"B_1000-2048":[-0.36849,0.1329],"B_2048-2700":[0.00471,0.11751]},"delta_E":{"E_300-1000":[-0.76861,0.21944],"E_1000-2048":[-0.07367,0.14284],"E_2048-2700":[0.32217,0.11684]},"ab_field":{"B_300-1000":0.0646,"B_1000-2048":0.1067,"B_2048-2700":0.0984}}},"fp-p170":{"all":{"full":{"B_300-1000":[0.907,0.2211],"B_1000-2048":[0.3553,0.1525],"B_2048-2700":[0.0761,0.1202]},"AA":{"B_300-1000":[1.1987,0.2311],"B_1000-2048":[0.4988,0.1487],"B_2048-2700":[0.1714,0.1236]},"BB":{"B_300-1000":[1.2433,0.2233],"B_1000-2048":[0.6058,0.1605],"B_2048-2700":[0.1887,0.1202]},"AB":{"B_300-1000":[0.5382,0.2185],"B_1000-2048":[0.1688,0.1519],"B_2048-2700":[0.0314,0.1201]},"delta_B":{"B_300-1000":[-0.3689,0.0421],"B_1000-2048":[-0.1866,0.0232],"B_2048-2700":[-0.0446,0.0204]},"delta_E":{"E_300-1000":[-0.3674,0.0422],"E_1000-2048":[-0.1795,0.0248],"E_2048-2700":[-0.0479,0.0193]},"ab_field":{"B_300-1000":0.0703,"B_1000-2048":0.1154,"B_2048-2700":0.1052}},"snr_high":{"full":{"B_300-1000":[0.4532,0.1895],"B_1000-2048":[0.1815,0.1121],"B_2048-2700":[0.0413,0.0961]},"AA":{"B_300-1000":[0.8172,0.1975],"B_1000-2048":[0.3713,0.1129],"B_2048-2700":[0.1153,0.097]},"BB":{"B_300-1000":[0.7516,0.1903],"B_1000-2048":[0.4085,0.1122],"B_2048-2700":[0.1395,0.0953]},"AB":{"B_300-1000":[0.1023,0.189],"B_1000-2048":[0.0039,0.1115],"B_2048-2700":[-0.0224,0.0954]},"delta_B":{"B_300-1000":[-0.3509,0.0288],"B_1000-2048":[-0.1776,0.0145],"B_2048-2700":[-0.0637,0.0105]},"delta_E":{"E_300-1000":[-0.3504,0.0287],"E_1000-2048":[-0.1793,0.0152],"E_2048-2700":[-0.0703,0.0112]},"ab_field":{"B_300-1000":0.0703,"B_1000-2048":0.1154,"B_2048-2700":0.1052}},"snr_low":{"full":{"B_300-1000":[3.3083,2.2302],"B_1000-2048":[0.3967,1.4722],"B_2048-2700":[-0.9001,1.2232]},"AA":{"B_300-1000":[3.1036,2.211],"B_1000-2048":[0.5293,1.4758],"B_2048-2700":[-0.3342,1.2357]},"BB":{"B_300-1000":[3.41,2.1914],"B_1000-2048":[0.6611,1.4761],"B_2048-2700":[-0.4515,1.2289]},"AB":{"B_300-1000":[2.5326,2.1745],"B_1000-2048":[0.1683,1.4716],"B_2048-2700":[-0.5588,1.2203]},"delta_B":{"B_300-1000":[-0.7757,0.3945],"B_1000-2048":[-0.2284,0.2327],"B_2048-2700":[0.3413,0.2071]},"delta_E":{"E_300-1000":[-0.738,0.3957],"E_1000-2048":[0.0388,0.2313],"E_2048-2700":[0.3814,0.1877]},"ab_field":{"B_300-1000":0.0703,"B_1000-2048":0.1154,"B_2048-2700":0.1052}}},"fp-p168":{"all":{"full":{"B_300-1000":[1.2429,0.2371],"B_1000-2048":[0.5512,0.1226],"B_2048-2700":[0.1296,0.1178]},"AA":{"B_300-1000":[1.516,0.2448],"B_1000-2048":[0.7339,0.1229],"B_2048-2700":[0.1897,0.1203]},"BB":{"B_300-1000":[1.4491,0.2365],"B_1000-2048":[0.6632,0.1257],"B_2048-2700":[0.1607,0.1225]},"AB":{"B_300-1000":[0.9126,0.235],"B_1000-2048":[0.3687,0.122],"B_2048-2700":[0.0474,0.1196]},"delta_B":{"B_300-1000":[-0.3303,0.0327],"B_1000-2048":[-0.1825,0.0212],"B_2048-2700":[-0.0821,0.0162]},"delta_E":{"E_300-1000":[-0.3256,0.0327],"E_1000-2048":[-0.147,0.0213],"E_2048-2700":[-0.0345,0.0147]},"ab_field":{"B_300-1000":0.0589,"B_1000-2048":0.098,"B_2048-2700":0.0916}},"snr_high":{"full":{"B_300-1000":[0.5779,0.1351],"B_1000-2048":[0.4192,0.0872],"B_2048-2700":[0.2862,0.0924]},"AA":{"B_300-1000":[0.8593,0.1422],"B_1000-2048":[0.5987,0.0879],"B_2048-2700":[0.3639,0.0919]},"BB":{"B_300-1000":[0.9072,0.1372],"B_1000-2048":[0.5736,0.0875],"B_2048-2700":[0.3436,0.0924]},"AB":{"B_300-1000":[0.3148,0.1343],"B_1000-2048":[0.2576,0.0865],"B_2048-2700":[0.2249,0.0919]},"delta_B":{"B_300-1000":[-0.2631,0.0236],"B_1000-2048":[-0.1616,0.012],"B_2048-2700":[-0.0612,0.0088]},"delta_E":{"E_300-1000":[-0.2612,0.0236],"E_1000-2048":[-0.148,0.0118],"E_2048-2700":[-0.0521,0.0104]},"ab_field":{"B_300-1000":0.0589,"B_1000-2048":0.098,"B_2048-2700":0.0916}},"snr_low":{"full":{"B_300-1000":[7.2467,2.0181],"B_1000-2048":[1.7452,1.1523],"B_2048-2700":[-0.2816,1.0334]},"AA":{"B_300-1000":[7.214,2.0357],"B_1000-2048":[1.8869,1.1642],"B_2048-2700":[-0.1333,1.0598]},"BB":{"B_300-1000":[6.8255,2.0347],"B_1000-2048":[1.4352,1.1619],"B_2048-2700":[-0.4374,1.0277]},"AB":{"B_300-1000":[6.4302,2.0144],"B_1000-2048":[1.3089,1.154],"B_2048-2700":[-0.4367,1.034]},"delta_B":{"B_300-1000":[-0.8165,0.2618],"B_1000-2048":[-0.4363,0.1619],"B_2048-2700":[-0.1551,0.1427]},"delta_E":{"E_300-1000":[-0.7822,0.2637],"E_1000-2048":[-0.143,0.1816],"E_2048-2700":[0.2847,0.1493]},"ab_field":{"B_300-1000":0.0589,"B_1000-2048":0.098,"B_2048-2700":0.0916}}}},"delta_xip_joint":{"theta_arcmin":[0.83,1.8,3.91,8.53,18.5,40.2,86.63,183.62],"dxip_1e6":[-2.0497,-1.18,-0.669,-0.0587,0.0698,-0.0117,0.0109,-0.0034],"sdxip_1e6":[0.4733,0.2722,0.1545,0.0827,0.0383,0.0225,0.0129,0.0076]},"fourth_moment_lockstep":{"overall_m4_r2_gain_pct":44.1,"gal_over_psf_overall":[1.27,0.03],"non2nd_coherent_frac_pct":48.5,"non2nd_sigma":28.3,"size_bins":[{"bin":"0.4\u20130.8","n_gal":1548100,"r2_2nd":0.01993,"r2_plus_m4":0.02594,"m4_r2_gain_pct":30.1,"gal_over_psf_transfer":1.12},{"bin":"0.8\u20131.2","n_gal":1075518,"r2_2nd":0.01277,"r2_plus_m4":0.01817,"m4_r2_gain_pct":42.3,"gal_over_psf_transfer":1.25},{"bin":"1.2\u20132.0","n_gal":1233805,"r2_2nd":0.00857,"r2_plus_m4":0.01332,"m4_r2_gain_pct":55.5,"gal_over_psf_transfer":1.49},{"bin":">= 2.0","n_gal":1820494,"r2_2nd":0.00199,"r2_plus_m4":0.00356,"m4_r2_gain_pct":78.6,"gal_over_psf_transfer":1.51}]},"irreducibility_ladder":{"n_units":12,"area_deg2":569.3,"steps":[{"key":"raw","label":"v2.0.1 (raw PSFEx)","group":"single","b_300_1000":0.3394,"b_1000_2048":0.3183,"b_2048_2700":0.2437},{"key":"fp_global","label":"v2.1.0-rc.1 (fp_global)","group":"single","b_300_1000":0.3239,"b_1000_2048":0.2707,"b_2048_2700":0.1818},{"key":"joint_stars","label":"v2.1.0-rc.2 (joint_stars)","group":"single","b_300_1000":0.2701,"b_1000_2048":0.2022,"b_2048_2700":0.1265},{"key":"wiener_full","label":"Single-pass Wiener / CRB","group":"bound","b_300_1000":0.217,"b_1000_2048":0.1643,"b_2048_2700":0.1027},{"key":"wiener_atm","label":"Oracle optics (atmosphere only)","group":"bound","b_300_1000":0.1944,"b_1000_2048":0.1216,"b_2048_2700":0.0641},{"key":"wiener_phot","label":"Pixel photon-noise CRB","group":"bound","b_300_1000":0.1257,"b_1000_2048":0.1042,"b_2048_2700":0.0737},{"key":"split_rc2","label":"50/50 star-split (rc.2 GP)","group":"split","b_300_1000":0.0084,"b_1000_2048":0.0576,"b_2048_2700":0.0711},{"key":"split_eps01","label":"50/50 star-split (eps = 0.1)","group":"split","b_300_1000":0.0036,"b_1000_2048":0.0137,"b_2048_2700":0.0225}],"wiener_noise_frac_1k2k":62.8,"wiener_field_frac_1k2k":37.2},"calibration_and_cost":{"blinded_shear_ratio_matched":[1.0057,0.0098],"blinded_shear_ratio_indep":[1.0148,0.0209],"narcissus16_delta_m":[7e-05,0.00017],"variance_penalty_pct":0.0843,"extra_h100_gpu_h_per_tile":0.0272,"shared_prep_pass_b_speedup_pct":53.0,"R_diag_p170":{"A":0.7329,"B":0.7339,"full":0.7328},"R_diag_p168":{"A":0.735,"B":0.7362,"full":0.7344}},"forensics_ruled_out":{"bright_x_faint_98p_sigma":1.38,"sky_pedestal_max_frac_pct":2.1,"ngmix_cap_niter100_frac_pct":0.81,"ngmix_cap_contaminant_alpha":[-5.61,1.71]}};
+</script>
+<script>
+/* Shared lightweight canvas, SVG, tooltip, and math utilities for UNIONS explainers. */
+(function () {
+  "use strict";
+
+  const tip = document.createElement("div");
+  tip.className = "tooltip";
+  document.body.appendChild(tip);
+
+  window.U = {
+    /** Bind HiDPI canvas size cleanly and return { ctx, w, h }. */
+    setupCanvas(canvas, cssW, cssH) {
+      const dpr = Math.min(window.devicePixelRatio || 1, 2);
+      const rect = canvas.getBoundingClientRect();
+      const w = Math.max(120, Math.round(cssW || rect.width || 400));
+      const h = Math.max(80, Math.round(cssH || rect.height || 260));
+      if (canvas.width !== w * dpr || canvas.height !== h * dpr) {
+        canvas.width = w * dpr;
+        canvas.height = h * dpr;
+      }
+      canvas.style.height = h + "px";
+      const ctx = canvas.getContext("2d");
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      return { ctx, w, h };
+    },
+
+    /** Show floating tooltip near pointer event. */
+    showTip(ev, title, lines) {
+      let html = `<div class="tt-h">${title}</div>`;
+      for (const line of lines) {
+        html += `<div class="tt-m">${line}</div>`;
+      }
+      tip.innerHTML = html;
+      tip.classList.add("show");
+      const pad = 14;
+      let x = ev.clientX + pad;
+      let y = ev.clientY + pad;
+      const r = tip.getBoundingClientRect();
+      if (x + r.width > window.innerWidth - 10) x = ev.clientX - r.width - pad;
+      if (y + r.height > window.innerHeight - 10) y = ev.clientY - r.height - pad;
+      tip.style.left = Math.max(8, x) + "px";
+      tip.style.top = Math.max(8, y) + "px";
+    },
+
+    hideTip() {
+      tip.classList.remove("show");
+    },
+
+    /** Create an SVG element with attributes. */
+    svgEl(tag, attrs, text) {
+      const el = document.createElementNS("http://www.w3.org/2000/svg", tag);
+      if (attrs) {
+        for (const [k, v] of Object.entries(attrs)) {
+          el.setAttribute(k, String(v));
+        }
+      }
+      if (text !== undefined) el.textContent = text;
+      return el;
+    },
+
+    /** Format signed number with explicit sign. */
+    signed(v, digits) {
+      const d = digits === undefined ? 2 : digits;
+      return (v >= 0 ? "+" : "\u2212") + Math.abs(v).toFixed(d);
+    },
+
+    /** Linear interpolation helper. */
+    lerp(a, b, t) {
+      return a + (b - a) * t;
+    },
+
+    /** Clamp helper. */
+    clamp(v, lo, hi) {
+      return Math.max(lo, Math.min(hi, v));
+    },
+
+    /** Diverging blue-white-red color for signed residual maps (t in [-1, 1]). */
+    divergingColor(t) {
+      const x = Math.max(-1, Math.min(1, t));
+      if (x < 0) {
+        const u = -x;
+        const r = Math.round(248 - u * (248 - 40));
+        const g = Math.round(246 - u * (246 - 88));
+        const b = Math.round(240 - u * (240 - 178));
+        return `rgb(${r},${g},${b})`;
+      } else {
+        const u = x;
+        const r = Math.round(248 - u * (248 - 185));
+        const g = Math.round(246 - u * (246 - 61));
+        const b = Math.round(240 - u * (240 - 50));
+        return `rgb(${r},${g},${b})`;
+      }
+    },
+
+    /** Dark-theme diverging blue-slate-crimson color for dark canvas pixel stamps (t in [-1, 1]). */
+    darkDivergingRGB(t) {
+      const x = Math.max(-1, Math.min(1, t));
+      if (x < 0) {
+        const u = -x;
+        return [
+          Math.round(18 + u * (56 - 18)),
+          Math.round(25 + u * (152 - 25)),
+          Math.round(41 + u * (248 - 41)),
+        ];
+      } else {
+        const u = x;
+        return [
+          Math.round(18 + u * (245 - 18)),
+          Math.round(25 + u * (84 - 25)),
+          Math.round(41 + u * (66 - 41)),
+        ];
+      }
+    },
+
+    /** Wire a group of segmented buttons with a callback(value). */
+    wireGroup(selector, onSelect) {
+      const m = selector.match(/\[(data-[a-zA-Z0-9_-]+)\]/);
+      const attrName = m ? m[1] : null;
+      const btns = Array.from(document.querySelectorAll(selector));
+      btns.forEach((b) => {
+        b.addEventListener("click", () => {
+          btns.forEach((o) => o.classList.remove("active"));
+          b.classList.add("active");
+          const val = attrName ? b.getAttribute(attrName) : (b.dataset.val ?? Object.values(b.dataset)[0]);
+          onSelect(val, b);
+        });
+      });
+    },
+  };
+})();
+
+</script>
+<script>
+if (typeof window.__INIT_EXPLAINER__ === "function") {
+  window.__INIT_EXPLAINER__(window.__DATA__);
+}
+</script>
+</body>
+</html>
