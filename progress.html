@@ -4,6 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex, nofollow">
+<link rel="icon" href="data:,">
 <title>UNIONS Weak Lensing — Living Progress Narrative</title>
 <style>
 :root {
@@ -370,7 +371,7 @@ footer {
     <div class="eyebrow-row">
       <span class="eyebrow">Living Collaboration Update</span>
       <span class="pill teal">Strictly Blinded</span>
-      <span class="pill cobalt">As of 19 Dec 2026, 12:35 UTC</span>
+      <span class="pill cobalt">As of 20 Dec 2026</span>
       <span class="pill">Cail Daley &amp; Calum Murray</span>
     </div>
     <h1>UNIONS Weak Lensing — Living Progress Narrative</h1>
@@ -379,15 +380,15 @@ footer {
       <div class="kpi-card tone-teal">
         <div class="kpi-val">+61.8%</div>
         <div class="kpi-lbl">Effective galaxy density (n_eff)</div>
-        <div class="kpi-det">6.94 → 11.22 arcmin⁻² across 4,295 deg² matched sky (243.4M galaxies; +48.7% shear information)</div>
+        <div class="kpi-det">6.94 → 11.22 arcmin⁻² across 4,295 deg² matched sky (243.4M galaxies; +48.7% shear info); 77/77 rc.2 units archived</div>
       </div>      <div class="kpi-card tone-cobalt">
-        <div class="kpi-val">91–98%</div>
+        <div class="kpi-val">92–98%</div>
         <div class="kpi-lbl">PSF colour slopes nulled</div>
-        <div class="kpi-det">12-parameter MegaCam optical + DCR tensor across 716 exposures (199k stars), 0 extra per-exposure DOF</div>
+        <div class="kpi-det">12-parameter MegaCam WFC + DCR tensor validated across 716 exposures and 423 real stack-5 tiles (74k colour-matched stars)</div>
       </div>      <div class="kpi-card tone-cinnabar">
-        <div class="kpi-val">18.2σ</div>
-        <div class="kpi-lbl">PSF-fit-noise B-modes cancelled</div>
-        <div class="kpi-det">50/50 star-split cross-shapes over 106.1 deg² (6.52M galaxies) at 0.084% variance cost</div>
+        <div class="kpi-val">18.2σ (~51%)</div>
+        <div class="kpi-lbl">Same-CCD B-modes removed</div>
+        <div class="kpi-det">50/50 star-split cross-shapes over 106.1 deg² (6.52M galaxies; ΔE = ΔB) at 0.084% variance cost</div>
       </div>      <div class="kpi-card tone-ochre">
         <div class="kpi-val">3–6×</div>
         <div class="kpi-lbl">Tighter 3×2pt lens n(z) priors</div>
@@ -514,10 +515,10 @@ footer {
     <rect x="214" y="113.6" width="38" height="4.4" rx="2" class="fill-teal"/>
     <text x="233" y="106" text-anchor="middle" class="svg-val-strong fill-teal-txt">+0.10%</text>
     <text x="212" y="228" text-anchor="middle" class="svg-xlab">Faint BF shift (%)</text>
-    <text x="150" y="250" text-anchor="middle" class="svg-tick">10.7′ exposure-centre ring cured: PTE 0.0000 → 0.0753</text>
+    <text x="150" y="250" text-anchor="middle" class="svg-tick">10.6′/10.7′ star ring halved (not cured) vs stack 3 on 678 deg²</text>
   </g>
 </svg>
-      <p class="chart-cap"><strong>Matched-sky leap (4,295 deg²):</strong> v2.1.0-rc.2 raises <em>n</em><sub>eff</sub> by +61.8% and shear information by +48.7%, halves blinded bin-4 |<em>ξ</em><sub>sys</sub>|/<em>σ</em>, zeroes 2-pt <em>α</em> and brighter-fatter downturns, and (with star-by-star focal-plane PSF modelling on 1,768 deg²) removes <em>β</em> and the 10.7′ exposure-centre ring.</p>
+      <p class="chart-cap"><strong>Matched-sky leap (4,295 deg²; 77/77 rc.2 units archived):</strong> v2.1.0-rc.2 raises <em>n</em><sub>eff</sub> by +61.8% and shear information by +48.7%, halves blinded bin-4 |<em>ξ</em><sub>sys</sub>|/<em>σ</em>, zeroes 2-pt <em>α</em> and brighter-fatter downturns, and on 678 deg² of common sky lowers <em>β</em> (+0.65 → +0.11 ± 0.14) and halves (does not cure) the 10.6′/10.7′ star-residual ring.</p>
     </div>
 
     <div class="chart-card tab-panel active" data-group="panel-psf">
@@ -625,7 +626,7 @@ footer {
     <text x="224" y="256" text-anchor="middle" class="svg-tick">Exact ΔE = ΔB; variance cost 0.084%; Δm = +0.00007 ± 0.00017</text>
   </g>
 </svg>
-      <p class="chart-cap"><strong>PSF physics &amp; B-mode cure:</strong> A 12-parameter MegaCam Wide-Field Corrector + Maunakea DCR model cancels reserve-star colour slopes by 91–98% across 716 exposures (blind leave-one-year-out), while 50/50 star-split cross-shapes (<em>e</em><sub>A</sub> × <em>e</em><sub>B</sub>) cancel same-CCD PSF-fit-noise B-modes at 18.2<em>σ</em> across 106.1 deg² onto the unresolved physical PSF floor.</p>
+      <p class="chart-cap"><strong>PSF physics &amp; B-mode cure:</strong> A 12-parameter MegaCam Wide-Field Corrector + Maunakea DCR model cancels reserve-star colour slopes by 91–98% across 716 exposures (and 92–98% across 423 stack-5 tiles), while 50/50 star-split cross-shapes (<em>e</em><sub>A</sub> × <em>e</em><sub>B</sub>) remove ~51% of bright same-CCD PSF-fit-noise B-modes at 18.2<em>σ</em> across 106.1 deg² (0.330 → 0.162 × 10⁻¹¹, exact ΔE = ΔB).</p>
     </div>
 
     <div class="chart-card tab-panel active" data-group="panel-3x2">
@@ -736,7 +737,7 @@ footer {
     <text x="226" y="264" text-anchor="middle" class="svg-tick">300 mock chains + 200 SBC (34 params pass): 1.30× S₈, 2.65× Ω_m</text>
   </g>
 </svg>
-      <p class="chart-cap"><strong>Real-sky calibration &amp; 3×2pt readiness:</strong> <code>narcissus</code> synthetic SKiLLS matches <code>MultiBand_ImSim</code> to 0.01<em>σ</em>, 40-tile real-sky Balrog cleanly decomposes close blends vs faint background vs PSF matching, and blind DESI DR1 clustering-<em>z</em> over 3,112.5 deg² tightens all five LSx lens mean-redshift priors by 3.6× to 6.7×.</p>
+      <p class="chart-cap"><strong>Real-sky calibration &amp; 3×2pt readiness:</strong> 400-tile rc.2 sims set the interim prior <em>m</em> = −13, −14, −17.5, −25 ± 9 × 10⁻³; on 40 shared tiles <code>narcissus</code> matches <code>MultiBand_ImSim</code> to 0.01<em>σ</em>, while unsheared real neighbours (−17.7 ± 2.7) and detection matching (−4.7 ± 1.5) explain about half the Balrog gap (−13.6 ± 5.5 × 10⁻³ open). Blind DESI DR1 clustering-<em>z</em> over 3,112.5 deg² tightens all five LSx lens priors by 3.6× to 6.7×.</p>
     </div>
 
     <h3>Scoreboard: problem, physical root cause, fix, and measured gain</h3>
@@ -753,35 +754,35 @@ footer {
         </thead>
         <tbody>
           <tr>
-            <td class="col-area"><strong>Catalogue depth &amp; uniformity</strong><span class="status-chip">Landed on real sky</span></td>
-            <td>Shallow effective density (6.94 arcmin⁻²), faint brighter-fatter size downturn (−1.68%), and a 10.7′ exposure-centre tangential shear ring.</td>
+            <td class="col-area"><strong>Catalogue depth &amp; uniformity</strong><span class="status-chip">77/77 units archived (holiday baseline)</span></td>
+            <td>Shallow effective density (6.94 arcmin⁻²), faint brighter-fatter size downturn (−1.68%), and a 10.6′/10.7′ exposure-centre tangential shear ring.</td>
             <td>Conservative size cuts, linear-magnitude brighter-fatter bias, and focal-plane PSF templates that missed star-by-star spatial variation.</td>
             <td>Extended clean size cut to T/T_PSF &gt; 0.4, flux-linear brighter-fatter correction, and star-by-star focal-plane PSF modelling (v2.1.0-rc.2).</td>
-            <td class="col-gain">+61.8% n_eff (→11.22 arcmin⁻²), +48.7% shear info, bin-4 |ξ_sys|/σ halved (0.102→0.052), 2-pt α → −0.0001, β → −0.07, 10.7′ ring cured (PTE 0.0000→0.0753) on 4,295 / 1,768 deg².</td>
+            <td class="col-gain">+61.8% n_eff (→11.22 arcmin⁻²), +48.7% shear info, bin-4 |ξ_sys|/σ halved (0.102→0.052), 2-pt α → −0.0001 on 4,295 deg². Against stack 3 on 678 deg² of common sky (14 units), 2-pt β drops +0.65 ± 0.11 → +0.11 ± 0.14 (paired −0.55 ± 0.15) and the 10.6′/10.7′ star-residual ring is halved (+71 ± 7 → +37 ± 9 × 10⁻⁵; v2.0.1 is +17 ± 5), not cured. All 77/77 rc.2 units (14,383 tiles) archived on Fir for the holiday run.</td>
           </tr>          <tr>
-            <td class="col-area"><strong>Sharp-seeing PSF &amp; optical chromaticity</strong><span class="status-chip">Validated (716 exp); 423-tile sky run in progress</span></td>
+            <td class="col-area"><strong>Sharp-seeing PSF &amp; optical chromaticity (stack-5)</strong><span class="status-chip">423-tile sky validation complete; held for Jan m(z)</span></td>
             <td>PSFEx degrades below 0.60″ seeing; stars and galaxies show a +5.7×10⁻⁴/mag colour slope in e₁ vs r−i.</td>
             <td>Non-affine MegaCam coma/trefoil in sharp seeing plus a 7-year-stable Wide-Field Corrector chromatic optical tensor (+15.9σ), separate from Maunakea DCR (+13.4σ).</td>
-            <td>Standalone GPU JAX pixel PSF (no PSFEx) + 12-param physical MegaCam optical/DCR tensor + photo-z spectral moments (0 extra per-exposure DOF).</td>
-            <td class="col-gain">Beats PSFEx at −12.5σ (&lt;0.60″) and −30.0σ in var(T) across 716 exposures (0.87 s/exp H100); blind LOPO nulls dT/d(r−i) by 98.4% and dg₁/d(r−i) by 91.1% (0.55σ from zero). Now in 423-tile real-sky validation.</td>
+            <td>Standalone GPU JAX pixel PSF (rung2_nonaffine, no PSFEx) + 12-param physical MegaCam optical/DCR tensor + BPZ chromatic galaxy shift + 50/50 star-split (feat/stack5-unified-psf @ 8837ad37).</td>
+            <td class="col-gain">716 exp: −12.5σ var(e) below 0.60″ and −30.0σ var(T) (0.87 s/exp H100). 423-tile real-sky validation (104.7 deg², 6.08M galaxies, 74,057 colour-matched stars): cuts star mean size error ~70% (+0.261%→+0.082% fp-p113; +0.359%→+0.094% fp-p170), cuts d(dT/T)/d(r−i) 98.2% / 92.1%, cuts intra-CCD poly_all A −40.6% / −27.3%, clean B-modes (pure_eb PTE 0.535 / 0.569), at ~1% shear-info cost. Held until January because pixel PSF shifts simulated m by Δm = +2.7 ± 0.4 × 10⁻³ (ΔR = −0.0016 to −0.0021) and requires m(z) calibration.</td>
           </tr>          <tr>
-            <td class="col-area"><strong>Small-scale B-modes</strong><span class="status-chip">Proven on 106 deg² real sky</span></td>
+            <td class="col-area"><strong>Small-scale B-modes</strong><span class="status-chip">Proven on 106 deg² + stack-5 fp-p170</span></td>
             <td>Persistent small-scale B-modes (ℓ = 1000–2700) carrying an equal additive bias in E-modes.</td>
             <td>Finite star counts per CCD inject correlated PSF-fit noise (amplified 1.27× by PSF fourth-moment fit noise) shared by all galaxies on that CCD.</td>
             <td>50/50 spatially stratified star-split per CCD, fitting shapes on disjoint star halves A and B and cross-correlating e_A × e_B.</td>
-            <td class="col-gain">Cancels same-CCD high-S/N B-modes at 18.2σ over 106.1 deg² (6.52M galaxies) with ΔE = ΔB and removes −4.3σ Δξ_+ below 4′ at 0.084% variance cost (Δm = +0.00007 ± 0.00017).</td>
+            <td class="col-gain">Removes ~51% of bright same-CCD B-modes (ℓ 1000–2048: 0.330 → 0.162 × 10⁻¹¹, paired −0.168 ± 0.009, 18.2σ, ΔE = ΔB) over 106.1 deg² (6.52M galaxies) and −4.3σ Δξ_+ below 4′ at 0.084% variance cost (Δm = +0.00007 ± 0.00017). On stack-5 fp-p170 (214 tiles), B_diff drops a further −23% to −41% vs rc.2.</td>
           </tr>          <tr>
-            <td class="col-area"><strong>Detection, blending &amp; faint selection</strong><span class="status-chip">50 real tiles + sims verified; wired into next run</span></td>
-            <td>Large-galaxy bin-4 PSF leakage (T/T_PSF &gt; 3), a −6.2σ low-S/N (S/N &lt; 13) shear dip, and faint seeing-blend coupling.</td>
-            <td>Round detection filters merge close pairs along the PSF axis; χ²-inflated FLUX/FLUX_ERR creates noisy-S/N selection; background blends couple to seeing.</td>
-            <td>Decoupled PSF-matched detection + counter-stretched segmentation (Calum + Cail), matched-filter NGMIX_SNR columns, and fixnoise.</td>
-            <td class="col-gain">50 real tiles: removes bin-4 leakage (Δα₄ = −0.027 ± 0.009), cuts S/N 7–10 penalty ~85%, lowers COSEBIs B-modes. Controlled sims: λ = 0.60 cuts close-pair α(&gt;3) by ~96% (+0.128→+0.005); fixnoise cuts seeing-blend coupling 72%.</td>
+            <td class="col-area"><strong>Detection, blending &amp; faint selection</strong><span class="status-chip">50 real tiles + close-pair sims; Jan stack-5 + λ=0.60 test</span></td>
+            <td>Large-galaxy bin-4 PSF leakage (T/T_PSF &gt; 3) and a −6.2σ low-S/N (S/N &lt; 13) shear dip.</td>
+            <td>Round detection filters merge close pairs along the PSF axis; χ²-inflated FLUX/FLUX_ERR creates noisy-S/N selection.</td>
+            <td>Decoupled PSF-matched detection + counter-stretched segmentation (Option A, Calum + Cail) and persisted matched-filter NGMIX_SNR_* columns.</td>
+            <td class="col-gain">Calum&#x27;s 50 real tiles (full-strength Option A): shifts bin-4 leakage Δα₄ = −0.027 ± 0.009 (−0.046 ± 0.009 in v2.2; held for Jan m(z)), cuts S/N 7–10 penalty ~85%, lowers COSEBIs B-modes (though they stay non-zero on those tiles). Simulated close pairs (1.2–2.0″): λ = 0.60 zeros close-pair α (+0.128→+0.005 ± 0.014); not yet verified on real ShapePipe (January test: stack-5 + Option A at λ = 0.60 on fp-p113). NGMIX_SNR_* persisted in final catalogues.</td>
           </tr>          <tr>
-            <td class="col-area"><strong>Real-sky shear calibration &amp; score weighting</strong><span class="status-chip">40-tile Balrog &amp; e_score proven</span></td>
+            <td class="col-area"><strong>Real-sky shear calibration &amp; score weighting</strong><span class="status-chip">Interim m(z) prior set; −13.6 ± 5.5 Balrog gap open</span></td>
             <td>Synthetic image sims miss real-sky blending and faint undetected background; standard metacal leaves Gaussian-weighted shape noise on the table.</td>
             <td>Real sky adds close blends (&lt;1.5″) and faint undetected galaxies; real galaxy ellipticities are more peaked than a Gaussian.</td>
-            <td>Real-sky Balrog injections with narcissus (40 tiles) + GPU fast_imsim (GalSim parity to ~10⁻⁵) + optional radial score shear weights (e_score).</td>
-            <td class="col-gain">narcissus matches MultiBand_ImSim to 0.01σ; 40-tile Balrog measures m = −45.8 ± 4.2×10⁻³ (bins 1–4) and cleanly isolates blends vs background vs PSF matching. e_score adds 1.36× shear info (55.6→75.7 arcmin⁻²) with no reprocessing.</td>
+            <td>400-tile rc.2 blended image sims + 40-tile real-sky Balrog injections (narcissus) + GPU fast_imsim + optional radial score shear weights (e_score).</td>
+            <td class="col-gain">400-tile rc.2 sims (m = −18.84 ± 0.50 × 10⁻³) set the interim prior m = −13, −14, −17.5, −25 ± 9 × 10⁻³. narcissus matches MultiBand_ImSim to 0.01σ on 40 shared tiles; in real-sky Balrog (−54.6 ± 4.4 × 10⁻³), unsheared neighbours explain about half the injection-vs-sim gap (−17.7 ± 2.7) and detection matching −4.7 ± 1.5, leaving −13.6 ± 5.5 × 10⁻³ (2.5σ) open. e_score adds 1.36× shear info (55.6→75.7 arcmin⁻²) with no reprocessing.</td>
           </tr>          <tr>
             <td class="col-area"><strong>3×2pt mocks, SBC &amp; redshift calibration</strong><span class="status-chip">Verified on mocks &amp; blind data</span></td>
             <td>Independent 3×2pt analysis (Cail + Calum) requires unbiased catalogue-level mocks, validated covariance, and calibrated lens + source n(z).</td>
@@ -794,44 +795,44 @@ footer {
     </div>
     <div class="sb-mobile">
       <article class="sb-mobile-card">
-        <div class="sb-mobile-head"><strong>Catalogue depth &amp; uniformity</strong><span class="status-chip">Landed on real sky</span></div>
+        <div class="sb-mobile-head"><strong>Catalogue depth &amp; uniformity</strong><span class="status-chip">77/77 units archived (holiday baseline)</span></div>
         <dl class="sb-dl">
-          <dt>Problem</dt><dd>Shallow effective density (6.94 arcmin⁻²), faint brighter-fatter size downturn (−1.68%), and a 10.7′ exposure-centre tangential shear ring.</dd>
+          <dt>Problem</dt><dd>Shallow effective density (6.94 arcmin⁻²), faint brighter-fatter size downturn (−1.68%), and a 10.6′/10.7′ exposure-centre tangential shear ring.</dd>
           <dt>Root cause</dt><dd>Conservative size cuts, linear-magnitude brighter-fatter bias, and focal-plane PSF templates that missed star-by-star spatial variation.</dd>
           <dt>Fix</dt><dd>Extended clean size cut to T/T_PSF &gt; 0.4, flux-linear brighter-fatter correction, and star-by-star focal-plane PSF modelling (v2.1.0-rc.2).</dd>
-          <dt>Measured gain</dt><dd class="col-gain">+61.8% n_eff (→11.22 arcmin⁻²), +48.7% shear info, bin-4 |ξ_sys|/σ halved (0.102→0.052), 2-pt α → −0.0001, β → −0.07, 10.7′ ring cured (PTE 0.0000→0.0753) on 4,295 / 1,768 deg².</dd>
+          <dt>Measured gain</dt><dd class="col-gain">+61.8% n_eff (→11.22 arcmin⁻²), +48.7% shear info, bin-4 |ξ_sys|/σ halved (0.102→0.052), 2-pt α → −0.0001 on 4,295 deg². Against stack 3 on 678 deg² of common sky (14 units), 2-pt β drops +0.65 ± 0.11 → +0.11 ± 0.14 (paired −0.55 ± 0.15) and the 10.6′/10.7′ star-residual ring is halved (+71 ± 7 → +37 ± 9 × 10⁻⁵; v2.0.1 is +17 ± 5), not cured. All 77/77 rc.2 units (14,383 tiles) archived on Fir for the holiday run.</dd>
         </dl>
       </article>      <article class="sb-mobile-card">
-        <div class="sb-mobile-head"><strong>Sharp-seeing PSF &amp; optical chromaticity</strong><span class="status-chip">Validated (716 exp); 423-tile sky run in progress</span></div>
+        <div class="sb-mobile-head"><strong>Sharp-seeing PSF &amp; optical chromaticity (stack-5)</strong><span class="status-chip">423-tile sky validation complete; held for Jan m(z)</span></div>
         <dl class="sb-dl">
           <dt>Problem</dt><dd>PSFEx degrades below 0.60″ seeing; stars and galaxies show a +5.7×10⁻⁴/mag colour slope in e₁ vs r−i.</dd>
           <dt>Root cause</dt><dd>Non-affine MegaCam coma/trefoil in sharp seeing plus a 7-year-stable Wide-Field Corrector chromatic optical tensor (+15.9σ), separate from Maunakea DCR (+13.4σ).</dd>
-          <dt>Fix</dt><dd>Standalone GPU JAX pixel PSF (no PSFEx) + 12-param physical MegaCam optical/DCR tensor + photo-z spectral moments (0 extra per-exposure DOF).</dd>
-          <dt>Measured gain</dt><dd class="col-gain">Beats PSFEx at −12.5σ (&lt;0.60″) and −30.0σ in var(T) across 716 exposures (0.87 s/exp H100); blind LOPO nulls dT/d(r−i) by 98.4% and dg₁/d(r−i) by 91.1% (0.55σ from zero). Now in 423-tile real-sky validation.</dd>
+          <dt>Fix</dt><dd>Standalone GPU JAX pixel PSF (rung2_nonaffine, no PSFEx) + 12-param physical MegaCam optical/DCR tensor + BPZ chromatic galaxy shift + 50/50 star-split (feat/stack5-unified-psf @ 8837ad37).</dd>
+          <dt>Measured gain</dt><dd class="col-gain">716 exp: −12.5σ var(e) below 0.60″ and −30.0σ var(T) (0.87 s/exp H100). 423-tile real-sky validation (104.7 deg², 6.08M galaxies, 74,057 colour-matched stars): cuts star mean size error ~70% (+0.261%→+0.082% fp-p113; +0.359%→+0.094% fp-p170), cuts d(dT/T)/d(r−i) 98.2% / 92.1%, cuts intra-CCD poly_all A −40.6% / −27.3%, clean B-modes (pure_eb PTE 0.535 / 0.569), at ~1% shear-info cost. Held until January because pixel PSF shifts simulated m by Δm = +2.7 ± 0.4 × 10⁻³ (ΔR = −0.0016 to −0.0021) and requires m(z) calibration.</dd>
         </dl>
       </article>      <article class="sb-mobile-card">
-        <div class="sb-mobile-head"><strong>Small-scale B-modes</strong><span class="status-chip">Proven on 106 deg² real sky</span></div>
+        <div class="sb-mobile-head"><strong>Small-scale B-modes</strong><span class="status-chip">Proven on 106 deg² + stack-5 fp-p170</span></div>
         <dl class="sb-dl">
           <dt>Problem</dt><dd>Persistent small-scale B-modes (ℓ = 1000–2700) carrying an equal additive bias in E-modes.</dd>
           <dt>Root cause</dt><dd>Finite star counts per CCD inject correlated PSF-fit noise (amplified 1.27× by PSF fourth-moment fit noise) shared by all galaxies on that CCD.</dd>
           <dt>Fix</dt><dd>50/50 spatially stratified star-split per CCD, fitting shapes on disjoint star halves A and B and cross-correlating e_A × e_B.</dd>
-          <dt>Measured gain</dt><dd class="col-gain">Cancels same-CCD high-S/N B-modes at 18.2σ over 106.1 deg² (6.52M galaxies) with ΔE = ΔB and removes −4.3σ Δξ_+ below 4′ at 0.084% variance cost (Δm = +0.00007 ± 0.00017).</dd>
+          <dt>Measured gain</dt><dd class="col-gain">Removes ~51% of bright same-CCD B-modes (ℓ 1000–2048: 0.330 → 0.162 × 10⁻¹¹, paired −0.168 ± 0.009, 18.2σ, ΔE = ΔB) over 106.1 deg² (6.52M galaxies) and −4.3σ Δξ_+ below 4′ at 0.084% variance cost (Δm = +0.00007 ± 0.00017). On stack-5 fp-p170 (214 tiles), B_diff drops a further −23% to −41% vs rc.2.</dd>
         </dl>
       </article>      <article class="sb-mobile-card">
-        <div class="sb-mobile-head"><strong>Detection, blending &amp; faint selection</strong><span class="status-chip">50 real tiles + sims verified; wired into next run</span></div>
+        <div class="sb-mobile-head"><strong>Detection, blending &amp; faint selection</strong><span class="status-chip">50 real tiles + close-pair sims; Jan stack-5 + λ=0.60 test</span></div>
         <dl class="sb-dl">
-          <dt>Problem</dt><dd>Large-galaxy bin-4 PSF leakage (T/T_PSF &gt; 3), a −6.2σ low-S/N (S/N &lt; 13) shear dip, and faint seeing-blend coupling.</dd>
-          <dt>Root cause</dt><dd>Round detection filters merge close pairs along the PSF axis; χ²-inflated FLUX/FLUX_ERR creates noisy-S/N selection; background blends couple to seeing.</dd>
-          <dt>Fix</dt><dd>Decoupled PSF-matched detection + counter-stretched segmentation (Calum + Cail), matched-filter NGMIX_SNR columns, and fixnoise.</dd>
-          <dt>Measured gain</dt><dd class="col-gain">50 real tiles: removes bin-4 leakage (Δα₄ = −0.027 ± 0.009), cuts S/N 7–10 penalty ~85%, lowers COSEBIs B-modes. Controlled sims: λ = 0.60 cuts close-pair α(&gt;3) by ~96% (+0.128→+0.005); fixnoise cuts seeing-blend coupling 72%.</dd>
+          <dt>Problem</dt><dd>Large-galaxy bin-4 PSF leakage (T/T_PSF &gt; 3) and a −6.2σ low-S/N (S/N &lt; 13) shear dip.</dd>
+          <dt>Root cause</dt><dd>Round detection filters merge close pairs along the PSF axis; χ²-inflated FLUX/FLUX_ERR creates noisy-S/N selection.</dd>
+          <dt>Fix</dt><dd>Decoupled PSF-matched detection + counter-stretched segmentation (Option A, Calum + Cail) and persisted matched-filter NGMIX_SNR_* columns.</dd>
+          <dt>Measured gain</dt><dd class="col-gain">Calum&#x27;s 50 real tiles (full-strength Option A): shifts bin-4 leakage Δα₄ = −0.027 ± 0.009 (−0.046 ± 0.009 in v2.2; held for Jan m(z)), cuts S/N 7–10 penalty ~85%, lowers COSEBIs B-modes (though they stay non-zero on those tiles). Simulated close pairs (1.2–2.0″): λ = 0.60 zeros close-pair α (+0.128→+0.005 ± 0.014); not yet verified on real ShapePipe (January test: stack-5 + Option A at λ = 0.60 on fp-p113). NGMIX_SNR_* persisted in final catalogues.</dd>
         </dl>
       </article>      <article class="sb-mobile-card">
-        <div class="sb-mobile-head"><strong>Real-sky shear calibration &amp; score weighting</strong><span class="status-chip">40-tile Balrog &amp; e_score proven</span></div>
+        <div class="sb-mobile-head"><strong>Real-sky shear calibration &amp; score weighting</strong><span class="status-chip">Interim m(z) prior set; −13.6 ± 5.5 Balrog gap open</span></div>
         <dl class="sb-dl">
           <dt>Problem</dt><dd>Synthetic image sims miss real-sky blending and faint undetected background; standard metacal leaves Gaussian-weighted shape noise on the table.</dd>
           <dt>Root cause</dt><dd>Real sky adds close blends (&lt;1.5″) and faint undetected galaxies; real galaxy ellipticities are more peaked than a Gaussian.</dd>
-          <dt>Fix</dt><dd>Real-sky Balrog injections with narcissus (40 tiles) + GPU fast_imsim (GalSim parity to ~10⁻⁵) + optional radial score shear weights (e_score).</dd>
-          <dt>Measured gain</dt><dd class="col-gain">narcissus matches MultiBand_ImSim to 0.01σ; 40-tile Balrog measures m = −45.8 ± 4.2×10⁻³ (bins 1–4) and cleanly isolates blends vs background vs PSF matching. e_score adds 1.36× shear info (55.6→75.7 arcmin⁻²) with no reprocessing.</dd>
+          <dt>Fix</dt><dd>400-tile rc.2 blended image sims + 40-tile real-sky Balrog injections (narcissus) + GPU fast_imsim + optional radial score shear weights (e_score).</dd>
+          <dt>Measured gain</dt><dd class="col-gain">400-tile rc.2 sims (m = −18.84 ± 0.50 × 10⁻³) set the interim prior m = −13, −14, −17.5, −25 ± 9 × 10⁻³. narcissus matches MultiBand_ImSim to 0.01σ on 40 shared tiles; in real-sky Balrog (−54.6 ± 4.4 × 10⁻³), unsheared neighbours explain about half the injection-vs-sim gap (−17.7 ± 2.7) and detection matching −4.7 ± 1.5, leaving −13.6 ± 5.5 × 10⁻³ (2.5σ) open. e_score adds 1.36× shear info (55.6→75.7 arcmin⁻²) with no reprocessing.</dd>
         </dl>
       </article>      <article class="sb-mobile-card">
         <div class="sb-mobile-head"><strong>3×2pt mocks, SBC &amp; redshift calibration</strong><span class="status-chip">Verified on mocks &amp; blind data</span></div>
@@ -847,7 +848,7 @@ footer {
 
   <section class="section" id="closed-loop">
     <h2>One closed loop: self-contained pipeline, forward simulations, and emulators</h2>
-    <p>Current shape runs stitch together four external UNIONS catalogues (MegaPipe detections, PhotoPipe GAaP fluxes, external BPZ photo-<em>z</em>, and external star lists). We have completed the architecture and interface contract for a five-stage self-contained ShapePipe that starts directly from calibrated exposures, six-band tile coadds, the hand-drawn star mask, and a dust map. Nothing in this full chain has run end to end yet; every stage is being proven on 8 to 50 real tiles and paired with six-band forward simulations (<code>narcissus</code> + <code>fast_imsim</code>) and differentiable transfer emulators before scaling to the 22,901-tile v3 footprint (~1,600 H100-hours estimated).</p>
+    <p>Current shape runs stitch together four external UNIONS catalogues (MegaPipe detections, PhotoPipe GAaP fluxes, external BPZ photo-<em>z</em>, and external star lists). We have completed the architecture and interface contract for a five-stage self-contained ShapePipe that starts directly from calibrated exposures, six-band tile coadds, the hand-drawn star mask, and a dust map. Nothing in this full chain has run at survey scale yet; every stage is being proven on 8 to 50 real tiles and paired with six-band forward simulations (<code>narcissus</code> + <code>fast_imsim</code>) and differentiable transfer emulators before scaling to the 22,901-tile v3 footprint (measured at <strong>330 GPU-hours + 2.70 core-years</strong> in Hybrid-A on real tiles, <code>feat/shapepipe-e2e-fusion-adaptive</code>).</p>
     <div class="chart-card">
       <svg viewBox="0 0 980 318" role="img" aria-label="Five-stage self-contained UNIONS shape pipeline paired with six-band forward simulations and differentiable emulators" class="chart-svg">
   <defs>
@@ -879,7 +880,7 @@ footer {
   <text x="296" y="56" text-anchor="middle" class="node-title fill-teal-txt">2. Detection &amp; Seg</text>
   <text x="296" y="76" text-anchor="middle" class="node-body">PSF-matched detect</text>
   <text x="296" y="92" text-anchor="middle" class="node-body">Counter-stretched</text>
-  <text x="296" y="108" text-anchor="middle" class="node-body">segmentation (λ=0.60)</text>
+  <text x="296" y="108" text-anchor="middle" class="node-body">segmentation (λ Jan test)</text>
 
   <!-- Stage 3 -->
   <rect x="404" y="34" width="172" height="92" rx="10" class="node-ochre"/>
@@ -963,12 +964,12 @@ footer {
       </a>      <a class="exp-card accent-cobalt" href="explainers/jax_pixel_psf.html">
         <div class="exp-tag">PSF Model</div>
         <h3>GPU Pixel PSF vs PSFEx Failure Modes</h3>
-        <p>Interactive labs for the sharp-seeing (&lt;0.60″) coma/trefoil wall, core shrinkage, and linear-flux brighter-fatter correction across 716 exposures (199,210 reserve stars) at 0.87 s/exp on H100.</p>
+        <p>Interactive labs for the sharp-seeing (&lt;0.60″) coma/trefoil wall, core shrinkage, and flux-linear brighter-fatter correction across 716 exposures (0.87 s/exp on H100) plus the 423-tile (6.08M-galaxy) stack-5 real-sky validation.</p>
         <span class="exp-cta">Open interactive lab →</span>
       </a>      <a class="exp-card accent-teal" href="explainers/star_split_bmodes.html">
         <div class="exp-tag">B-Modes</div>
         <h3>50/50 Star-Split B-Mode Cancellation</h3>
-        <p>Live CCD star-split simulator showing how splitting stars into disjoint A/B halves cancels PSF-fit-noise B-modes at 18.2σ across 106 deg² at 0.084% variance cost.</p>
+        <p>Live CCD star-split simulator showing how splitting stars into disjoint A/B halves removes ~51% of bright same-CCD PSF-fit-noise B-modes at 18.2σ across 106 deg² at 0.084% variance cost.</p>
         <span class="exp-cta">Open interactive lab →</span>
       </a>      <a class="exp-card accent-ochre" href="explainers/pixels_to_3x2pt.html">
         <div class="exp-tag">Blends &amp; 3×2pt</div>
@@ -985,12 +986,21 @@ footer {
     <ol class="log-list">
       <li class="log-item">
         <div class="log-meta">
+          <time datetime="2026-12-20">2026-12-20</time>
+          <span class="log-cat">Production &amp; Rigor Audit</span>
+        </div>
+        <div class="log-body">
+          <h3>All 77/77 v2.1.0-rc.2 footprint units archived; 423-tile stack-5 validated and held for January m(z)</h3>
+          <p>All 77/77 v2.1.0-rc.2 footprint units (14,383 tiles) are complete, verified, and archived on Fir as the holiday baseline. Across 423 real tiles (104.7 deg², 6.08M galaxies, 74,057 colour-matched reserve stars), stack-5 (feat/stack5-unified-psf @ 8837ad37) cuts reserve-star mean size error ~70%, reserve-star d(dT/T)/d(r−i) 92–98%, intra-CCD poly_all A 27–41%, and sparse star-split B_diff 23–41% at ~1% shear-info cost; both stack-5 and Calum&#x27;s v2.2 are held until January because pixel/chromatic PSF sizing shifts simulated m by Δm = +2.7 ± 0.4 × 10⁻³ (ΔR = −0.0016 to −0.0021) and requires m(z) calibration. Second-read audits settled the 400-tile rc.2 interim prior (m = −13, −14, −17.5, −25 ± 9 × 10⁻³), confirmed unsheared neighbours explain half the Balrog gap (−13.6 ± 5.5 × 10⁻³ open), and measured real-tile 5-stage Hybrid-A compute at 330 GPU-hours + 2.70 core-years.</p>
+        </div>
+      </li>      <li class="log-item">
+        <div class="log-meta">
           <time datetime="2026-12-19">2026-12-19</time>
           <span class="log-cat">Pipeline &amp; Forward Model</span>
         </div>
         <div class="log-body">
-          <h3>Self-contained 5-stage pipeline architecture and 6-band emulator foundations ready for 8–50 tile proofs</h3>
-          <p>Finalised the single file contract removing external MegaPipe, PhotoPipe GAaP, BPZ, and star-list dependencies while keeping the hand-drawn star mask and dust map (~1,600 H100-hours estimated for 22,901 tiles). Multi-band Tractor truth sims show colours match GAaP on isolated galaxies while cutting colour bias on unlike-colour blends (~2% of galaxies) from +0.15–0.43 mag to ≤0.02 mag (8-tile real-sky test running). Unified GPU pixel + chromatic + star-split PSF branch (−1,699 LOC, 230/230 tests green) launched on 423 real tiles.</p>
+          <h3>Self-contained 5-stage pipeline benchmarked on real tiles (330 GPU-hours + 2.70 core-years Hybrid-A)</h3>
+          <p>Finalised the single file contract removing external MegaPipe, PhotoPipe GAaP, BPZ, and star-list dependencies while keeping the hand-drawn star mask and dust map; real-tile benchmarks (feat/shapepipe-e2e-fusion-adaptive) measure 330 GPU-hours + 2.70 core-years (Hybrid-A) across 22,901 tiles. Multi-band Tractor cuts the +0.43 mag unlike-colour blend pull below ~0.05 mag, and native frostz cuts held-out photo-z scatter σ_NMAD from 0.0358 to 0.0236 (with the gain coming from frostz itself).</p>
         </div>
       </li>      <li class="log-item">
         <div class="log-meta">
@@ -998,8 +1008,8 @@ footer {
           <span class="log-cat">Diagnostics &amp; Explainers</span>
         </div>
         <div class="log-body">
-          <h3>Four interactive visual science explainers published and low-S/N + blend root fixes verified</h3>
-          <p>Built four standalone interactive HTML explainers covering chromatic MegaCam optics, GPU pixel PSF, 50/50 star-split B-modes, and pixels-to-3×2pt cosmology (Draft sp_validation PR #567). Controlled multi-epoch narcissus injections pinpointed counter-stretched strength λ = 0.60 (−96% close-pair T/T_PSF &gt; 3 leakage), matched-filter NGMIX_SNR columns (added to merged catalogues), and fixnoise (−72% faint seeing-blend coupling).</p>
+          <h3>Four interactive visual science explainers published and close-pair / NGMIX_SNR diagnostics landed</h3>
+          <p>Built four standalone interactive HTML explainers covering chromatic MegaCam optics, GPU pixel PSF, 50/50 star-split B-modes, and pixels-to-3×2pt cosmology. Controlled multi-epoch narcissus injections pinpointed counter-stretched strength λ = 0.60 on simulated close pairs (cutting 1.2–2.0″ T/T_PSF &gt; 3 leakage from +0.128 to +0.005 ± 0.014; real-ShapePipe test scheduled for January) and added matched-filter NGMIX_SNR_* columns to merged catalogues.</p>
         </div>
       </li>      <li class="log-item">
         <div class="log-meta">
@@ -1008,7 +1018,7 @@ footer {
         </div>
         <div class="log-body">
           <h3>Zero-PSFEx GPU pixel PSF, 12-param chromatic tensor, and 106 deg² star-split B-mode cancellation verified</h3>
-          <p>Across 716 exposures (199,210 reserve stars), the standalone non-affine GPU pixel PSF beats PSFEx at −12.5σ below 0.60″ seeing (0.87 s/exp H100) and the 7-year MegaCam WFC + DCR tensor cancels r−i colour slopes by 91–98%. Across 106.1 deg² (6.52M galaxies), 50/50 star-split cross-shapes cancel PSF-fit-noise B-modes at 18.2σ (exact ΔE = ΔB) at 0.084% variance cost.</p>
+          <p>Across 716 exposures (199,210 reserve stars), the standalone non-affine GPU pixel PSF beats PSFEx at −12.5σ below 0.60″ seeing (0.87 s/exp H100) and the 7-year MegaCam WFC + DCR tensor cancels r−i colour slopes by 91–98%. Across 106.1 deg² (6.52M galaxies), 50/50 star-split cross-shapes remove ~51% of bright same-CCD B-modes (ℓ 1000–2048: 0.330 → 0.162 × 10⁻¹¹, 18.2σ, exact ΔE = ΔB) at 0.084% variance cost.</p>
         </div>
       </li>      <li class="log-item">
         <div class="log-meta">
@@ -1017,7 +1027,7 @@ footer {
         </div>
         <div class="log-body">
           <h3>Blind 3,112.5 deg² SOM + DESI DR1 clustering-z calibration and 40-tile real-sky Balrog completed</h3>
-          <p>Joint 3×2pt redshift calibration tightened LSx lens priors 3–6× (σ = 0.0012–0.0022), passed all 27 footprint-split nulls (PTE = 0.20), and isolated a −7.3σ DESI LRG→ELG fiber-assignment priority veto. Forty-tile real-sky Balrog matched MultiBand_ImSim synthetic sims to 0.01σ and decomposed the real-sky blending gap cleanly into close blends, faint background, and PSF matching.</p>
+          <p>Joint 3×2pt redshift calibration tightened LSx lens priors 3–6× (σ = 0.0012–0.0022), passed all 27 footprint-split nulls (PTE = 0.20), and isolated a −7.3σ DESI LRG→ELG fiber-assignment priority veto. Forty-tile real-sky Balrog matched MultiBand_ImSim synthetic sims to 0.01σ on identical tiles, while control injections showed unsheared real neighbours (−17.7 ± 2.7 × 10⁻³) and detection matching (−4.7 ± 1.5 × 10⁻³) explain about half the injection-vs-sim gap, leaving −13.6 ± 5.5 × 10⁻³ (2.5σ) open.</p>
         </div>
       </li>      <li class="log-item">
         <div class="log-meta">
@@ -1026,7 +1036,7 @@ footer {
         </div>
         <div class="log-body">
           <h3>4,295 deg² v2.1.0-rc.2 validation and 300 twin-mock 3×2pt chains + 200-draw SBC passed</h3>
-          <p>Matched-sky validation confirmed +61.8% n_eff, +48.7% shear information, halved bin-4 |ξ_sys|/σ, and cure of the 10.7′ focal-plane ring on star-by-star PSF patches. Three hundred Nautilus chains plus 200 independent posterior-SBC skies passed unbiased recovery across all 34 parameters (max |z_diff| = 1.79), confirming 1.30× tighter S₈ and 2.65× tighter Ω_m from 3×2pt over shear alone.</p>
+          <p>Matched-sky validation confirmed +61.8% n_eff, +48.7% shear information, halved bin-4 |ξ_sys|/σ, lower two-point β (+0.65 ± 0.11 → +0.11 ± 0.14 on 678 deg² common sky), and a halved (not cured) 10.6′/10.7′ star-residual ring. Three hundred Nautilus chains plus 200 independent posterior-SBC skies passed unbiased recovery across all 34 parameters (max |z_diff| = 1.79), confirming 1.30× tighter S₈ and 2.65× tighter Ω_m from 3×2pt over shear alone.</p>
         </div>
       </li>      <li class="log-item">
         <div class="log-meta">
@@ -1034,8 +1044,8 @@ footer {
           <span class="log-cat">Detection &amp; Weighting</span>
         </div>
         <div class="log-body">
-          <h3>Decoupled PSF-matched detection + counter-stretched segmentation proven on 50 real tiles; e_score yields 1.36× info</h3>
-          <p>Calum&#x27;s 50-tile real-sky benchmark showed decoupled PSF-matched detection paired with counter-stretched segmentation removes bin-4 PSF leakage (Δα₄ = −0.027 ± 0.009) and lowers COSEBIs B-modes across every cut. Radial score weighting (e_score) extracted 1.36× more shear information from existing catalogue shapes (55.6→75.7 arcmin⁻²) with clean mock calibration.</p>
+          <h3>Decoupled PSF-matched detection + counter-stretched segmentation tested on 50 real tiles; e_score yields 1.36× info</h3>
+          <p>Calum&#x27;s 50-tile real-sky benchmark showed decoupled PSF-matched detection paired with full-strength counter-stretched segmentation shifts bin-4 PSF leakage (Δα₄ = −0.027 ± 0.009) and lowers COSEBIs B-modes (though they remain non-zero on those tiles). Radial score weighting (e_score) extracted 1.36× more shear information from existing catalogue shapes (55.6→75.7 arcmin⁻²) with clean mock calibration.</p>
         </div>
       </li>
     </ol>
@@ -1043,7 +1053,7 @@ footer {
 
   <footer>
     <span>Joint UNIONS weak-lensing update prepared on behalf of Cail Daley and Calum Murray (AI-assisted living summary, Antigravity on behalf of Cail Daley &amp; Calum Murray).</span>
-    <span>Strictly blinded; <code>noindex, nofollow</code>; updated 19 Dec 2026, 12:35 UTC</span>
+    <span>Strictly blinded; <code>noindex, nofollow</code>; updated 20 Dec 2026</span>
   </footer>
 </main>
 
