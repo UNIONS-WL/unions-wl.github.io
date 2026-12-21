@@ -163,6 +163,7 @@
   .release{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:10px;margin-top:14px}
   .release div{overflow-wrap:anywhere;background:var(--rag);border:1px solid var(--rule);border-radius:10px;padding:10px 14px;font-size:16px;line-height:1.35}
   .release code{display:block;font-size:13px;color:var(--cinnabar);margin-bottom:3px}
+  .release a{display:block;font-size:18px;margin-bottom:3px}
   details.fold{border:1px solid var(--rule);border-radius:10px;background:rgba(251,246,233,.5);padding:14px 16px}
   details.fold > summary h2{display:inline;font-size:26px}
   details.fold > summary .s{color:var(--ink-muted);font-size:16px;display:block;margin-top:2px}
@@ -205,11 +206,10 @@
       <i class="sw" style="background:#3F6E9E"></i>In blue, the 4,574 deg² of it with <i>z</i>-band photometry, which carry tomographic bins.
       The survey keeps clear of the Milky Way.</p>
       <p>In red, the validation. The <b>pipeline</b> must recover known inputs from <b>mocks</b>, the mocks must
-      look like the <b>data</b>, and the data are measured blinded. Each small star is one run of the validation.</p>
+      look like the <b>data</b>, and the data are measured blinded. Each small star opens its validation: the data stars in the Lightcone Studio.</p>
       <div class="key">
-        <span><svg viewBox="-1.3 -1.3 2.6 2.6"><path d="M0,-1 L0.23,-0.23 L1,0 L0.23,0.23 L0,1 L-0.23,0.23 L-1,0 L-0.23,-0.23Z" fill="#2F7268" stroke="#1B1611" stroke-width=".12"/></svg>measured on current inputs</span>
-        <span><svg viewBox="-1.3 -1.3 2.6 2.6"><path d="M0,-1 L0.23,-0.23 L1,0 L0.23,0.23 L0,1 L-0.23,0.23 L-1,0 L-0.23,-0.23Z" fill="#D9B565" stroke="#A97A1E" stroke-width=".12"/></svg>older n(z), catalogue or code</span>
-        <span><svg viewBox="-1.3 -1.3 2.6 2.6"><path d="M0,-1 L0.23,-0.23 L1,0 L0.23,0.23 L0,1 L-0.23,0.23 L-1,0 L-0.23,-0.23Z" fill="#FBF6E9" stroke="#6E6452" stroke-width=".14" stroke-dasharray=".3 .22"/></svg>not measured yet</span>
+        <span><svg viewBox="-1.3 -1.3 2.6 2.6"><path d="M0,-1 L0.23,-0.23 L1,0 L0.23,0.23 L0,1 L-0.23,0.23 L-1,0 L-0.23,-0.23Z" fill="#2F7268" stroke="#1B1611" stroke-width=".12"/></svg>in the Studio, by catalogue version</span>
+        <span><svg viewBox="-1.3 -1.3 2.6 2.6"><path d="M0,-1 L0.23,-0.23 L1,0 L0.23,0.23 L0,1 L-0.23,0.23 L-1,0 L-0.23,-0.23Z" fill="#FBF6E9" stroke="#6E6452" stroke-width=".14" stroke-dasharray=".3 .22"/></svg>mock analyses, no Studio home yet</span>
       </div>
     </div>
     <div id="plate"></div>
@@ -217,10 +217,7 @@
       <div class="no">Go to</div>
       <ol>
         <li><a href="#compute">Compute<small id="map-next">fair share on Fir and Nibi</small></a></li>
-        <li><a href="#data-2d/survey">Sky maps<small>density, weights, PSF</small></a></li>
-        <li><a href="#data-tomo/data_vectors">Data vectors<small>ξ±, Cℓ, COSEBIs, blinded</small></a></li>
-        <li><a href="#data-tomo/bmodes">Null tests<small>B modes, PSF leakage</small></a></li>
-        <li><a href="#mock-tomo">Mocks<small id="idx-mock">GLASS, data inside the ensemble</small></a></li>
+        <li><a href="../sp_validation/studio/#/overview?universe=v2_1_0_rc2&amp;compare=v2_0_0,v2_0_1">Validation ↗<small>each catalogue version, in the Studio</small></a></li>
         <li><a href="https://www.canfar.net/storage/vault/list/cfis/weak_lensing/ShapePipe/v2.x/v2.0.1">Release v2.0.1 ↗<small>the catalogue on VOSpace</small></a></li>
         <li><a href="#production">ShapePipe run 1<small>the finished production</small></a></li>
       </ol>
@@ -238,20 +235,26 @@
   </section>
 
   <section id="validation" aria-labelledby="validation-title">
-    <div class="mark"><span>§ Cosmology validation</span><span class="note">sp_validation cosmo_val</span></div>
-    <h2 id="validation-title">The four runs</h2>
-    <p class="cv-lede">The same statistics on data and on GLASS mocks, with and without tomographic bins.
-    Each run states the catalogue, n(z), code and date it was measured with.</p>
-    <div class="switch">
-      <div class="seg" role="group" aria-label="Data or mock">
-        <button type="button" id="sw-data" data-kind="data">Data</button><button type="button" id="sw-mock" data-kind="mock">GLASS mock</button>
-      </div>
-      <div class="seg" role="group" aria-label="Tomographic or not">
-        <button type="button" id="sw-tomo" data-dim="tomo">Tomographic</button><button type="button" id="sw-2d" data-dim="2d">Non-tomographic</button>
-      </div>
+    <div class="mark"><span>§ Validation</span><span class="note">sp_validation, in the Lightcone Studio</span></div>
+    <h2 id="validation-title">Each catalogue version, side by side</h2>
+    <p class="lede">The validation figures are made by the catalogue paper's Lightcone analysis, once for each catalogue version.
+    Each version is a <i>universe</i> of the analysis: <b>v2.0.0</b>, <b>v2.0.1</b> and <b>v2.1.0-rc.2</b> (the 77 stack-4 footprint units, 3,375 deg²),
+    and the next stack, declared but empty until its run is scored in January.
+    Each link opens one result with the three versions side by side; where a version has not made a result, its place says so.
+    All data vectors are blinded.</p>
+    <div class="release">
+      <div><a data-focus="data_vectors.outputs.leakage_contours">PSF leakage α</a>The α–β leakage constraints from ρ and τ statistics.</div>
+      <div><a data-focus="data_vectors.outputs.tau_figure">τ statistics</a>Galaxy–PSF cross-correlations that leakage is fitted to.</div>
+      <div><a data-focus="data_vectors.outputs.bmode_pte_figure">B-mode PTEs</a>The tomographic B-mode null tests, per bin pair and statistic.</div>
+      <div><a data-focus="data_vectors.outputs.xi_b_tomo_figure">ξ B modes</a>Tomographic ξ<sub>B</sub> for the ten bin pairs.</div>
+      <div><a data-focus="data_vectors.outputs.cosebis_b_tomo_figure">COSEBIs B modes</a>Tomographic COSEBI B<sub>n</sub>.</div>
+      <div><a data-focus="footprint.outputs.survey_tomo">Number density and shape noise</a>n<sub>eff</sub>, σ<sub>e</sub> and area, per tomographic bin.</div>
+      <div><a data-focus="data_vectors.outputs.additive_bias">Mean shear</a>The additive bias c₁, c₂ of the calibrated sample.</div>
+      <div><a data-focus="footprint.outputs.survey_property_maps_figure">Sky maps</a>Density, weights and PSF over the footprint.</div>
     </div>
-    <div id="run" aria-live="polite"><p>Loading the runs…</p></div>
-    <noscript>Enable JavaScript to view the runs, or open <a href="cosmoval.json">cosmoval.json</a>.</noscript>
+    <p class="cv-note" id="mocks">The GLASS mock runs that used to sit on this page belong to the mock analyses, not to a catalogue version, and have no Studio home yet;
+    GLASS is being retired (<a href="https://github.com/CosmoStat/sp_validation/issues/572">CosmoStat/sp_validation#572</a>).
+    The v2.1.0-rc.2 units are each calibrated to zero mean shear, so its mean shear is zero by construction.</p>
   </section>
 
   <section id="release">
@@ -283,7 +286,7 @@
     </details>
   </section>
 
-  <footer><a href="cosmoval.json">cosmoval.json</a> · <a href="fairshare/fir.json">fairshare/fir.json</a> · <a href="fairshare/nibi.json">fairshare/nibi.json</a> · <a href="status.json">status.json</a> · <a href="https://github.com/UNIONS-WL/unions-wl.github.io/tree/main/production/tools">how this page is refreshed</a> · <a href="https://unions.skysurvey.cc" target="_blank" rel="noopener">collaboration wiki</a></footer>
+  <footer><a href="fairshare/fir.json">fairshare/fir.json</a> · <a href="fairshare/nibi.json">fairshare/nibi.json</a> · <a href="status.json">status.json</a> · <a href="https://github.com/UNIONS-WL/unions-wl.github.io/tree/main/production/tools">how this page is refreshed</a> · <a href="https://unions.skysurvey.cc" target="_blank" rel="noopener">collaboration wiki</a></footer>
 </main>
 
 <dialog class="egg" id="egg" aria-labelledby="egg-title">
@@ -300,147 +303,27 @@ function el(tag, text, cls){
   return node;
 }
 const SVGNS = 'http://www.w3.org/2000/svg';
-// A pass is a filled circle, a failure a cross: shape carries the verdict as well as colour.
-function verdictMark(fail){
-  const svg = document.createElementNS(SVGNS, 'svg'); svg.setAttribute('viewBox', '0 0 12 12');
-  const shape = document.createElementNS(SVGNS, fail ? 'path' : 'circle');
-  if (fail){ shape.setAttribute('d', 'M2 2 L10 10 M10 2 L2 10'); shape.setAttribute('stroke', '#BC4538'); shape.setAttribute('stroke-width', '2.4'); shape.setAttribute('fill', 'none'); }
-  else { shape.setAttribute('cx', 6); shape.setAttribute('cy', 6); shape.setAttribute('r', 4.5); shape.setAttribute('fill', '#2F7268'); }
-  svg.append(shape); svg.setAttribute('aria-hidden', 'true');
-  return svg;
-}
-const fmtPte = v => typeof v !== 'number' ? '–' : v < 0.001 ? v.toExponential(1) : v.toPrecision(2);
 const fmtDate = s => { const d = new Date(s); return /^\d{4}-\d\d-\d\d/.test(s) && !Number.isNaN(d.getTime()) ? d.toLocaleDateString('en-GB', {day:'numeric', month:'short', year:'numeric', timeZone:'UTC'}) : s; };
-// ================= validation runs =================
-const RUNS = {}, TAG = {current:'current', stale:'older inputs', pending:'not measured'};
-let current = null;
-const runId = (kind, dim) => kind + '-' + dim;
-
-function cvFigure(f){
-  const figure = el('figure', null, 'cv-fig');
-  const ok = u => typeof u === 'string' && /^cosmoval\/[a-z0-9-]+\/[A-Za-z0-9._-]+\.png$/.test(u);
-  if (!ok(f.url)) return figure;
-  const link = el('a'); link.href = f.url; link.target = '_blank'; link.rel = 'noopener'; link.title = 'Open full-size figure';
-  const picture = el('picture');
-  if (ok(f.narrow_url)){
-    const source = el('source'); source.media = '(max-width: 640px)'; source.srcset = f.narrow_url;
-    source.width = f.narrow_width; source.height = f.narrow_height; picture.append(source);
-  }
-  const img = el('img'); img.src = f.url; img.alt = f.alt || f.caption; img.loading = 'lazy'; img.decoding = 'async';
-  img.width = f.width; img.height = f.height;
-  picture.append(img); link.append(picture); figure.append(link, el('figcaption', f.caption));
-  return figure;
-}
-function cvTable(t){
-  const frag = document.createDocumentFragment(), wrap = el('div', null, 'table-wrap'), table = el('table'), head = el('thead');
-  if (t.columns.some(c => c.group)){
-    const groups = el('tr', null, 'groups'); groups.append(el('th'));
-    let last = null;
-    for (const c of t.columns){
-      if (c.group && c.group === last){ groups.lastChild.colSpan += 1; continue; }
-      const th = el('th', c.group || ''); if (c.group){ th.colSpan = 1; th.scope = 'colgroup'; } groups.append(th); last = c.group;
-    }
-    head.append(groups);
-  }
-  const labels = el('tr'); labels.append(el('th'));
-  for (const c of t.columns){ const th = el('th', c.label); th.scope = 'col'; labels.append(th); }
-  head.append(labels); table.append(head);
-  const body = el('tbody');
-  for (const r of t.rows){
-    const tr = el('tr', null, /^joint/i.test(r.label) && t.rows.length > 2 ? 'sep' : ''), first = el('td', r.label);
-    if (r.note) first.append(el('span', r.note, 'r'));
-    tr.append(first);
-    for (const c of t.columns){
-      const v = r.values[c.key], td = el('td', t.threshold > 0 ? fmtPte(v) : (typeof v === 'number' ? String(+v.toPrecision(3)) : (v ?? '–')));
-      if (typeof v === 'number' && v < t.threshold) td.className = 'fail';
-      tr.append(td);
-    }
-    body.append(tr);
-  }
-  table.append(body); wrap.append(table); frag.append(wrap);
-  if (t.caption) frag.append(el('p', t.caption + (t.threshold > 0 && !/below/.test(t.caption) ? ' Values below ' + t.threshold + ' are in bold red.' : ''), 'cv-note'));
-  return frag;
-}
-function flow(parent, figures){
-  let pair = null;
-  for (const f of figures){
-    if (f.size === 'half'){
-      if (!pair){ pair = el('div', null, 'cv-pair'); parent.append(pair); }
-      pair.append(cvFigure(f)); if (pair.childElementCount === 2) pair = null;
-    } else { pair = null; parent.append(cvFigure(f)); }
-  }
-}
-function renderRun(r){
-  const body = document.createDocumentFragment();
-  const head = el('div', null, 'run-head');
-  head.append(el('h3', r.title), el('span', TAG[r.status], 'tag ' + r.status));
-  body.append(head);
-  body.append(el('p', r.banner, 'banner' + (r.kind === 'mock' ? ' mock' : '')));
-  if (r.stale_note) body.append(el('p', r.stale_note, 'stale-note'));
-  body.append(el('p', r.summary, 'summary'));
-  if (r.headline.length){
-    const chips = el('div', null, 'chips');
-    for (const h of r.headline){
-      const chip = el('span', null, 'chip' + (h.fail ? ' fail' : ''));
-      chip.append(verdictMark(h.fail), el('span', h.label), el('b', fmtPte(h.pte))); chips.append(chip);
-    }
-    body.append(chips);
-    if (r.headline_note) body.append(el('p', r.headline_note + '.', 'cv-note'));
-  }
-  const prov = el('dl', null, 'prov');
-  for (const [k, v] of r.provenance) prov.append(el('dt', k), el('dd', k === 'date' ? fmtDate(v) : v));
-  if (r.lacks) prov.append(el('dt', 'not in this mock'), el('dd', r.lacks));
-  body.append(prov);
-  for (const s of r.sections){
-    const h = el('h3', s.title); h.id = 'sec-' + s.id; body.append(h);
-    for (const t of r.tables.filter(t => t.section === s.id)) body.append(cvTable(t));
-    const figures = r.figures.filter(f => f.section === s.id);
-    flow(body, figures.filter(f => !f.group));
-    for (const g of [...new Set(figures.filter(f => f.group).map(f => f.group))]){
-      const members = figures.filter(f => f.group === g), details = el('details', null, 'drawer'), summary = el('summary', r.groups[g] || g);
-      summary.append(el('span', members.length + (members.length === 1 ? ' figure' : ' figures'), 'n'));
-      details.append(summary); flow(details, members); body.append(details);
-    }
-  }
-  $('run').replaceChildren(body);
-}
-function select(id, scroll){
-  const [kind, dim] = id.split('-');
-  current = id;
-  for (const b of document.querySelectorAll('.seg button'))
-    b.setAttribute('aria-pressed', String(b.dataset.kind === kind || b.dataset.dim === dim));
-  for (const a of document.querySelectorAll('#plate .pl-run')) a.setAttribute('aria-current', String(a.dataset.run === id));
-  if (RUNS[id]) renderRun(RUNS[id]);
-  else $('run').replaceChildren(el('p', 'No ' + (dim === 'tomo' ? 'tomographic' : 'non-tomographic') + (kind === 'mock' ? ' GLASS mock' : ' data') + ' run has been published yet.', 'summary'));
-  try { history.replaceState(null, '', '#' + id); } catch (e) {}
-  if (scroll) $('validation').scrollIntoView({behavior:'smooth', block:'start'});
-}
-for (const b of document.querySelectorAll('.seg button')) b.addEventListener('click', () => {
-  const [kind, dim] = current.split('-');
-  select(runId(b.dataset.kind || kind, b.dataset.dim || dim), false);
-});
-// The plate: each run star takes its run's state and a one-line verdict.
+// ================= validation: the Lightcone Studio =================
+// Each catalogue version is a universe of sp_validation's analysis; a link opens one result
+// read side by side across the versions.
+const STUDIO = '../sp_validation/studio/';
+const compare = focus => STUDIO + '#/overview?universe=v2_1_0_rc2&compare=v2_0_0,v2_0_1' + (focus ? '&focus=catalog.' + focus : '');
+for (const a of document.querySelectorAll('a[data-focus]')){ a.href = compare(a.dataset.focus); a.target = '_blank'; a.rel = 'noopener'; }
+// The plate: the data stars open the comparison in the Studio, the mock stars the note below.
+const STARS = {'data-tomo':['data_vectors.outputs.bmode_pte_figure', 'in the Studio'], 'data-2d':['data_vectors.outputs.leakage_contours', 'in the Studio'],
+  'mock-tomo':[null, 'mock analyses'], 'mock-2d':[null, 'mock analyses']};
 function dressPlate(){
-  const said = {};
   for (const a of document.querySelectorAll('#plate .pl-run')){
-    const r = RUNS[a.dataset.run], kind = a.dataset.run.split('-')[0];
-    a.classList.add(r ? r.status : 'pending');
-    // Data runs say when they were measured; mock runs how many of their covariance checks fail.
-    let say = 'no run yet';
-    if (r){
-      const fails = r.headline.filter(h => h.fail).length, n = r.headline.length;
-      say = r.status === 'pending' ? 'not measured yet'
-        : n ? (fails ? fails + ' of ' + n + ' checks fail' : 'all ' + n + ' checks pass')
-        : 'measured ' + fmtDate((r.provenance.find(p => p[0] === 'date') || ['', ''])[1]).replace(/ \d{4}$/, '');
-    }
+    const [focus, say] = STARS[a.dataset.run] || [null, ''];
+    a.classList.add(focus ? 'current' : 'pending');
     a.querySelector('.pl-rsay').textContent = say;
-    a.setAttribute('aria-current', String(a.dataset.run === current));
-    said[a.dataset.run] = say.replace(/ (checks|yet)/, '');
+    if (focus){ a.setAttribute('href', compare(focus)); a.setAttribute('target', '_blank'); }
+    else a.setAttribute('href', '#mocks');
   }
-  $('idx-mock').replaceChildren('GLASS, covariance checks', el('br'),
-    'tomographic: ' + said['mock-tomo'], el('br'), 'non-tomographic: ' + said['mock-2d']);
 }
 const plateReady = fetch('plate.svg').then(r => r.ok ? r.text() : '').then(svg => { $('plate').innerHTML = svg; }).catch(() => {});
+plateReady.then(dressPlate);
 // Objects on the plate with a story: each opens one figure.
 const EGGS = {
   m33: {title:'M33 and the PSF stars', img:'eggs/m33.png', alt:'Map of PSF star density in a 4° box around M33, with an empty disc of radius about half a degree at the centre.',
@@ -457,17 +340,11 @@ function openEgg(key){
 $('egg-close').addEventListener('click', () => $('egg').close());
 $('egg').addEventListener('click', e => { if (e.target === $('egg')) $('egg').close(); });
 // In-page links are handled here, since hash navigation alone is unreliable inside embedded viewers.
-// "#compute" scrolls to a section, "#data-tomo" opens a run, "#data-tomo/bmodes" one of its sections,
-// "#egg-m33" a story on the plate.
+// "#compute" scrolls to a section, "#egg-m33" opens a story on the plate.
 function go(hash){
   const [id, part] = hash.slice(1).split('/');
   if (id.startsWith('egg-')) return openEgg(id.slice(4));
-  if (/^(data|mock)-(tomo|2d)$/.test(id)){
-    select(id, !part);
-    const target = part && document.getElementById('sec-' + part);
-    if (target) target.scrollIntoView({behavior:'smooth', block:'start'});
-    else if (part) $('validation').scrollIntoView({behavior:'smooth', block:'start'});
-  } else if ($(id)){
+  if ($(id)){
     if (id === 'production') $('prod-fold').open = true;
     $(id).scrollIntoView({behavior:'smooth', block:'start'});
     try { history.replaceState(null, '', '#' + id); } catch (e) {}
@@ -477,13 +354,7 @@ document.addEventListener('click', e => {
   const a = e.target.closest('a[href^="#"]'); if (!a) return;
   e.preventDefault(); go(a.getAttribute('href'));
 });
-fetch('cosmoval.json', {cache:'no-cache'}).then(r => { if (!r.ok) throw new Error('HTTP ' + r.status); return r.json(); }).then(d => {
-  for (const r of d.runs) RUNS[r.id] = r;
-  const asked = location.hash.slice(1).split('/')[0];
-  select(/^(data|mock)-(tomo|2d)$/.test(asked) ? asked : 'data-tomo', false);
-  plateReady.then(dressPlate);
-  if (location.hash.includes('/') || $(location.hash.slice(1))) go(location.hash);
-}).catch(e => { $('run').replaceChildren(el('p', 'Could not load the runs: ' + e.message, 'err')); });
+if ($(location.hash.slice(1))) go(location.hash);
 
 // ================= compute and fair share =================
 const ACCOUNT_COLOUR = {'rrg-kyi':'#BC4538', 'def-sfabbro':'#2F7268', 'def-waerbeke':'#3D5BA0', 'def-mjhudson':'#A97A1E'};
