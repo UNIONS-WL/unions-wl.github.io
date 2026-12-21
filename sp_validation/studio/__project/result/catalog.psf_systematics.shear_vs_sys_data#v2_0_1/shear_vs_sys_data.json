@@ -1,0 +1,3803 @@
+{
+ "nside": 256,
+ "npatch": 150,
+ "n_pixels": 103152,
+ "n_mocks": 500,
+ "slope_unit": "shear per weighted standard deviation of the map",
+ "unavailable_in_release": [
+  "airmass",
+  "dcr_e1",
+  "dcr_e2",
+  "dcr_dra",
+  "dcr_ddec",
+  "exptime",
+  "skysigma",
+  "skybrite"
+ ],
+ "observing_conditions": [
+  {
+   "key": "maglim_u",
+   "label": "maglim (u)",
+   "samples": {
+    "full": {
+     "gamma1": {
+      "slope": 8.725940186667682e-05,
+      "jackknife_err": 4.1375785053960976e-05,
+      "jackknife_sigma": 2.1089485493236175,
+      "mock_signal_scatter": 4.2044426222234474e-05,
+      "mock_noise_scatter": 2.6428479584429446e-05,
+      "mock_scatter": 4.934461143110966e-05,
+      "mock_sigma": 1.7683673928307297,
+      "mock_pte": 0.09181636726546906,
+      "mock_jackknife_pull_scatter": 1.1977546347673635
+     },
+     "gamma2": {
+      "slope": -9.712769460668751e-06,
+      "jackknife_err": 3.7633878132934054e-05,
+      "jackknife_sigma": -0.25808579775808277,
+      "mock_signal_scatter": 3.584414685844613e-05,
+      "mock_noise_scatter": 2.6027614212202542e-05,
+      "mock_scatter": 4.593640776891721e-05,
+      "mock_sigma": -0.21143946452079518,
+      "mock_pte": 0.8642714570858283,
+      "mock_jackknife_pull_scatter": 1.1345156388779278
+     }
+    },
+    "full_bin4_tail": {
+     "gamma1": {
+      "slope": 8.725940186667682e-05,
+      "jackknife_err": 4.1375785053960976e-05,
+      "jackknife_sigma": 2.1089485493236175,
+      "mock_signal_scatter": 5.1931865884727554e-05,
+      "mock_noise_scatter": 2.6428479584429446e-05,
+      "mock_scatter": 5.762526544291108e-05,
+      "mock_sigma": 1.5142559638727227,
+      "mock_pte": 0.12375249500998003,
+      "mock_jackknife_pull_scatter": 1.1846107023592098
+     },
+     "gamma2": {
+      "slope": -9.712769460668751e-06,
+      "jackknife_err": 3.7633878132934054e-05,
+      "jackknife_sigma": -0.25808579775808277,
+      "mock_signal_scatter": 4.453607221845134e-05,
+      "mock_noise_scatter": 2.6027614212202542e-05,
+      "mock_scatter": 5.312354719678475e-05,
+      "mock_sigma": -0.1828336015418904,
+      "mock_pte": 0.8542914171656687,
+      "mock_jackknife_pull_scatter": 1.1098574257252298
+     }
+    },
+    "bin1": {
+     "gamma1": {
+      "slope": 0.00018534697012765456,
+      "jackknife_err": 6.347654927451223e-05,
+      "jackknife_sigma": 2.9199282608463566,
+      "mock_signal_scatter": 3.42037604268686e-05,
+      "mock_noise_scatter": 7.509776872952e-05,
+      "mock_scatter": 8.300179348601133e-05,
+      "mock_sigma": 2.233047773345909,
+      "mock_pte": 0.021956087824351298,
+      "mock_jackknife_pull_scatter": 1.1117967270075284
+     },
+     "gamma2": {
+      "slope": 1.749408349228647e-05,
+      "jackknife_err": 8.138069422218313e-05,
+      "jackknife_sigma": 0.21496601447666017,
+      "mock_signal_scatter": 2.520673246483221e-05,
+      "mock_noise_scatter": 7.512148879986048e-05,
+      "mock_scatter": 8.130957022238619e-05,
+      "mock_sigma": 0.21515405190851683,
+      "mock_pte": 0.8383233532934131,
+      "mock_jackknife_pull_scatter": 1.0995570135266781
+     }
+    },
+    "bin2": {
+     "gamma1": {
+      "slope": -1.4278453488067218e-05,
+      "jackknife_err": 6.925339560760234e-05,
+      "jackknife_sigma": -0.20617694428978717,
+      "mock_signal_scatter": 5.1475821374888926e-05,
+      "mock_noise_scatter": 6.569659473979665e-05,
+      "mock_scatter": 8.393601381066473e-05,
+      "mock_sigma": -0.1701111696854614,
+      "mock_pte": 0.8762475049900199,
+      "mock_jackknife_pull_scatter": 1.0788633475718659
+     },
+     "gamma2": {
+      "slope": 7.172677407148433e-05,
+      "jackknife_err": 7.467566527876803e-05,
+      "jackknife_sigma": 0.9605106804703334,
+      "mock_signal_scatter": 4.026890642006516e-05,
+      "mock_noise_scatter": 6.443625623971191e-05,
+      "mock_scatter": 7.533335636851681e-05,
+      "mock_sigma": 0.9521250283952603,
+      "mock_pte": 0.34331337325349304,
+      "mock_jackknife_pull_scatter": 0.970275771959471
+     }
+    },
+    "bin3": {
+     "gamma1": {
+      "slope": 0.00010383423461355282,
+      "jackknife_err": 8.764473780306195e-05,
+      "jackknife_sigma": 1.1847172712966378,
+      "mock_signal_scatter": 6.468716812779059e-05,
+      "mock_noise_scatter": 7.344246310654133e-05,
+      "mock_scatter": 9.612984152063059e-05,
+      "mock_sigma": 1.080145696394067,
+      "mock_pte": 0.2754491017964072,
+      "mock_jackknife_pull_scatter": 1.1354736021466991
+     },
+     "gamma2": {
+      "slope": -0.00015363427760954268,
+      "jackknife_err": 8.638510219713242e-05,
+      "jackknife_sigma": -1.7784811698080345,
+      "mock_signal_scatter": 5.14099829448819e-05,
+      "mock_noise_scatter": 7.260235274023903e-05,
+      "mock_scatter": 9.162420729766458e-05,
+      "mock_sigma": -1.6767869773805801,
+      "mock_pte": 0.0998003992015968,
+      "mock_jackknife_pull_scatter": 1.0920044172924193
+     }
+    },
+    "bin4": {
+     "gamma1": {
+      "slope": 0.0002004548579481755,
+      "jackknife_err": 9.348076567223523e-05,
+      "jackknife_sigma": 2.1443433470690185,
+      "mock_signal_scatter": 8.22307245552398e-05,
+      "mock_noise_scatter": 5.6151489872194883e-05,
+      "mock_scatter": 9.886217596216445e-05,
+      "mock_sigma": 2.027619319494764,
+      "mock_pte": 0.03792415169660679,
+      "mock_jackknife_pull_scatter": 1.1430735920020663
+     },
+     "gamma2": {
+      "slope": -0.00016935334359019814,
+      "jackknife_err": 7.791255275022878e-05,
+      "jackknife_sigma": -2.173633613740128,
+      "mock_signal_scatter": 6.661207489261849e-05,
+      "mock_noise_scatter": 5.935799871971628e-05,
+      "mock_scatter": 9.106034763700425e-05,
+      "mock_sigma": -1.8597924122285903,
+      "mock_pte": 0.06986027944111776,
+      "mock_jackknife_pull_scatter": 1.0708764604574088
+     }
+    }
+   }
+  },
+  {
+   "key": "maglim_g",
+   "label": "maglim (g)",
+   "samples": {
+    "full": {
+     "gamma1": {
+      "slope": 4.17219278498594e-05,
+      "jackknife_err": 3.7844255963282917e-05,
+      "jackknife_sigma": 1.1024639483027137,
+      "mock_signal_scatter": 4.50243246397528e-05,
+      "mock_noise_scatter": 2.55614675780319e-05,
+      "mock_scatter": 5.075215698230873e-05,
+      "mock_sigma": 0.8220720129078041,
+      "mock_pte": 0.4431137724550898,
+      "mock_jackknife_pull_scatter": 1.1434876054445269
+     },
+     "gamma2": {
+      "slope": 1.3345767585532392e-05,
+      "jackknife_err": 4.057778818648585e-05,
+      "jackknife_sigma": 0.3288934213022756,
+      "mock_signal_scatter": 4.336334823044933e-05,
+      "mock_noise_scatter": 2.555177599782599e-05,
+      "mock_scatter": 5.1126658887746214e-05,
+      "mock_sigma": 0.2610334388334349,
+      "mock_pte": 0.7724550898203593,
+      "mock_jackknife_pull_scatter": 1.1755711923730565
+     }
+    },
+    "full_bin4_tail": {
+     "gamma1": {
+      "slope": 4.17219278498594e-05,
+      "jackknife_err": 3.7844255963282917e-05,
+      "jackknife_sigma": 1.1024639483027137,
+      "mock_signal_scatter": 5.5594984149606756e-05,
+      "mock_noise_scatter": 2.55614675780319e-05,
+      "mock_scatter": 6.016609393183982e-05,
+      "mock_sigma": 0.6934458450489539,
+      "mock_pte": 0.500998003992016,
+      "mock_jackknife_pull_scatter": 1.1439582572422207
+     },
+     "gamma2": {
+      "slope": 1.3345767585532392e-05,
+      "jackknife_err": 4.057778818648585e-05,
+      "jackknife_sigma": 0.3288934213022756,
+      "mock_signal_scatter": 5.272075290240798e-05,
+      "mock_noise_scatter": 2.555177599782599e-05,
+      "mock_scatter": 5.948192480237474e-05,
+      "mock_sigma": 0.22436677410613282,
+      "mock_pte": 0.7984031936127745,
+      "mock_jackknife_pull_scatter": 1.1692761204445428
+     }
+    },
+    "bin1": {
+     "gamma1": {
+      "slope": 7.753382201563292e-05,
+      "jackknife_err": 7.335062786894132e-05,
+      "jackknife_sigma": 1.0570301068746935,
+      "mock_signal_scatter": 3.0229936237765227e-05,
+      "mock_noise_scatter": 7.206879199136397e-05,
+      "mock_scatter": 7.68218253348575e-05,
+      "mock_sigma": 1.0092681562521055,
+      "mock_pte": 0.3313373253493014,
+      "mock_jackknife_pull_scatter": 1.0412611885238132
+     },
+     "gamma2": {
+      "slope": 4.336370264072705e-06,
+      "jackknife_err": 7.583392565154127e-05,
+      "jackknife_sigma": 0.0571824579410333,
+      "mock_signal_scatter": 3.067289736768977e-05,
+      "mock_noise_scatter": 6.978904358174648e-05,
+      "mock_scatter": 7.688504871849821e-05,
+      "mock_sigma": 0.056400696056649484,
+      "mock_pte": 0.9500998003992016,
+      "mock_jackknife_pull_scatter": 1.0321385034304433
+     }
+    },
+    "bin2": {
+     "gamma1": {
+      "slope": -1.2254617999028466e-05,
+      "jackknife_err": 8.252672968828415e-05,
+      "jackknife_sigma": -0.14849271315264762,
+      "mock_signal_scatter": 4.909049376283072e-05,
+      "mock_noise_scatter": 7.269496676597376e-05,
+      "mock_scatter": 8.566398631584834e-05,
+      "mock_sigma": -0.14305449146208235,
+      "mock_pte": 0.8982035928143712,
+      "mock_jackknife_pull_scatter": 1.1062734928323021
+     },
+     "gamma2": {
+      "slope": -1.202324288243442e-06,
+      "jackknife_err": 8.316094696521766e-05,
+      "jackknife_sigma": -0.014457799389253205,
+      "mock_signal_scatter": 4.679964859199405e-05,
+      "mock_noise_scatter": 6.968553790792853e-05,
+      "mock_scatter": 8.086187300622143e-05,
+      "mock_sigma": -0.014868865183854156,
+      "mock_pte": 0.9800399201596807,
+      "mock_jackknife_pull_scatter": 1.030890168193688
+     }
+    },
+    "bin3": {
+     "gamma1": {
+      "slope": 0.0001821200682698266,
+      "jackknife_err": 8.898005423812928e-05,
+      "jackknife_sigma": 2.046751598762068,
+      "mock_signal_scatter": 6.0468443040691134e-05,
+      "mock_noise_scatter": 6.834228076437268e-05,
+      "mock_scatter": 8.911528343605402e-05,
+      "mock_sigma": 2.043645727733218,
+      "mock_pte": 0.04590818363273453,
+      "mock_jackknife_pull_scatter": 1.085467381885517
+     },
+     "gamma2": {
+      "slope": -7.631699956159469e-06,
+      "jackknife_err": 8.233316812303698e-05,
+      "jackknife_sigma": -0.09269289801595895,
+      "mock_signal_scatter": 5.627402078812234e-05,
+      "mock_noise_scatter": 6.736571578567852e-05,
+      "mock_scatter": 9.052112612504108e-05,
+      "mock_sigma": -0.08430849551758164,
+      "mock_pte": 0.9201596806387226,
+      "mock_jackknife_pull_scatter": 1.1077648305312822
+     }
+    },
+    "bin4": {
+     "gamma1": {
+      "slope": 0.00019293163102947805,
+      "jackknife_err": 9.258034007307656e-05,
+      "jackknife_sigma": 2.0839373767388527,
+      "mock_signal_scatter": 7.95048505449305e-05,
+      "mock_noise_scatter": 5.382620463221868e-05,
+      "mock_scatter": 9.81652673802495e-05,
+      "mock_sigma": 1.9653756993514306,
+      "mock_pte": 0.04590818363273453,
+      "mock_jackknife_pull_scatter": 1.14261167766162
+     },
+     "gamma2": {
+      "slope": -4.2153090671151395e-05,
+      "jackknife_err": 8.465778798202216e-05,
+      "jackknife_sigma": -0.4979233650671688,
+      "mock_signal_scatter": 7.267593901780904e-05,
+      "mock_noise_scatter": 5.929694035581034e-05,
+      "mock_scatter": 9.581562432619985e-05,
+      "mock_sigma": -0.43993963372448686,
+      "mock_pte": 0.6786427145708582,
+      "mock_jackknife_pull_scatter": 1.1308218040852827
+     }
+    }
+   }
+  },
+  {
+   "key": "maglim_r",
+   "label": "maglim (r)",
+   "samples": {
+    "full": {
+     "gamma1": {
+      "slope": 3.3290721818333635e-05,
+      "jackknife_err": 3.933662240887889e-05,
+      "jackknife_sigma": 0.8463035151390985,
+      "mock_signal_scatter": 5.0751685044649176e-05,
+      "mock_noise_scatter": 2.5957919049835146e-05,
+      "mock_scatter": 5.843491551848879e-05,
+      "mock_sigma": 0.5697059972269569,
+      "mock_pte": 0.5668662674650699,
+      "mock_jackknife_pull_scatter": 1.3368329421634118
+     },
+     "gamma2": {
+      "slope": 3.0758295421115494e-05,
+      "jackknife_err": 4.2423197818971704e-05,
+      "jackknife_sigma": 0.725034815912919,
+      "mock_signal_scatter": 4.187494528201716e-05,
+      "mock_noise_scatter": 2.538986083833201e-05,
+      "mock_scatter": 4.966114123411712e-05,
+      "mock_sigma": 0.6193634430612842,
+      "mock_pte": 0.562874251497006,
+      "mock_jackknife_pull_scatter": 1.1240164220507765
+     }
+    },
+    "full_bin4_tail": {
+     "gamma1": {
+      "slope": 3.3290721818333635e-05,
+      "jackknife_err": 3.933662240887889e-05,
+      "jackknife_sigma": 0.8463035151390985,
+      "mock_signal_scatter": 6.068985608657166e-05,
+      "mock_noise_scatter": 2.5957919049835146e-05,
+      "mock_scatter": 6.724095326391403e-05,
+      "mock_sigma": 0.49509592298120575,
+      "mock_pte": 0.6167664670658682,
+      "mock_jackknife_pull_scatter": 1.3055239138107972
+     },
+     "gamma2": {
+      "slope": 3.0758295421115494e-05,
+      "jackknife_err": 4.2423197818971704e-05,
+      "jackknife_sigma": 0.725034815912919,
+      "mock_signal_scatter": 5.033160472929731e-05,
+      "mock_noise_scatter": 2.538986083833201e-05,
+      "mock_scatter": 5.7065284588258704e-05,
+      "mock_sigma": 0.5390018755368492,
+      "mock_pte": 0.6227544910179641,
+      "mock_jackknife_pull_scatter": 1.0960609294119217
+     }
+    },
+    "bin1": {
+     "gamma1": {
+      "slope": 9.85942597879792e-05,
+      "jackknife_err": 7.869023791094837e-05,
+      "jackknife_sigma": 1.2529414372791157,
+      "mock_signal_scatter": 3.331913905415961e-05,
+      "mock_noise_scatter": 6.88833225667361e-05,
+      "mock_scatter": 7.579346105600235e-05,
+      "mock_sigma": 1.3008280452469345,
+      "mock_pte": 0.19161676646706588,
+      "mock_jackknife_pull_scatter": 1.0223456037629153
+     },
+     "gamma2": {
+      "slope": -2.6893873059028804e-06,
+      "jackknife_err": 7.25973315823202e-05,
+      "jackknife_sigma": -0.03704526388622572,
+      "mock_signal_scatter": 2.8759744267926075e-05,
+      "mock_noise_scatter": 7.279919355942624e-05,
+      "mock_scatter": 7.79244363639542e-05,
+      "mock_sigma": -0.03451275917276856,
+      "mock_pte": 0.9740518962075848,
+      "mock_jackknife_pull_scatter": 1.0432303054092724
+     }
+    },
+    "bin2": {
+     "gamma1": {
+      "slope": -2.0459535231005968e-05,
+      "jackknife_err": 7.774436958718786e-05,
+      "jackknife_sigma": -0.26316420519766703,
+      "mock_signal_scatter": 4.8642418620016994e-05,
+      "mock_noise_scatter": 6.970213036674479e-05,
+      "mock_scatter": 8.727159642771364e-05,
+      "mock_sigma": -0.23443521223944191,
+      "mock_pte": 0.810379241516966,
+      "mock_jackknife_pull_scatter": 1.1383177984200934
+     },
+     "gamma2": {
+      "slope": 6.1003917769765836e-05,
+      "jackknife_err": 7.289255024586164e-05,
+      "jackknife_sigma": 0.8369019545070621,
+      "mock_signal_scatter": 4.493968671777829e-05,
+      "mock_noise_scatter": 6.538749876474397e-05,
+      "mock_scatter": 8.248619699254136e-05,
+      "mock_sigma": 0.7395651635543579,
+      "mock_pte": 0.43912175648702595,
+      "mock_jackknife_pull_scatter": 1.0644247527526909
+     }
+    },
+    "bin3": {
+     "gamma1": {
+      "slope": -1.099114070520223e-05,
+      "jackknife_err": 8.396463673505575e-05,
+      "jackknife_sigma": -0.13090202176285198,
+      "mock_signal_scatter": 6.175658111336864e-05,
+      "mock_noise_scatter": 6.816237966243986e-05,
+      "mock_scatter": 9.232526544831609e-05,
+      "mock_sigma": -0.1190480271227067,
+      "mock_pte": 0.9201596806387226,
+      "mock_jackknife_pull_scatter": 1.1187085840120197
+     },
+     "gamma2": {
+      "slope": -1.0732092738805586e-05,
+      "jackknife_err": 8.130982174566899e-05,
+      "jackknife_sigma": -0.13199011519635062,
+      "mock_signal_scatter": 5.533286934103299e-05,
+      "mock_noise_scatter": 6.812287368117367e-05,
+      "mock_scatter": 8.599143183237128e-05,
+      "mock_sigma": -0.12480421025813776,
+      "mock_pte": 0.9001996007984032,
+      "mock_jackknife_pull_scatter": 1.0427546154354266
+     }
+    },
+    "bin4": {
+     "gamma1": {
+      "slope": -1.009923902862727e-05,
+      "jackknife_err": 7.935134876137483e-05,
+      "jackknife_sigma": -0.12727243060477367,
+      "mock_signal_scatter": 8.184326780186691e-05,
+      "mock_noise_scatter": 5.779376455511922e-05,
+      "mock_scatter": 0.00010297591957706945,
+      "mock_sigma": -0.09807379307808732,
+      "mock_pte": 0.9221556886227545,
+      "mock_jackknife_pull_scatter": 1.2060610911214702
+     },
+     "gamma2": {
+      "slope": -3.236855831729066e-05,
+      "jackknife_err": 8.155503230436513e-05,
+      "jackknife_sigma": -0.3968922260552912,
+      "mock_signal_scatter": 7.256724164744614e-05,
+      "mock_noise_scatter": 5.564735616501611e-05,
+      "mock_scatter": 9.29730605870117e-05,
+      "mock_sigma": -0.3481498631208074,
+      "mock_pte": 0.7445109780439122,
+      "mock_jackknife_pull_scatter": 1.062419797539743
+     }
+    }
+   }
+  },
+  {
+   "key": "maglim_i",
+   "label": "maglim (i)",
+   "samples": {
+    "full": {
+     "gamma1": {
+      "slope": -2.93962244335734e-05,
+      "jackknife_err": 4.608530217738252e-05,
+      "jackknife_sigma": -0.6378655025506226,
+      "mock_signal_scatter": 5.543166091765231e-05,
+      "mock_noise_scatter": 2.5862028042938615e-05,
+      "mock_scatter": 6.14633040443869e-05,
+      "mock_sigma": -0.4782727660124545,
+      "mock_pte": 0.654690618762475,
+      "mock_jackknife_pull_scatter": 1.3287603290145928
+     },
+     "gamma2": {
+      "slope": 4.229512195250839e-05,
+      "jackknife_err": 4.851385693368852e-05,
+      "jackknife_sigma": 0.8718152838336426,
+      "mock_signal_scatter": 3.893211480397184e-05,
+      "mock_noise_scatter": 2.4556798942639595e-05,
+      "mock_scatter": 4.6760851710669046e-05,
+      "mock_sigma": 0.9044985368146802,
+      "mock_pte": 0.37524950099800397,
+      "mock_jackknife_pull_scatter": 1.0479044171101533
+     }
+    },
+    "full_bin4_tail": {
+     "gamma1": {
+      "slope": -2.93962244335734e-05,
+      "jackknife_err": 4.608530217738252e-05,
+      "jackknife_sigma": -0.6378655025506226,
+      "mock_signal_scatter": 6.773975061615109e-05,
+      "mock_noise_scatter": 2.5862028042938615e-05,
+      "mock_scatter": 7.26423074247296e-05,
+      "mock_sigma": -0.4046708519554275,
+      "mock_pte": 0.6926147704590818,
+      "mock_jackknife_pull_scatter": 1.2960394764101997
+     },
+     "gamma2": {
+      "slope": 4.229512195250839e-05,
+      "jackknife_err": 4.851385693368852e-05,
+      "jackknife_sigma": 0.8718152838336426,
+      "mock_signal_scatter": 4.70924900854283e-05,
+      "mock_noise_scatter": 2.4556798942639595e-05,
+      "mock_scatter": 5.3962395161939916e-05,
+      "mock_sigma": 0.783788818594536,
+      "mock_pte": 0.4171656686626746,
+      "mock_jackknife_pull_scatter": 1.0040380056175358
+     }
+    },
+    "bin1": {
+     "gamma1": {
+      "slope": 8.32151313850263e-05,
+      "jackknife_err": 7.365857940531654e-05,
+      "jackknife_sigma": 1.1297411931762016,
+      "mock_signal_scatter": 4.1914410931719756e-05,
+      "mock_noise_scatter": 7.693701105335112e-05,
+      "mock_scatter": 8.826008248105193e-05,
+      "mock_sigma": 0.9428399458259207,
+      "mock_pte": 0.38323353293413176,
+      "mock_jackknife_pull_scatter": 1.1672517862939384
+     },
+     "gamma2": {
+      "slope": -8.566778202202894e-05,
+      "jackknife_err": 7.10668984370258e-05,
+      "jackknife_sigma": -1.2054526637030791,
+      "mock_signal_scatter": 3.006346392638299e-05,
+      "mock_noise_scatter": 7.21605802920562e-05,
+      "mock_scatter": 7.837480740356693e-05,
+      "mock_sigma": -1.0930525363961545,
+      "mock_pte": 0.27345309381237526,
+      "mock_jackknife_pull_scatter": 1.0282519563133057
+     }
+    },
+    "bin2": {
+     "gamma1": {
+      "slope": -6.316629965965099e-05,
+      "jackknife_err": 8.194574277092321e-05,
+      "jackknife_sigma": -0.7708307658670008,
+      "mock_signal_scatter": 6.344835573288615e-05,
+      "mock_noise_scatter": 6.672328128735707e-05,
+      "mock_scatter": 9.412681995140807e-05,
+      "mock_sigma": -0.6710765294340114,
+      "mock_pte": 0.5229540918163673,
+      "mock_jackknife_pull_scatter": 1.1948429165955463
+     },
+     "gamma2": {
+      "slope": 2.6976584603694274e-05,
+      "jackknife_err": 8.145691546212337e-05,
+      "jackknife_sigma": 0.33117611255778656,
+      "mock_signal_scatter": 4.4465298268970844e-05,
+      "mock_noise_scatter": 6.715555023687034e-05,
+      "mock_scatter": 8.205878933447705e-05,
+      "mock_sigma": 0.3287470461419548,
+      "mock_pte": 0.7564870259481038,
+      "mock_jackknife_pull_scatter": 1.0311611150218798
+     }
+    },
+    "bin3": {
+     "gamma1": {
+      "slope": -3.570175522665178e-05,
+      "jackknife_err": 8.8250700468099e-05,
+      "jackknife_sigma": -0.40454925612241804,
+      "mock_signal_scatter": 7.862884361852476e-05,
+      "mock_noise_scatter": 6.495383543113113e-05,
+      "mock_scatter": 0.00010007242973942329,
+      "mock_sigma": -0.35675915254196294,
+      "mock_pte": 0.7305389221556886,
+      "mock_jackknife_pull_scatter": 1.1607609356140212
+     },
+     "gamma2": {
+      "slope": 6.0433431716371706e-05,
+      "jackknife_err": 8.472624133698793e-05,
+      "jackknife_sigma": 0.7132787996106822,
+      "mock_signal_scatter": 5.372965094018971e-05,
+      "mock_noise_scatter": 6.789687359127933e-05,
+      "mock_scatter": 8.610000355869039e-05,
+      "mock_sigma": 0.7018981326194375,
+      "mock_pte": 0.4870259481037924,
+      "mock_jackknife_pull_scatter": 1.0157650786597578
+     }
+    },
+    "bin4": {
+     "gamma1": {
+      "slope": -9.875289892756978e-06,
+      "jackknife_err": 0.00010494358549235797,
+      "jackknife_sigma": -0.0941009385797677,
+      "mock_signal_scatter": 9.98538591078805e-05,
+      "mock_noise_scatter": 5.922865086684013e-05,
+      "mock_scatter": 0.00011466308766973991,
+      "mock_sigma": -0.08612440231158287,
+      "mock_pte": 0.9481037924151696,
+      "mock_jackknife_pull_scatter": 1.2654328132327997
+     },
+     "gamma2": {
+      "slope": 8.446411515381618e-05,
+      "jackknife_err": 9.727627580819693e-05,
+      "jackknife_sigma": 0.8682910036601017,
+      "mock_signal_scatter": 6.850446040276122e-05,
+      "mock_noise_scatter": 5.7006499266669615e-05,
+      "mock_scatter": 8.647812448288324e-05,
+      "mock_sigma": 0.9767107653974886,
+      "mock_pte": 0.3413173652694611,
+      "mock_jackknife_pull_scatter": 0.9628247084288718
+     }
+    }
+   }
+  },
+  {
+   "key": "maglim_z",
+   "label": "maglim (z)",
+   "samples": {
+    "full": {
+     "gamma1": {
+      "slope": -5.439694855726581e-05,
+      "jackknife_err": 4.0885502518211226e-05,
+      "jackknife_sigma": -1.3304703429543592,
+      "mock_signal_scatter": 4.028621109069774e-05,
+      "mock_noise_scatter": 3.15933282191617e-05,
+      "mock_scatter": 5.228361645331341e-05,
+      "mock_sigma": -1.0404205417932306,
+      "mock_pte": 0.2954091816367265,
+      "mock_jackknife_pull_scatter": 1.164631938623868
+     },
+     "gamma2": {
+      "slope": 3.530837920103903e-05,
+      "jackknife_err": 4.496149540574212e-05,
+      "jackknife_sigma": 0.7853025990885911,
+      "mock_signal_scatter": 3.017701339278519e-05,
+      "mock_noise_scatter": 3.066971414048653e-05,
+      "mock_scatter": 4.294390759827877e-05,
+      "mock_sigma": 0.8221976335114466,
+      "mock_pte": 0.4411177644710579,
+      "mock_jackknife_pull_scatter": 0.9772678283464844
+     }
+    },
+    "full_bin4_tail": {
+     "gamma1": {
+      "slope": -5.439694855726581e-05,
+      "jackknife_err": 4.0885502518211226e-05,
+      "jackknife_sigma": -1.3304703429543592,
+      "mock_signal_scatter": 5.097697731296827e-05,
+      "mock_noise_scatter": 3.15933282191617e-05,
+      "mock_scatter": 6.142039710488876e-05,
+      "mock_sigma": -0.8856495744299915,
+      "mock_pte": 0.3652694610778443,
+      "mock_jackknife_pull_scatter": 1.1817881597294926
+     },
+     "gamma2": {
+      "slope": 3.530837920103903e-05,
+      "jackknife_err": 4.496149540574212e-05,
+      "jackknife_sigma": 0.7853025990885911,
+      "mock_signal_scatter": 3.899535310991908e-05,
+      "mock_noise_scatter": 3.066971414048653e-05,
+      "mock_scatter": 4.999129472395436e-05,
+      "mock_sigma": 0.7062905531054449,
+      "mock_pte": 0.5249500998003992,
+      "mock_jackknife_pull_scatter": 0.9880133066377353
+     }
+    },
+    "bin1": {
+     "gamma1": {
+      "slope": -7.125435900142546e-05,
+      "jackknife_err": 9.208142541698087e-05,
+      "jackknife_sigma": -0.7738190267880599,
+      "mock_signal_scatter": 2.4378720642443146e-05,
+      "mock_noise_scatter": 8.887066168586267e-05,
+      "mock_scatter": 9.159322682857441e-05,
+      "mock_sigma": -0.7779435387158582,
+      "mock_pte": 0.41916167664670656,
+      "mock_jackknife_pull_scatter": 1.023197902951345
+     },
+     "gamma2": {
+      "slope": 4.9317754843005195e-05,
+      "jackknife_err": 8.627000725365454e-05,
+      "jackknife_sigma": 0.5716674475058191,
+      "mock_signal_scatter": 1.7042921157561857e-05,
+      "mock_noise_scatter": 8.865413878620152e-05,
+      "mock_scatter": 8.943068242303818e-05,
+      "mock_sigma": 0.5514634743556478,
+      "mock_pte": 0.5828343313373253,
+      "mock_jackknife_pull_scatter": 1.0027845812027198
+     }
+    },
+    "bin2": {
+     "gamma1": {
+      "slope": -6.46611316136521e-05,
+      "jackknife_err": 8.15539976301579e-05,
+      "jackknife_sigma": -0.7928628086005808,
+      "mock_signal_scatter": 3.9799513220105245e-05,
+      "mock_noise_scatter": 8.523512438558353e-05,
+      "mock_scatter": 9.83979986161745e-05,
+      "mock_sigma": -0.6571386869958472,
+      "mock_pte": 0.5069860279441117,
+      "mock_jackknife_pull_scatter": 1.0869804371659693
+     },
+     "gamma2": {
+      "slope": -1.793128325776779e-05,
+      "jackknife_err": 0.00010008772470251068,
+      "jackknife_sigma": -0.17915566880019193,
+      "mock_signal_scatter": 2.7169145816180955e-05,
+      "mock_noise_scatter": 9.055470248551995e-05,
+      "mock_scatter": 9.406221859894932e-05,
+      "mock_sigma": -0.19063215310943224,
+      "mock_pte": 0.8602794411177644,
+      "mock_jackknife_pull_scatter": 1.0355533592777502
+     }
+    },
+    "bin3": {
+     "gamma1": {
+      "slope": -6.543163064307572e-05,
+      "jackknife_err": 8.410378607378105e-05,
+      "jackknife_sigma": -0.7779867434942231,
+      "mock_signal_scatter": 4.923796488983961e-05,
+      "mock_noise_scatter": 9.015406107835318e-05,
+      "mock_scatter": 0.00010550096645037833,
+      "mock_sigma": -0.6201993483524252,
+      "mock_pte": 0.5329341317365269,
+      "mock_jackknife_pull_scatter": 1.1672047091677
+     },
+     "gamma2": {
+      "slope": -6.951795723721745e-05,
+      "jackknife_err": 8.186475966180971e-05,
+      "jackknife_sigma": -0.8491804962770556,
+      "mock_signal_scatter": 3.348981489439735e-05,
+      "mock_noise_scatter": 8.389307011064089e-05,
+      "mock_scatter": 9.054243890444553e-05,
+      "mock_sigma": -0.7677941756194973,
+      "mock_pte": 0.4171656686626746,
+      "mock_jackknife_pull_scatter": 1.0087332976825842
+     }
+    },
+    "bin4": {
+     "gamma1": {
+      "slope": 3.562514973326035e-05,
+      "jackknife_err": 8.84282297121578e-05,
+      "jackknife_sigma": 0.40287077836143004,
+      "mock_signal_scatter": 6.541160477984551e-05,
+      "mock_noise_scatter": 6.930082326191843e-05,
+      "mock_scatter": 9.245419265271997e-05,
+      "mock_sigma": 0.3853275736999502,
+      "mock_pte": 0.7225548902195609,
+      "mock_jackknife_pull_scatter": 1.0983160189218126
+     },
+     "gamma2": {
+      "slope": 7.66442143619929e-05,
+      "jackknife_err": 9.011335521458704e-05,
+      "jackknife_sigma": 0.8505311358064511,
+      "mock_signal_scatter": 4.538747216165821e-05,
+      "mock_noise_scatter": 6.607046470718581e-05,
+      "mock_scatter": 7.954613553944048e-05,
+      "mock_sigma": 0.9635190175139462,
+      "mock_pte": 0.34930139720558884,
+      "mock_jackknife_pull_scatter": 0.9547385570840571
+     }
+    }
+   }
+  },
+  {
+   "key": "maglim_z2",
+   "label": "maglim (z2)",
+   "samples": {
+    "full": {
+     "gamma1": {
+      "slope": 2.875240223933116e-05,
+      "jackknife_err": 6.255070974297658e-05,
+      "jackknife_sigma": 0.45966548353289605,
+      "mock_signal_scatter": 7.471674602336803e-05,
+      "mock_noise_scatter": 3.699685301470981e-05,
+      "mock_scatter": 8.393268395227412e-05,
+      "mock_sigma": 0.3425650281323111,
+      "mock_pte": 0.7584830339321357,
+      "mock_jackknife_pull_scatter": 1.335338008022489
+     },
+     "gamma2": {
+      "slope": 1.0347666092730922e-05,
+      "jackknife_err": 5.8693243315912735e-05,
+      "jackknife_sigma": 0.176300805819083,
+      "mock_signal_scatter": 4.22510065020783e-05,
+      "mock_noise_scatter": 3.7198883597356685e-05,
+      "mock_scatter": 5.714043159476765e-05,
+      "mock_sigma": 0.1810918434448517,
+      "mock_pte": 0.8642714570858283,
+      "mock_jackknife_pull_scatter": 0.9158463861818155
+     }
+    },
+    "full_bin4_tail": {
+     "gamma1": {
+      "slope": 2.875240223933116e-05,
+      "jackknife_err": 6.255070974297658e-05,
+      "jackknife_sigma": 0.45966548353289605,
+      "mock_signal_scatter": 9.478491387768738e-05,
+      "mock_noise_scatter": 3.699685301470981e-05,
+      "mock_scatter": 0.00010236746996757227,
+      "mock_sigma": 0.28087440520352097,
+      "mock_pte": 0.7964071856287425,
+      "mock_jackknife_pull_scatter": 1.3655265366161013
+     },
+     "gamma2": {
+      "slope": 1.0347666092730922e-05,
+      "jackknife_err": 5.8693243315912735e-05,
+      "jackknife_sigma": 0.176300805819083,
+      "mock_signal_scatter": 5.351067198210387e-05,
+      "mock_noise_scatter": 3.7198883597356685e-05,
+      "mock_scatter": 6.592983622038466e-05,
+      "mock_sigma": 0.1569496708309971,
+      "mock_pte": 0.8962075848303394,
+      "mock_jackknife_pull_scatter": 0.8837144950703665
+     }
+    },
+    "bin1": {
+     "gamma1": {
+      "slope": 1.950412427292678e-05,
+      "jackknife_err": 0.00010126642729253767,
+      "jackknife_sigma": 0.19260207745439084,
+      "mock_signal_scatter": 5.4299608092859185e-05,
+      "mock_noise_scatter": 0.00010450901164277909,
+      "mock_scatter": 0.00011938301748459014,
+      "mock_sigma": 0.1633743616460721,
+      "mock_pte": 0.8682634730538922,
+      "mock_jackknife_pull_scatter": 1.1124403500091993
+     },
+     "gamma2": {
+      "slope": -0.00018444927378556756,
+      "jackknife_err": 0.00010937153922606427,
+      "jackknife_sigma": -1.686446721795898,
+      "mock_signal_scatter": 3.0013713679953743e-05,
+      "mock_noise_scatter": 0.00010427417053071951,
+      "mock_scatter": 0.00010928233331045428,
+      "mock_sigma": -1.687823348917483,
+      "mock_pte": 0.08582834331337326,
+      "mock_jackknife_pull_scatter": 1.0054990894531748
+     }
+    },
+    "bin2": {
+     "gamma1": {
+      "slope": 9.090926228673197e-05,
+      "jackknife_err": 0.0001094840211341374,
+      "jackknife_sigma": 0.8303427417536295,
+      "mock_signal_scatter": 8.617160209125881e-05,
+      "mock_noise_scatter": 9.598361594848729e-05,
+      "mock_scatter": 0.0001302314826709022,
+      "mock_sigma": 0.6980590286026433,
+      "mock_pte": 0.49500998003992014,
+      "mock_jackknife_pull_scatter": 1.16958704616092
+     },
+     "gamma2": {
+      "slope": -5.131425735583139e-05,
+      "jackknife_err": 8.253248435757656e-05,
+      "jackknife_sigma": -0.6217461858231424,
+      "mock_signal_scatter": 4.9267303291513385e-05,
+      "mock_noise_scatter": 9.695613765760199e-05,
+      "mock_scatter": 0.00011041873706135665,
+      "mock_sigma": -0.46472418288317746,
+      "mock_pte": 0.6407185628742516,
+      "mock_jackknife_pull_scatter": 0.9942319328419049
+     }
+    },
+    "bin3": {
+     "gamma1": {
+      "slope": 0.0002154810289240936,
+      "jackknife_err": 0.00012159986692825657,
+      "jackknife_sigma": 1.7720498744560842,
+      "mock_signal_scatter": 0.00010700735686524088,
+      "mock_noise_scatter": 0.00010104982491579264,
+      "mock_scatter": 0.00015401759769455975,
+      "mock_sigma": 1.399067588052017,
+      "mock_pte": 0.16966067864271456,
+      "mock_jackknife_pull_scatter": 1.2720627749937894
+     },
+     "gamma2": {
+      "slope": 2.5876660631088816e-05,
+      "jackknife_err": 0.0001021371875029036,
+      "jackknife_sigma": 0.25335199904885947,
+      "mock_signal_scatter": 5.758553951361208e-05,
+      "mock_noise_scatter": 9.892407084513049e-05,
+      "mock_scatter": 0.00011586676354589119,
+      "mock_sigma": 0.22333117659612442,
+      "mock_pte": 0.8243512974051896,
+      "mock_jackknife_pull_scatter": 0.9703951750447216
+     }
+    },
+    "bin4": {
+     "gamma1": {
+      "slope": 0.00011871873796220478,
+      "jackknife_err": 0.0001587519479730914,
+      "jackknife_sigma": 0.7478253935021176,
+      "mock_signal_scatter": 0.0001439551698889749,
+      "mock_noise_scatter": 8.090336374936392e-05,
+      "mock_scatter": 0.00016198774610302034,
+      "mock_sigma": 0.7328871523818999,
+      "mock_pte": 0.47105788423153694,
+      "mock_jackknife_pull_scatter": 1.2415455332382124
+     },
+     "gamma2": {
+      "slope": -1.8291967525738534e-05,
+      "jackknife_err": 0.00012158912923594159,
+      "jackknife_sigma": -0.1504408135882221,
+      "mock_signal_scatter": 7.627285673567346e-05,
+      "mock_noise_scatter": 8.176769670117081e-05,
+      "mock_scatter": 0.0001116728419784707,
+      "mock_sigma": -0.16379960607848618,
+      "mock_pte": 0.8383233532934131,
+      "mock_jackknife_pull_scatter": 0.8623226151074787
+     }
+    }
+   }
+  },
+  {
+   "key": "fwhm",
+   "label": "PSF FWHM",
+   "samples": {
+    "full": {
+     "gamma1": {
+      "slope": -0.00010328291452039792,
+      "jackknife_err": 4.819680402499609e-05,
+      "jackknife_sigma": -2.1429411474427384,
+      "mock_signal_scatter": 5.9273915232009415e-05,
+      "mock_noise_scatter": 2.532618084259397e-05,
+      "mock_scatter": 6.508560287852829e-05,
+      "mock_sigma": -1.586878049100332,
+      "mock_pte": 0.10379241516966067,
+      "mock_jackknife_pull_scatter": 1.3467747820954497
+     },
+     "gamma2": {
+      "slope": 1.7001479234049325e-06,
+      "jackknife_err": 4.406400436348925e-05,
+      "jackknife_sigma": 0.03858360010543319,
+      "mock_signal_scatter": 4.674931717647135e-05,
+      "mock_noise_scatter": 2.5963282947078814e-05,
+      "mock_scatter": 5.422883308122611e-05,
+      "mock_sigma": 0.03135136470405666,
+      "mock_pte": 0.9840319361277445,
+      "mock_jackknife_pull_scatter": 1.1453505600350562
+     }
+    },
+    "full_bin4_tail": {
+     "gamma1": {
+      "slope": -0.00010328291452039792,
+      "jackknife_err": 4.819680402499609e-05,
+      "jackknife_sigma": -2.1429411474427384,
+      "mock_signal_scatter": 7.169776761765914e-05,
+      "mock_noise_scatter": 2.532618084259397e-05,
+      "mock_scatter": 7.668261294501729e-05,
+      "mock_sigma": -1.3468883043207394,
+      "mock_pte": 0.17564870259481039,
+      "mock_jackknife_pull_scatter": 1.3253806569254083
+     },
+     "gamma2": {
+      "slope": 1.7001479234049325e-06,
+      "jackknife_err": 4.406400436348925e-05,
+      "jackknife_sigma": 0.03858360010543319,
+      "mock_signal_scatter": 5.729127279018376e-05,
+      "mock_noise_scatter": 2.5963282947078814e-05,
+      "mock_scatter": 6.37847348479839e-05,
+      "mock_sigma": 0.02665446407289832,
+      "mock_pte": 0.9960079840319361,
+      "mock_jackknife_pull_scatter": 1.124990766436791
+     }
+    },
+    "bin1": {
+     "gamma1": {
+      "slope": -0.0001773933000517648,
+      "jackknife_err": 7.218010119119006e-05,
+      "jackknife_sigma": -2.457648259343484,
+      "mock_signal_scatter": 3.767244172938128e-05,
+      "mock_noise_scatter": 6.992688970512539e-05,
+      "mock_scatter": 8.028784028253351e-05,
+      "mock_sigma": -2.209466582081626,
+      "mock_pte": 0.027944111776447105,
+      "mock_jackknife_pull_scatter": 1.0643136770056252
+     },
+     "gamma2": {
+      "slope": 1.4844757079235274e-06,
+      "jackknife_err": 8.348712131187508e-05,
+      "jackknife_sigma": 0.017780894640960367,
+      "mock_signal_scatter": 2.8069083952772877e-05,
+      "mock_noise_scatter": 7.485826228037783e-05,
+      "mock_scatter": 7.820692494510833e-05,
+      "mock_sigma": 0.018981384435782987,
+      "mock_pte": 0.9860279441117764,
+      "mock_jackknife_pull_scatter": 1.0349683067553308
+     }
+    },
+    "bin2": {
+     "gamma1": {
+      "slope": 2.1308030962055395e-05,
+      "jackknife_err": 7.759007079293372e-05,
+      "jackknife_sigma": 0.27462316691166055,
+      "mock_signal_scatter": 5.60236264952317e-05,
+      "mock_noise_scatter": 7.354061594752975e-05,
+      "mock_scatter": 9.264612527120948e-05,
+      "mock_sigma": 0.22999376282255632,
+      "mock_pte": 0.8163672654690619,
+      "mock_jackknife_pull_scatter": 1.1828408566364954
+     },
+     "gamma2": {
+      "slope": -1.7500444634905678e-05,
+      "jackknife_err": 8.286479388146969e-05,
+      "jackknife_sigma": -0.21119276130630846,
+      "mock_signal_scatter": 4.479167735940817e-05,
+      "mock_noise_scatter": 7.150386267987961e-05,
+      "mock_scatter": 8.688536351123251e-05,
+      "mock_sigma": -0.20141993918967982,
+      "mock_pte": 0.8323353293413174,
+      "mock_jackknife_pull_scatter": 1.1021873577377008
+     }
+    },
+    "bin3": {
+     "gamma1": {
+      "slope": -3.23818777221319e-05,
+      "jackknife_err": 8.077609441258424e-05,
+      "jackknife_sigma": -0.40088441955033516,
+      "mock_signal_scatter": 7.227937642878272e-05,
+      "mock_noise_scatter": 7.134573493334524e-05,
+      "mock_scatter": 0.00010004379003966787,
+      "mock_sigma": -0.3236770389175812,
+      "mock_pte": 0.7285429141716567,
+      "mock_jackknife_pull_scatter": 1.1522896429110032
+     },
+     "gamma2": {
+      "slope": 6.421284669600476e-05,
+      "jackknife_err": 7.701072083407613e-05,
+      "jackknife_sigma": 0.8338169802923271,
+      "mock_signal_scatter": 5.771853426882155e-05,
+      "mock_noise_scatter": 7.15012260803301e-05,
+      "mock_scatter": 9.114439134812649e-05,
+      "mock_sigma": 0.7045178068142827,
+      "mock_pte": 0.48902195608782434,
+      "mock_jackknife_pull_scatter": 1.0643864251712198
+     }
+    },
+    "bin4": {
+     "gamma1": {
+      "slope": -0.00012329913584166496,
+      "jackknife_err": 9.65709442374194e-05,
+      "jackknife_sigma": -1.2767726029325588,
+      "mock_signal_scatter": 9.535638128142524e-05,
+      "mock_noise_scatter": 6.271486621142328e-05,
+      "mock_scatter": 0.0001164911974037532,
+      "mock_sigma": -1.0584416555897846,
+      "mock_pte": 0.27944111776447106,
+      "mock_jackknife_pull_scatter": 1.28939515175218
+     },
+     "gamma2": {
+      "slope": 9.412054255681343e-05,
+      "jackknife_err": 0.00010096549842012464,
+      "jackknife_sigma": 0.9322050010110497,
+      "mock_signal_scatter": 7.442305953804855e-05,
+      "mock_noise_scatter": 5.813242610499692e-05,
+      "mock_scatter": 9.591141099501735e-05,
+      "mock_sigma": 0.9813278897721882,
+      "mock_pte": 0.32934131736526945,
+      "mock_jackknife_pull_scatter": 1.069984852821392
+     }
+    }
+   }
+  },
+  {
+   "key": "n_epoch",
+   "label": "$N_{\\rm epoch}$",
+   "samples": {
+    "full": {
+     "gamma1": {
+      "slope": 2.1171039995098997e-05,
+      "jackknife_err": 3.064564224690578e-05,
+      "jackknife_sigma": 0.6908336207976384,
+      "mock_signal_scatter": 1.8397259248362747e-05,
+      "mock_noise_scatter": 2.465989817553824e-05,
+      "mock_scatter": 3.137318177671871e-05,
+      "mock_sigma": 0.674813289444857,
+      "mock_pte": 0.5129740518962076,
+      "mock_jackknife_pull_scatter": 1.0695919239606766
+     },
+     "gamma2": {
+      "slope": 1.703468558478636e-05,
+      "jackknife_err": 2.805541795343883e-05,
+      "jackknife_sigma": 0.6071798899256238,
+      "mock_signal_scatter": 1.582976062277597e-05,
+      "mock_noise_scatter": 2.6072149869605692e-05,
+      "mock_scatter": 3.017659494383337e-05,
+      "mock_sigma": 0.5644999250741317,
+      "mock_pte": 0.6087824351297405,
+      "mock_jackknife_pull_scatter": 1.037352317776355
+     }
+    },
+    "full_bin4_tail": {
+     "gamma1": {
+      "slope": 2.1171039995098997e-05,
+      "jackknife_err": 3.064564224690578e-05,
+      "jackknife_sigma": 0.6908336207976384,
+      "mock_signal_scatter": 2.428723754293063e-05,
+      "mock_noise_scatter": 2.465989817553824e-05,
+      "mock_scatter": 3.542564015263207e-05,
+      "mock_sigma": 0.5976191228692878,
+      "mock_pte": 0.5469061876247505,
+      "mock_jackknife_pull_scatter": 1.1026957137150815
+     },
+     "gamma2": {
+      "slope": 1.703468558478636e-05,
+      "jackknife_err": 2.805541795343883e-05,
+      "jackknife_sigma": 0.6071798899256238,
+      "mock_signal_scatter": 2.004723803671415e-05,
+      "mock_noise_scatter": 2.6072149869605692e-05,
+      "mock_scatter": 3.21608535311859e-05,
+      "mock_sigma": 0.5296714394805498,
+      "mock_pte": 0.6207584830339321,
+      "mock_jackknife_pull_scatter": 1.0170442842743013
+     }
+    },
+    "bin1": {
+     "gamma1": {
+      "slope": 4.274792614534741e-05,
+      "jackknife_err": 7.54853803280232e-05,
+      "jackknife_sigma": 0.5663073559354865,
+      "mock_signal_scatter": 1.0247396426838385e-05,
+      "mock_noise_scatter": 6.851170031524539e-05,
+      "mock_scatter": 6.984835464864194e-05,
+      "mock_sigma": 0.6120104955998209,
+      "mock_pte": 0.530938123752495,
+      "mock_jackknife_pull_scatter": 0.9762141851779906
+     },
+     "gamma2": {
+      "slope": 8.040139711758207e-06,
+      "jackknife_err": 6.465566885716019e-05,
+      "jackknife_sigma": 0.12435320605097745,
+      "mock_signal_scatter": 9.658735729445933e-06,
+      "mock_noise_scatter": 7.401841674110997e-05,
+      "mock_scatter": 7.515416961431548e-05,
+      "mock_sigma": 0.10698195127455323,
+      "mock_pte": 0.9141716566866267,
+      "mock_jackknife_pull_scatter": 1.04534717680841
+     }
+    },
+    "bin2": {
+     "gamma1": {
+      "slope": 9.854626511889677e-05,
+      "jackknife_err": 6.686305510977556e-05,
+      "jackknife_sigma": 1.4738522635123956,
+      "mock_signal_scatter": 1.5869589348320207e-05,
+      "mock_noise_scatter": 6.793932507958012e-05,
+      "mock_scatter": 7.03261558435074e-05,
+      "mock_sigma": 1.401274731099847,
+      "mock_pte": 0.18962075848303392,
+      "mock_jackknife_pull_scatter": 0.9960867245473071
+     },
+     "gamma2": {
+      "slope": 3.195007885799724e-05,
+      "jackknife_err": 6.373902613291836e-05,
+      "jackknife_sigma": 0.5012639947050658,
+      "mock_signal_scatter": 1.5585679743600333e-05,
+      "mock_noise_scatter": 6.847582294037597e-05,
+      "mock_scatter": 6.896175181777472e-05,
+      "mock_sigma": 0.4633014390704933,
+      "mock_pte": 0.6367265469061876,
+      "mock_jackknife_pull_scatter": 0.9855530224359633
+     }
+    },
+    "bin3": {
+     "gamma1": {
+      "slope": 5.4296210916332385e-06,
+      "jackknife_err": 6.925753795814853e-05,
+      "jackknife_sigma": 0.0783975470643252,
+      "mock_signal_scatter": 2.057463445307497e-05,
+      "mock_noise_scatter": 6.79384974801042e-05,
+      "mock_scatter": 7.010812276649991e-05,
+      "mock_sigma": 0.07744639105110512,
+      "mock_pte": 0.9580838323353293,
+      "mock_jackknife_pull_scatter": 0.9993161673363058
+     },
+     "gamma2": {
+      "slope": -3.054923628095508e-05,
+      "jackknife_err": 6.408875071063053e-05,
+      "jackknife_sigma": -0.47667080325670663,
+      "mock_signal_scatter": 1.929416885256062e-05,
+      "mock_noise_scatter": 7.058418431829069e-05,
+      "mock_scatter": 7.287673449144902e-05,
+      "mock_sigma": -0.41919052073525015,
+      "mock_pte": 0.7045908183632734,
+      "mock_jackknife_pull_scatter": 1.0238093820035206
+     }
+    },
+    "bin4": {
+     "gamma1": {
+      "slope": 4.168230540145145e-05,
+      "jackknife_err": 6.233955338464381e-05,
+      "jackknife_sigma": 0.668633365790508,
+      "mock_signal_scatter": 2.8079048665152166e-05,
+      "mock_noise_scatter": 5.445432266717861e-05,
+      "mock_scatter": 6.037766941070292e-05,
+      "mock_sigma": 0.690359628125404,
+      "mock_pte": 0.4471057884231537,
+      "mock_jackknife_pull_scatter": 0.977119113147959
+     },
+     "gamma2": {
+      "slope": 1.0767743665792875e-05,
+      "jackknife_err": 6.296787191588535e-05,
+      "jackknife_sigma": 0.17100377284747367,
+      "mock_signal_scatter": 2.5837413746803044e-05,
+      "mock_noise_scatter": 5.688465870396149e-05,
+      "mock_scatter": 6.232622935136476e-05,
+      "mock_sigma": 0.17276424031830337,
+      "mock_pte": 0.8522954091816367,
+      "mock_jackknife_pull_scatter": 1.0177266278597
+     }
+    }
+   }
+  },
+  {
+   "key": "nexp",
+   "label": "$n_{\\rm exp}$ (map)",
+   "samples": {
+    "full": {
+     "gamma1": {
+      "slope": 1.0980437835487733e-05,
+      "jackknife_err": 3.131194344894764e-05,
+      "jackknife_sigma": 0.35067889840152267,
+      "mock_signal_scatter": 2.0139275087117132e-05,
+      "mock_noise_scatter": 2.498727709759877e-05,
+      "mock_scatter": 3.2729382151052113e-05,
+      "mock_sigma": 0.33549175431454814,
+      "mock_pte": 0.6986027944111777,
+      "mock_jackknife_pull_scatter": 1.09351089074295
+     },
+     "gamma2": {
+      "slope": 2.6759866300414097e-05,
+      "jackknife_err": 2.7672632839933663e-05,
+      "jackknife_sigma": 0.9670155512560273,
+      "mock_signal_scatter": 1.6994055178723668e-05,
+      "mock_noise_scatter": 2.6213954651387118e-05,
+      "mock_scatter": 3.073741207098338e-05,
+      "mock_sigma": 0.8705959447274303,
+      "mock_pte": 0.4291417165668663,
+      "mock_jackknife_pull_scatter": 1.0387170696830803
+     }
+    },
+    "full_bin4_tail": {
+     "gamma1": {
+      "slope": 1.0980437835487733e-05,
+      "jackknife_err": 3.131194344894764e-05,
+      "jackknife_sigma": 0.35067889840152267,
+      "mock_signal_scatter": 2.65971572706455e-05,
+      "mock_noise_scatter": 2.498727709759877e-05,
+      "mock_scatter": 3.732178804386807e-05,
+      "mock_sigma": 0.2942098546452628,
+      "mock_pte": 0.7425149700598802,
+      "mock_jackknife_pull_scatter": 1.1261201473505738
+     },
+     "gamma2": {
+      "slope": 2.6759866300414097e-05,
+      "jackknife_err": 2.7672632839933663e-05,
+      "jackknife_sigma": 0.9670155512560273,
+      "mock_signal_scatter": 2.150574316514667e-05,
+      "mock_noise_scatter": 2.6213954651387118e-05,
+      "mock_scatter": 3.292403978476931e-05,
+      "mock_sigma": 0.812775907068161,
+      "mock_pte": 0.437125748502994,
+      "mock_jackknife_pull_scatter": 1.015629650018222
+     }
+    },
+    "bin1": {
+     "gamma1": {
+      "slope": 3.4527080711233835e-05,
+      "jackknife_err": 7.53487346370864e-05,
+      "jackknife_sigma": 0.4582303986594052,
+      "mock_signal_scatter": 1.144635800599405e-05,
+      "mock_noise_scatter": 6.935840792765724e-05,
+      "mock_scatter": 7.107925393814524e-05,
+      "mock_sigma": 0.4857546864698394,
+      "mock_pte": 0.624750499001996,
+      "mock_jackknife_pull_scatter": 0.991516007359266
+     },
+     "gamma2": {
+      "slope": 1.6285212170454468e-05,
+      "jackknife_err": 6.25780162578462e-05,
+      "jackknife_sigma": 0.2602385493230234,
+      "mock_signal_scatter": 1.0693932238426497e-05,
+      "mock_noise_scatter": 7.39108479075902e-05,
+      "mock_scatter": 7.536172371151437e-05,
+      "mock_sigma": 0.21609394488897926,
+      "mock_pte": 0.8383233532934131,
+      "mock_jackknife_pull_scatter": 1.0455901138607224
+     }
+    },
+    "bin2": {
+     "gamma1": {
+      "slope": 6.5774590341092e-05,
+      "jackknife_err": 6.743604877703978e-05,
+      "jackknife_sigma": 0.9753624587134253,
+      "mock_signal_scatter": 1.7545488846862806e-05,
+      "mock_noise_scatter": 6.795978834503822e-05,
+      "mock_scatter": 7.071470870010521e-05,
+      "mock_sigma": 0.9301401582524533,
+      "mock_pte": 0.36926147704590817,
+      "mock_jackknife_pull_scatter": 1.000025255553301
+     },
+     "gamma2": {
+      "slope": 4.677613380089843e-05,
+      "jackknife_err": 6.354147873327681e-05,
+      "jackknife_sigma": 0.7361511682352722,
+      "mock_signal_scatter": 1.6997687461500083e-05,
+      "mock_noise_scatter": 6.858287975375651e-05,
+      "mock_scatter": 6.926809077301413e-05,
+      "mock_sigma": 0.6752912239804615,
+      "mock_pte": 0.47305389221556887,
+      "mock_jackknife_pull_scatter": 0.9889417819744813
+     }
+    },
+    "bin3": {
+     "gamma1": {
+      "slope": -5.3435446820692626e-06,
+      "jackknife_err": 6.958742731331437e-05,
+      "jackknife_sigma": -0.07678893858239916,
+      "mock_signal_scatter": 2.2658987899768106e-05,
+      "mock_noise_scatter": 6.756201976663459e-05,
+      "mock_scatter": 7.007592236980901e-05,
+      "mock_sigma": -0.07625364749207261,
+      "mock_pte": 0.9481037924151696,
+      "mock_jackknife_pull_scatter": 0.996984670521682
+     },
+     "gamma2": {
+      "slope": -1.895633896822764e-05,
+      "jackknife_err": 6.369785961755902e-05,
+      "jackknife_sigma": -0.2975977384804012,
+      "mock_signal_scatter": 2.0942298220589682e-05,
+      "mock_noise_scatter": 7.078074985824319e-05,
+      "mock_scatter": 7.348483459348605e-05,
+      "mock_sigma": -0.25796259967234103,
+      "mock_pte": 0.8003992015968064,
+      "mock_jackknife_pull_scatter": 1.0277009105927681
+     }
+    },
+    "bin4": {
+     "gamma1": {
+      "slope": 4.5969389378694645e-05,
+      "jackknife_err": 6.344395102435642e-05,
+      "jackknife_sigma": 0.7245669387936888,
+      "mock_signal_scatter": 3.0855314301717365e-05,
+      "mock_noise_scatter": 5.45973291319572e-05,
+      "mock_scatter": 6.185040823826843e-05,
+      "mock_sigma": 0.7432350195912242,
+      "mock_pte": 0.4471057884231537,
+      "mock_jackknife_pull_scatter": 0.9910371360423504
+     },
+     "gamma2": {
+      "slope": 1.3152947788154778e-05,
+      "jackknife_err": 6.258533469112522e-05,
+      "jackknife_sigma": 0.2101602212893479,
+      "mock_signal_scatter": 2.7790319375794088e-05,
+      "mock_noise_scatter": 5.699123207833221e-05,
+      "mock_scatter": 6.302079411708808e-05,
+      "mock_sigma": 0.20870806171876466,
+      "mock_pte": 0.8303393213572854,
+      "mock_jackknife_pull_scatter": 1.0195690504161867
+     }
+    }
+   }
+  },
+  {
+   "key": "nflagged",
+   "label": "$n_{\\rm flagged}$",
+   "samples": {
+    "full": {
+     "gamma1": {
+      "slope": 4.181742314193948e-05,
+      "jackknife_err": 2.8625959414429604e-05,
+      "jackknife_sigma": 1.4608217155810121,
+      "mock_signal_scatter": 1.3176666129549579e-05,
+      "mock_noise_scatter": 2.5931343131237402e-05,
+      "mock_scatter": 2.8456708634740334e-05,
+      "mock_sigma": 1.4695101840023834,
+      "mock_pte": 0.14171656686626746,
+      "mock_jackknife_pull_scatter": 1.049836541307422
+     },
+     "gamma2": {
+      "slope": -2.9969120590344412e-05,
+      "jackknife_err": 2.6888406951514442e-05,
+      "jackknife_sigma": -1.114574048376505,
+      "mock_signal_scatter": 1.205198359494721e-05,
+      "mock_noise_scatter": 2.5536722210740458e-05,
+      "mock_scatter": 2.9076257457024616e-05,
+      "mock_sigma": -1.030707636106176,
+      "mock_pte": 0.31137724550898205,
+      "mock_jackknife_pull_scatter": 1.0583080515075454
+     }
+    },
+    "full_bin4_tail": {
+     "gamma1": {
+      "slope": 4.181742314193948e-05,
+      "jackknife_err": 2.8625959414429604e-05,
+      "jackknife_sigma": 1.4608217155810121,
+      "mock_signal_scatter": 1.65162498617046e-05,
+      "mock_noise_scatter": 2.5931343131237402e-05,
+      "mock_scatter": 2.9939616133156562e-05,
+      "mock_sigma": 1.3967254274722938,
+      "mock_pte": 0.1497005988023952,
+      "mock_jackknife_pull_scatter": 1.0526056177174208
+     },
+     "gamma2": {
+      "slope": -2.9969120590344412e-05,
+      "jackknife_err": 2.6888406951514442e-05,
+      "jackknife_sigma": -1.114574048376505,
+      "mock_signal_scatter": 1.494321087613896e-05,
+      "mock_noise_scatter": 2.5536722210740458e-05,
+      "mock_scatter": 3.075373118317747e-05,
+      "mock_sigma": -0.9744873040555727,
+      "mock_pte": 0.3473053892215569,
+      "mock_jackknife_pull_scatter": 1.0644524488918083
+     }
+    },
+    "bin1": {
+     "gamma1": {
+      "slope": 0.00014075812962727394,
+      "jackknife_err": 6.700602085316799e-05,
+      "jackknife_sigma": 2.1006788320667606,
+      "mock_signal_scatter": 7.488010095051435e-06,
+      "mock_noise_scatter": 6.69924632734578e-05,
+      "mock_scatter": 6.799020523617359e-05,
+      "mock_sigma": 2.0702706976443253,
+      "mock_pte": 0.0499001996007984,
+      "mock_jackknife_pull_scatter": 0.9515812206361808
+     },
+     "gamma2": {
+      "slope": -5.4288889074775294e-05,
+      "jackknife_err": 7.324631214851184e-05,
+      "jackknife_sigma": -0.741182558989467,
+      "mock_signal_scatter": 6.547218756979478e-06,
+      "mock_noise_scatter": 7.179304917776716e-05,
+      "mock_scatter": 7.193839244146786e-05,
+      "mock_sigma": -0.754658079396854,
+      "mock_pte": 0.4471057884231537,
+      "mock_jackknife_pull_scatter": 1.0088117296279857
+     }
+    },
+    "bin2": {
+     "gamma1": {
+      "slope": 0.00011038521581683881,
+      "jackknife_err": 7.493438487474642e-05,
+      "jackknife_sigma": 1.4730916387897066,
+      "mock_signal_scatter": 1.2451284093153373e-05,
+      "mock_noise_scatter": 6.934780293005873e-05,
+      "mock_scatter": 7.032170154542185e-05,
+      "mock_sigma": 1.5697176460603608,
+      "mock_pte": 0.11776447105788423,
+      "mock_jackknife_pull_scatter": 1.017715945040613
+     },
+     "gamma2": {
+      "slope": -0.0001305841198555447,
+      "jackknife_err": 6.943928395880216e-05,
+      "jackknife_sigma": -1.8805510715378249,
+      "mock_signal_scatter": 1.0987180086097129e-05,
+      "mock_noise_scatter": 7.109661865980199e-05,
+      "mock_scatter": 7.229345713832014e-05,
+      "mock_sigma": -1.8063062000990793,
+      "mock_pte": 0.07385229540918163,
+      "mock_jackknife_pull_scatter": 1.0362398065885117
+     }
+    },
+    "bin3": {
+     "gamma1": {
+      "slope": 6.641065345271706e-05,
+      "jackknife_err": 7.636834796383403e-05,
+      "jackknife_sigma": 0.8696096645192238,
+      "mock_signal_scatter": 1.4931870819345571e-05,
+      "mock_noise_scatter": 7.035116136259948e-05,
+      "mock_scatter": 7.066827165326193e-05,
+      "mock_sigma": 0.9397520541971774,
+      "mock_pte": 0.31137724550898205,
+      "mock_jackknife_pull_scatter": 1.0121276355419329
+     },
+     "gamma2": {
+      "slope": -0.00013595094863306175,
+      "jackknife_err": 6.816726034071611e-05,
+      "jackknife_sigma": -1.9943730751910334,
+      "mock_signal_scatter": 1.3441082221495976e-05,
+      "mock_noise_scatter": 6.546171054253594e-05,
+      "mock_scatter": 6.771516572294142e-05,
+      "mock_sigma": -2.00768833955615,
+      "mock_pte": 0.05389221556886228,
+      "mock_jackknife_pull_scatter": 0.968362783221203
+     }
+    },
+    "bin4": {
+     "gamma1": {
+      "slope": 2.0524396476670114e-05,
+      "jackknife_err": 5.922238784980484e-05,
+      "jackknife_sigma": 0.34656482492267066,
+      "mock_signal_scatter": 2.036923917710443e-05,
+      "mock_noise_scatter": 5.458097418726911e-05,
+      "mock_scatter": 5.756418434666384e-05,
+      "mock_sigma": 0.3565480291194227,
+      "mock_pte": 0.7065868263473054,
+      "mock_jackknife_pull_scatter": 0.9752607816179895
+     },
+     "gamma2": {
+      "slope": 4.753933664892101e-05,
+      "jackknife_err": 5.393970157585256e-05,
+      "jackknife_sigma": 0.8813422258569403,
+      "mock_signal_scatter": 1.8947026264936796e-05,
+      "mock_noise_scatter": 6.115591623101081e-05,
+      "mock_scatter": 6.453848653402768e-05,
+      "mock_sigma": 0.7366044542097538,
+      "mock_pte": 0.49500998003992014,
+      "mock_jackknife_pull_scatter": 1.0787444320237087
+     }
+    }
+   }
+  },
+  {
+   "key": "extinction",
+   "label": "$E(B-V)$",
+   "samples": {
+    "full": {
+     "gamma1": {
+      "slope": -5.403603207389989e-05,
+      "jackknife_err": 9.634381296067338e-05,
+      "jackknife_sigma": -0.560866654675136,
+      "mock_signal_scatter": 2.7070415443866815e-05,
+      "mock_noise_scatter": 2.519416747261024e-05,
+      "mock_scatter": 3.653373508229783e-05,
+      "mock_sigma": -1.4790722041470836,
+      "mock_pte": 0.1536926147704591,
+      "mock_jackknife_pull_scatter": 0.9167458674918758
+     },
+     "gamma2": {
+      "slope": 6.181991027557654e-05,
+      "jackknife_err": 2.792620852887006e-05,
+      "jackknife_sigma": 2.2136879129749114,
+      "mock_signal_scatter": 2.6285490894546268e-05,
+      "mock_noise_scatter": 2.5915856390055145e-05,
+      "mock_scatter": 3.6398828831092585e-05,
+      "mock_sigma": 1.6984038294871941,
+      "mock_pte": 0.08582834331337326,
+      "mock_jackknife_pull_scatter": 0.8590951219601956
+     }
+    },
+    "full_bin4_tail": {
+     "gamma1": {
+      "slope": -5.403603207389989e-05,
+      "jackknife_err": 9.634381296067338e-05,
+      "jackknife_sigma": -0.560866654675136,
+      "mock_signal_scatter": 3.5813505886072186e-05,
+      "mock_noise_scatter": 2.519416747261024e-05,
+      "mock_scatter": 4.3253273047684805e-05,
+      "mock_sigma": -1.2492934815436412,
+      "mock_pte": 0.20758483033932135,
+      "mock_jackknife_pull_scatter": 0.9082002954953733
+     },
+     "gamma2": {
+      "slope": 6.181991027557654e-05,
+      "jackknife_err": 2.792620852887006e-05,
+      "jackknife_sigma": 2.2136879129749114,
+      "mock_signal_scatter": 3.4420399602803564e-05,
+      "mock_noise_scatter": 2.5915856390055145e-05,
+      "mock_scatter": 4.2242853306242424e-05,
+      "mock_sigma": 1.463440687289964,
+      "mock_pte": 0.14171656686626746,
+      "mock_jackknife_pull_scatter": 0.8528672303475769
+     }
+    },
+    "bin1": {
+     "gamma1": {
+      "slope": 0.00012906574130856,
+      "jackknife_err": 5.850006704616512e-05,
+      "jackknife_sigma": 2.206249459623836,
+      "mock_signal_scatter": 2.990317097913678e-05,
+      "mock_noise_scatter": 6.993902729636976e-05,
+      "mock_scatter": 7.601669906634943e-05,
+      "mock_sigma": 1.6978603766510292,
+      "mock_pte": 0.09381237524950099,
+      "mock_jackknife_pull_scatter": 1.0504563678889922
+     },
+     "gamma2": {
+      "slope": 6.566460612634878e-05,
+      "jackknife_err": 7.343821257100538e-05,
+      "jackknife_sigma": 0.8941476627424652,
+      "mock_signal_scatter": 2.8123379907353343e-05,
+      "mock_noise_scatter": 7.255219181883408e-05,
+      "mock_scatter": 7.63587600565234e-05,
+      "mock_sigma": 0.8599485648764014,
+      "mock_pte": 0.38323353293413176,
+      "mock_jackknife_pull_scatter": 1.0345119356980295
+     }
+    },
+    "bin2": {
+     "gamma1": {
+      "slope": 0.00010356158635641218,
+      "jackknife_err": 0.00010024154770860253,
+      "jackknife_sigma": 1.0331203849471762,
+      "mock_signal_scatter": 4.765231626542671e-05,
+      "mock_noise_scatter": 6.92307722976088e-05,
+      "mock_scatter": 8.52422138535337e-05,
+      "mock_sigma": 1.214909628395568,
+      "mock_pte": 0.2155688622754491,
+      "mock_jackknife_pull_scatter": 1.1214851974076092
+     },
+     "gamma2": {
+      "slope": -1.0205965133942556e-05,
+      "jackknife_err": 6.300984524713862e-05,
+      "jackknife_sigma": -0.16197413426286786,
+      "mock_signal_scatter": 4.148710952420454e-05,
+      "mock_noise_scatter": 7.13381247247729e-05,
+      "mock_scatter": 8.053966621375321e-05,
+      "mock_sigma": -0.1267197346814898,
+      "mock_pte": 0.9041916167664671,
+      "mock_jackknife_pull_scatter": 1.0672732797965798
+     }
+    },
+    "bin3": {
+     "gamma1": {
+      "slope": -5.5308619879788694e-05,
+      "jackknife_err": 8.7270447455125e-05,
+      "jackknife_sigma": -0.6337611584749663,
+      "mock_signal_scatter": 5.4487850338699074e-05,
+      "mock_noise_scatter": 7.057908022553385e-05,
+      "mock_scatter": 8.76003086821623e-05,
+      "mock_sigma": -0.6313747144483632,
+      "mock_pte": 0.530938123752495,
+      "mock_jackknife_pull_scatter": 1.064813116902317
+     },
+     "gamma2": {
+      "slope": 2.6819414552963428e-05,
+      "jackknife_err": 0.00010519540126943906,
+      "jackknife_sigma": 0.2549485455573322,
+      "mock_signal_scatter": 4.754493708311899e-05,
+      "mock_noise_scatter": 7.016728207144661e-05,
+      "mock_scatter": 8.357302504893795e-05,
+      "mock_sigma": 0.3209099411832796,
+      "mock_pte": 0.7425149700598802,
+      "mock_jackknife_pull_scatter": 1.0741527896379734
+     }
+    },
+    "bin4": {
+     "gamma1": {
+      "slope": 7.271962447546714e-05,
+      "jackknife_err": 0.0001439426423902713,
+      "jackknife_sigma": 0.5051986212556986,
+      "mock_signal_scatter": 6.360124056768428e-05,
+      "mock_noise_scatter": 5.17177359461292e-05,
+      "mock_scatter": 8.132990021232299e-05,
+      "mock_sigma": 0.8941314852916636,
+      "mock_pte": 0.38922155688622756,
+      "mock_jackknife_pull_scatter": 0.9300315773804099
+     },
+     "gamma2": {
+      "slope": 0.00011019818865307376,
+      "jackknife_err": 5.8666321777219985e-05,
+      "jackknife_sigma": 1.8783892583472566,
+      "mock_signal_scatter": 5.565929036073013e-05,
+      "mock_noise_scatter": 5.630395374715736e-05,
+      "mock_scatter": 7.788305321946794e-05,
+      "mock_sigma": 1.4149187030783767,
+      "mock_pte": 0.16167664670658682,
+      "mock_jackknife_pull_scatter": 0.9432129602556921
+     }
+    }
+   }
+  },
+  {
+   "key": "star_density",
+   "label": "star density",
+   "samples": {
+    "full": {
+     "gamma1": {
+      "slope": 0.0001524993859659927,
+      "jackknife_err": 5.8203509375492766e-05,
+      "jackknife_sigma": 2.6201063750668663,
+      "mock_signal_scatter": 6.68135782691455e-05,
+      "mock_noise_scatter": 2.507003270353871e-05,
+      "mock_scatter": 7.211967027130943e-05,
+      "mock_sigma": 2.1145324901278677,
+      "mock_pte": 0.04590818363273453,
+      "mock_jackknife_pull_scatter": 1.3773282814393375
+     },
+     "gamma2": {
+      "slope": 0.00018787420423296467,
+      "jackknife_err": 4.540815087355539e-05,
+      "jackknife_sigma": 4.1374555144543015,
+      "mock_signal_scatter": 6.607280146959958e-05,
+      "mock_noise_scatter": 2.5380050728062228e-05,
+      "mock_scatter": 7.02787661487333e-05,
+      "mock_sigma": 2.6732712386463957,
+      "mock_pte": 0.005988023952095809,
+      "mock_jackknife_pull_scatter": 1.3258771130157636
+     }
+    },
+    "full_bin4_tail": {
+     "gamma1": {
+      "slope": 0.0001524993859659927,
+      "jackknife_err": 5.8203509375492766e-05,
+      "jackknife_sigma": 2.6201063750668663,
+      "mock_signal_scatter": 7.85122564093852e-05,
+      "mock_noise_scatter": 2.507003270353871e-05,
+      "mock_scatter": 8.333064571362385e-05,
+      "mock_sigma": 1.8300516533866287,
+      "mock_pte": 0.07784431137724551,
+      "mock_jackknife_pull_scatter": 1.341538530057959
+     },
+     "gamma2": {
+      "slope": 0.00018787420423296467,
+      "jackknife_err": 4.540815087355539e-05,
+      "jackknife_sigma": 4.1374555144543015,
+      "mock_signal_scatter": 7.631138708487747e-05,
+      "mock_noise_scatter": 2.5380050728062228e-05,
+      "mock_scatter": 7.993772463109142e-05,
+      "mock_sigma": 2.350257092004991,
+      "mock_pte": 0.01996007984031936,
+      "mock_jackknife_pull_scatter": 1.2651234825312605
+     }
+    },
+    "bin1": {
+     "gamma1": {
+      "slope": 0.000139668879790856,
+      "jackknife_err": 7.815746143881644e-05,
+      "jackknife_sigma": 1.7870191434018385,
+      "mock_signal_scatter": 4.8697753017535565e-05,
+      "mock_noise_scatter": 7.253679453389579e-05,
+      "mock_scatter": 8.435069162282392e-05,
+      "mock_sigma": 1.6558119098227273,
+      "mock_pte": 0.09381237524950099,
+      "mock_jackknife_pull_scatter": 1.0975198713678784
+     },
+     "gamma2": {
+      "slope": 0.0002738891300685596,
+      "jackknife_err": 7.746144717961617e-05,
+      "jackknife_sigma": 3.5358122013066775,
+      "mock_signal_scatter": 4.9862229323391444e-05,
+      "mock_noise_scatter": 7.715581538168711e-05,
+      "mock_scatter": 9.34173720811635e-05,
+      "mock_sigma": 2.9318864785727157,
+      "mock_pte": 0.001996007984031936,
+      "mock_jackknife_pull_scatter": 1.2336263628635968
+     }
+    },
+    "bin2": {
+     "gamma1": {
+      "slope": 0.00012916036948169675,
+      "jackknife_err": 7.675008369818839e-05,
+      "jackknife_sigma": 1.682869428385333,
+      "mock_signal_scatter": 7.14490181869505e-05,
+      "mock_noise_scatter": 6.993142310133665e-05,
+      "mock_scatter": 9.631102143939475e-05,
+      "mock_sigma": 1.341075689483503,
+      "mock_pte": 0.17564870259481039,
+      "mock_jackknife_pull_scatter": 1.1569298943952524
+     },
+     "gamma2": {
+      "slope": 8.772347939080905e-05,
+      "jackknife_err": 8.747295189635501e-05,
+      "jackknife_sigma": 1.0028640567057903,
+      "mock_signal_scatter": 7.005143977302787e-05,
+      "mock_noise_scatter": 6.966118585236427e-05,
+      "mock_scatter": 0.00010024969761199007,
+      "mock_sigma": 0.8750498154152749,
+      "mock_pte": 0.4091816367265469,
+      "mock_jackknife_pull_scatter": 1.1952215865804192
+     }
+    },
+    "bin3": {
+     "gamma1": {
+      "slope": 0.00014023620512241703,
+      "jackknife_err": 9.04624752658879e-05,
+      "jackknife_sigma": 1.5502141049118308,
+      "mock_signal_scatter": 7.672286150850234e-05,
+      "mock_noise_scatter": 6.989110291300861e-05,
+      "mock_scatter": 0.00010096789240226764,
+      "mock_sigma": 1.3889188115732864,
+      "mock_pte": 0.16167664670658682,
+      "mock_jackknife_pull_scatter": 1.135807871938427
+     },
+     "gamma2": {
+      "slope": 0.0001958427609400337,
+      "jackknife_err": 9.344864325558853e-05,
+      "jackknife_sigma": 2.0957261027791505,
+      "mock_signal_scatter": 7.578730504489623e-05,
+      "mock_noise_scatter": 6.9397431373224e-05,
+      "mock_scatter": 0.00010104164094894761,
+      "mock_sigma": 1.9382381273774578,
+      "mock_pte": 0.041916167664670656,
+      "mock_jackknife_pull_scatter": 1.144157941221608
+     }
+    },
+    "bin4": {
+     "gamma1": {
+      "slope": 0.00025123286357053983,
+      "jackknife_err": 0.00011556302490630588,
+      "jackknife_sigma": 2.173990026431291,
+      "mock_signal_scatter": 9.853479223544919e-05,
+      "mock_noise_scatter": 5.817026607798956e-05,
+      "mock_scatter": 0.00011920192376814432,
+      "mock_sigma": 2.1076242364947437,
+      "mock_pte": 0.03792415169660679,
+      "mock_jackknife_pull_scatter": 1.2364875795495887
+     },
+     "gamma2": {
+      "slope": 0.0002843099246260552,
+      "jackknife_err": 8.661845097706895e-05,
+      "jackknife_sigma": 3.2823252022980918,
+      "mock_signal_scatter": 9.697754169532644e-05,
+      "mock_noise_scatter": 5.93947564313523e-05,
+      "mock_scatter": 0.00010913511025436226,
+      "mock_sigma": 2.605118773998682,
+      "mock_pte": 0.005988023952095809,
+      "mock_jackknife_pull_scatter": 1.1435676994154755
+     }
+    }
+   }
+  }
+ ],
+ "largest_trend": {
+  "full": {
+   "max_abs_mock_sigma": 2.6732712386463957,
+   "pte": 0.1377245508982036
+  },
+  "full_bin4_tail": {
+   "max_abs_mock_sigma": 2.350257092004991,
+   "pte": 0.3193612774451098
+  },
+  "bin1": {
+   "max_abs_mock_sigma": 2.9318864785727157,
+   "pte": 0.06986027944111776
+  },
+  "bin2": {
+   "max_abs_mock_sigma": 1.8063062000990793,
+   "pte": 0.7864271457085829
+  },
+  "bin3": {
+   "max_abs_mock_sigma": 2.043645727733218,
+   "pte": 0.5708582834331337
+  },
+  "bin4": {
+   "max_abs_mock_sigma": 2.605118773998682,
+   "pte": 0.16966067864271456
+  }
+ },
+ "joint": {
+  "full": {
+   "gamma1": {
+    "alone": {
+     "star_density": {
+      "slope": 0.0001524993859659927,
+      "jackknife_err": 5.8203509375492766e-05,
+      "jackknife_sigma": 2.6201063750668663,
+      "mock_signal_scatter": 6.68135782691455e-05,
+      "mock_noise_scatter": 2.507003270353871e-05,
+      "mock_scatter": 7.211967027130943e-05,
+      "mock_sigma": 2.1145324901278677,
+      "mock_pte": 0.04590818363273453,
+      "mock_jackknife_pull_scatter": 1.3773282814393375
+     },
+     "abs_b": {
+      "slope": -3.3453883255466704e-05,
+      "jackknife_err": 6.718945292981296e-05,
+      "jackknife_sigma": -0.49790378990603035,
+      "mock_signal_scatter": 7.829811521312703e-05,
+      "mock_noise_scatter": 2.565202263664683e-05,
+      "mock_scatter": 8.250337682871592e-05,
+      "mock_sigma": -0.40548501820622246,
+      "mock_pte": 0.6866267465069861,
+      "mock_jackknife_pull_scatter": 1.4146289005063541
+     },
+     "dec": {
+      "slope": -7.584696474470789e-05,
+      "jackknife_err": 5.1672846525968026e-05,
+      "jackknife_sigma": -1.4678302018177232,
+      "mock_signal_scatter": 8.55230323060895e-05,
+      "mock_noise_scatter": 2.5927366560771128e-05,
+      "mock_scatter": 8.941318306898242e-05,
+      "mock_sigma": -0.8482749650707752,
+      "mock_pte": 0.40119760479041916,
+      "mock_jackknife_pull_scatter": 1.5980968299794893
+     },
+     "e_psf": {
+      "slope": 0.00015040559053944522,
+      "jackknife_err": 4.0159403484010864e-05,
+      "jackknife_sigma": 3.7452147564723655,
+      "mock_signal_scatter": 4.8650818383208054e-05,
+      "mock_noise_scatter": 2.5246062040628164e-05,
+      "mock_scatter": 5.416995926611062e-05,
+      "mock_sigma": 2.7765498179641566,
+      "mock_pte": 0.005988023952095809,
+      "mock_jackknife_pull_scatter": 1.1865748440188275
+     },
+     "star_residual": {
+      "slope": 0.00011706152724717423,
+      "jackknife_err": 2.7816367476674957e-05,
+      "jackknife_sigma": 4.208368592532243,
+      "mock_signal_scatter": 1.331464353592509e-05,
+      "mock_noise_scatter": 2.5420005983736968e-05,
+      "mock_scatter": 2.9226169952385692e-05,
+      "mock_sigma": 4.005366677805782,
+      "mock_pte": 0.001996007984031936,
+      "mock_jackknife_pull_scatter": 1.054431682751633
+     }
+    },
+    "together": {
+     "star_density": {
+      "slope": 0.0001930460796552866,
+      "jackknife_err": 8.019951348453718e-05,
+      "jackknife_sigma": 2.407072951789249,
+      "mock_signal_scatter": 8.364545145354937e-05,
+      "mock_noise_scatter": 3.627057169370652e-05,
+      "mock_scatter": 9.107706295961137e-05,
+      "mock_sigma": 2.1195905245747104,
+      "mock_pte": 0.041916167664670656,
+      "mock_jackknife_pull_scatter": 1.3139401704240807
+     },
+     "abs_b": {
+      "slope": 7.876434106905509e-05,
+      "jackknife_err": 8.849674317031732e-05,
+      "jackknife_sigma": 0.8900253076824348,
+      "mock_signal_scatter": 9.690778993164019e-05,
+      "mock_noise_scatter": 3.749571332391786e-05,
+      "mock_scatter": 0.0001029447343891172,
+      "mock_sigma": 0.7651128689237908,
+      "mock_pte": 0.4550898203592814,
+      "mock_jackknife_pull_scatter": 1.292135909134019
+     },
+     "dec": {
+      "slope": 6.904391746155061e-07,
+      "jackknife_err": 5.300583613937861e-05,
+      "jackknife_sigma": 0.013025719899974775,
+      "mock_signal_scatter": 8.744868682899971e-05,
+      "mock_noise_scatter": 2.8404327916980276e-05,
+      "mock_scatter": 9.173681772654992e-05,
+      "mock_sigma": 0.007526303960897952,
+      "mock_pte": 0.9960079840319361,
+      "mock_jackknife_pull_scatter": 1.495247129161589
+     },
+     "e_psf": {
+      "slope": 0.000131272490902571,
+      "jackknife_err": 4.205722128547098e-05,
+      "jackknife_sigma": 3.121283025607785,
+      "mock_signal_scatter": 4.424354458700383e-05,
+      "mock_noise_scatter": 2.7158166243899567e-05,
+      "mock_scatter": 5.1687958661163014e-05,
+      "mock_sigma": 2.5397112655022633,
+      "mock_pte": 0.013972055888223553,
+      "mock_jackknife_pull_scatter": 1.0912520623298334
+     },
+     "star_residual": {
+      "slope": 0.0001270669136240376,
+      "jackknife_err": 2.853144722885446e-05,
+      "jackknife_sigma": 4.453574072314569,
+      "mock_signal_scatter": 1.2099356789731439e-05,
+      "mock_noise_scatter": 2.541864175763087e-05,
+      "mock_scatter": 2.858967290955558e-05,
+      "mock_sigma": 4.444503930703166,
+      "mock_pte": 0.001996007984031936,
+      "mock_jackknife_pull_scatter": 1.0294247411057784
+     }
+    },
+    "star_density_given": {
+     "abs_b": {
+      "slope": 0.00023444477254563916,
+      "jackknife_err": 8.074510862739235e-05,
+      "jackknife_sigma": 2.9035167148949137,
+      "mock_signal_scatter": 8.434271928649523e-05,
+      "mock_noise_scatter": 3.5056137109129474e-05,
+      "mock_scatter": 9.132458374634536e-05,
+      "mock_sigma": 2.56715949778442,
+      "mock_pte": 0.005988023952095809,
+      "mock_jackknife_pull_scatter": 1.379975554334727
+     },
+     "dec": {
+      "slope": 0.00014640815048244332,
+      "jackknife_err": 5.932255822217063e-05,
+      "jackknife_sigma": 2.468001294450686,
+      "mock_signal_scatter": 6.780069330593326e-05,
+      "mock_noise_scatter": 2.512635279831554e-05,
+      "mock_scatter": 7.303279061540814e-05,
+      "mock_sigma": 2.0046906225099765,
+      "mock_pte": 0.0499001996007984,
+      "mock_jackknife_pull_scatter": 1.384967611881276
+     },
+     "e_psf": {
+      "slope": 0.0001401826692087422,
+      "jackknife_err": 5.675715038048942e-05,
+      "jackknife_sigma": 2.469867994939555,
+      "mock_signal_scatter": 6.745905357446116e-05,
+      "mock_noise_scatter": 2.5046384810703773e-05,
+      "mock_scatter": 7.278588476911843e-05,
+      "mock_sigma": 1.9259595408287027,
+      "mock_pte": 0.06786427145708583,
+      "mock_jackknife_pull_scatter": 1.384913378383345
+     },
+     "star_residual": {
+      "slope": 0.00015220601417424858,
+      "jackknife_err": 5.820030196878383e-05,
+      "jackknife_sigma": 2.6152100423101827,
+      "mock_signal_scatter": 6.681478503547247e-05,
+      "mock_noise_scatter": 2.507032714343019e-05,
+      "mock_scatter": 7.21196929878543e-05,
+      "mock_sigma": 2.1104639782629366,
+      "mock_pte": 0.04590818363273453,
+      "mock_jackknife_pull_scatter": 1.3773830838072079
+     }
+    }
+   },
+   "gamma2": {
+    "alone": {
+     "star_density": {
+      "slope": 0.00018787420423296467,
+      "jackknife_err": 4.540815087355539e-05,
+      "jackknife_sigma": 4.1374555144543015,
+      "mock_signal_scatter": 6.607280146959958e-05,
+      "mock_noise_scatter": 2.5380050728062228e-05,
+      "mock_scatter": 7.02787661487333e-05,
+      "mock_sigma": 2.6732712386463957,
+      "mock_pte": 0.005988023952095809,
+      "mock_jackknife_pull_scatter": 1.3258771130157636
+     },
+     "abs_b": {
+      "slope": -0.00019414435694934117,
+      "jackknife_err": 5.2978319636412045e-05,
+      "jackknife_sigma": -3.6646001285383463,
+      "mock_signal_scatter": 6.876863111259979e-05,
+      "mock_noise_scatter": 2.5326236658117197e-05,
+      "mock_scatter": 7.335819158634744e-05,
+      "mock_sigma": -2.646525940062473,
+      "mock_pte": 0.011976047904191617,
+      "mock_jackknife_pull_scatter": 1.2485974619006142
+     },
+     "dec": {
+      "slope": 6.698968215040243e-05,
+      "jackknife_err": 4.9387155183509665e-05,
+      "jackknife_sigma": 1.3564191316848766,
+      "mock_signal_scatter": 5.05760940502176e-05,
+      "mock_noise_scatter": 2.5603822222555732e-05,
+      "mock_scatter": 5.790145179182799e-05,
+      "mock_sigma": 1.1569603192550195,
+      "mock_pte": 0.25948103792415167,
+      "mock_jackknife_pull_scatter": 1.0239101088831668
+     },
+     "e_psf": {
+      "slope": 0.0001097718445849583,
+      "jackknife_err": 3.831306087273343e-05,
+      "jackknife_sigma": 2.8651285510597386,
+      "mock_signal_scatter": 4.712682462753047e-05,
+      "mock_noise_scatter": 2.5714466057513703e-05,
+      "mock_scatter": 5.4236034126771e-05,
+      "mock_sigma": 2.0239651802043306,
+      "mock_pte": 0.04590818363273453,
+      "mock_jackknife_pull_scatter": 1.1641236721768886
+     },
+     "star_residual": {
+      "slope": 0.00017421990546989173,
+      "jackknife_err": 2.5198416745218557e-05,
+      "jackknife_sigma": 6.913922697264313,
+      "mock_signal_scatter": 1.0573687772161089e-05,
+      "mock_noise_scatter": 2.5243705351646643e-05,
+      "mock_scatter": 2.612682285018138e-05,
+      "mock_sigma": 6.668239244737798,
+      "mock_pte": 0.001996007984031936,
+      "mock_jackknife_pull_scatter": 0.9672169996165596
+     }
+    },
+    "together": {
+     "star_density": {
+      "slope": 0.0001163215630505011,
+      "jackknife_err": 5.576636818696944e-05,
+      "jackknife_sigma": 2.0858730240511014,
+      "mock_signal_scatter": 8.673675174496297e-05,
+      "mock_noise_scatter": 3.6932098522840444e-05,
+      "mock_scatter": 9.29920817487765e-05,
+      "mock_sigma": 1.2508759978591568,
+      "mock_pte": 0.2155688622754491,
+      "mock_jackknife_pull_scatter": 1.301300133691814
+     },
+     "abs_b": {
+      "slope": -0.00010076764928012879,
+      "jackknife_err": 6.883877495950677e-05,
+      "jackknife_sigma": -1.463821070892148,
+      "mock_signal_scatter": 9.774581943897309e-05,
+      "mock_noise_scatter": 3.722908009265218e-05,
+      "mock_scatter": 0.00010476798467897593,
+      "mock_sigma": -0.9618171962445901,
+      "mock_pte": 0.32934131736526945,
+      "mock_jackknife_pull_scatter": 1.3085060834361202
+     },
+     "dec": {
+      "slope": 3.909657918208048e-05,
+      "jackknife_err": 5.409458571432462e-05,
+      "jackknife_sigma": 0.7227447750233429,
+      "mock_signal_scatter": 6.013453970878665e-05,
+      "mock_noise_scatter": 2.8513460413301207e-05,
+      "mock_scatter": 6.718462426837466e-05,
+      "mock_sigma": 0.5819274812925334,
+      "mock_pte": 0.5469061876247505,
+      "mock_jackknife_pull_scatter": 1.0915368714968872
+     },
+     "e_psf": {
+      "slope": 7.409991237020036e-05,
+      "jackknife_err": 3.848266651465903e-05,
+      "jackknife_sigma": 1.925539965947365,
+      "mock_signal_scatter": 4.780558057085438e-05,
+      "mock_noise_scatter": 2.6917786452437502e-05,
+      "mock_scatter": 5.5516313907102984e-05,
+      "mock_sigma": 1.3347412166844115,
+      "mock_pte": 0.18762475049900199,
+      "mock_jackknife_pull_scatter": 1.1704439209380129
+     },
+     "star_residual": {
+      "slope": 0.0001691106610626945,
+      "jackknife_err": 2.5043099151524577e-05,
+      "jackknife_sigma": 6.752784870573791,
+      "mock_signal_scatter": 1.0191273777212661e-05,
+      "mock_noise_scatter": 2.5231499401508767e-05,
+      "mock_scatter": 2.612037652105405e-05,
+      "mock_sigma": 6.474281139339039,
+      "mock_pte": 0.001996007984031936,
+      "mock_jackknife_pull_scatter": 0.9658921343662193
+     }
+    },
+    "star_density_given": {
+     "abs_b": {
+      "slope": 0.00010518286563815976,
+      "jackknife_err": 4.976918014337105e-05,
+      "jackknife_sigma": 2.113413669567339,
+      "mock_signal_scatter": 8.195447579455119e-05,
+      "mock_noise_scatter": 3.460364091210378e-05,
+      "mock_scatter": 8.866225607941571e-05,
+      "mock_sigma": 1.1863319329923925,
+      "mock_pte": 0.23552894211576847,
+      "mock_jackknife_pull_scatter": 1.3013462626616268
+     },
+     "dec": {
+      "slope": 0.00019647103546469318,
+      "jackknife_err": 4.516999720040761e-05,
+      "jackknife_sigma": 4.349591490851814,
+      "mock_signal_scatter": 6.571172437715675e-05,
+      "mock_noise_scatter": 2.542888815605515e-05,
+      "mock_scatter": 6.974977630952946e-05,
+      "mock_sigma": 2.816798072481425,
+      "mock_pte": 0.001996007984031936,
+      "mock_jackknife_pull_scatter": 1.3006814686189887
+     },
+     "e_psf": {
+      "slope": 0.0001793666859992949,
+      "jackknife_err": 4.5040958041313554e-05,
+      "jackknife_sigma": 3.982301749327176,
+      "mock_signal_scatter": 6.597745045184334e-05,
+      "mock_noise_scatter": 2.5509910113245214e-05,
+      "mock_scatter": 7.032471709696856e-05,
+      "mock_sigma": 2.5505496986496476,
+      "mock_pte": 0.007984031936127744,
+      "mock_jackknife_pull_scatter": 1.3273747117510473
+     },
+     "star_residual": {
+      "slope": 0.00018634907871980115,
+      "jackknife_err": 4.527497338585739e-05,
+      "jackknife_sigma": 4.115940105179858,
+      "mock_signal_scatter": 6.606987579430435e-05,
+      "mock_noise_scatter": 2.5373471323196067e-05,
+      "mock_scatter": 7.025959392514301e-05,
+      "mock_sigma": 2.652293705516486,
+      "mock_pte": 0.005988023952095809,
+      "mock_jackknife_pull_scatter": 1.325583469490885
+     }
+    }
+   }
+  },
+  "full_bin4_tail": {
+   "gamma1": {
+    "alone": {
+     "star_density": {
+      "slope": 0.0001524993859659927,
+      "jackknife_err": 5.8203509375492766e-05,
+      "jackknife_sigma": 2.6201063750668663,
+      "mock_signal_scatter": 7.85122564093852e-05,
+      "mock_noise_scatter": 2.507003270353871e-05,
+      "mock_scatter": 8.333064571362385e-05,
+      "mock_sigma": 1.8300516533866287,
+      "mock_pte": 0.07784431137724551,
+      "mock_jackknife_pull_scatter": 1.341538530057959
+     },
+     "abs_b": {
+      "slope": -3.3453883255466704e-05,
+      "jackknife_err": 6.718945292981296e-05,
+      "jackknife_sigma": -0.49790378990603035,
+      "mock_signal_scatter": 9.014930040830597e-05,
+      "mock_noise_scatter": 2.565202263664683e-05,
+      "mock_scatter": 9.36781920200358e-05,
+      "mock_sigma": -0.3571149542287454,
+      "mock_pte": 0.688622754491018,
+      "mock_jackknife_pull_scatter": 1.3634599575362292
+     },
+     "dec": {
+      "slope": -7.584696474470789e-05,
+      "jackknife_err": 5.1672846525968026e-05,
+      "jackknife_sigma": -1.4678302018177232,
+      "mock_signal_scatter": 0.00010256774166312127,
+      "mock_noise_scatter": 2.5927366560771128e-05,
+      "mock_scatter": 0.00010610635091993275,
+      "mock_sigma": -0.7148202165763063,
+      "mock_pte": 0.47305389221556887,
+      "mock_jackknife_pull_scatter": 1.5471509251970843
+     },
+     "e_psf": {
+      "slope": 0.00015040559053944522,
+      "jackknife_err": 4.0159403484010864e-05,
+      "jackknife_sigma": 3.7452147564723655,
+      "mock_signal_scatter": 5.920220936155284e-05,
+      "mock_noise_scatter": 2.5246062040628164e-05,
+      "mock_scatter": 6.363534360355839e-05,
+      "mock_sigma": 2.363554308380206,
+      "mock_pte": 0.015968063872255488,
+      "mock_jackknife_pull_scatter": 1.1729188851395456
+     },
+     "star_residual": {
+      "slope": 0.00011706152724717423,
+      "jackknife_err": 2.7816367476674957e-05,
+      "jackknife_sigma": 4.208368592532243,
+      "mock_signal_scatter": 1.7674389211912686e-05,
+      "mock_noise_scatter": 2.5420005983736968e-05,
+      "mock_scatter": 3.178761189172936e-05,
+      "mock_sigma": 3.682614713111928,
+      "mock_pte": 0.001996007984031936,
+      "mock_jackknife_pull_scatter": 1.0702806083934469
+     }
+    },
+    "together": {
+     "star_density": {
+      "slope": 0.0001930460796552866,
+      "jackknife_err": 8.019951348453718e-05,
+      "jackknife_sigma": 2.407072951789249,
+      "mock_signal_scatter": 9.959268061544237e-05,
+      "mock_noise_scatter": 3.627057169370652e-05,
+      "mock_scatter": 0.00010623265969981173,
+      "mock_sigma": 1.8172008514216718,
+      "mock_pte": 0.0718562874251497,
+      "mock_jackknife_pull_scatter": 1.2952505613368264
+     },
+     "abs_b": {
+      "slope": 7.876434106905509e-05,
+      "jackknife_err": 8.849674317031732e-05,
+      "jackknife_sigma": 0.8900253076824348,
+      "mock_signal_scatter": 0.00011247416106798848,
+      "mock_noise_scatter": 3.749571332391786e-05,
+      "mock_scatter": 0.00011737644648090366,
+      "mock_sigma": 0.6710404295794514,
+      "mock_pte": 0.5209580838323353,
+      "mock_jackknife_pull_scatter": 1.2499136113431903
+     },
+     "dec": {
+      "slope": 6.904391746155061e-07,
+      "jackknife_err": 5.300583613937861e-05,
+      "jackknife_sigma": 0.013025719899974775,
+      "mock_signal_scatter": 0.00010575099195457373,
+      "mock_noise_scatter": 2.8404327916980276e-05,
+      "mock_scatter": 0.00010954176926747563,
+      "mock_sigma": 0.006302976291441976,
+      "mock_pte": 0.9900199600798403,
+      "mock_jackknife_pull_scatter": 1.4540905918082867
+     },
+     "e_psf": {
+      "slope": 0.000131272490902571,
+      "jackknife_err": 4.205722128547098e-05,
+      "jackknife_sigma": 3.121283025607785,
+      "mock_signal_scatter": 5.4595035662340724e-05,
+      "mock_noise_scatter": 2.7158166243899567e-05,
+      "mock_scatter": 6.03987022450892e-05,
+      "mock_sigma": 2.173432309354698,
+      "mock_pte": 0.021956087824351298,
+      "mock_jackknife_pull_scatter": 1.082371509866264
+     },
+     "star_residual": {
+      "slope": 0.0001270669136240376,
+      "jackknife_err": 2.853144722885446e-05,
+      "jackknife_sigma": 4.453574072314569,
+      "mock_signal_scatter": 1.6156645635239562e-05,
+      "mock_noise_scatter": 2.541864175763087e-05,
+      "mock_scatter": 3.088900833126617e-05,
+      "mock_sigma": 4.11366115290335,
+      "mock_pte": 0.001996007984031936,
+      "mock_jackknife_pull_scatter": 1.045074859203562
+     }
+    },
+    "star_density_given": {
+     "abs_b": {
+      "slope": 0.00023444477254563916,
+      "jackknife_err": 8.074510862739235e-05,
+      "jackknife_sigma": 2.9035167148949137,
+      "mock_signal_scatter": 9.985650146281813e-05,
+      "mock_noise_scatter": 3.5056137109129474e-05,
+      "mock_scatter": 0.00010605326020307162,
+      "mock_sigma": 2.210632394484832,
+      "mock_pte": 0.027944111776447105,
+      "mock_jackknife_pull_scatter": 1.3547339373156078
+     },
+     "dec": {
+      "slope": 0.00014640815048244332,
+      "jackknife_err": 5.932255822217063e-05,
+      "jackknife_sigma": 2.468001294450686,
+      "mock_signal_scatter": 7.952704610020082e-05,
+      "mock_noise_scatter": 2.512635279831554e-05,
+      "mock_scatter": 8.429455412797701e-05,
+      "mock_sigma": 1.7368636918129337,
+      "mock_pte": 0.09381237524950099,
+      "mock_jackknife_pull_scatter": 1.3492488855695721
+     },
+     "e_psf": {
+      "slope": 0.0001401826692087422,
+      "jackknife_err": 5.675715038048942e-05,
+      "jackknife_sigma": 2.469867994939555,
+      "mock_signal_scatter": 7.934775734577329e-05,
+      "mock_noise_scatter": 2.5046384810703773e-05,
+      "mock_scatter": 8.418273835267666e-05,
+      "mock_sigma": 1.6652186891504814,
+      "mock_pte": 0.10778443113772455,
+      "mock_jackknife_pull_scatter": 1.3503128278023575
+     },
+     "star_residual": {
+      "slope": 0.00015220601417424858,
+      "jackknife_err": 5.820030196878383e-05,
+      "jackknife_sigma": 2.6152100423101827,
+      "mock_signal_scatter": 7.851397511864074e-05,
+      "mock_noise_scatter": 2.507032714343019e-05,
+      "mock_scatter": 8.333111922464318e-05,
+      "mock_sigma": 1.8265206994752243,
+      "mock_pte": 0.07784431137724551,
+      "mock_jackknife_pull_scatter": 1.341582604373236
+     }
+    }
+   },
+   "gamma2": {
+    "alone": {
+     "star_density": {
+      "slope": 0.00018787420423296467,
+      "jackknife_err": 4.540815087355539e-05,
+      "jackknife_sigma": 4.1374555144543015,
+      "mock_signal_scatter": 7.631138708487747e-05,
+      "mock_noise_scatter": 2.5380050728062228e-05,
+      "mock_scatter": 7.993772463109142e-05,
+      "mock_sigma": 2.350257092004991,
+      "mock_pte": 0.01996007984031936,
+      "mock_jackknife_pull_scatter": 1.2651234825312605
+     },
+     "abs_b": {
+      "slope": -0.00019414435694934117,
+      "jackknife_err": 5.2978319636412045e-05,
+      "jackknife_sigma": -3.6646001285383463,
+      "mock_signal_scatter": 7.785965172363281e-05,
+      "mock_noise_scatter": 2.5326236658117197e-05,
+      "mock_scatter": 8.196293252002882e-05,
+      "mock_sigma": -2.368684855216707,
+      "mock_pte": 0.023952095808383235,
+      "mock_jackknife_pull_scatter": 1.185533383738652
+     },
+     "dec": {
+      "slope": 6.698968215040243e-05,
+      "jackknife_err": 4.9387155183509665e-05,
+      "jackknife_sigma": 1.3564191316848766,
+      "mock_signal_scatter": 6.218713325315453e-05,
+      "mock_noise_scatter": 2.5603822222555732e-05,
+      "mock_scatter": 6.810799816196356e-05,
+      "mock_sigma": 0.9835802542764254,
+      "mock_pte": 0.35129740518962077,
+      "mock_jackknife_pull_scatter": 0.9739313384125788
+     },
+     "e_psf": {
+      "slope": 0.0001097718445849583,
+      "jackknife_err": 3.831306087273343e-05,
+      "jackknife_sigma": 2.8651285510597386,
+      "mock_signal_scatter": 5.737230761276166e-05,
+      "mock_noise_scatter": 2.5714466057513703e-05,
+      "mock_scatter": 6.335415367469634e-05,
+      "mock_sigma": 1.7326700495219651,
+      "mock_pte": 0.08782435129740519,
+      "mock_jackknife_pull_scatter": 1.134593610460934
+     },
+     "star_residual": {
+      "slope": 0.00017421990546989173,
+      "jackknife_err": 2.5198416745218557e-05,
+      "jackknife_sigma": 6.913922697264313,
+      "mock_signal_scatter": 1.3270265610482937e-05,
+      "mock_noise_scatter": 2.5243705351646643e-05,
+      "mock_scatter": 2.699375880278389e-05,
+      "mock_sigma": 6.454080987488274,
+      "mock_pte": 0.001996007984031936,
+      "mock_jackknife_pull_scatter": 0.9582088922642171
+     }
+    },
+    "together": {
+     "star_density": {
+      "slope": 0.0001163215630505011,
+      "jackknife_err": 5.576636818696944e-05,
+      "jackknife_sigma": 2.0858730240511014,
+      "mock_signal_scatter": 0.00010116161223197366,
+      "mock_noise_scatter": 3.6932098522840444e-05,
+      "mock_scatter": 0.00010636910465537091,
+      "mock_sigma": 1.0935653113502788,
+      "mock_pte": 0.27944111776447106,
+      "mock_jackknife_pull_scatter": 1.2556127046099101
+     },
+     "abs_b": {
+      "slope": -0.00010076764928012879,
+      "jackknife_err": 6.883877495950677e-05,
+      "jackknife_sigma": -1.463821070892148,
+      "mock_signal_scatter": 0.00011138319828663807,
+      "mock_noise_scatter": 3.722908009265218e-05,
+      "mock_scatter": 0.00011756523455815011,
+      "mock_sigma": -0.857121152004227,
+      "mock_pte": 0.3852295409181637,
+      "mock_jackknife_pull_scatter": 1.248093096625945
+     },
+     "dec": {
+      "slope": 3.909657918208048e-05,
+      "jackknife_err": 5.409458571432462e-05,
+      "jackknife_sigma": 0.7227447750233429,
+      "mock_signal_scatter": 7.387576032030818e-05,
+      "mock_noise_scatter": 2.8513460413301207e-05,
+      "mock_scatter": 7.949529049137512e-05,
+      "mock_sigma": 0.4918100045979741,
+      "mock_pte": 0.6287425149700598,
+      "mock_jackknife_pull_scatter": 1.0405250215722046
+     },
+     "e_psf": {
+      "slope": 7.409991237020036e-05,
+      "jackknife_err": 3.848266651465903e-05,
+      "jackknife_sigma": 1.925539965947365,
+      "mock_signal_scatter": 5.914255493356692e-05,
+      "mock_noise_scatter": 2.6917786452437502e-05,
+      "mock_scatter": 6.568744579942428e-05,
+      "mock_sigma": 1.1280681029441064,
+      "mock_pte": 0.2634730538922156,
+      "mock_jackknife_pull_scatter": 1.1535949565957258
+     },
+     "star_residual": {
+      "slope": 0.0001691106610626945,
+      "jackknife_err": 2.5043099151524577e-05,
+      "jackknife_sigma": 6.752784870573791,
+      "mock_signal_scatter": 1.284240247069306e-05,
+      "mock_noise_scatter": 2.5231499401508767e-05,
+      "mock_scatter": 2.696114176326682e-05,
+      "mock_sigma": 6.272384995694031,
+      "mock_pte": 0.001996007984031936,
+      "mock_jackknife_pull_scatter": 0.9557932462013321
+     }
+    },
+    "star_density_given": {
+     "abs_b": {
+      "slope": 0.00010518286563815976,
+      "jackknife_err": 4.976918014337105e-05,
+      "jackknife_sigma": 2.113413669567339,
+      "mock_signal_scatter": 9.528322734713985e-05,
+      "mock_noise_scatter": 3.460364091210378e-05,
+      "mock_scatter": 0.0001011364312491791,
+      "mock_sigma": 1.0400096615927754,
+      "mock_pte": 0.30538922155688625,
+      "mock_jackknife_pull_scatter": 1.2518504428583541
+     },
+     "dec": {
+      "slope": 0.00019647103546469318,
+      "jackknife_err": 4.516999720040761e-05,
+      "jackknife_sigma": 4.349591490851814,
+      "mock_signal_scatter": 7.581396510837523e-05,
+      "mock_noise_scatter": 2.542888815605515e-05,
+      "mock_scatter": 7.926403166508507e-05,
+      "mock_sigma": 2.4786909186608597,
+      "mock_pte": 0.013972055888223553,
+      "mock_jackknife_pull_scatter": 1.2411603520788868
+     },
+     "e_psf": {
+      "slope": 0.0001793666859992949,
+      "jackknife_err": 4.5040958041313554e-05,
+      "jackknife_sigma": 3.982301749327176,
+      "mock_signal_scatter": 7.64458286095905e-05,
+      "mock_noise_scatter": 2.5509910113245214e-05,
+      "mock_scatter": 8.018416053412449e-05,
+      "mock_sigma": 2.2369341376712506,
+      "mock_pte": 0.01996007984031936,
+      "mock_jackknife_pull_scatter": 1.2671476326373527
+     },
+     "star_residual": {
+      "slope": 0.00018634907871980115,
+      "jackknife_err": 4.527497338585739e-05,
+      "jackknife_sigma": 4.115940105179858,
+      "mock_signal_scatter": 7.630924282272261e-05,
+      "mock_noise_scatter": 2.5373471323196067e-05,
+      "mock_scatter": 7.991960734615815e-05,
+      "mock_sigma": 2.3317066350521705,
+      "mock_pte": 0.01996007984031936,
+      "mock_jackknife_pull_scatter": 1.2648584488547472
+     }
+    }
+   }
+  },
+  "bin1": {
+   "gamma1": {
+    "alone": {
+     "star_density": {
+      "slope": 0.000139668879790856,
+      "jackknife_err": 7.815746143881644e-05,
+      "jackknife_sigma": 1.7870191434018385,
+      "mock_signal_scatter": 4.8697753017535565e-05,
+      "mock_noise_scatter": 7.253679453389579e-05,
+      "mock_scatter": 8.435069162282392e-05,
+      "mock_sigma": 1.6558119098227273,
+      "mock_pte": 0.09381237524950099,
+      "mock_jackknife_pull_scatter": 1.0975198713678784
+     },
+     "abs_b": {
+      "slope": -1.968748914453782e-05,
+      "jackknife_err": 8.318560932413806e-05,
+      "jackknife_sigma": -0.23666941078503445,
+      "mock_signal_scatter": 5.540423303355574e-05,
+      "mock_noise_scatter": 7.519750767310731e-05,
+      "mock_scatter": 9.081110045844296e-05,
+      "mock_sigma": -0.21679606397399867,
+      "mock_pte": 0.846307385229541,
+      "mock_jackknife_pull_scatter": 1.1663819607275905
+     },
+     "dec": {
+      "slope": -0.00010990045507923335,
+      "jackknife_err": 8.742248324112407e-05,
+      "jackknife_sigma": -1.2571188898410919,
+      "mock_signal_scatter": 6.199761482727153e-05,
+      "mock_noise_scatter": 7.648776941279834e-05,
+      "mock_scatter": 9.870299204814584e-05,
+      "mock_sigma": -1.1134460343980814,
+      "mock_pte": 0.26147704590818366,
+      "mock_jackknife_pull_scatter": 1.2502306851093792
+     },
+     "e_psf": {
+      "slope": 0.0002612678229273,
+      "jackknife_err": 7.354092455197395e-05,
+      "jackknife_sigma": 3.5526861338635043,
+      "mock_signal_scatter": 3.1278876711618567e-05,
+      "mock_noise_scatter": 7.403788417116671e-05,
+      "mock_scatter": 8.12239312582256e-05,
+      "mock_sigma": 3.216636019459367,
+      "mock_pte": 0.003992015968063872,
+      "mock_jackknife_pull_scatter": 1.0815278553974415
+     },
+     "star_residual": {
+      "slope": 0.00011626935637369234,
+      "jackknife_err": 7.670551462862534e-05,
+      "jackknife_sigma": 1.5157887530853273,
+      "mock_signal_scatter": 6.953238310354702e-06,
+      "mock_noise_scatter": 6.992179846221664e-05,
+      "mock_scatter": 7.042191074309554e-05,
+      "mock_sigma": 1.6510395010134238,
+      "mock_pte": 0.09381237524950099,
+      "mock_jackknife_pull_scatter": 0.9785092615277696
+     }
+    },
+    "together": {
+     "star_density": {
+      "slope": 0.00015054502070119407,
+      "jackknife_err": 9.993381847982854e-05,
+      "jackknife_sigma": 1.5064471966672754,
+      "mock_signal_scatter": 6.141622273655077e-05,
+      "mock_noise_scatter": 0.00010714874302713388,
+      "mock_scatter": 0.0001227672352979976,
+      "mock_sigma": 1.2262638344487466,
+      "mock_pte": 0.2155688622754491,
+      "mock_jackknife_pull_scatter": 1.098400525262645
+     },
+     "abs_b": {
+      "slope": 5.067075024259264e-05,
+      "jackknife_err": 0.00010823809146782399,
+      "jackknife_sigma": 0.46814157156175995,
+      "mock_signal_scatter": 7.019179372376265e-05,
+      "mock_noise_scatter": 0.00011431212043498201,
+      "mock_scatter": 0.00013249706756908973,
+      "mock_sigma": 0.3824292203008245,
+      "mock_pte": 0.716566866267465,
+      "mock_jackknife_pull_scatter": 1.1243656114829412
+     },
+     "dec": {
+      "slope": -6.589437338203277e-06,
+      "jackknife_err": 8.819670953637492e-05,
+      "jackknife_sigma": -0.07471296120730671,
+      "mock_signal_scatter": 6.496543164942135e-05,
+      "mock_noise_scatter": 8.632938889663598e-05,
+      "mock_scatter": 0.00010705846981267394,
+      "mock_sigma": -0.06154989278039539,
+      "mock_pte": 0.9500998003992016,
+      "mock_jackknife_pull_scatter": 1.1840260919452563
+     },
+     "e_psf": {
+      "slope": 0.0002436238035557568,
+      "jackknife_err": 7.344367034371582e-05,
+      "jackknife_sigma": 3.317151803764698,
+      "mock_signal_scatter": 2.7637040249148107e-05,
+      "mock_noise_scatter": 7.859104831062607e-05,
+      "mock_scatter": 8.393085023960742e-05,
+      "mock_sigma": 2.902672889173109,
+      "mock_pte": 0.003992015968063872,
+      "mock_jackknife_pull_scatter": 1.03945491555889
+     },
+     "star_residual": {
+      "slope": 0.0001268717966782029,
+      "jackknife_err": 7.717542355153479e-05,
+      "jackknife_sigma": 1.643940400190778,
+      "mock_signal_scatter": 6.101123427504624e-06,
+      "mock_noise_scatter": 7.019349887968927e-05,
+      "mock_scatter": 7.07361562492162e-05,
+      "mock_sigma": 1.7935918970662013,
+      "mock_pte": 0.07385229540918163,
+      "mock_jackknife_pull_scatter": 0.981858055026967
+     }
+    },
+    "star_density_given": {
+     "abs_b": {
+      "slope": 0.0002329468056343094,
+      "jackknife_err": 0.00010594566389528482,
+      "jackknife_sigma": 2.1987384577112157,
+      "mock_signal_scatter": 6.0723893038605896e-05,
+      "mock_noise_scatter": 9.904912224550984e-05,
+      "mock_scatter": 0.00011534005591021049,
+      "mock_sigma": 2.0196522690751335,
+      "mock_pte": 0.0499001996007984,
+      "mock_jackknife_pull_scatter": 1.1174698606708153
+     },
+     "dec": {
+      "slope": 0.0001327848162616259,
+      "jackknife_err": 7.9445111774642e-05,
+      "jackknife_sigma": 1.6714032279077158,
+      "mock_signal_scatter": 4.915141161968663e-05,
+      "mock_noise_scatter": 7.277304451925797e-05,
+      "mock_scatter": 8.489561722386264e-05,
+      "mock_sigma": 1.5640950687888098,
+      "mock_pte": 0.11976047904191617,
+      "mock_jackknife_pull_scatter": 1.1014163291569066
+     },
+     "e_psf": {
+      "slope": 0.00011697445899282203,
+      "jackknife_err": 7.510607877283067e-05,
+      "jackknife_sigma": 1.5574566120889948,
+      "mock_signal_scatter": 4.902241349475152e-05,
+      "mock_noise_scatter": 7.27675469965142e-05,
+      "mock_scatter": 8.464090094423438e-05,
+      "mock_sigma": 1.382008670605841,
+      "mock_pte": 0.1656686626746507,
+      "mock_jackknife_pull_scatter": 1.0942630949883505
+     },
+     "star_residual": {
+      "slope": 0.0001388556924345829,
+      "jackknife_err": 7.820450024848626e-05,
+      "jackknife_sigma": 1.7755460618427854,
+      "mock_signal_scatter": 4.8698479213818516e-05,
+      "mock_noise_scatter": 7.252630651190633e-05,
+      "mock_scatter": 8.435440076787143e-05,
+      "mock_sigma": 1.6460989725561503,
+      "mock_pte": 0.10179640718562874,
+      "mock_jackknife_pull_scatter": 1.0976454090935377
+     }
+    }
+   },
+   "gamma2": {
+    "alone": {
+     "star_density": {
+      "slope": 0.0002738891300685596,
+      "jackknife_err": 7.746144717961617e-05,
+      "jackknife_sigma": 3.5358122013066775,
+      "mock_signal_scatter": 4.9862229323391444e-05,
+      "mock_noise_scatter": 7.715581538168711e-05,
+      "mock_scatter": 9.34173720811635e-05,
+      "mock_sigma": 2.9318864785727157,
+      "mock_pte": 0.001996007984031936,
+      "mock_jackknife_pull_scatter": 1.2336263628635968
+     },
+     "abs_b": {
+      "slope": -0.000213992511929489,
+      "jackknife_err": 8.783906323494469e-05,
+      "jackknife_sigma": -2.436188457032146,
+      "mock_signal_scatter": 5.126408227913439e-05,
+      "mock_noise_scatter": 7.667756928714422e-05,
+      "mock_scatter": 9.360539997469599e-05,
+      "mock_sigma": -2.2861128950609344,
+      "mock_pte": 0.023952095808383235,
+      "mock_jackknife_pull_scatter": 1.188045438480053
+     },
+     "dec": {
+      "slope": 3.8403676176229346e-05,
+      "jackknife_err": 8.34972443260445e-05,
+      "jackknife_sigma": 0.45993944454344654,
+      "mock_signal_scatter": 3.3402398886547e-05,
+      "mock_noise_scatter": 7.362296796123988e-05,
+      "mock_scatter": 8.025553084179796e-05,
+      "mock_sigma": 0.47851750245016494,
+      "mock_pte": 0.6686626746506986,
+      "mock_jackknife_pull_scatter": 1.0277625334828084
+     },
+     "e_psf": {
+      "slope": 0.00013107840970810725,
+      "jackknife_err": 8.427866965431909e-05,
+      "jackknife_sigma": 1.5552975651578735,
+      "mock_signal_scatter": 3.195650974919576e-05,
+      "mock_noise_scatter": 7.041918608440798e-05,
+      "mock_scatter": 7.493149298964655e-05,
+      "mock_sigma": 1.7493099960816028,
+      "mock_pte": 0.07984031936127745,
+      "mock_jackknife_pull_scatter": 0.9993617798924505
+     },
+     "star_residual": {
+      "slope": 0.0001852860108624618,
+      "jackknife_err": 6.685519917163923e-05,
+      "jackknife_sigma": 2.771452529619601,
+      "mock_signal_scatter": 6.095257741175198e-06,
+      "mock_noise_scatter": 7.178578460927301e-05,
+      "mock_scatter": 7.1175802247791e-05,
+      "mock_sigma": 2.603216332109728,
+      "mock_pte": 0.011976047904191617,
+      "mock_jackknife_pull_scatter": 0.9899060243206058
+     }
+    },
+    "together": {
+     "star_density": {
+      "slope": 0.0002460526158586948,
+      "jackknife_err": 0.00011542056838765213,
+      "jackknife_sigma": 2.1317917533753703,
+      "mock_signal_scatter": 6.626584417402176e-05,
+      "mock_noise_scatter": 0.00010827514478756562,
+      "mock_scatter": 0.00012857893290544285,
+      "mock_sigma": 1.9136308748155677,
+      "mock_pte": 0.05788423153692615,
+      "mock_jackknife_pull_scatter": 1.1562812002640113
+     },
+     "abs_b": {
+      "slope": -2.4394974609976067e-05,
+      "jackknife_err": 0.00013525849041001322,
+      "jackknife_sigma": -0.18035817593429315,
+      "mock_signal_scatter": 7.465585966519501e-05,
+      "mock_noise_scatter": 0.00010844718386677226,
+      "mock_scatter": 0.00013379311255822755,
+      "mock_sigma": -0.1823335607007366,
+      "mock_pte": 0.8682634730538922,
+      "mock_jackknife_pull_scatter": 1.1270577661586614
+     },
+     "dec": {
+      "slope": 3.0017289054279658e-05,
+      "jackknife_err": 9.625456352898356e-05,
+      "jackknife_sigma": 0.3118531522429172,
+      "mock_signal_scatter": 4.115716665094766e-05,
+      "mock_noise_scatter": 8.390406888695678e-05,
+      "mock_scatter": 9.429924341766616e-05,
+      "mock_sigma": 0.3183195110201295,
+      "mock_pte": 0.7704590818363274,
+      "mock_jackknife_pull_scatter": 1.0447656018949512
+     },
+     "e_psf": {
+      "slope": 7.673998653100624e-05,
+      "jackknife_err": 8.570258721649036e-05,
+      "jackknife_sigma": 0.8954220522789587,
+      "mock_signal_scatter": 3.0803405455027445e-05,
+      "mock_noise_scatter": 7.442867599332287e-05,
+      "mock_scatter": 7.932425969106528e-05,
+      "mock_sigma": 0.967421402101656,
+      "mock_pte": 0.32335329341317365,
+      "mock_jackknife_pull_scatter": 1.0108347003466513
+     },
+     "star_residual": {
+      "slope": 0.00017892385293658415,
+      "jackknife_err": 6.683858633437417e-05,
+      "jackknife_sigma": 2.6769544771859732,
+      "mock_signal_scatter": 5.843145294330682e-06,
+      "mock_noise_scatter": 7.190221270493039e-05,
+      "mock_scatter": 7.127483468453732e-05,
+      "mock_sigma": 2.5103369755749245,
+      "mock_pte": 0.011976047904191617,
+      "mock_jackknife_pull_scatter": 0.9894082488359842
+     }
+    },
+    "star_density_given": {
+     "abs_b": {
+      "slope": 0.00023807374908828136,
+      "jackknife_err": 0.00010387128960104235,
+      "jackknife_sigma": 2.2920072524630744,
+      "mock_signal_scatter": 6.179005984211544e-05,
+      "mock_noise_scatter": 0.00010048447826847529,
+      "mock_scatter": 0.00011925949579166062,
+      "mock_sigma": 1.9962666076014803,
+      "mock_pte": 0.04590818363273453,
+      "mock_jackknife_pull_scatter": 1.1586217003251413
+     },
+     "dec": {
+      "slope": 0.0002778057791719239,
+      "jackknife_err": 7.793456410948334e-05,
+      "jackknife_sigma": 3.564602976179597,
+      "mock_signal_scatter": 4.9875976451508184e-05,
+      "mock_noise_scatter": 7.740314063660165e-05,
+      "mock_scatter": 9.352287627536109e-05,
+      "mock_sigma": 2.9704580337539594,
+      "mock_pte": 0.001996007984031936,
+      "mock_jackknife_pull_scatter": 1.2256677484938725
+     },
+     "e_psf": {
+      "slope": 0.00026041205007203437,
+      "jackknife_err": 7.827292238337613e-05,
+      "jackknife_sigma": 3.3269749249498006,
+      "mock_signal_scatter": 4.9421589516330845e-05,
+      "mock_noise_scatter": 7.798613812721757e-05,
+      "mock_scatter": 9.416859422181169e-05,
+      "mock_sigma": 2.765381093601552,
+      "mock_pte": 0.003992015968063872,
+      "mock_jackknife_pull_scatter": 1.2352494235424905
+     },
+     "star_residual": {
+      "slope": 0.0002715215948617893,
+      "jackknife_err": 7.748751709758506e-05,
+      "jackknife_sigma": 3.5040688491779206,
+      "mock_signal_scatter": 4.985716420458488e-05,
+      "mock_noise_scatter": 7.717091380164111e-05,
+      "mock_scatter": 9.338768853183541e-05,
+      "mock_sigma": 2.907466702843051,
+      "mock_pte": 0.001996007984031936,
+      "mock_jackknife_pull_scatter": 1.2330867967535704
+     }
+    }
+   }
+  },
+  "bin2": {
+   "gamma1": {
+    "alone": {
+     "star_density": {
+      "slope": 0.00012916036948169675,
+      "jackknife_err": 7.675008369818839e-05,
+      "jackknife_sigma": 1.682869428385333,
+      "mock_signal_scatter": 7.14490181869505e-05,
+      "mock_noise_scatter": 6.993142310133665e-05,
+      "mock_scatter": 9.631102143939475e-05,
+      "mock_sigma": 1.341075689483503,
+      "mock_pte": 0.17564870259481039,
+      "mock_jackknife_pull_scatter": 1.1569298943952524
+     },
+     "abs_b": {
+      "slope": -9.496408119113328e-05,
+      "jackknife_err": 7.722295351198724e-05,
+      "jackknife_sigma": -1.229739046129492,
+      "mock_signal_scatter": 7.991472391825867e-05,
+      "mock_noise_scatter": 7.019025572109841e-05,
+      "mock_scatter": 0.00010348534945766702,
+      "mock_sigma": -0.9176572499277345,
+      "mock_pte": 0.3473053892215569,
+      "mock_jackknife_pull_scatter": 1.1957095449043962
+     },
+     "dec": {
+      "slope": 9.185791571387486e-05,
+      "jackknife_err": 7.251314391221296e-05,
+      "jackknife_sigma": 1.2667760733844526,
+      "mock_signal_scatter": 8.7857009438461e-05,
+      "mock_noise_scatter": 7.126048723679528e-05,
+      "mock_scatter": 0.00010995954860706479,
+      "mock_sigma": 0.835379163315091,
+      "mock_pte": 0.4091816367265469,
+      "mock_jackknife_pull_scatter": 1.2874728918487672
+     },
+     "e_psf": {
+      "slope": -7.958032164119602e-05,
+      "jackknife_err": 6.985812801531304e-05,
+      "jackknife_sigma": -1.1391705432437562,
+      "mock_signal_scatter": 4.782752909423331e-05,
+      "mock_noise_scatter": 6.981617064926053e-05,
+      "mock_scatter": 8.577177928835832e-05,
+      "mock_sigma": -0.9278147463124546,
+      "mock_pte": 0.34930139720558884,
+      "mock_jackknife_pull_scatter": 1.0941512012652868
+     },
+     "star_residual": {
+      "slope": 1.443214232546229e-05,
+      "jackknife_err": 6.66816060121799e-05,
+      "jackknife_sigma": 0.21643363422929782,
+      "mock_signal_scatter": 1.181591279678929e-05,
+      "mock_noise_scatter": 6.88043139602015e-05,
+      "mock_scatter": 6.915360149839503e-05,
+      "mock_sigma": 0.20869690099650473,
+      "mock_pte": 0.8622754491017964,
+      "mock_jackknife_pull_scatter": 1.0040463061894778
+     }
+    },
+    "together": {
+     "star_density": {
+      "slope": 0.00019004950005531359,
+      "jackknife_err": 0.00011531594684344935,
+      "jackknife_sigma": 1.6480764825468677,
+      "mock_signal_scatter": 9.171637776833086e-05,
+      "mock_noise_scatter": 9.930234797006298e-05,
+      "mock_scatter": 0.00012806186734908877,
+      "mock_sigma": 1.484044423132222,
+      "mock_pte": 0.14770459081836326,
+      "mock_jackknife_pull_scatter": 1.0770122950508751
+     },
+     "abs_b": {
+      "slope": 6.527880209884188e-05,
+      "jackknife_err": 0.00012118659448959319,
+      "jackknife_sigma": 0.5386635574155658,
+      "mock_signal_scatter": 0.00010329750669815626,
+      "mock_noise_scatter": 0.00010324872460585382,
+      "mock_scatter": 0.00014133425199709006,
+      "mock_sigma": 0.4618753145570538,
+      "mock_pte": 0.654690618762475,
+      "mock_jackknife_pull_scatter": 1.1001974044521519
+     },
+     "dec": {
+      "slope": 0.00010062593372399415,
+      "jackknife_err": 8.382960176250174e-05,
+      "jackknife_sigma": 1.200362778879449,
+      "mock_signal_scatter": 9.264503811608267e-05,
+      "mock_noise_scatter": 8.142827208628655e-05,
+      "mock_scatter": 0.00011997570556050587,
+      "mock_sigma": 0.8387192494837775,
+      "mock_pte": 0.4031936127744511,
+      "mock_jackknife_pull_scatter": 1.2432840191648147
+     },
+     "e_psf": {
+      "slope": -7.154389435807186e-05,
+      "jackknife_err": 7.757081214171487e-05,
+      "jackknife_sigma": -0.9223043098655151,
+      "mock_signal_scatter": 4.507093261601913e-05,
+      "mock_noise_scatter": 7.484994845170383e-05,
+      "mock_scatter": 8.891075521138342e-05,
+      "mock_sigma": -0.8046708656110025,
+      "mock_pte": 0.4251497005988024,
+      "mock_jackknife_pull_scatter": 1.0552722414165314
+     },
+     "star_residual": {
+      "slope": 7.206466089137235e-06,
+      "jackknife_err": 6.68835252535514e-05,
+      "jackknife_sigma": 0.10774650501476944,
+      "mock_signal_scatter": 1.0807333202742995e-05,
+      "mock_noise_scatter": 6.898312769125366e-05,
+      "mock_scatter": 6.915099137325575e-05,
+      "mock_sigma": 0.1042134891492582,
+      "mock_pte": 0.9261477045908184,
+      "mock_jackknife_pull_scatter": 1.00239467095461
+     }
+    },
+    "star_density_given": {
+     "abs_b": {
+      "slope": 0.00011910724965254497,
+      "jackknife_err": 0.00010165431500921493,
+      "jackknife_sigma": 1.171689068405487,
+      "mock_signal_scatter": 9.034695632777807e-05,
+      "mock_noise_scatter": 9.216323333728556e-05,
+      "mock_scatter": 0.00012314348770311323,
+      "mock_sigma": 0.9672232927144371,
+      "mock_pte": 0.3313373253493014,
+      "mock_jackknife_pull_scatter": 1.1164841543701198
+     },
+     "dec": {
+      "slope": 0.00013979569584288455,
+      "jackknife_err": 7.67086888346245e-05,
+      "jackknife_sigma": 1.8224232217587333,
+      "mock_signal_scatter": 7.216213548482482e-05,
+      "mock_noise_scatter": 7.025421158741684e-05,
+      "mock_scatter": 9.67945855507423e-05,
+      "mock_sigma": 1.4442511949142023,
+      "mock_pte": 0.14770459081836326,
+      "mock_jackknife_pull_scatter": 1.1561272305231578
+     },
+     "e_psf": {
+      "slope": 0.00013823454523679028,
+      "jackknife_err": 7.800034900792843e-05,
+      "jackknife_sigma": 1.7722298296734451,
+      "mock_signal_scatter": 7.189776634787873e-05,
+      "mock_noise_scatter": 6.984656541189727e-05,
+      "mock_scatter": 9.654958823115258e-05,
+      "mock_sigma": 1.4317466057528734,
+      "mock_pte": 0.14770459081836326,
+      "mock_jackknife_pull_scatter": 1.1550866976086145
+     },
+     "star_residual": {
+      "slope": 0.00012909139838587853,
+      "jackknife_err": 7.677931157063488e-05,
+      "jackknife_sigma": 1.6813305009529544,
+      "mock_signal_scatter": 7.14522440556959e-05,
+      "mock_noise_scatter": 6.993529385871003e-05,
+      "mock_scatter": 9.628853150617404e-05,
+      "mock_sigma": 1.3406726259772812,
+      "mock_pte": 0.17564870259481039,
+      "mock_jackknife_pull_scatter": 1.156515030648176
+     }
+    }
+   },
+   "gamma2": {
+    "alone": {
+     "star_density": {
+      "slope": 8.772347939080905e-05,
+      "jackknife_err": 8.747295189635501e-05,
+      "jackknife_sigma": 1.0028640567057903,
+      "mock_signal_scatter": 7.005143977302787e-05,
+      "mock_noise_scatter": 6.966118585236427e-05,
+      "mock_scatter": 0.00010024969761199007,
+      "mock_sigma": 0.8750498154152749,
+      "mock_pte": 0.4091816367265469,
+      "mock_jackknife_pull_scatter": 1.1952215865804192
+     },
+     "abs_b": {
+      "slope": -7.126743566605391e-05,
+      "jackknife_err": 8.560242782911793e-05,
+      "jackknife_sigma": -0.8325398878676672,
+      "mock_signal_scatter": 7.250907156071758e-05,
+      "mock_noise_scatter": 6.719537884384285e-05,
+      "mock_scatter": 0.00010114349314628072,
+      "mock_sigma": -0.7046171083193856,
+      "mock_pte": 0.500998003992016,
+      "mock_jackknife_pull_scatter": 1.158887219013895
+     },
+     "dec": {
+      "slope": -9.280256326030908e-05,
+      "jackknife_err": 8.302724802949218e-05,
+      "jackknife_sigma": -1.1177362307292733,
+      "mock_signal_scatter": 5.016754184943482e-05,
+      "mock_noise_scatter": 6.703407227758298e-05,
+      "mock_scatter": 8.506071818082078e-05,
+      "mock_sigma": -1.0910155150939451,
+      "mock_pte": 0.2634730538922156,
+      "mock_jackknife_pull_scatter": 1.0041296653616183
+     },
+     "e_psf": {
+      "slope": -9.789178026860407e-05,
+      "jackknife_err": 7.393318532821883e-05,
+      "jackknife_sigma": -1.3240573882218587,
+      "mock_signal_scatter": 4.700245163608939e-05,
+      "mock_noise_scatter": 7.029282642402663e-05,
+      "mock_scatter": 8.703906371121304e-05,
+      "mock_sigma": -1.1246878825971665,
+      "mock_pte": 0.2694610778443114,
+      "mock_jackknife_pull_scatter": 1.1255995492814246
+     },
+     "star_residual": {
+      "slope": 0.00018865372648162987,
+      "jackknife_err": 7.210061612970718e-05,
+      "jackknife_sigma": 2.6165341797113992,
+      "mock_signal_scatter": 1.0356371076957341e-05,
+      "mock_noise_scatter": 6.755496758743274e-05,
+      "mock_scatter": 6.816409994839976e-05,
+      "mock_sigma": 2.767640541347143,
+      "mock_pte": 0.015968063872255488,
+      "mock_jackknife_pull_scatter": 0.9882959528893702
+     }
+    },
+    "together": {
+     "star_density": {
+      "slope": 4.5650738742135103e-05,
+      "jackknife_err": 0.00012132109455564448,
+      "jackknife_sigma": 0.3762803073063043,
+      "mock_signal_scatter": 9.51968817956065e-05,
+      "mock_noise_scatter": 0.00010741631723306878,
+      "mock_scatter": 0.00014952573252891642,
+      "mock_sigma": 0.3053035619357813,
+      "mock_pte": 0.7684630738522954,
+      "mock_jackknife_pull_scatter": 1.2540361812982197
+     },
+     "abs_b": {
+      "slope": -6.802000222249965e-05,
+      "jackknife_err": 0.00012744790752015805,
+      "jackknife_sigma": -0.5337082698807051,
+      "mock_signal_scatter": 0.00010578031903112473,
+      "mock_noise_scatter": 0.00010599174047165827,
+      "mock_scatter": 0.00015905987541904321,
+      "mock_sigma": -0.42763771845854254,
+      "mock_pte": 0.7045908183632734,
+      "mock_jackknife_pull_scatter": 1.2533722205682605
+     },
+     "dec": {
+      "slope": -7.420778882039395e-05,
+      "jackknife_err": 9.949545085910649e-05,
+      "jackknife_sigma": -0.745841022676284,
+      "mock_signal_scatter": 5.9469476239825044e-05,
+      "mock_noise_scatter": 7.91788332997586e-05,
+      "mock_scatter": 0.00010255449470271772,
+      "mock_sigma": -0.7235937248338606,
+      "mock_pte": 0.47704590818363274,
+      "mock_jackknife_pull_scatter": 1.0696472629272766
+     },
+     "e_psf": {
+      "slope": -0.00010180004423313981,
+      "jackknife_err": 8.004797857517294e-05,
+      "jackknife_sigma": -1.2717378507883186,
+      "mock_signal_scatter": 4.632764035102817e-05,
+      "mock_noise_scatter": 7.495784611603022e-05,
+      "mock_scatter": 8.99651039558461e-05,
+      "mock_sigma": -1.1315503429318792,
+      "mock_pte": 0.2694610778443114,
+      "mock_jackknife_pull_scatter": 1.1183613228425653
+     },
+     "star_residual": {
+      "slope": 0.00019020731179986017,
+      "jackknife_err": 7.292712901285052e-05,
+      "jackknife_sigma": 2.608183187443779,
+      "mock_signal_scatter": 9.871659555757797e-06,
+      "mock_noise_scatter": 6.759628828634797e-05,
+      "mock_scatter": 6.824895898653417e-05,
+      "mock_sigma": 2.7869628288013732,
+      "mock_pte": 0.013972055888223553,
+      "mock_jackknife_pull_scatter": 0.9877924134075642
+     }
+    },
+    "star_density_given": {
+     "abs_b": {
+      "slope": 7.26127404639924e-05,
+      "jackknife_err": 0.00011529140080372218,
+      "jackknife_sigma": 0.6298192229237629,
+      "mock_signal_scatter": 8.920898490945378e-05,
+      "mock_noise_scatter": 9.852236577130732e-05,
+      "mock_scatter": 0.00013748980316200077,
+      "mock_sigma": 0.5281318235537412,
+      "mock_pte": 0.6287425149700598,
+      "mock_jackknife_pull_scatter": 1.246181197423974
+     },
+     "dec": {
+      "slope": 7.920214579960303e-05,
+      "jackknife_err": 8.805470248114653e-05,
+      "jackknife_sigma": 0.8994652592978901,
+      "mock_signal_scatter": 6.99037415462336e-05,
+      "mock_noise_scatter": 6.992862379870358e-05,
+      "mock_scatter": 0.00010006702878914533,
+      "mock_sigma": 0.791490931208646,
+      "mock_pte": 0.4431137724550898,
+      "mock_jackknife_pull_scatter": 1.1818272564547803
+     },
+     "e_psf": {
+      "slope": 0.0001027766009081548,
+      "jackknife_err": 8.945226332064029e-05,
+      "jackknife_sigma": 1.1489547283980241,
+      "mock_signal_scatter": 6.982547810769366e-05,
+      "mock_noise_scatter": 7.002350812623642e-05,
+      "mock_scatter": 0.00010009818298244143,
+      "mock_sigma": 1.0267579075454667,
+      "mock_pte": 0.3073852295409182,
+      "mock_jackknife_pull_scatter": 1.1902728554086768
+     },
+     "star_residual": {
+      "slope": 8.511143676112158e-05,
+      "jackknife_err": 8.712429836005413e-05,
+      "jackknife_sigma": 0.9768966679006803,
+      "mock_signal_scatter": 7.004262232782086e-05,
+      "mock_noise_scatter": 6.962318631520702e-05,
+      "mock_scatter": 0.00010020440971493765,
+      "mock_sigma": 0.8493781561435001,
+      "mock_pte": 0.42115768463073855,
+      "mock_jackknife_pull_scatter": 1.194777611094338
+     }
+    }
+   }
+  },
+  "bin3": {
+   "gamma1": {
+    "alone": {
+     "star_density": {
+      "slope": 0.00014023620512241703,
+      "jackknife_err": 9.04624752658879e-05,
+      "jackknife_sigma": 1.5502141049118308,
+      "mock_signal_scatter": 7.672286150850234e-05,
+      "mock_noise_scatter": 6.989110291300861e-05,
+      "mock_scatter": 0.00010096789240226764,
+      "mock_sigma": 1.3889188115732864,
+      "mock_pte": 0.16167664670658682,
+      "mock_jackknife_pull_scatter": 1.135807871938427
+     },
+     "abs_b": {
+      "slope": 2.932639969652844e-05,
+      "jackknife_err": 0.00010940834747448691,
+      "jackknife_sigma": 0.26804535827000864,
+      "mock_signal_scatter": 9.162806296092509e-05,
+      "mock_noise_scatter": 6.790191966778106e-05,
+      "mock_scatter": 0.00011281048928329055,
+      "mock_sigma": 0.2599616390536501,
+      "mock_pte": 0.782435129740519,
+      "mock_jackknife_pull_scatter": 1.2082053846110024
+     },
+     "dec": {
+      "slope": -5.834200628314374e-05,
+      "jackknife_err": 9.560309694200384e-05,
+      "jackknife_sigma": -0.6102522632560328,
+      "mock_signal_scatter": 0.00010576999295606871,
+      "mock_noise_scatter": 7.570664939153634e-05,
+      "mock_scatter": 0.00012899678237728601,
+      "mock_sigma": -0.45227489560558765,
+      "mock_pte": 0.6307385229540918,
+      "mock_jackknife_pull_scatter": 1.3780993539227384
+     },
+     "e_psf": {
+      "slope": -4.352644248385371e-05,
+      "jackknife_err": 8.630365866478977e-05,
+      "jackknife_sigma": -0.5043406404462394,
+      "mock_signal_scatter": 6.019854189311197e-05,
+      "mock_noise_scatter": 6.674990479421833e-05,
+      "mock_scatter": 8.551819427009551e-05,
+      "mock_sigma": -0.5089728899838837,
+      "mock_pte": 0.6167664670658682,
+      "mock_jackknife_pull_scatter": 1.0273051607168506
+     },
+     "star_residual": {
+      "slope": -1.276343493071349e-05,
+      "jackknife_err": 7.309325315295108e-05,
+      "jackknife_sigma": -0.17461850964555375,
+      "mock_signal_scatter": 1.4774477811945532e-05,
+      "mock_noise_scatter": 6.840132967568851e-05,
+      "mock_scatter": 7.000212965743763e-05,
+      "mock_sigma": -0.18232923759852201,
+      "mock_pte": 0.8502994011976048,
+      "mock_jackknife_pull_scatter": 1.0097492452977728
+     }
+    },
+    "together": {
+     "star_density": {
+      "slope": 0.0003268003095647866,
+      "jackknife_err": 0.00013260652271909095,
+      "jackknife_sigma": 2.464436159426856,
+      "mock_signal_scatter": 9.904884897124737e-05,
+      "mock_noise_scatter": 0.0001006798183126979,
+      "mock_scatter": 0.00014042444818583127,
+      "mock_sigma": 2.3272322860212635,
+      "mock_pte": 0.023952095808383235,
+      "mock_jackknife_pull_scatter": 1.1222850012017918
+     },
+     "abs_b": {
+      "slope": 0.0002640798472047373,
+      "jackknife_err": 0.00016131687496815278,
+      "jackknife_sigma": 1.6370255576601769,
+      "mock_signal_scatter": 0.0001195797797910875,
+      "mock_noise_scatter": 0.0001034244469103947,
+      "mock_scatter": 0.000159138356824502,
+      "mock_sigma": 1.6594355532774852,
+      "mock_pte": 0.09780439121756487,
+      "mock_jackknife_pull_scatter": 1.1730744571662524
+     },
+     "dec": {
+      "slope": -4.528418065859638e-06,
+      "jackknife_err": 0.00011219542870600976,
+      "jackknife_sigma": -0.04036187675458361,
+      "mock_signal_scatter": 0.00011286564951834044,
+      "mock_noise_scatter": 8.517547748470685e-05,
+      "mock_scatter": 0.00014105893936368992,
+      "mock_sigma": -0.03210302081021674,
+      "mock_pte": 0.9720558882235529,
+      "mock_jackknife_pull_scatter": 1.3256989295783062
+     },
+     "e_psf": {
+      "slope": -0.00011798629958488018,
+      "jackknife_err": 8.680279119024754e-05,
+      "jackknife_sigma": -1.359245457053185,
+      "mock_signal_scatter": 5.8059629732658165e-05,
+      "mock_noise_scatter": 7.279900143365034e-05,
+      "mock_scatter": 9.017345724543877e-05,
+      "mock_sigma": -1.3084371298278936,
+      "mock_pte": 0.19760479041916168,
+      "mock_jackknife_pull_scatter": 1.0097817536711822
+     },
+     "star_residual": {
+      "slope": -1.2124288875866713e-05,
+      "jackknife_err": 7.393251995014213e-05,
+      "jackknife_sigma": -0.1639912839984755,
+      "mock_signal_scatter": 1.3774099609730997e-05,
+      "mock_noise_scatter": 6.862237132744008e-05,
+      "mock_scatter": 6.987576726376949e-05,
+      "mock_sigma": -0.17351206792620286,
+      "mock_pte": 0.8423153692614771,
+      "mock_jackknife_pull_scatter": 1.0082052207820664
+     }
+    },
+    "star_density_given": {
+     "abs_b": {
+      "slope": 0.0002870549409871164,
+      "jackknife_err": 0.00011892083994685414,
+      "jackknife_sigma": 2.4138321013827486,
+      "mock_signal_scatter": 9.849461205074296e-05,
+      "mock_noise_scatter": 9.657777827850019e-05,
+      "mock_scatter": 0.00013766348313066744,
+      "mock_sigma": 2.0851930697892453,
+      "mock_pte": 0.03992015968063872,
+      "mock_jackknife_pull_scatter": 1.1905521468789955
+     },
+     "dec": {
+      "slope": 0.0001363807325840522,
+      "jackknife_err": 9.172054504287426e-05,
+      "jackknife_sigma": 1.4869158542429264,
+      "mock_signal_scatter": 7.737630650523573e-05,
+      "mock_noise_scatter": 6.943209197746949e-05,
+      "mock_scatter": 0.00010096006787148028,
+      "mock_sigma": 1.3508383607433938,
+      "mock_pte": 0.1656686626746507,
+      "mock_jackknife_pull_scatter": 1.1278142328893865
+     },
+     "e_psf": {
+      "slope": 0.00014557457867387467,
+      "jackknife_err": 9.130780967422819e-05,
+      "jackknife_sigma": 1.5943277929156523,
+      "mock_signal_scatter": 7.743937020216198e-05,
+      "mock_noise_scatter": 6.987663544477395e-05,
+      "mock_scatter": 0.00010166747050727407,
+      "mock_sigma": 1.4318697804472194,
+      "mock_pte": 0.1377245508982036,
+      "mock_jackknife_pull_scatter": 1.136880261484251
+     },
+     "star_residual": {
+      "slope": 0.00014029799581761018,
+      "jackknife_err": 9.050671510854876e-05,
+      "jackknife_sigma": 1.5501390769662176,
+      "mock_signal_scatter": 7.672676616131776e-05,
+      "mock_noise_scatter": 6.990911957058207e-05,
+      "mock_scatter": 0.00010098896078400746,
+      "mock_sigma": 1.3892409103770842,
+      "mock_pte": 0.16167664670658682,
+      "mock_jackknife_pull_scatter": 1.1361597287570369
+     }
+    }
+   },
+   "gamma2": {
+    "alone": {
+     "star_density": {
+      "slope": 0.0001958427609400337,
+      "jackknife_err": 9.344864325558853e-05,
+      "jackknife_sigma": 2.0957261027791505,
+      "mock_signal_scatter": 7.578730504489623e-05,
+      "mock_noise_scatter": 6.9397431373224e-05,
+      "mock_scatter": 0.00010104164094894761,
+      "mock_sigma": 1.9382381273774578,
+      "mock_pte": 0.041916167664670656,
+      "mock_jackknife_pull_scatter": 1.144157941221608
+     },
+     "abs_b": {
+      "slope": -0.00020504129319660105,
+      "jackknife_err": 9.705388315476742e-05,
+      "jackknife_sigma": -2.1126541930283307,
+      "mock_signal_scatter": 8.379045879861146e-05,
+      "mock_noise_scatter": 6.880290010835533e-05,
+      "mock_scatter": 0.00010556860942107685,
+      "mock_sigma": -1.9422562665267467,
+      "mock_pte": 0.04590818363273453,
+      "mock_jackknife_pull_scatter": 1.1284505587153444
+     },
+     "dec": {
+      "slope": 6.798364565061487e-06,
+      "jackknife_err": 9.917258098539729e-05,
+      "jackknife_sigma": 0.06855084840498923,
+      "mock_signal_scatter": 6.161369586631842e-05,
+      "mock_noise_scatter": 7.564872043814239e-05,
+      "mock_scatter": 9.70438437655289e-05,
+      "mock_sigma": 0.07005456813404114,
+      "mock_pte": 0.9421157684630739,
+      "mock_jackknife_pull_scatter": 1.0382532475609243
+     },
+     "e_psf": {
+      "slope": 2.1945265646795093e-05,
+      "jackknife_err": 9.075739460478823e-05,
+      "jackknife_sigma": 0.24180140629155183,
+      "mock_signal_scatter": 5.6265745309096494e-05,
+      "mock_noise_scatter": 6.634820418539428e-05,
+      "mock_scatter": 8.670235633900317e-05,
+      "mock_sigma": 0.253110371775709,
+      "mock_pte": 0.7964071856287425,
+      "mock_jackknife_pull_scatter": 1.0410442363648562
+     },
+     "star_residual": {
+      "slope": 0.00022887577378807102,
+      "jackknife_err": 6.951036682642905e-05,
+      "jackknife_sigma": 3.2926854545248707,
+      "mock_signal_scatter": 1.3427934242581891e-05,
+      "mock_noise_scatter": 7.092706911815617e-05,
+      "mock_scatter": 7.192823040390156e-05,
+      "mock_sigma": 3.1820020109330573,
+      "mock_pte": 0.001996007984031936,
+      "mock_jackknife_pull_scatter": 1.0306422961604975
+     }
+    },
+    "together": {
+     "star_density": {
+      "slope": 0.0001008057560934181,
+      "jackknife_err": 0.00013852743180730337,
+      "jackknife_sigma": 0.7276952642393784,
+      "mock_signal_scatter": 0.00010570391239069152,
+      "mock_noise_scatter": 9.757160764762783e-05,
+      "mock_scatter": 0.0001422547340818689,
+      "mock_sigma": 0.7086284807604607,
+      "mock_pte": 0.45708582834331335,
+      "mock_jackknife_pull_scatter": 1.1242480183192805
+     },
+     "abs_b": {
+      "slope": -0.0001397116001956157,
+      "jackknife_err": 0.0001404131157494371,
+      "jackknife_sigma": -0.9950039171905192,
+      "mock_signal_scatter": 0.00012633165001304077,
+      "mock_noise_scatter": 9.553779517025269e-05,
+      "mock_scatter": 0.00015408564013918757,
+      "mock_sigma": -0.9067139551058254,
+      "mock_pte": 0.3852295409181637,
+      "mock_jackknife_pull_scatter": 1.1279963456549893
+     },
+     "dec": {
+      "slope": -1.5679334060667783e-05,
+      "jackknife_err": 0.00010776072158231836,
+      "jackknife_sigma": -0.14550138334671736,
+      "mock_signal_scatter": 7.551444483263441e-05,
+      "mock_noise_scatter": 8.515191534047236e-05,
+      "mock_scatter": 0.00011266324424328035,
+      "mock_sigma": -0.1391699144293278,
+      "mock_pte": 0.8902195608782435,
+      "mock_jackknife_pull_scatter": 1.050242480088889
+     },
+     "e_psf": {
+      "slope": -1.4817095326802979e-05,
+      "jackknife_err": 9.267051905298434e-05,
+      "jackknife_sigma": -0.1598900651277383,
+      "mock_signal_scatter": 5.676934854524405e-05,
+      "mock_noise_scatter": 7.054809587217832e-05,
+      "mock_scatter": 8.953883011331382e-05,
+      "mock_sigma": -0.16548234222014677,
+      "mock_pte": 0.846307385229541,
+      "mock_jackknife_pull_scatter": 1.0333594637389112
+     },
+     "star_residual": {
+      "slope": 0.00022537066205688684,
+      "jackknife_err": 6.991161858461417e-05,
+      "jackknife_sigma": 3.223651041409094,
+      "mock_signal_scatter": 1.2820752802215363e-05,
+      "mock_noise_scatter": 7.10710458108756e-05,
+      "mock_scatter": 7.204828065423065e-05,
+      "mock_sigma": 3.1280505240433265,
+      "mock_pte": 0.003992015968063872,
+      "mock_jackknife_pull_scatter": 1.0311882411697082
+     }
+    },
+    "star_density_given": {
+     "abs_b": {
+      "slope": 0.00010655344153104604,
+      "jackknife_err": 0.00012450559653288094,
+      "jackknife_sigma": 0.8558124654493432,
+      "mock_signal_scatter": 9.732069536820945e-05,
+      "mock_noise_scatter": 9.126472465636444e-05,
+      "mock_scatter": 0.00013113299817787237,
+      "mock_sigma": 0.8125600955643068,
+      "mock_pte": 0.405189620758483,
+      "mock_jackknife_pull_scatter": 1.11895458742501
+     },
+     "dec": {
+      "slope": 0.00019771712171845295,
+      "jackknife_err": 9.445193326762007e-05,
+      "jackknife_sigma": 2.093309420763695,
+      "mock_signal_scatter": 7.567448412894187e-05,
+      "mock_noise_scatter": 6.982088621508793e-05,
+      "mock_scatter": 0.00010147027462579661,
+      "mock_sigma": 1.9485225840532778,
+      "mock_pte": 0.043912175648702596,
+      "mock_jackknife_pull_scatter": 1.1379867293231665
+     },
+     "e_psf": {
+      "slope": 0.00019621691341265414,
+      "jackknife_err": 9.559004117899686e-05,
+      "jackknife_sigma": 2.052692006327612,
+      "mock_signal_scatter": 7.562351768061866e-05,
+      "mock_noise_scatter": 7.018716791905926e-05,
+      "mock_scatter": 0.00010137623097635199,
+      "mock_sigma": 1.9355317466717186,
+      "mock_pte": 0.04790419161676647,
+      "mock_jackknife_pull_scatter": 1.1423950687837423
+     },
+     "star_residual": {
+      "slope": 0.0001932270209706508,
+      "jackknife_err": 9.328030392722802e-05,
+      "jackknife_sigma": 2.071466460072809,
+      "mock_signal_scatter": 7.577587713334623e-05,
+      "mock_noise_scatter": 6.941439806255949e-05,
+      "mock_scatter": 0.00010100984161772353,
+      "mock_sigma": 1.9129524200416776,
+      "mock_pte": 0.05189620758483034,
+      "mock_jackknife_pull_scatter": 1.1436171495696934
+     }
+    }
+   }
+  },
+  "bin4": {
+   "gamma1": {
+    "alone": {
+     "star_density": {
+      "slope": 0.00025123286357053983,
+      "jackknife_err": 0.00011556302490630588,
+      "jackknife_sigma": 2.173990026431291,
+      "mock_signal_scatter": 9.853479223544919e-05,
+      "mock_noise_scatter": 5.817026607798956e-05,
+      "mock_scatter": 0.00011920192376814432,
+      "mock_sigma": 2.1076242364947437,
+      "mock_pte": 0.03792415169660679,
+      "mock_jackknife_pull_scatter": 1.2364875795495887
+     },
+     "abs_b": {
+      "slope": 4.107940716884019e-05,
+      "jackknife_err": 0.00013544527643617038,
+      "jackknife_sigma": 0.303291545114895,
+      "mock_signal_scatter": 0.00011406268513799025,
+      "mock_noise_scatter": 5.722718517647981e-05,
+      "mock_scatter": 0.00012703559279772349,
+      "mock_sigma": 0.3233692720610215,
+      "mock_pte": 0.7425149700598802,
+      "mock_jackknife_pull_scatter": 1.2217391834692262
+     },
+     "dec": {
+      "slope": -0.00030858222467841753,
+      "jackknife_err": 0.00011164633107747982,
+      "jackknife_sigma": -2.7639262454963167,
+      "mock_signal_scatter": 0.00013298175334125473,
+      "mock_noise_scatter": 5.576205357539328e-05,
+      "mock_scatter": 0.00014849529719836412,
+      "mock_sigma": -2.0780605884522045,
+      "mock_pte": 0.04790419161676647,
+      "mock_jackknife_pull_scatter": 1.4435895593873338
+     },
+     "e_psf": {
+      "slope": 0.0005159748267354988,
+      "jackknife_err": 8.337406871593494e-05,
+      "jackknife_sigma": 6.188672745401026,
+      "mock_signal_scatter": 7.892825480550546e-05,
+      "mock_noise_scatter": 5.574106166836789e-05,
+      "mock_scatter": 9.626388798145028e-05,
+      "mock_sigma": 5.360004021808526,
+      "mock_pte": 0.001996007984031936,
+      "mock_jackknife_pull_scatter": 1.1043190825360933
+     },
+     "star_residual": {
+      "slope": 0.00010933656960299013,
+      "jackknife_err": 6.683396674695914e-05,
+      "jackknife_sigma": 1.6359431427577924,
+      "mock_signal_scatter": 2.1580744992317606e-05,
+      "mock_noise_scatter": 5.418477554807264e-05,
+      "mock_scatter": 5.7245236405654545e-05,
+      "mock_sigma": 1.9099679985283478,
+      "mock_pte": 0.05788423153692615,
+      "mock_jackknife_pull_scatter": 0.968471034588186
+     }
+    },
+    "together": {
+     "star_density": {
+      "slope": 0.0003151319773136111,
+      "jackknife_err": 0.000167454375873052,
+      "jackknife_sigma": 1.8818975357951484,
+      "mock_signal_scatter": 0.0001295325140120638,
+      "mock_noise_scatter": 8.823625402836972e-05,
+      "mock_scatter": 0.0001565241547500623,
+      "mock_sigma": 2.013312116694153,
+      "mock_pte": 0.05389221556886228,
+      "mock_jackknife_pull_scatter": 1.1834209540333245
+     },
+     "abs_b": {
+      "slope": 0.00015766583229988922,
+      "jackknife_err": 0.00018982456428777263,
+      "jackknife_sigma": 0.8305870891444218,
+      "mock_signal_scatter": 0.00014839739567310516,
+      "mock_noise_scatter": 9.293064769416857e-05,
+      "mock_scatter": 0.00016935782897831552,
+      "mock_sigma": 0.9309627624010028,
+      "mock_pte": 0.3592814371257485,
+      "mock_jackknife_pull_scatter": 1.1110772479900932
+     },
+     "dec": {
+      "slope": -9.754277136313494e-05,
+      "jackknife_err": 0.00011211791788826702,
+      "jackknife_sigma": -0.870001630429338,
+      "mock_signal_scatter": 0.00014131585991666138,
+      "mock_noise_scatter": 6.61754372730416e-05,
+      "mock_scatter": 0.0001615830306042589,
+      "mock_sigma": -0.6036696489622838,
+      "mock_pte": 0.5269461077844312,
+      "mock_jackknife_pull_scatter": 1.3781224782890213
+     },
+     "e_psf": {
+      "slope": 0.00043313136637134825,
+      "jackknife_err": 8.662856731086259e-05,
+      "jackknife_sigma": 4.9998675935280845,
+      "mock_signal_scatter": 7.852675176534415e-05,
+      "mock_noise_scatter": 6.146320178919091e-05,
+      "mock_scatter": 0.0001003055799891685,
+      "mock_sigma": 4.3181183581025095,
+      "mock_pte": 0.001996007984031936,
+      "mock_jackknife_pull_scatter": 1.0964945951266918
+     },
+     "star_residual": {
+      "slope": 0.0001315786492314484,
+      "jackknife_err": 6.599270021369669e-05,
+      "jackknife_sigma": 1.993836421382549,
+      "mock_signal_scatter": 2.062679238627127e-05,
+      "mock_noise_scatter": 5.428316117406588e-05,
+      "mock_scatter": 5.7257644133417555e-05,
+      "mock_sigma": 2.2980101822710957,
+      "mock_pte": 0.031936127744510975,
+      "mock_jackknife_pull_scatter": 0.9677354902878731
+     }
+    },
+    "star_density_given": {
+     "abs_b": {
+      "slope": 0.0005113362278491992,
+      "jackknife_err": 0.00017194295923899432,
+      "jackknife_sigma": 2.9738712775000042,
+      "mock_signal_scatter": 0.00012771701554467404,
+      "mock_noise_scatter": 8.154114020162381e-05,
+      "mock_scatter": 0.00015258096035483573,
+      "mock_sigma": 3.3512453104244306,
+      "mock_pte": 0.001996007984031936,
+      "mock_jackknife_pull_scatter": 1.2293634625721115
+     },
+     "dec": {
+      "slope": 0.00023944430258796473,
+      "jackknife_err": 0.00011752203934502822,
+      "jackknife_sigma": 2.0374416911281625,
+      "mock_signal_scatter": 9.900657592137519e-05,
+      "mock_noise_scatter": 5.8091793979637825e-05,
+      "mock_scatter": 0.0001194509642218706,
+      "mock_sigma": 2.004540558946147,
+      "mock_pte": 0.0499001996007984,
+      "mock_jackknife_pull_scatter": 1.2362691092035125
+     },
+     "e_psf": {
+      "slope": 0.00020825570442967303,
+      "jackknife_err": 0.00010658380655594527,
+      "jackknife_sigma": 1.953915056696354,
+      "mock_signal_scatter": 9.961770123944926e-05,
+      "mock_noise_scatter": 5.821478985633777e-05,
+      "mock_scatter": 0.00011989668511092901,
+      "mock_sigma": 1.7369596518618826,
+      "mock_pte": 0.08183632734530938,
+      "mock_jackknife_pull_scatter": 1.2387727762710008
+     },
+     "star_residual": {
+      "slope": 0.0002502783860589877,
+      "jackknife_err": 0.00011560951019148067,
+      "jackknife_sigma": 2.164859842797179,
+      "mock_signal_scatter": 9.853726085067466e-05,
+      "mock_noise_scatter": 5.817010719223288e-05,
+      "mock_scatter": 0.0001192076508010286,
+      "mock_sigma": 2.0995161332113774,
+      "mock_pte": 0.03792415169660679,
+      "mock_jackknife_pull_scatter": 1.236507233965968
+     }
+    }
+   },
+   "gamma2": {
+    "alone": {
+     "star_density": {
+      "slope": 0.0002843099246260552,
+      "jackknife_err": 8.661845097706895e-05,
+      "jackknife_sigma": 3.2823252022980918,
+      "mock_signal_scatter": 9.697754169532644e-05,
+      "mock_noise_scatter": 5.93947564313523e-05,
+      "mock_scatter": 0.00010913511025436226,
+      "mock_sigma": 2.605118773998682,
+      "mock_pte": 0.005988023952095809,
+      "mock_jackknife_pull_scatter": 1.1435676994154755
+     },
+     "abs_b": {
+      "slope": -0.0003103783504498234,
+      "jackknife_err": 9.355156542559882e-05,
+      "jackknife_sigma": -3.3177248187970303,
+      "mock_signal_scatter": 0.00010454456871722322,
+      "mock_noise_scatter": 5.9214028223064374e-05,
+      "mock_scatter": 0.00011903171468258104,
+      "mock_sigma": -2.6075265006263395,
+      "mock_pte": 0.007984031936127744,
+      "mock_jackknife_pull_scatter": 1.1520079485938957
+     },
+     "dec": {
+      "slope": 0.0002954775706777777,
+      "jackknife_err": 0.00010178052438970186,
+      "jackknife_sigma": 2.9030855603223253,
+      "mock_signal_scatter": 7.583295161863926e-05,
+      "mock_noise_scatter": 5.7561976975305174e-05,
+      "mock_scatter": 0.00010060319256940913,
+      "mock_sigma": 2.937059581622312,
+      "mock_pte": 0.003992015968063872,
+      "mock_jackknife_pull_scatter": 0.9685828797070424
+     },
+     "e_psf": {
+      "slope": 0.0004040750371600466,
+      "jackknife_err": 7.308853095520324e-05,
+      "jackknife_sigma": 5.528569693208207,
+      "mock_signal_scatter": 7.472551265341713e-05,
+      "mock_noise_scatter": 5.8143452486244934e-05,
+      "mock_scatter": 9.470863060158719e-05,
+      "mock_sigma": 4.266507018350604,
+      "mock_pte": 0.001996007984031936,
+      "mock_jackknife_pull_scatter": 1.0936395735901012
+     },
+     "star_residual": {
+      "slope": 0.00026110290782882517,
+      "jackknife_err": 6.0829240071088975e-05,
+      "jackknife_sigma": 4.2923914144527116,
+      "mock_signal_scatter": 1.9373732453441966e-05,
+      "mock_noise_scatter": 5.4359587794782966e-05,
+      "mock_scatter": 5.74687624311747e-05,
+      "mock_sigma": 4.543388386717484,
+      "mock_pte": 0.001996007984031936,
+      "mock_jackknife_pull_scatter": 0.9686539268301931
+     }
+    },
+    "together": {
+     "star_density": {
+      "slope": 0.00020943711575231505,
+      "jackknife_err": 0.0001236763636158282,
+      "jackknife_sigma": 1.6934287977845357,
+      "mock_signal_scatter": 0.000133958305269558,
+      "mock_noise_scatter": 8.835306517936647e-05,
+      "mock_scatter": 0.00015931166884192288,
+      "mock_sigma": 1.3146376362432635,
+      "mock_pte": 0.20359281437125748,
+      "mock_jackknife_pull_scatter": 1.2183770729195835
+     },
+     "abs_b": {
+      "slope": -5.426631001294053e-05,
+      "jackknife_err": 0.00013358670167890171,
+      "jackknife_sigma": -0.40622539018426257,
+      "mock_signal_scatter": 0.00015925654750267436,
+      "mock_noise_scatter": 9.154196296007051e-05,
+      "mock_scatter": 0.0001873999304455833,
+      "mock_sigma": -0.2895748674180978,
+      "mock_pte": 0.7704590818363274,
+      "mock_jackknife_pull_scatter": 1.2541862492463463
+     },
+     "dec": {
+      "slope": 0.00020820388769973467,
+      "jackknife_err": 0.0001160603479697095,
+      "jackknife_sigma": 1.793927825841722,
+      "mock_signal_scatter": 9.547269494173739e-05,
+      "mock_noise_scatter": 6.652360204057974e-05,
+      "mock_scatter": 0.00012309365641200175,
+      "mock_sigma": 1.6914266239916047,
+      "mock_pte": 0.09780439121756487,
+      "mock_jackknife_pull_scatter": 1.0503980507465847
+     },
+     "e_psf": {
+      "slope": 0.00029889010568320476,
+      "jackknife_err": 7.859962426419597e-05,
+      "jackknife_sigma": 3.8026912785047045,
+      "mock_signal_scatter": 7.537406426270379e-05,
+      "mock_noise_scatter": 6.143135683569743e-05,
+      "mock_scatter": 9.784425731648228e-05,
+      "mock_sigma": 3.0547536859156623,
+      "mock_pte": 0.001996007984031936,
+      "mock_jackknife_pull_scatter": 1.0984188383171107
+     },
+     "star_residual": {
+      "slope": 0.0002486820807633114,
+      "jackknife_err": 6.08854328133644e-05,
+      "jackknife_sigma": 4.084426590603549,
+      "mock_signal_scatter": 1.8668079084531375e-05,
+      "mock_noise_scatter": 5.449415814169754e-05,
+      "mock_scatter": 5.741309141541621e-05,
+      "mock_sigma": 4.331452542138096,
+      "mock_pte": 0.001996007984031936,
+      "mock_jackknife_pull_scatter": 0.9679966341417038
+     }
+    },
+    "star_density_given": {
+     "abs_b": {
+      "slope": 0.00013760256843656498,
+      "jackknife_err": 0.0001075221502197451,
+      "jackknife_sigma": 1.2797601996922863,
+      "mock_signal_scatter": 0.00012289605521483593,
+      "mock_noise_scatter": 8.21760519855088e-05,
+      "mock_scatter": 0.0001461917051593271,
+      "mock_sigma": 0.9412474414098854,
+      "mock_pte": 0.3712574850299401,
+      "mock_jackknife_pull_scatter": 1.181876634035105
+     },
+     "dec": {
+      "slope": 0.0002964142212152309,
+      "jackknife_err": 8.404490174136137e-05,
+      "jackknife_sigma": 3.5268554674192134,
+      "mock_signal_scatter": 9.694272518364058e-05,
+      "mock_noise_scatter": 5.935727588749918e-05,
+      "mock_scatter": 0.00010897021561913889,
+      "mock_sigma": 2.720139806378161,
+      "mock_pte": 0.001996007984031936,
+      "mock_jackknife_pull_scatter": 1.1355550976247055
+     },
+     "e_psf": {
+      "slope": 0.00023010128938903433,
+      "jackknife_err": 8.731406267751578e-05,
+      "jackknife_sigma": 2.635329090559975,
+      "mock_signal_scatter": 9.668056693427276e-05,
+      "mock_noise_scatter": 6.0243254268543875e-05,
+      "mock_scatter": 0.00010953551481454333,
+      "mock_sigma": 2.1007003050893878,
+      "mock_pte": 0.03992015968063872,
+      "mock_jackknife_pull_scatter": 1.143876872665334
+     },
+     "star_residual": {
+      "slope": 0.0002814575745405939,
+      "jackknife_err": 8.661651557816012e-05,
+      "jackknife_sigma": 3.249467756372803,
+      "mock_signal_scatter": 9.696518768547895e-05,
+      "mock_noise_scatter": 5.943255607218427e-05,
+      "mock_scatter": 0.00010914451250494542,
+      "mock_sigma": 2.578760654850521,
+      "mock_pte": 0.007984031936127744,
+      "mock_jackknife_pull_scatter": 1.1435840974245972
+     }
+    }
+   }
+  }
+ }
+}
