@@ -418,7 +418,7 @@ footer {
 
   <section class="section" id="improvements">
     <h2>Measured improvements on real UNIONS sky</h2>
-    <p>Below are the verified before-and-after measurements across our matched-sky release validation, 716-exposure PSF benchmarks, 106 deg² star-split run, 40-tile real-sky Balrog injections, and 3,112.5 deg² blind redshift calibration. In the charts, <em>n</em><sub>eff</sub> is Heymans et al. (2012) effective galaxy density, <em>α</em> and <em>β</em> are linear two-point PSF and PSF-residual leakages, |<em>ξ</em><sub>sys</sub>|/<em>σ</em> is the PSF systematic two-point amplitude relative to blinded statistical uncertainty, and <em>m</em> is multiplicative shear bias.</p>
+    <p>Below are the verified before-and-after measurements across our matched-sky release validation, 716-exposure PSF benchmarks, 106 deg² star-split run, 40-tile real-sky Balrog injections, and 3,112.5 deg² blind redshift calibration. In the charts, <em>n</em><sub>eff</sub> is Heymans et al. (2012) effective galaxy density, <em>α</em> is the share of the PSF's ellipticity left in galaxy shapes, <em>ρ</em><sub>1</sub> is the correlation of PSF-model errors between stars (relative to v2.0.1), <em>ξ</em><sub>+</sub> is the shear correlation function, and <em>m</em> is multiplicative shear bias.</p>
 
     <div class="tab-bar" role="tablist" aria-label="Visual comparison panels">
       <button type="button" class="tab-btn active" role="tab" aria-selected="true" data-tab="panel-all">Show All 3 Charts</button>
@@ -480,13 +480,13 @@ footer {
     <text x="242" y="81" class="svg-val-muted">+0.0104</text>
     <rect x="94" y="92" width="3" height="22" rx="1.5" class="fill-cobalt"/>
     <text x="104" y="107" class="svg-val-strong fill-cobalt-txt">−0.0001 (nulled)</text>
-    <!-- Row 2: Bin 4 |xi_sys|/sigma (0.102 -> 0.052), 142px = 0.102 -->
-    <text x="86" y="164" text-anchor="end" class="svg-xlab">Bin 4 blinded</text>
-    <text x="86" y="178" text-anchor="end" class="svg-xlab">|ξ_sys| / σ</text>
+    <!-- Row 2: PSF errors' share of xi+, bin 1, 12-83 arcmin (2.2 -> 0.2 %), 142px = 2.2 -->
+    <text x="86" y="164" text-anchor="end" class="svg-xlab">PSF errors</text>
+    <text x="86" y="178" text-anchor="end" class="svg-xlab">in bin-1 ξ₊</text>
     <rect x="94" y="144" width="142" height="22" rx="3" class="fill-muted"/>
-    <text x="242" y="159" class="svg-val-muted">0.102</text>
-    <rect x="94" y="170" width="72.4" height="22" rx="3" class="fill-cobalt"/>
-    <text x="173" y="185" class="svg-val-strong fill-cobalt-txt">0.052 (−49%)</text>
+    <text x="242" y="159" class="svg-val-muted">2.2%</text>
+    <rect x="94" y="170" width="12.9" height="22" rx="3" class="fill-cobalt"/>
+    <text x="114" y="185" class="svg-val-strong fill-cobalt-txt">0.2 ± 0.2%</text>
     <text x="165" y="228" text-anchor="middle" class="svg-tick">All 24 survey regressions inside 500-mock scatter</text>
   </g>
 
@@ -503,12 +503,12 @@ footer {
     <text x="18" y="121" text-anchor="end" class="svg-tick">0</text>
     <text x="18" y="165" text-anchor="end" class="svg-tick">−1</text>
     <text x="18" y="209" text-anchor="end" class="svg-tick">−2</text>
-    <!-- Beta (+0.76 -> -0.07) -->
-    <rect x="46" y="84.6" width="38" height="33.4" rx="3" class="fill-muted"/>
-    <text x="65" y="78" text-anchor="middle" class="svg-val-muted">+0.76</text>
-    <rect x="88" y="118" width="38" height="4.5" rx="2" class="fill-teal"/>
-    <text x="107" y="138" text-anchor="middle" class="svg-val-strong fill-teal-txt">−0.07</text>
-    <text x="86" y="228" text-anchor="middle" class="svg-xlab">2-pt PSF-err β</text>
+    <!-- rho_1(2 arcmin) relative to v2.0.1 (1 -> 0.30) -->
+    <rect x="46" y="74" width="38" height="44" rx="3" class="fill-muted"/>
+    <text x="65" y="68" text-anchor="middle" class="svg-val-muted">1</text>
+    <rect x="88" y="104.8" width="38" height="13.2" rx="2" class="fill-teal"/>
+    <text x="107" y="98" text-anchor="middle" class="svg-val-strong fill-teal-txt">0.30</text>
+    <text x="86" y="228" text-anchor="middle" class="svg-xlab">PSF errors, ρ₁(2′)</text>
     <!-- Faint BF (-1.68% -> +0.10%) -->
     <rect x="172" y="118" width="38" height="73.9" rx="3" class="fill-muted"/>
     <text x="191" y="206" text-anchor="middle" class="svg-val-muted">−1.68%</text>
@@ -518,7 +518,7 @@ footer {
     <text x="150" y="250" text-anchor="middle" class="svg-tick">10.6′/10.7′ star ring halved (not cured) vs stack 3 on 678 deg²</text>
   </g>
 </svg>
-      <p class="chart-cap"><strong>Matched-sky leap (4,295 deg²; 77/77 rc.2 units archived):</strong> v2.1.0-rc.2 raises <em>n</em><sub>eff</sub> by +61.8% and shear information by +48.7%, halves blinded bin-4 |<em>ξ</em><sub>sys</sub>|/<em>σ</em>, zeroes 2-pt <em>α</em> and brighter-fatter downturns, and on 678 deg² of common sky lowers <em>β</em> (+0.65 → +0.11 ± 0.14) and halves (does not cure) the 10.6′/10.7′ star-residual ring.</p>
+      <p class="chart-cap"><strong>Matched-sky leap (4,295 deg²; 77/77 rc.2 units archived):</strong> v2.1.0-rc.2 raises <em>n</em><sub>eff</sub> by +61.8% and shear information by +48.7%, zeroes the full sample's 2-pt <em>α</em> and the brighter-fatter downturn, cuts the correlation of PSF errors at 2′ by 3.3×, and on 678 deg² of common sky halves (does not cure) the 10.6′/10.7′ star-residual ring.</p>
     </div>
 
     <div class="chart-card tab-panel active" data-group="panel-psf">
@@ -758,7 +758,7 @@ footer {
             <td>Shallow effective density (6.94 arcmin⁻²), faint brighter-fatter size downturn (−1.68%), and a 10.6′/10.7′ exposure-centre tangential shear ring.</td>
             <td>Conservative size cuts, linear-magnitude brighter-fatter bias, and focal-plane PSF templates that missed star-by-star spatial variation.</td>
             <td>Extended clean size cut to T/T_PSF &gt; 0.4, flux-linear brighter-fatter correction, and star-by-star focal-plane PSF modelling (v2.1.0-rc.2).</td>
-            <td class="col-gain">+61.8% n_eff (→11.22 arcmin⁻²), +48.7% shear info, bin-4 |ξ_sys|/σ halved (0.102→0.052), 2-pt α → −0.0001 on 4,295 deg². Against stack 3 on 678 deg² of common sky (14 units), 2-pt β drops +0.65 ± 0.11 → +0.11 ± 0.14 (paired −0.55 ± 0.15) and the 10.6′/10.7′ star-residual ring is halved (+71 ± 7 → +37 ± 9 × 10⁻⁵; v2.0.1 is +17 ± 5), not cured. All 77/77 rc.2 units (14,383 tiles) archived on Fir for the holiday run.</td>
+            <td class="col-gain">+61.8% n_eff (→11.22 arcmin⁻²), +48.7% shear info, 2-pt α of the full sample +0.0104 → −0.0001 on 4,295 deg² (no clear gain in single tomographic bins). PSF errors add 0.2 ± 0.2% of ξ₊ in the lowest bin at 12–83′, against 2.2 ± 0.9% in v2.0.1. Against stack 3 on 678 deg² of common sky (14 units), the 10.6′/10.7′ star-residual ring is halved (+71 ± 7 → +37 ± 9 × 10⁻⁵; v2.0.1 is +17 ± 5), not cured. All 77/77 rc.2 units (14,383 tiles) archived on Fir for the holiday run.</td>
           </tr>          <tr>
             <td class="col-area"><strong>Sharp-seeing PSF &amp; optical chromaticity (stack-5)</strong><span class="status-chip">423-tile sky validation complete; held for Jan m(z)</span></td>
             <td>PSFEx degrades below 0.60″ seeing; stars and galaxies show a +5.7×10⁻⁴/mag colour slope in e₁ vs r−i.</td>
@@ -800,7 +800,7 @@ footer {
           <dt>Problem</dt><dd>Shallow effective density (6.94 arcmin⁻²), faint brighter-fatter size downturn (−1.68%), and a 10.6′/10.7′ exposure-centre tangential shear ring.</dd>
           <dt>Root cause</dt><dd>Conservative size cuts, linear-magnitude brighter-fatter bias, and focal-plane PSF templates that missed star-by-star spatial variation.</dd>
           <dt>Fix</dt><dd>Extended clean size cut to T/T_PSF &gt; 0.4, flux-linear brighter-fatter correction, and star-by-star focal-plane PSF modelling (v2.1.0-rc.2).</dd>
-          <dt>Measured gain</dt><dd class="col-gain">+61.8% n_eff (→11.22 arcmin⁻²), +48.7% shear info, bin-4 |ξ_sys|/σ halved (0.102→0.052), 2-pt α → −0.0001 on 4,295 deg². Against stack 3 on 678 deg² of common sky (14 units), 2-pt β drops +0.65 ± 0.11 → +0.11 ± 0.14 (paired −0.55 ± 0.15) and the 10.6′/10.7′ star-residual ring is halved (+71 ± 7 → +37 ± 9 × 10⁻⁵; v2.0.1 is +17 ± 5), not cured. All 77/77 rc.2 units (14,383 tiles) archived on Fir for the holiday run.</dd>
+          <dt>Measured gain</dt><dd class="col-gain">+61.8% n_eff (→11.22 arcmin⁻²), +48.7% shear info, 2-pt α of the full sample +0.0104 → −0.0001 on 4,295 deg² (no clear gain in single tomographic bins). PSF errors add 0.2 ± 0.2% of ξ₊ in the lowest bin at 12–83′, against 2.2 ± 0.9% in v2.0.1. Against stack 3 on 678 deg² of common sky (14 units), the 10.6′/10.7′ star-residual ring is halved (+71 ± 7 → +37 ± 9 × 10⁻⁵; v2.0.1 is +17 ± 5), not cured. All 77/77 rc.2 units (14,383 tiles) archived on Fir for the holiday run.</dd>
         </dl>
       </article>      <article class="sb-mobile-card">
         <div class="sb-mobile-head"><strong>Sharp-seeing PSF &amp; optical chromaticity (stack-5)</strong><span class="status-chip">423-tile sky validation complete; held for Jan m(z)</span></div>
@@ -1036,7 +1036,7 @@ footer {
         </div>
         <div class="log-body">
           <h3>4,295 deg² v2.1.0-rc.2 validation and 300 twin-mock 3×2pt chains + 200-draw SBC passed</h3>
-          <p>Matched-sky validation confirmed +61.8% n_eff, +48.7% shear information, halved bin-4 |ξ_sys|/σ, lower two-point β (+0.65 ± 0.11 → +0.11 ± 0.14 on 678 deg² common sky), and a halved (not cured) 10.6′/10.7′ star-residual ring. Three hundred Nautilus chains plus 200 independent posterior-SBC skies passed unbiased recovery across all 34 parameters (max |z_diff| = 1.79), confirming 1.30× tighter S₈ and 2.65× tighter Ω_m from 3×2pt over shear alone.</p>
+          <p>Matched-sky validation confirmed +61.8% n_eff, +48.7% shear information, a 3.3× lower correlation of PSF errors at 2′, and a halved (not cured) 10.6′/10.7′ star-residual ring. Three hundred Nautilus chains plus 200 independent posterior-SBC skies passed unbiased recovery across all 34 parameters (max |z_diff| = 1.79), confirming 1.30× tighter S₈ and 2.65× tighter Ω_m from 3×2pt over shear alone.</p>
         </div>
       </li>      <li class="log-item">
         <div class="log-meta">
