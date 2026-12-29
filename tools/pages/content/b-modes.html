@@ -1,0 +1,12 @@
+<h1>B-modes</h1>
+<p class="lede">Lensing produces almost no B-mode, so a B-mode in the shear correlations indicates an error of measurement. On {{v:area}}&nbsp;deg² the new catalog shows none at any scale between 1 and 250′, for galaxies of <i>r</i>&nbsp;&lt;&nbsp;24.5 taken as one sample.</p>
+<h2>COSEBIs</h2>
+<p>COSEBIs separate the shear correlation functions into E- and B-modes exactly on a finite range of angles. The figure shows the first five B-modes for four ranges. The errors are the scatter of {{v:bmodes.skies}} simulated skies. Each has Gaussian lensing without a B-mode, sampled at the positions of our {{v:bmodes.galaxies}} million galaxies, with the real shapes turned by random angles.</p>
+{{fig:cosebis}}
+<p>We quote <i>p</i>, the fraction of simulated skies that lie at least as far from zero as the data. Neighboring modes are correlated, and <i>p</i> takes this into account.</p>
+<h2>Power spectrum</h2>
+<p>The B-mode power spectrum is consistent with zero in the three ranges of multipole that we had chosen in advance.</p>
+{{fig:power}}
+<p>v2.0.0 has a small B-mode that is nearly constant in multipole. Its amplitude is 0.76&nbsp;±&nbsp;0.20 in units of the template that we fit, and no χ² test found it because it is spread over many scales. On the new tiles the same template has the amplitude {{pm:bmodes.additive:2}}.</p>
+<div class="limits"><h3 style="margin-top:0">Limits of this evidence</h3><p>The error on this amplitude is as large as for v2.0.0, because the area is small. The two differ by 2 to 2.5σ, and we expect the first 4,000 tiles of the survey to decide it. B-modes also say nothing about a multiplicative bias. We are measuring v2.0.1 on the same area, together with the pure B-mode correlation functions and the full power spectrum of both catalogs.</p></div>
+<div class="facts"><b>Limits.</b> <i>p</i>&nbsp;&gt;&nbsp;0.01 at 12 to 83′, at 1 to 250′ and for the power spectrum, and <i>p</i>&nbsp;&gt;&nbsp;0.005 for the other two ranges. Fixed on 25 December, before this catalog existed. A catalog without B-modes misses at least one of all the limits we had set in one case out of seven. <b>Version.</b> ShapePipe <code>{{v:commit}}</code> on 992 tiles; 3 of the {{v:tiles}} are left out because an earlier test had used them. <b>Code.</b> <code>sp_validation</code>, <code>full_area_3x2pt</code>.</div>

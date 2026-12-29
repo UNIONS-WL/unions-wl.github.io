@@ -1,0 +1,30 @@
+<h1>Reasons and evidence for a new UNIONS shear catalog</h1>
+<p class="by">Claude Opus on behalf of Cail Daley. {{v:date}}, for the pipeline version <code>{{v:version}}</code> on {{v:tiles}} test tiles.</p>
+<p class="lede">We have rebuilt the UNIONS shear pipeline around metadetection. A shear response that includes detection can only be measured if detection is part of the shear measurement. The new catalog therefore no longer starts from the DR6 catalog. It also uses <i>g</i> and <i>z</i> images beside <i>r</i>. On simulated tiles that include blends, the multiplicative shear bias is <i>m</i>&nbsp;=&nbsp;({{pm:m.all:1}})&nbsp;×&nbsp;10⁻³.</p>
+<p>The new version has run on {{v:tiles}} test tiles and not yet on the survey. All results on these pages treat the galaxies as one sample, without redshift bins, and none reports the amplitude of the real shear.</p>
+
+<h2>The bias from detecting galaxies once</h2>
+<p>v2.0.1 measures shear with metacalibration. ShapePipe takes the galaxies found on the <i>r</i> coadd, applies a small artificial shear to the images of each one, and measures how much its shape changes. This gives the response, by which we divide the mean shape to obtain the shear.</p>
+<p>Shear also changes which galaxies are found. It moves neighboring galaxies apart or together, so that a pair is detected as two objects or as one depending on the shear. If the list of galaxies is fixed before the artificial shear is applied, the response does not include this effect. On simulated tiles the resulting bias is ({{pm:once.once.0:1}})&nbsp;×&nbsp;10⁻³, and it comes mostly from galaxies with a neighbor within 2″.</p>
+{{fig:once_short}}
+<p>Metadetection (Sheldon et al. 2020) solves this by repeating detection, deblending and the shape fit on every artificially sheared image. The response then includes the detection. DES Y6 used it for the same reason. <a href="detection.html">The detection page</a> explains the effect and shows that the real sky has it too.</p>
+
+<h2>Consequences for the DR6 catalog and PhotoPipe</h2>
+<p>v2.0.1 keeps only objects that are also in the MegaPipe catalog of the DR6 <i>r</i> coadds, made by Stephen Gwyn. That catalog is a good list of galaxies. However, it is one list, and metadetection needs five: one for the unsheared image and one for each of four sheared images. These can only be made from images that exist inside the shear measurement.</p>
+<p>The case for our own photometry is different, because it isn't strictly required. The size of the PSF depends on the color of the source. It changes by 1.7% in area per magnitude of <i>r</i>&nbsp;−&nbsp;<i>i</i>, and an error of 1% in the area biases the shear by about 8&nbsp;×&nbsp;10⁻³. Every galaxy therefore needs a color. PhotoPipe has colors for the galaxies of the DR6 catalog, and matching by position would give most of ours one. We measure colors ourselves so that every galaxy we detect has one from the same images, masks and PSF models as its shape. The simulated tiles then go through the same photometry as the real ones, so its errors are part of the calibration.</p>
+
+<h2>The use of <i>g</i> and <i>z</i></h2>
+<p>Each additional band contributes an independent image of the same galaxy, taken with another camera. Detection and shape fit combine <i>r</i> with Subaru <i>g</i> and <i>z</i> wherever a tile has them. On the simulated tiles this adds {{v:info_gain.all}}% shear information at <i>r</i>&nbsp;&lt;&nbsp;24.5. It adds {{v:info_gain.z}}% on tiles with <i>z</i> and {{v:info_gain.noz}}% on tiles with <i>g</i> alone. It must not change the shear, and <i>m</i> shifts by ({{pm:m.diff:1}})&nbsp;×&nbsp;10⁻³ against <i>r</i> alone on the same tiles (<a href="bands.html">bands page</a>).</p>
+
+<h2>Evidence</h2>
+<p>We fixed a limit for each test before we read its result. The table gives the results on the {{v:tiles}} test tiles and on {{v:m.pairs}} pairs of simulated tiles.</p>
+<div class="wide">{{evidence}}</div>
+
+<div class="limits"><h3 style="margin-top:0">Limits of the present evidence</h3>
+<ul>
+<li>The test tiles cover {{v:area}}&nbsp;deg². At this area the B-mode tests exclude a large additive B-mode, but a statement about the survey needs about 4,000 tiles.</li>
+<li>At <i>r</i>&nbsp;&gt;&nbsp;24.5 the galaxies still follow the PSF of the <i>g</i> images, with a leakage of {{pm:leak.faint_r_z_g.2:3}}. The full catalog contains these galaxies, and users who go this faint need to know.</li>
+<li>Whether galaxies with a neighbor at 1 to 3″ keep a small bias is open. Another 50 pairs of simulated tiles will test it on 30 December, by a rule that is already fixed.</li>
+<li>The test tiles have been used for each version of the pipeline. The first tiles of the survey run will be the first independent sky.</li>
+<li>We are still comparing our detections and photometry with the DR6 catalog and PhotoPipe on the same tiles, and measuring v2.0.1 on the same area. The results will be added here.</li>
+</ul></div>

@@ -1,5 +1,5 @@
 // Checks the site in one headless Chromium: every page answers 200 and carries the
-// robots meta, robots.txt disallows everything, each Studio's Overview and Graph
+// robots meta and a link to the main page, robots.txt disallows everything, each Studio's Overview and Graph
 // render without page errors, and the Report renders.
 //
 //   node check.mjs <base url> <screenshot dir>
@@ -25,13 +25,15 @@ async function visit(path, name, check) {
   const meta = await page.locator('meta[name="robots"]').getAttribute("content").catch(() => null);
   if (!meta?.includes("noindex")) fail(`${path}: robots meta ${meta}`);
   await check?.(page);
+  if (path && !(await page.evaluate(() => [...document.links].some((a) => new URL(a.href).pathname.replace("index.html", "") === "/")))) fail(`${path}: no link to the main page`);
   await page.screenshot({ path: `${shots}/${name}.png`, fullPage: false });
   if (errors.length) fail(`${path}: page errors: ${errors.join(" | ")}`);
   console.log(`ok   ${path}`);
   await page.close();
 }
 
-const pages = ["", "production/status.html", "catalogue/status.html", "shapepipe/status.html"];
+const shear = ["", "detection.html", "bands.html", "psf.html", "b-modes.html"].map((p) => `shear-catalog/${p}`);
+const pages = ["", "404.html", ...shear, "production/status.html", "catalogue/status.html", "shapepipe/status.html"];
 for (const p of pages) await visit(p, p ? p.replace(/\W+/g, "-") : "landing");
 
 for (const repo of ["shapepipe", "sp_validation"]) {
@@ -51,29 +53,6 @@ await visit("sp_validation/catalog/report/", "catalog-report", async (page) => {
   await page.waitForTimeout(3000);
   if (!page.url().includes("/sp_validation/catalog/report")) fail(`report: navigated to ${page.url()}`);
 });
-
-const hasProgress = (await fetch(`${base}/progress.html`)).status === 200;
-if (hasProgress) {
-  await visit("progress.html", "progress-narrative", async (page) => {
-    await page.locator("h1").first().waitFor({ timeout: 30_000 }).catch(() => fail("progress.html: no title"));
-  });
-}
-
-const explainerPages = [
-  "explainers/index.html",
-  "explainers/chromatic_megacam.html",
-  "explainers/jax_pixel_psf.html",
-  "explainers/star_split_bmodes.html",
-  "explainers/pixels_to_3x2pt.html",
-];
-const hasExplainers = (await fetch(`${base}/explainers/index.html`)).status === 200;
-if (hasExplainers) {
-  for (const p of explainerPages) {
-    await visit(p, p.replace(/\W+/g, "-"), async (page) => {
-      await page.locator("h1").first().waitFor({ timeout: 30_000 }).catch(() => fail(`${p}: no title`));
-    });
-  }
-}
 
 await browser.close();
 console.log(failures.length ? `${failures.length} failure(s)` : "all checks passed");

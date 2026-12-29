@@ -1,0 +1,111 @@
+"""The figures of the pages. Each takes the data of a version and returns HTML."""
+from charts import points, signed, table
+
+
+def fig(body, caption, tab=""):
+    more = f"<details><summary>Numbers</summary>{tab}</details>" if tab else ""
+    return f"<figure>{body}<figcaption>{caption}</figcaption>{more}</figure>"
+
+
+def series(name, cls, pairs, **kw):
+    return {"name": name, "cls": cls, "y": [p[0] for p in pairs], "err": [p[1] for p in pairs], **kw}
+
+
+def cell(p, d):
+    return f"{signed(p[0], d)} ± {p[1]:.{d}f}"
+
+
+def once(d):
+    o = d["once"]
+    s = [series("one detection on the coadd", "old", o["once"], shape="square"), series("metadetection", "new", o["every"])]
+    names = [f"{b}|{h}" if h else b for b, h in zip(o["bins"], o["share"])]
+    svg = points(s, "m  [10⁻³]", (-180, 40), "Shear bias by distance to the nearest neighbor for one detection and for metadetection",
+                 x=names, xlabel="distance to the nearest neighbor, and share of the galaxies", rule_after=0, height=360)
+    return fig(svg, "<b>Multiplicative bias on 220 simulated tiles,</b> by distance to the nearest true neighbor with at least a tenth "
+               "of the galaxy's flux. Galaxies have S/N &gt; 10 and a size above 0.4 of the PSF's.",
+               table(["neighbor", "share", "one detection", "metadetection"],
+                     [[b, h, cell(x, 1), cell(y, 1)] for b, h, x, y in zip(o["bins"], o["share"], o["once"], o["every"])]))
+
+
+def once_short(d):
+    o, i = d["once"], (0, 2, 6)
+    s = [series("one detection on the coadd", "old", [o["once"][k] for k in i], shape="square"),
+         series("metadetection", "new", [o["every"][k] for k in i])]
+    svg = points(s, "m  [10⁻³]", (-180, 40), "Shear bias for one detection and for metadetection",
+                 x=["all galaxies", "neighbor at 1 to 1.5″", "neighbor beyond 4″"], rule_after=0, height=300)
+    return fig(svg, "<b>Multiplicative bias <i>m</i> on 220 simulated tiles,</b> the fractional error of the measured shear. "
+               "Both methods measure the same images, and only the detection differs.")
+
+
+M_CAPTION = " Bins are in true <i>r</i> magnitude, for galaxies measured at <i>r</i> &lt; 24.5."
+
+
+def m(d):
+    x = d["m"]
+    return fig(points([series("all bands", "new", x["rgz"])], "m  [10⁻³]", (-8, 8), "Shear bias of the new pipeline by magnitude",
+                      x=x["bins"], xlabel="true r magnitude", rule_after=0, height=300),
+               f"<b>Multiplicative bias of the new version</b> on {x['pairs']} pairs of simulated tiles." + M_CAPTION)
+
+
+def bands_m(d):
+    x = d["m"]
+    s = [series("<i>r</i>, <i>g</i> and <i>z</i>", "new", x["rgz"]), series("<i>r</i> alone", "grey", x["ronly"], shape="square")]
+    for q, n in zip(s, ("r, g and z", "r alone")):
+        q["name"] = n
+    return fig(points(s, "m  [10⁻³]", (-10, 15), "Shear bias in all bands and in r alone by magnitude", x=x["bins"],
+                      xlabel="true r magnitude", rule_after=0),
+               f"<b>Multiplicative bias in all bands and in <i>r</i> alone,</b> on the same {x['pairs']} pairs of simulated tiles." + M_CAPTION,
+               table(["magnitude", "r, g and z", "r alone"], [[b.replace("|", ", "), cell(p, 1), cell(q, 1)] for b, p, q in zip(x["bins"], x["rgz"], x["ronly"])]))
+
+
+def excess(d):
+    e = d["excess"]
+    s = [series("50 real tiles", "new", e["real"]), series("220 simulated tiles", "grey", e["sim"], shape="square")]
+    return fig(points(s, "excess response  [%]", (-5, 40), "Excess response of galaxies detected once, on real and simulated tiles",
+                      x=e["bins"], xlabel="distance to the nearest neighbor in Subaru z"),
+               "<b>Response with one detection relative to metadetection,</b> minus one. The points agree if the simulation has the right blending.",
+               table(["neighbor", "real sky [%]", "simulation [%]"], [[b, cell(p, 1), cell(q, 1)] for b, p, q in zip(e["bins"], e["real"], e["sim"])]))
+
+
+def leak(d):
+    k = d["leak"]
+    s = [series("search in all bands", "new", k["search_all"]), series("search in r alone", "grey", k["search_r"], shape="square")]
+    return fig(points(s, "leakage α of the r PSF", (-.07, .03), "Leakage of the r PSF for all, bright and faint galaxies", x=k["bins"],
+                      bands=[(-.015, .015, "limit")], digits=3, height=300),
+               f"<b>Leakage of the <i>r</i> PSF</b> on {d['tiles']} real tiles.")
+
+
+def leak_g(d):
+    return fig(points([series("r > 24.5", "new", d["leak"]["faint_r_z_g"])], "leakage α at r > 24.5", (-.07, .03),
+                      "Leakage of the r, z and g PSF at r > 24.5", x=["r PSF", "z PSF", "g PSF"], bands=[(-.015, .015, "limit")], digits=3, height=280),
+               "<b>Leakage of the PSF of each band at <i>r</i> &gt; 24.5,</b> fitted together for galaxies that have all three.")
+
+
+def cosebis(d):
+    out, sup = [], {-12: "⁻¹²", -11: "⁻¹¹", -10: "⁻¹⁰"}
+    for r in d["bmodes"]["ranges"]:
+        svg = points([series("B-mode", "new", r["b"])], f"Bₙ  [10{sup[r['unit']]}]", r["ylim"], f"COSEBIs B-modes at {r['name']}",
+                     x=["1", "2", "3", "4", "5"], xlabel="mode n", digits=2, height=270, W=430)
+        out.append(f"<div><h4>{r['name']}, p = {r['p']:.2f}</h4>{svg}</div>")
+    return fig('<div class="pair">' + "".join(out) + "</div>",
+               f"<b>COSEBIs B-modes of the new catalog,</b> on {d['area']} deg². Each panel has its own scale.")
+
+
+def power(d):
+    return table(["multipoles", "<i>p</i>"], [[a, f"{p:.2f}"] for a, p in d["bmodes"]["power"]])
+
+
+def evidence(d):
+    k, b = d["leak"], d["bmodes"]
+    rows = [
+        ["Shear bias <i>m</i>, blends included", f"({cell(d['m']['all'], 1)}) × 10⁻³", "within two errors of 0", '<a href="detection.html">metadetection</a>'],
+        ["Shift of <i>m</i> from <i>g</i> and <i>z</i>", f"({cell(d['m']['diff'], 1)}) × 10⁻³", "3 × 10⁻³, for 100 pairs", '<a href="bands.html">bands</a>'],
+        ["PSF leakage α, <i>r</i> &lt; 24.5", cell(k["search_all"][1], 3), "0.015", '<a href="psf.html">PSF</a>'],
+        ["PSF area on held-out stars", f"{cell(d['psf_area'], 3)}%", "0.25%", '<a href="psf.html">PSF</a>'],
+        ["B-modes, 12 to 83′", f"<i>p</i> = {b['ranges'][1]['p']:.2f}", "<i>p</i> &gt; 0.01", '<a href="b-modes.html">B-modes</a>'],
+        ["B-modes, 1 to 250′", f"<i>p</i> = {b['ranges'][3]['p']:.2f}", "<i>p</i> &gt; 0.01", '<a href="b-modes.html">B-modes</a>'],
+    ]
+    return table(["test", "result", "limit", "details"], rows)
+
+
+FIGURES = {f.__name__: f for f in (once, once_short, m, bands_m, excess, leak, leak_g, cosebis, power)}

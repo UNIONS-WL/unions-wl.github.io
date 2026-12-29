@@ -1,2 +1,3 @@
 unions-site-*.log
 slurm-*.out
+__pycache__/

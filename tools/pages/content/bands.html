@@ -1,0 +1,14 @@
+<h1>Shapes from <i>g</i> and <i>z</i> beside <i>r</i></h1>
+<p class="lede">Detection and shape measurement now use Subaru <i>g</i> and <i>z</i> together with MegaCam <i>r</i>. On simulated tiles this adds {{v:info_gain.all}}% shear information at <i>r</i>&nbsp;&lt;&nbsp;24.5 and does not change the shear within the errors.</p>
+<h2>Combination of the bands</h2>
+<p>A lensed galaxy has the same shear in every band, while noise, PSF and seeing are independent. For each galaxy we fit one shape to all <i>r</i> exposures and to the <i>g</i> and <i>z</i> coadds together. Each image keeps its own PSF, and each band has its own flux. Metacalibration shears all images of a galaxy at the same time.</p>
+<p>The detection uses the sum of the same images, weighted by their inverse variance. A galaxy that is faint in <i>r</i> can enter because of its light in <i>g</i> or <i>z</i>. Where a tile lacks a band, the others are used alone.</p>
+<h2>Effect on the shear</h2>
+<p>We measured the same simulated tiles in all bands and in <i>r</i> alone. The difference of <i>m</i> is ({{pm:m.diff:1}})&nbsp;×&nbsp;10⁻³, and it is consistent with zero at every magnitude.</p>
+{{fig:bands_m}}
+<h2>Gain in shear information</h2>
+<p>Shear information is the sum over galaxies of the squared response divided by the shape noise and the measurement noise. On the simulated tiles it grows by {{v:info_gain.z}}% where a tile has <i>z</i>, and by {{v:info_gain.noz}}% where it has <i>g</i> but no <i>z</i>. About 70% of the survey has <i>z</i>.</p>
+<h2>A more even sample on real tiles</h2>
+<p>At the border of the survey some tiles have only one or two exposures in <i>r</i>. A search in <i>r</i> alone misses galaxies of <i>r</i>&nbsp;=&nbsp;24 to 24.5 there. Searching all bands finds them, so the number density at <i>r</i>&nbsp;&lt;&nbsp;24.5 varies less from tile to tile, by 7.2% where it was 8.7%.</p>
+<div class="limits"><h3 style="margin-top:0">Limits of this evidence</h3><p>Beyond <i>r</i>&nbsp;=&nbsp;24.5 the number of galaxies follows the depth of <i>g</i>, from 29 to 50 per arcmin² between the shallowest and the deepest tenth of the tiles. The full catalog therefore needs a map of the <i>g</i> depth. Charge trails of bright stars in <i>g</i> also add −1.0&nbsp;×&nbsp;10⁻⁴ to the mean <i>g</i>₁ of the full catalog, and −0.15&nbsp;×&nbsp;10⁻⁴ at <i>r</i>&nbsp;&lt;&nbsp;24.5. The next version masks them.</p></div>
+<div class="facts"><b>Limit.</b> The shift of <i>m</i> must stay below 3&nbsp;×&nbsp;10⁻³ on all 100 pairs, of which {{v:m.pairs}} are done. After reading these {{v:m.pairs}} we replaced the same limit for tiles with and without <i>z</i> separately by the condition that each is within two standard errors of zero, because their errors are too large for a limit of 3. <b>Version.</b> ShapePipe <code>{{v:commit}}</code>, and <code>c9f0d78e8</code> for <i>r</i> alone.</div>
