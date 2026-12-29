@@ -51,4 +51,10 @@
     panels.forEach((svg, r) => { const c = chart(svg), R = DATA.ranges[r]; c.curve('here', 'M' + R.template.map((v, i) => `${c.slot(i).toFixed(1)} ${c.Y(A * v / 10 ** R.unit).toFixed(1)}`).join('L')); });
   });
   presets($('cosebis'), second);
+
+  const third = controls(['amp2'], () => {
+    const A = +$('amp2').value;
+    $('power').querySelectorAll('svg[data-ax]').forEach(svg => { const c = chart(svg), l = Array.from({ length: 60 }, (_, i) => 80 * 50 ** (i / 59)); c.curve('here', 'M' + l.map(x => `${c.X(x).toFixed(1)} ${c.Y(2.6e-3 * x * A * Math.exp(-((x / 2000) ** 2))).toFixed(1)}`).join('L')); });
+  });
+  presets($('power'), third);
 })();

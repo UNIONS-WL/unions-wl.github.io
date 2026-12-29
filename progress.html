@@ -17,7 +17,7 @@
 <li><b>Shapes use <i>g</i> and <i>z</i> as well as <i>r</i></b> (<a href="explainers/bands.html">bands</a>).</li>
 <li><b>The PSF is fitted to pixels across the whole focal plane,</b> and evaluated at each galaxy's color. Its contribution to the shear correlation no longer grows with angle (<a href="explainers/psf.html">PSF</a>).</li>
 <li><b>Detection and photometry are our own,</b> in one program with the shape measurement (<a href="explainers/new-catalog.html#comparison">comparison with the DR6 catalog and PhotoPipe</a>).</li>
-<li><b>No B-mode is detected</b> on the test tiles between 1 and 250′ (<a href="explainers/b-modes.html">B-modes</a>).</li>
+<li><b>No B-mode is detected</b> on the test tiles between 1 and 250′. v2.0.1 has a small one on its whole area (<a href="explainers/b-modes.html">B-modes</a>).</li>
 </ul>
 <h2>Present work</h2>
 <p>The comparison with Euclid shows false detections in the light of bright stars and galaxies, which we are counting and removing. The comparison with PhotoPipe shows that our sky background varies between overlapping tiles, which changes the colors of faint galaxies. Both are being repaired before the last run on the test tiles.</p>
@@ -25,6 +25,7 @@
 <p>When the new version has passed its tests on the 995 tiles, the survey starts. It is expected to take about eight days. Its first 4,000 tiles are the first sky that the pipeline has not been tested on, and they will show whether the results on the test tiles hold.</p>
 <h2>Log</h2>
 <dl class="log">
+<dt>29 December</dt><dd>The B-modes of v2.0.1 and the new catalog are measured on the same tiles, as COSEBIs, correlation functions and power spectra. The amplitude of the additive B-mode is 0.55&nbsp;±&nbsp;0.10 in v2.0.1 on its whole area and 0.06&nbsp;±&nbsp;0.21 in the new catalog on the test tiles.</dd>
 <dt>29 December</dt><dd>The PSF's contribution to the shear is measured from 1 to 250′ in v2.0.1 and the new catalog on the same tiles. Our detections are compared with Euclid DR1 and our photometry with PhotoPipe.</dd>
 <dt>29 December</dt><dd>Version <code>survey-2</code> passes its B-mode tests on 243&nbsp;deg². It is the first version that detects galaxies in all bands together.</dd>
 <dt>28 December</dt><dd>On the first 25 newly drawn pairs of simulated tiles, <i>g</i> and <i>z</i> do not change the shear.</dd>

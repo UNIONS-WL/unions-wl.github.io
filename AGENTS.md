@@ -27,7 +27,7 @@ Cail approved this organization on 29 December 2026. It is fixed.
 
 ## How it is made
 
-`python3 tools/pages/build.py [survey-2]` writes the pages from `tools/pages/content/` (text), `data/<version>.json` and `data/fixed.json` (numbers), `figures.py`, `js/` and `pages.css`. Edit those and never the output. Each topic page has a script `js/<page>.js` that computes its interactive figures in the browser from the same data files; `js/lib.js` holds what they share. A script draws a curve into a chart of `charts.py` through `chart(svg).curve(...)`, so a model and the measured points share one figure. `data/psf_by_angle.py` and `data/bmode_template.py` write the numbers that the PSF and B-mode sliders use.
+`python3 tools/pages/build.py [survey-2]` writes the pages from `tools/pages/content/` (text), `data/<version>.json` and `data/fixed.json` (numbers), `figures.py`, `js/` and `pages.css`. Edit those and never the output. Each topic page has a script `js/<page>.js` that computes its interactive figures in the browser from the same data files; `js/lib.js` holds what they share. A script draws a curve into a chart of `charts.py` through `chart(svg).curve(...)`, so a model and the measured points share one figure. `data/bmodes.py` writes the B-modes of both catalogs from the scores of the fiber `unions/the-case-for-the-new-catalog/b-modes-on-the-same-sky`. `data/psf_by_angle.py` and `data/bmode_template.py` write the numbers that the PSF and B-mode sliders use.
 
 `tools/lightcone/build.sbatch` exports the two Studios and the Report on a cluster and runs the same script. `node tools/lightcone/check.mjs <base url> <screenshot dir>` opens every page in a headless browser.
 

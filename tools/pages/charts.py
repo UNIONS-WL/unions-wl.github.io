@@ -50,12 +50,12 @@ def legend(series, curves=()):
 
 
 def points(series, ylabel, ylim, alt, x=None, xlabel="", xlim=None, log=False, bands=(), height=330,
-           digits=1, rule_after=None, xticks=None, W=720, curves=()):
+           digits=1, rule_after=None, xticks=None, W=720, curves=(), key=True):
     """Points with errors against categories (`x` a list of names) or numbers (each series has its own `x`).
 
     A series is {name, cls, y, err, shape?, x?}; None leaves a point out. `bands` are (lo, hi) or
     (lo, hi, label), shaded across the plot. A point below the plot becomes an arrow with its value.
-    `err` is a number or (down, up). `curves` are lines {name, cls, x, y, dash?}, cut at the top of the plot; without x they are only named in the legend and a script draws them. Returns legend and SVG.
+    `err` is a number or (down, up). `curves` are lines {name, cls, x, y, dash?}, cut at the top of the plot; without x they are only named in the legend and a script draws them. Returns legend (unless `key` is false) and SVG.
     """
     names = x if xlim is None else None
     two = any("|" in n for n in names) if names else False
@@ -115,7 +115,7 @@ def points(series, ylabel, ylim, alt, x=None, xlabel="", xlim=None, log=False, b
                        f'<line x1="{px:.1f}" x2="{px:.1f}" y1="{sy(clip(y-lo)):.1f}" y2="{sy(clip(y+hi)):.1f}" class="e {s["cls"]}"/>'
                        f'{marker(s.get("shape", "circle"), px, sy(clip(y)), s["cls"])}</g>')
     out.append("</svg>")
-    return legend(series, curves) + "".join(out)
+    return (legend(series, curves) if key else "") + "".join(out)
 
 
 def table(head, rows):

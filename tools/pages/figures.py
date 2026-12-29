@@ -161,16 +161,60 @@ def leak_g(d):
                "<b>Leakage of the PSF of each band at <i>r</i> &gt; 24.5,</b> fitted together for galaxies that have all three.")
 
 
+def amplitude(id):
+    """Slider for the additive B-mode, and the names of its two figures' curve."""
+    ctl = '<div class="ctls">' + slider(id, "Amplitude A of an additive B-mode", 0, 3, .01, .55, 2) + '</div><p class="set">'
+    return ctl + button("v2.0.1, 0.55", **{id: .55}) + button("v2.0.0, 0.76", **{id: .76}) + button("none", **{id: 0}) + button("three times larger", **{id: 2.28}) + "</p>"
+
+
+V2, NEW = dict(name="v2.0.1", cls="old", shape="square"), dict(name="new catalog", cls="new", shape="circle")
+ADDED = {"name": "additive B-mode, amplitude as set below", "cls": "here"}
+
+
+def around_zero(*curves):
+    """Limits of an axis that holds every point with its error."""
+    top = 1.12 * max(abs(v) + e for c in curves for v, e in c)
+    return (-top, top)
+
+
 def cosebis(d):
-    out, sup = [], {-12: "⁻¹²", -11: "⁻¹¹", -10: "⁻¹⁰"}
-    for r in d["bmodes"]["ranges"]:
-        svg = points([series("B-mode", "new", r["b"])], f"Bₙ  [10{sup[r['unit']]}]", r["ylim"], f"COSEBIs B-modes at {r['name']}",
-                     x=["1", "2", "3", "4", "5"], xlabel="mode n", digits=2, height=270, W=430)
-        out.append(f"<div><h4>{r['name']}, p = {r['p']:.2f}</h4>{svg}</div>")
-    key = legend([{"name": "new catalog", "cls": "new"}], [{"name": "additive B-mode, amplitude as set below", "cls": "here"}])
-    ctl = '<div class="ctls">' + slider("amp", "Amplitude of an additive B-mode", 0, 3, .02, .76, 2) + '</div><p class="set">' + button("v2.0.0, 0.76", amp=.76) + button("none", amp=0) + button("three times larger", amp=2.28) + "</p>"
-    return fig(key + '<div class="pair">' + "".join(out) + "</div>" + ctl,
-               f"<b>COSEBIs B-modes of the new catalog,</b> on {d['area']} deg². Each panel has its own scale. The dashed line is what an additive B-mode of the kind found in v2.0.0 adds, C<sub>ℓ</sub> = A × 2.6 × 10⁻¹¹ exp(−(ℓ/2000)²).", id="cosebis")
+    out, rows, sup = [], [], {-12: "⁻¹²", -11: "⁻¹¹", -10: "⁻¹⁰"}
+    for r, q in zip(d["bmodes"]["ranges"], d["bmodes_v2"]["ranges"]):
+        svg = points([series(pairs=q["b"], **V2), series(pairs=r["b"], **NEW)], f"Bₙ  [10{sup[r['unit']]}]", around_zero(r["b"], q["b"]), f"COSEBIs B-modes of both catalogs at {r['name']}",
+                     x=["1", "2", "3", "4", "5"], xlabel="mode n", digits=2, height=270, W=430, key=False)
+        out.append(f"<div><h4>{r['name']}</h4><p class=chance>p = {q['p']:.2f} for v2.0.1, {r['p']:.2f} for the new catalog</p>{svg}</div>")
+        rows += [[r["name"], n + 1, f"10{sup[r['unit']]}", cell(x, 2), cell(y, 2)] for n, (x, y) in enumerate(zip(q["b"], r["b"]))]
+    return fig(legend([V2, NEW], [ADDED]) + '<div class="pair">' + "".join(out) + "</div>" + amplitude("amp"),
+               "<b>COSEBIs B-modes of both catalogs on the same tiles.</b> Each panel has its own scale. The dashed line is what an additive B-mode of the kind found in v2.0.0 and v2.0.1 adds, C<sub>ℓ</sub> = A × 2.6 × 10⁻¹¹ exp(−(ℓ/2000)²).",
+               table(["range", "n", "unit", "v2.0.1", "new catalog"], rows), id="cosebis")
+
+
+def pure(d):
+    new, old, out, rows = d["bmodes"], d["bmodes_v2"], [], []
+    for q, t in (("xip_B", "ξ₊"), ("xim_B", "ξ₋")):
+        s = [series(pairs=old[q]["b"], x=old["theta"], dx=-3, **V2), series(pairs=new[q]["b"], x=new["theta"], dx=3, **NEW)]
+        svg = points(s, f"θ × B-mode of {t}  [10⁻⁴ arcmin]", around_zero(old[q]["b"], new[q]["b"]), f"Pure B-mode of {t} for both catalogs", digits=2, height=300, key=False, **ANGLE)
+        out.append(f"<h4>B-mode of {t}</h4><p class=chance>p = {old[q]['p']:.2f} for v2.0.1, {new[q]['p']:.2f} for the new catalog</p>{svg}")
+    rows = [[f"{t:g}", *(cell(c[q]["b"][i], 2) for q in ("xip_B", "xim_B") for c in (old, new))] for i, t in enumerate(new["theta"])]
+    return fig(legend([V2, NEW]) + "".join(out), "<b>Pure B-modes of the shear correlation functions,</b> times the angle, in 20 bins from 1 to 250′ on the same tiles.",
+               table(["θ [arcmin]", "ξ₊, v2.0.1", "ξ₊, new", "ξ₋, v2.0.1", "ξ₋, new"], rows))
+
+
+MULTIPOLES = dict(xlim=(80, 4600), log=True, xticks=(100, 200, 500, 1000, 2000, 4000), xlabel="multipole ℓ", ylabel="ℓ C(ℓ), BB  [10⁻⁸]", digits=2, height=300, key=False)
+
+
+def power(d):
+    new, old, whole = d["bmodes"], d["bmodes_v2"], d["bmodes_v2_whole"]
+    chance = lambda *c: "A = " + ", ".join(f"{cell(q['additive'], 2)} for {n}" for q, n in c)
+    same = points([series(pairs=old["bb"], x=old["ell"], dx=-3, **V2), series(pairs=new["bb"], x=new["ell"], dx=3, **NEW)], ylim=around_zero(old["bb"], new["bb"]),
+                  alt="B-mode power spectrum of both catalogs on the same tiles", **MULTIPOLES)
+    all_ = points([series("v2.0.1, whole survey", "old open", whole["bb"], x=whole["ell"], shape="square")], ylim=around_zero(whole["bb"], [(1.75, 0)]),
+                  alt="B-mode power spectrum of v2.0.1 on its whole area", **MULTIPOLES)
+    rows = [[a, f"{q:.3f}", f"{p:.3f}", f"{w:.3f}"] for (a, p), (_, q), (_, w) in zip(new["power"], old["power"], whole["power"])]
+    return fig(legend([V2, NEW], [ADDED]) + f"<h4>Both catalogs on the same tiles</h4><p class=chance>{chance((old, 'v2.0.1'), (new, 'the new catalog'))}</p>{same}"
+               f"<h4>v2.0.1 on its whole area, {whole['area']:,.0f} deg²</h4><p class=chance>{chance((whole, 'v2.0.1'))}</p>{all_}" + amplitude("amp2"),
+               "<b>B-mode power spectrum,</b> times the multipole, in 12 bands. The noise and the E-mode that the mask leaks are subtracted. The dashed line is the additive B-mode with the amplitude A of the slider.", id="power") \
+        + table(["multipoles", "<i>p</i>, v2.0.1 on the same tiles", "<i>p</i>, new catalog", "<i>p</i>, v2.0.1 on its whole area"], rows)
 
 
 def script_data(d, page):
@@ -178,10 +222,6 @@ def script_data(d, page):
     if page == "psf":
         return dict(chips=d["chips"], psf_terms=d["psf_terms"])
     return dict(ranges=[dict(unit=r["unit"], template=d["bmode_template"][r["name"]]) for r in d["bmodes"]["ranges"]])
-
-
-def power(d):
-    return table(["multipoles", "<i>p</i>"], [[a, f"{p:.2f}"] for a, p in d["bmodes"]["power"]])
 
 
 def evidence(d):
@@ -193,6 +233,7 @@ def evidence(d):
         ["PSF contribution to ξ₊, 100 to 250′", "at most 0.8%, with 68% errors of 1 to 3%", "10%; v2.0.1 has 1.5 to 4%", '<a href="psf.html">PSF, 1 to 250′</a>'],
         ["PSF area on held-out stars", f"{cell(d['psf_area'], 3)}%", "0.25%", '<a href="psf.html">PSF</a>'],
         ["B-modes, 1 to 250′", f"<i>p</i> = {b['ranges'][0]['p']:.2f}", "<i>p</i> &gt; 0.01", '<a href="b-modes.html">B-modes</a>'],
+        ["Additive B-mode, amplitude <i>A</i>", cell(b["additive"], 2), f"<i>p</i> &gt; 0.01; v2.0.1 has {cell(d['bmodes_v2_whole']['additive'], 2)} on its whole area", '<a href="b-modes.html">B-modes</a>'],
         ["Euclid galaxies found, <i>r</i> &lt; 24.5", f"{cell(d['euclid']['found_245'], 1)[1:]}%", "no more than 0.5 points below the DR6 catalog’s 88.4%", '<a href="#comparison">comparison</a>'],
         ["Detections not in Euclid's list, <i>r</i> &lt; 24.5", f"<b>{cell(d['euclid']['nothing_245'], 1)[1:]}%, fails</b>", "at most 0.5 points above the DR6 catalog’s 1.1%", '<a href="#comparison">comparison</a>'],
         ["Photo-<i>z</i> scatter with the same code", cell(d["euclid"]["photoz_scatter"], 4)[1:], "not above PhotoPipe’s 0.0365", '<a href="#comparison">comparison</a>'],
@@ -201,4 +242,4 @@ def evidence(d):
     return table(["test", "result", "limit", "details"], rows)
 
 
-FIGURES = {f.__name__: f for f in (toy_m, once, once_short, m, bands_m, excess, leak, leak_v2, xisys, rho1, alpha, color, leak_g, cosebis, power, euclid)}
+FIGURES = {f.__name__: f for f in (toy_m, once, once_short, m, bands_m, excess, leak, leak_v2, xisys, rho1, alpha, color, leak_g, cosebis, pure, power, euclid)}
