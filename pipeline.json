@@ -1,5 +1,6 @@
 {
-  "built_at": "2026-12-29T21:20:22Z",
+  "built_at": "2026-12-29T21:32:43Z",
+  "site_inputs_sha": "160ea3b0133ae26f",
   "tested": {
     "tag": "survey-2",
     "shapepipe": {
@@ -17,16 +18,16 @@
   },
   "edge": {
     "shapepipe": {
-      "sha": "3d860319be99c4f1cb2d9f84b4d8f35189df5e4c",
-      "short": "3d860319b",
-      "date": "2026-12-29T21:06:07+01:00",
-      "subject": "The rule for detections in halos, measured on 26 real tiles and six simulated pairs"
+      "sha": "d3b1ae66b8ec6d9fd25ed086e9ae5795627c0e5a",
+      "short": "d3b1ae66b",
+      "date": "2026-12-29T21:58:47+01:00",
+      "subject": "Colors take the sky close around each galaxy, Subaru's own PSF and a wider aperture"
     },
     "sp_validation": {
-      "sha": "4fc5e35e11b763020eda2669d15a5a7c89db7330",
-      "short": "4fc5e35e",
-      "date": "2026-12-29T16:46:07+01:00",
-      "subject": "The path test looks for redshift_path where cosmo_val opens it"
+      "sha": "5b9ab6f26171678d193d2f8354319f2daaf50541",
+      "short": "5b9ab6f2",
+      "date": "2026-12-29T21:13:45Z",
+      "subject": "Add Paper II B-mode version-comparison figures and CLI to dashboard and Lightcone Studio"
     }
   },
   "steps": [
@@ -41,6 +42,16 @@
         "split_exp_runner",
         "weightmask_runner"
       ],
+      "own_outside_packages": [
+        "astropy",
+        "healsparse",
+        "hpgeom",
+        "numba",
+        "numpy",
+        "scipy",
+        "weightmask",
+        "yaml"
+      ],
       "outside_packages": [
         "astropy",
         "galsim",
@@ -54,6 +65,7 @@
         "weightmask",
         "yaml"
       ],
+      "programs": [],
       "commits_since_read": [],
       "commits_since_read_total": 0,
       "changed_since_tested": false,
@@ -72,6 +84,16 @@
         "setools_runner",
         "psfex_reg_runner",
         "psfex_interp_runner"
+      ],
+      "own_outside_packages": [
+        "astropy",
+        "cs_util",
+        "galsim",
+        "jax",
+        "matplotlib",
+        "numba",
+        "numpy",
+        "scipy"
       ],
       "outside_packages": [
         "astropy",
@@ -93,6 +115,7 @@
         "scipy",
         "sqlitedict"
       ],
+      "programs": [],
       "commits_since_read": [],
       "commits_since_read_total": 0,
       "changed_since_tested": false,
@@ -108,6 +131,13 @@
       "modules": [
         "tile_photometry_runner"
       ],
+      "own_outside_packages": [
+        "astropy",
+        "galsim",
+        "numba",
+        "numpy",
+        "scipy"
+      ],
       "outside_packages": [
         "astropy",
         "cs_util",
@@ -128,6 +158,7 @@
         "scipy",
         "sqlitedict"
       ],
+      "programs": [],
       "commits_since_read": [],
       "commits_since_read_total": 0,
       "changed_since_tested": false,
@@ -143,6 +174,17 @@
       "modules": [
         "tile_photometry_runner"
       ],
+      "own_outside_packages": [
+        "astropy",
+        "h5py",
+        "healpy",
+        "hpgeom",
+        "jax",
+        "numba",
+        "numpy",
+        "pyarrow",
+        "scipy"
+      ],
       "outside_packages": [
         "astropy",
         "cs_util",
@@ -163,10 +205,20 @@
         "scipy",
         "sqlitedict"
       ],
-      "commits_since_read": [],
-      "commits_since_read_total": 0,
+      "programs": [
+        "funpack"
+      ],
+      "commits_since_read": [
+        {
+          "sha": "d3b1ae66b8ec6d9fd25ed086e9ae5795627c0e5a",
+          "short": "d3b1ae66b",
+          "date": "2026-12-29",
+          "subject": "Colors take the sky close around each galaxy, Subaru's own PSF and a wider aperture"
+        }
+      ],
+      "commits_since_read_total": 1,
       "changed_since_tested": true,
-      "commits_since_tested_total": 3
+      "commits_since_tested_total": 4
     },
     {
       "id": "photoz",
@@ -178,6 +230,12 @@
       "modules": [
         "tile_photometry_runner"
       ],
+      "own_outside_packages": [
+        "jax",
+        "numba",
+        "numpy",
+        "pyarrow"
+      ],
       "outside_packages": [
         "astropy",
         "cs_util",
@@ -198,6 +256,7 @@
         "scipy",
         "sqlitedict"
       ],
+      "programs": [],
       "commits_since_read": [],
       "commits_since_read_total": 0,
       "changed_since_tested": false,
@@ -214,6 +273,17 @@
         "psfex_interp_runner",
         "ngmix_runner"
       ],
+      "own_outside_packages": [
+        "astropy",
+        "cs_util",
+        "galsim",
+        "jax",
+        "modopt",
+        "ngmix",
+        "numba",
+        "numpy",
+        "scipy"
+      ],
       "outside_packages": [
         "astropy",
         "cs_util",
@@ -233,6 +303,7 @@
         "scipy",
         "sqlitedict"
       ],
+      "programs": [],
       "commits_since_read": [],
       "commits_since_read_total": 0,
       "changed_since_tested": true,
@@ -247,6 +318,13 @@
       "failed_checks": [],
       "modules": [
         "make_cat_runner"
+      ],
+      "own_outside_packages": [
+        "astropy",
+        "h5py",
+        "numpy",
+        "pyarrow",
+        "sqlitedict"
       ],
       "outside_packages": [
         "astropy",
@@ -269,6 +347,7 @@
         "scipy",
         "sqlitedict"
       ],
+      "programs": [],
       "commits_since_read": [],
       "commits_since_read_total": 0,
       "changed_since_tested": true,
@@ -282,6 +361,27 @@
       "stale": false,
       "failed_checks": [],
       "modules": [],
+      "own_outside_packages": [
+        "astropy",
+        "cs_util",
+        "dask",
+        "h5py",
+        "hats",
+        "healpy",
+        "healsparse",
+        "hpgeom",
+        "importlib_metadata",
+        "joblib",
+        "lsdb",
+        "numpy",
+        "pandas",
+        "pyarrow",
+        "regions",
+        "scipy",
+        "tqdm",
+        "vos",
+        "yaml"
+      ],
       "outside_packages": [
         "astropy",
         "cs_util",
@@ -303,6 +403,9 @@
         "vos",
         "yaml"
       ],
+      "programs": [
+        "vcp"
+      ],
       "commits_since_read": [],
       "commits_since_read_total": 0,
       "changed_since_tested": true,
@@ -316,6 +419,40 @@
       "stale": false,
       "failed_checks": [],
       "modules": [],
+      "own_outside_packages": [
+        "astropy",
+        "camb",
+        "cosmo_numba",
+        "cs_util",
+        "dask",
+        "h5py",
+        "hats",
+        "healpy",
+        "healsparse",
+        "hpgeom",
+        "importlib_metadata",
+        "joblib",
+        "lenspack",
+        "lsdb",
+        "matplotlib",
+        "mpl_toolkits",
+        "numpy",
+        "pandas",
+        "pyarrow",
+        "pyccl",
+        "pymaster",
+        "regions",
+        "sacc",
+        "scipy",
+        "seaborn",
+        "shear_psf_leakage",
+        "smokescreen",
+        "sympy",
+        "tqdm",
+        "treecorr",
+        "vos",
+        "yaml"
+      ],
       "outside_packages": [
         "astropy",
         "camb",
@@ -350,91 +487,74 @@
         "vos",
         "yaml"
       ],
+      "programs": [
+        "vcp"
+      ],
       "commits_since_read": [],
       "commits_since_read_total": 0,
       "changed_since_tested": true,
       "commits_since_tested_total": 2
     }
   ],
+  "programs": {
+    "funpack": [
+      "photometry"
+    ],
+    "vcp": [
+      "calibrate",
+      "test"
+    ]
+  },
   "packages": {
     "camb": {
       "steps": [
         "test"
       ],
-      "role": "Matter power spectra for the fiducial cosmology."
+      "role": "matter power"
     },
     "cosmo_numba": {
       "steps": [
         "test"
       ],
-      "role": ""
+      "role": "fast correlation kernels"
     },
     "cs_util": {
       "steps": [
         "psf",
-        "detect",
-        "photometry",
-        "photoz",
         "shapes",
-        "catalog",
         "calibrate",
         "test"
       ],
-      "role": ""
+      "role": "Shared CosmoStat catalog and astronomy helpers."
     },
     "galsim": {
       "steps": [
-        "masks",
         "psf",
         "detect",
-        "photometry",
-        "photoz",
-        "shapes",
-        "catalog"
+        "shapes"
       ],
-      "role": "Adaptive-moment star shapes and shear simulation utilities."
-    },
-    "genshear": {
-      "steps": [
-        "catalog"
-      ],
-      "role": ""
+      "role": "Adaptive-moment star shapes and shear utilities."
     },
     "healpy": {
       "steps": [
-        "psf",
-        "detect",
         "photometry",
-        "photoz",
-        "shapes",
-        "catalog",
         "calibrate",
         "test"
       ],
-      "role": "HEALPix spherical geometry and dust map lookups."
+      "role": "HEALPix geometry and dust map lookups."
     },
     "healsparse": {
       "steps": [
         "masks",
-        "psf",
-        "detect",
-        "photometry",
-        "photoz",
-        "catalog",
         "calibrate",
         "test"
       ],
-      "role": "Sparse high-resolution sky masks and exposure coverage maps."
+      "role": "Sparse high-resolution sky masks and coverage maps."
     },
     "hpgeom": {
       "steps": [
         "masks",
-        "psf",
-        "detect",
         "photometry",
-        "photoz",
-        "shapes",
-        "catalog",
         "calibrate",
         "test"
       ],
@@ -443,39 +563,27 @@
     "jax": {
       "steps": [
         "psf",
-        "detect",
         "photometry",
         "photoz",
-        "shapes",
-        "catalog"
+        "shapes"
       ],
-      "role": "Differentiable focal-plane pixel PSF fit and multi-band photometry optimization."
+      "role": "Focal-plane pixel PSF fit and multi-band photometry optimization."
     },
     "lenspack": {
       "steps": [
         "test"
       ],
-      "role": "Shear two-point and E/B-mode estimators."
+      "role": "E/B-mode estimators"
     },
     "modopt": {
       "steps": [
-        "masks",
-        "psf",
-        "detect",
-        "photometry",
-        "photoz",
-        "shapes",
-        "catalog"
+        "shapes"
       ],
-      "role": ""
+      "role": "Signal-processing statistics helpers."
     },
     "ngmix": {
       "steps": [
-        "detect",
-        "photometry",
-        "photoz",
-        "shapes",
-        "catalog"
+        "shapes"
       ],
       "role": "Observation containers shared with the compiled fitting kernels."
     },
@@ -486,53 +594,62 @@
         "detect",
         "photometry",
         "photoz",
-        "shapes",
-        "catalog"
+        "shapes"
       ],
-      "role": "Compiled CPU kernels for metacalibration, detection and Gaussian fitting."
+      "role": "Compiled CPU kernels for masking, detection and Gaussian fitting."
     },
     "pyccl": {
       "steps": [
         "test"
       ],
-      "role": "Cosmological theory predictions for blinding and validation."
+      "role": "theory predictions"
     },
     "pymaster": {
       "steps": [
         "test"
       ],
-      "role": "Pseudo-Cl angular power spectra and mode decoupling."
+      "role": "pseudo-Cl spectra"
     },
     "shear_psf_leakage": {
       "steps": [
         "test"
       ],
-      "role": "Rho and tau PSF systematics statistics and leakage fits."
+      "role": "PSF leakage fits"
     },
     "smokescreen": {
       "steps": [
         "test"
       ],
-      "role": "Blind cosmology draw for catalog concealment."
+      "role": "blinding draw"
     },
     "sympy": {
       "steps": [
         "test"
       ],
-      "role": ""
+      "role": "symbolic algebra"
     },
     "treecorr": {
       "steps": [
         "test"
       ],
-      "role": "Two-point correlation functions for PSF leakage and B-mode tests."
+      "role": "two-point correlations"
     },
     "weightmask": {
       "steps": [
         "masks"
       ],
-      "role": "Per-exposure defect masks and calibrated inverse-variance weights."
+      "role": "Defect masks and calibrated inverse-variance weights."
     }
+  },
+  "absent": {
+    "confirmed": [
+      "SExtractor",
+      "PSFEx",
+      "the original Tractor",
+      "SWarp",
+      "PhotoPipe"
+    ],
+    "found": []
   },
   "requests": [
     {

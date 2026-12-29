@@ -28,22 +28,47 @@ outputs:
   - name: Maps
     text: of exposures and defects
 
+programs:
+  funpack: fallback FITS decompression
+  vcp: CADC mask download
+
+absent:
+  - name: SExtractor
+    packages: [sep]
+    programs: [sex, source-extractor]
+  - name: PSFEx
+    packages: []
+    programs: [psfex]
+  - name: the original Tractor
+    packages: [tractor]
+    programs: []
+  - name: SWarp
+    packages: []
+    programs: [swarp]
+  - name: PhotoPipe
+    packages: []
+    programs: [photopipe]
+
 packages:
-  weightmask: Per-exposure defect masks and calibrated inverse-variance weights.
-  jax: Differentiable focal-plane pixel PSF fit and multi-band photometry optimization.
-  galsim: Adaptive-moment star shapes and shear simulation utilities.
-  numba: Compiled CPU kernels for metacalibration, detection and Gaussian fitting.
+  weightmask: Defect masks and calibrated inverse-variance weights.
+  jax: Focal-plane pixel PSF fit and multi-band photometry optimization.
+  galsim: Adaptive-moment star shapes and shear utilities.
+  numba: Compiled CPU kernels for masking, detection and Gaussian fitting.
   ngmix: Observation containers shared with the compiled fitting kernels.
-  healsparse: Sparse high-resolution sky masks and exposure coverage maps.
-  healpy: HEALPix spherical geometry and dust map lookups.
+  healsparse: Sparse high-resolution sky masks and coverage maps.
+  healpy: HEALPix geometry and dust map lookups.
   hpgeom: Fast HEALPix pixel indexing for masks and Gaia tables.
-  treecorr: Two-point correlation functions for PSF leakage and B-mode tests.
-  pyccl: Cosmological theory predictions for blinding and validation.
-  pymaster: Pseudo-Cl angular power spectra and mode decoupling.
-  camb: Matter power spectra for the fiducial cosmology.
-  lenspack: Shear two-point and E/B-mode estimators.
-  shear_psf_leakage: Rho and tau PSF systematics statistics and leakage fits.
-  smokescreen: Blind cosmology draw for catalog concealment.
+  cs_util: Shared CosmoStat catalog and astronomy helpers.
+  modopt: Signal-processing statistics helpers.
+  treecorr: two-point correlations
+  pyccl: theory predictions
+  pymaster: pseudo-Cl spectra
+  camb: matter power
+  lenspack: E/B-mode estimators
+  shear_psf_leakage: PSF leakage fits
+  smokescreen: blinding draw
+  cosmo_numba: fast correlation kernels
+  sympy: symbolic algebra
 
 steps:
   - id: masks

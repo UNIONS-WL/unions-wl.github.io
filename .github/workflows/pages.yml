@@ -19,7 +19,9 @@ jobs:
       name: github-pages
       url: ${{ steps.deployment.outputs.page_url }}
     steps:
-      - name: Check whether ShapePipe or sp_validation moved
+      - uses: actions/checkout@v4
+
+      - name: Check whether ShapePipe, sp_validation or site pipeline inputs moved
         id: check
         if: github.event_name == 'schedule'
         run: |
@@ -29,24 +31,27 @@ jobs:
             echo "changed=true" >> "$GITHUB_OUTPUT"
             exit 0
           fi
-          read -r d_sp d_spv d_tag < <(python3 -c '
+          read -r d_sp d_spv d_tag d_in < <(python3 -c '
           import json, sys
           d = json.loads(sys.argv[1])
-          print(d["edge"]["shapepipe"]["sha"], d["edge"]["sp_validation"]["sha"], d["tested"]["tag"])
-          ' "$deployed" || echo "none none none")
+          print(
+              d["edge"]["shapepipe"]["sha"],
+              d["edge"]["sp_validation"]["sha"],
+              d["tested"]["tag"],
+              d.get("site_inputs_sha", "none"),
+          )
+          ' "$deployed" || echo "none none none none")
           r_sp=$(git ls-remote https://github.com/CosmoStat/shapepipe.git refs/heads/edge | awk '{print $1}')
           r_spv=$(git ls-remote https://github.com/CosmoStat/sp_validation.git refs/heads/edge | awk '{print $1}')
           r_tag=$(git ls-remote --tags --refs https://github.com/CosmoStat/shapepipe.git 'refs/tags/survey-*' | awk '{sub("refs/tags/","",$2); print $2}' | sort -V | tail -n 1)
-          echo "deployed: sp=$d_sp spv=$d_spv tag=$d_tag"
-          echo "remote:   sp=$r_sp spv=$r_spv tag=$r_tag"
-          if [ "$r_sp" = "$d_sp" ] && [ "$r_spv" = "$d_spv" ] && [ "$r_tag" = "$d_tag" ]; then
+          r_in=$(python3 tools/pages/pipeline/build.py --inputs-hash)
+          echo "deployed: sp=$d_sp spv=$d_spv tag=$d_tag inputs=$d_in"
+          echo "current:  sp=$r_sp spv=$r_spv tag=$r_tag inputs=$r_in"
+          if [ "$r_sp" = "$d_sp" ] && [ "$r_spv" = "$d_spv" ] && [ "$r_tag" = "$d_tag" ] && [ "$r_in" = "$d_in" ]; then
             echo "changed=false" >> "$GITHUB_OUTPUT"
           else
             echo "changed=true" >> "$GITHUB_OUTPUT"
           fi
-
-      - uses: actions/checkout@v4
-        if: github.event_name != 'schedule' || steps.check.outputs.changed == 'true'
 
       - uses: actions/setup-python@v5
         if: github.event_name != 'schedule' || steps.check.outputs.changed == 'true'

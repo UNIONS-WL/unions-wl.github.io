@@ -357,6 +357,58 @@ steps:
         self.assertIn("FAIL asked:r-part [part]", proc.stdout)
         self.assertIn("FAIL asked:r-not [not]", proc.stdout)
 
+    def test_own_sources_and_programs(self) -> None:
+        sp_root = self.base / "sp"
+        _write(sp_root, "src/shapepipe/pipeline/__init__.py", "")
+        _write(
+            sp_root,
+            "src/shapepipe/pipeline/str_handler.py",
+            "import galsim\ndef fmt(): return galsim\n",
+        )
+        _write(
+            sp_root,
+            "src/shapepipe/modules/weightmask_runner.py",
+            """
+import shutil, subprocess
+import weightmask
+from shapepipe.pipeline.str_handler import fmt
+from shapepipe.modules.module_decorator import module_runner
+
+@module_runner(executes="psfex")
+def run(conn):
+    conn.execute("SELECT 1")
+    subprocess.run(["git", "rev-parse", "HEAD"])
+    fp = shutil.which("funpack")
+    subprocess.run([fp, "a.fz"])
+    return weightmask, fmt()
+""",
+        )
+        co = pipeline_code.Checkout(sp_root, repo="shapepipe")
+        # Full reachability sees galsim through str_handler, own sources do NOT.
+        _, full_out = co.rule_reachable("exp_weightmask")
+        self.assertIn("galsim", full_out)
+        own_files, own_out = co.step_own_sources([], ["exp_weightmask"])
+        self.assertIn("weightmask", own_out)
+        self.assertNotIn("galsim", own_out)
+        progs = co.programs(own_files)
+        self.assertEqual(set(progs), {"psfex", "funpack"})
+
+    def test_fmt_text_bands_and_markup(self) -> None:
+        import build as pipeline_build
+
+        self.assertEqual(
+            pipeline_build.fmt_text("in u, g, r, i and z."),
+            "in <i>u</i>, <i>g</i>, <i>r</i>, <i>i</i> and <i>z</i>.",
+        )
+        self.assertEqual(
+            pipeline_build.fmt_text("r-band, e.g. *bright* stars, i.e. `r` and I."),
+            "<i>r</i>-band, e.g. <i>bright</i> stars, i.e. <code>r</code> and I.",
+        )
+        self.assertEqual(
+            pipeline_build.fmt_text("z/z2, Photo-z and `u, g, r`"),
+            "<i>z</i>/z2, Photo-z and <code>u, g, r</code>",
+        )
+
 
 if __name__ == "__main__":
     unittest.main()

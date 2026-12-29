@@ -1,8 +1,9 @@
 """Read a ShapePipe or sp_validation checkout at a commit.
 
 Resolves plain survey settings, Snakemake rule modules and entry files, AST-reachable
-Python files (including function-level imports), outside packages with importing files,
-line counts, INI configs, ASTRA records, uv.lock versions, and git history.
+Python files (including function-level imports), step own sources, outside packages
+with importing files, started outside programs, line counts, INI configs, ASTRA
+records, uv.lock versions, and git history.
 """
 from __future__ import annotations
 
@@ -10,6 +11,7 @@ import ast
 import configparser
 import importlib.util
 import re
+import shlex
 import subprocess
 import sys
 import tarfile
@@ -20,6 +22,7 @@ from pathlib import Path
 import yaml
 
 STDLIB = sys.stdlib_module_names | {"__future__"}
+_IGNORED_PROGRAMS = {"python", "python3", "git"}
 
 # Simple regexes for reading Snakemake rules without needing snakemake installed.
 _RULE_RE = re.compile(r"^([ \t]*)rule\s+(\w+)\s*:")
@@ -298,7 +301,9 @@ class Checkout:
                 self._ast_cache[rel_path] = None
             else:
                 try:
-                    self._ast_cache[rel_path] = ast.parse(path.read_text(encoding="utf-8", errors="replace"), filename=rel_path)
+                    self._ast_cache[rel_path] = ast.parse(
+                        path.read_text(encoding="utf-8", errors="replace"), filename=rel_path
+                    )
                 except SyntaxError:
                     self._ast_cache[rel_path] = None
         return self._ast_cache[rel_path]
@@ -309,10 +314,7 @@ class Checkout:
         if p.is_relative_to(self.src_dir):
             rel = p.relative_to(self.src_dir)
             parts = list(rel.with_suffix("").parts)
-            if parts and parts[-1] == "__init__":
-                parts = parts[:-1]
-            else:
-                parts = parts[:-1]
+            parts = parts[:-1]
             return ".".join(parts), True
         return "", False
 
@@ -375,7 +377,6 @@ class Checkout:
         top = module.split(".", 1)[0]
         if not top or top in STDLIB:
             return
-        # Resolve internal modules (either in src/ or sibling workflow/scripts).
         found_any = False
         if names:
             for name in names:
@@ -397,6 +398,110 @@ class Checkout:
 
     def rule_reachable(self, rule: str) -> tuple[set[str], dict[str, set[str]]]:
         return self.reachable(self.rule_entries(rule))
+
+    def step_own_sources(
+        self,
+        step_files: list[str],
+        rules: list[str],
+        *,
+        shared_rules: set[str] | None = None,
+    ) -> tuple[set[str], dict[str, set[str]]]:
+        """Step's own source files and the outside packages they directly import.
+
+        Includes `step_files` and the module packages of the step's rules, excluding
+        shared utilities (such as `shapepipe/pipeline/*` and `shapepipe/utilities/*`)
+        and other steps' module packages.
+        """
+        shared = shared_rules or set()
+        seeds: list[str] = [f for f in step_files if f.endswith(".py") and (self.root / f).is_file()]
+        allowed_exact: set[str] = set(seeds)
+        allowed_prefixes: set[str] = set()
+
+        for f in seeds:
+            parts = Path(f).parts
+            if len(parts) >= 4 and parts[0] == "src" and parts[2] == "modules" and parts[3].endswith("_package"):
+                allowed_prefixes.add("/".join(parts[:4]) + "/")
+
+        for r in rules:
+            if self.repo == "shapepipe":
+                if r in shared:
+                    continue
+                for mod in self.rule_modules(r):
+                    rf = self._resolve_module_path(f"shapepipe.modules.{mod}")
+                    if rf:
+                        seeds.append(rf)
+                        allowed_exact.add(rf)
+                    stem = mod.removesuffix("_runner")
+                    pkg_rel = f"src/shapepipe/modules/{stem}_package/"
+                    if (self.root / pkg_rel).is_dir():
+                        allowed_prefixes.add(pkg_rel)
+                for entry in self.rule_entries(r):
+                    if entry.startswith("workflow/scripts/"):
+                        seeds.append(entry)
+                        allowed_exact.add(entry)
+            else:
+                for entry in self.rule_entries(r):
+                    seeds.append(entry)
+                    allowed_exact.add(entry)
+
+        if self.repo != "shapepipe":
+            files, outside = self.reachable(seeds)
+            own = {f for f in files if "/tests/" not in f}
+            own_out = {pkg: imps & own for pkg, imps in outside.items() if imps & own}
+            return own, own_out
+
+        def is_own(rel: str) -> bool:
+            if rel in allowed_exact:
+                return True
+            if rel.startswith(("src/shapepipe/pipeline/", "src/shapepipe/utilities/")):
+                return False
+            return any(rel.startswith(pref) for pref in allowed_prefixes)
+
+        visited: set[str] = set()
+        outside: dict[str, set[str]] = {}
+        queue = list(dict.fromkeys(seeds))
+        while queue:
+            rel = queue.pop()
+            if rel in visited or not is_own(rel) or not (self.root / rel).is_file():
+                continue
+            visited.add(rel)
+            tree = self._parse_ast(rel)
+            if tree is None:
+                continue
+            visitor = _ImportVisitor()
+            visitor.visit(tree)
+            cur_pkg, _ = self._module_of_file(rel)
+            cur_dir = (self.root / rel).parent
+            for level, module, names in visitor.imports:
+                local_targets: list[str] = []
+                if level > 0:
+                    if not cur_pkg:
+                        continue
+                    pkg_parts = cur_pkg.split(".")
+                    up = level - 1
+                    if up > len(pkg_parts):
+                        continue
+                    base_parts = pkg_parts[: len(pkg_parts) - up] if up else pkg_parts
+                    base = ".".join(base_parts + ([module] if module else []))
+                    self._follow_target(base, names, rel, cur_dir, visited, local_targets, outside)
+                elif module:
+                    self._follow_target(module, names, rel, cur_dir, visited, local_targets, outside)
+                for nxt in local_targets:
+                    if is_own(nxt) and nxt not in visited:
+                        queue.append(nxt)
+        return visited, outside
+
+    def programs(self, files: set[str] | list[str]) -> dict[str, set[str]]:
+        """Outside programs started by `files` via subprocess, os.system, or module_runner executes."""
+        found: dict[str, set[str]] = {}
+        for rel in files:
+            tree = self._parse_ast(rel)
+            if tree is None:
+                continue
+            for prog in _extract_programs(tree):
+                if prog and prog not in _IGNORED_PROGRAMS:
+                    found.setdefault(prog, set()).add(rel)
+        return found
 
     def uses(self, rule: str, target: str) -> bool:
         """True if `path::symbol` is defined in a file reachable from `rule`
@@ -478,6 +583,103 @@ class Checkout:
         if not path.is_file():
             return 0
         return len(path.read_text(encoding="utf-8", errors="replace").splitlines())
+
+
+def _extract_str_list(node: ast.AST) -> list[str]:
+    if isinstance(node, ast.Constant) and isinstance(node.value, str):
+        return [node.value]
+    if isinstance(node, (ast.List, ast.Tuple, ast.Set)):
+        return [e.value for e in node.elts if isinstance(e, ast.Constant) and isinstance(e.value, str)]
+    return []
+
+
+def _prog_basename(token: str) -> str:
+    token = token.strip()
+    if not token:
+        return ""
+    try:
+        parts = shlex.split(token)
+        first = parts[0] if parts else token
+    except ValueError:
+        first = token.split()[0]
+    return Path(first).name
+
+
+def _resolve_cmd_node(node: ast.AST, env: dict[str, str]) -> str:
+    if isinstance(node, ast.Constant) and isinstance(node.value, str):
+        return _prog_basename(node.value)
+    if isinstance(node, (ast.List, ast.Tuple)) and node.elts:
+        return _resolve_cmd_node(node.elts[0], env)
+    if isinstance(node, ast.Name):
+        return _prog_basename(env.get(node.id, ""))
+    if isinstance(node, ast.BoolOp) and isinstance(node.op, ast.Or):
+        for v in node.values:
+            if name := _resolve_cmd_node(v, env):
+                return name
+    if isinstance(node, ast.Call):
+        fn = node.func
+        if isinstance(fn, ast.Attribute) and fn.attr == "which" and node.args:
+            return _resolve_cmd_node(node.args[0], env)
+    return ""
+
+
+def _extract_programs(tree: ast.AST) -> set[str]:
+    """Find external executable names declared or launched in `tree`."""
+    progs: set[str] = set()
+    imports_sp_execute = False
+    for n in ast.walk(tree):
+        if isinstance(n, ast.ImportFrom) and n.module and "execute" in n.module:
+            if any(a.name == "execute" for a in n.names):
+                imports_sp_execute = True
+
+    def scan_scope(stmts: list[ast.stmt], parent_env: dict[str, str]) -> None:
+        env = dict(parent_env)
+        for node in stmts:
+            if isinstance(node, (ast.FunctionDef, ast.AsyncFunctionDef, ast.ClassDef)):
+                for dec in node.decorator_list:
+                    if isinstance(dec, ast.Call):
+                        for kw in dec.keywords:
+                            if kw.arg == "executes":
+                                for p in _extract_str_list(kw.value):
+                                    if b := _prog_basename(p):
+                                        progs.add(b)
+                scan_scope(node.body, env)
+                continue
+            if isinstance(node, ast.Assign):
+                val = _resolve_cmd_node(node.value, env)
+                if val:
+                    for tgt in node.targets:
+                        if isinstance(tgt, ast.Name):
+                            env[tgt.id] = val
+            # Recurse into compound statement bodies so assignments inside try/except/if/with are tracked.
+            for attr in ("body", "orelse", "finalbody"):
+                sub_stmts = getattr(node, attr, None)
+                if isinstance(sub_stmts, list) and sub_stmts and isinstance(sub_stmts[0], ast.stmt):
+                    scan_scope(sub_stmts, env)
+            if isinstance(node, ast.Try):
+                for h in node.handlers:
+                    scan_scope(h.body, env)
+            for sub in ast.walk(node):
+                if isinstance(sub, (ast.FunctionDef, ast.AsyncFunctionDef, ast.ClassDef)):
+                    continue
+                if not isinstance(sub, ast.Call) or not sub.args:
+                    continue
+                fn = sub.func
+                is_subproc = (
+                    isinstance(fn, ast.Attribute)
+                    and isinstance(fn.value, ast.Name)
+                    and (
+                        (fn.value.id == "subprocess" and fn.attr in ("run", "Popen", "call", "check_call", "check_output"))
+                        or (fn.value.id == "os" and (fn.attr in ("system", "popen") or fn.attr.startswith(("exec", "spawn"))))
+                    )
+                )
+                is_sp_exec = imports_sp_execute and isinstance(fn, ast.Name) and fn.id == "execute"
+                if is_subproc or is_sp_exec:
+                    if b := _resolve_cmd_node(sub.args[0], env):
+                        progs.add(b)
+
+    scan_scope(getattr(tree, "body", []), {})
+    return progs
 
 
 def _find_definition(tree: ast.AST, symbol: str) -> tuple[ast.AST | None, str]:

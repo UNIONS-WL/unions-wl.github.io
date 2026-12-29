@@ -5,31 +5,19 @@
 from __future__ import annotations
 
 import argparse
+import hashlib
 import html
 import json
+import re
 import subprocess
 import sys
 import tempfile
 from datetime import datetime, timezone
 from pathlib import Path
 
-import yaml
-
 HERE = Path(__file__).parent
 PAGES_DIR = HERE.parent
 SITE_DIR = PAGES_DIR.parent.parent
-
-if str(PAGES_DIR) not in sys.path:
-    sys.path.insert(0, str(PAGES_DIR))
-
-from build import page as write_site_page  # noqa: E402
-
-try:
-    from . import checks as chk
-    from . import code as pc
-except ImportError:
-    import checks as chk
-    import code as pc
 
 GH_REPOS = {
     "shapepipe": "CosmoStat/shapepipe",
@@ -79,9 +67,63 @@ MARKS = {
     "not": ("Not in", '<circle cx="8" cy="8" r="5.4" fill="none" stroke="var(--grey)" stroke-width="1.5"/>'),
 }
 
+_CODE_SPAN_RE = re.compile(r"`([^`]+)`")
+_ITALIC_RE = re.compile(r"\*([^*\s](?:[^*]*[^*\s])?)\*")
+_I_TAG_RE = re.compile(r"(<i>.*?</i>)")
+_BAND_RE = re.compile(r"(?<![A-Za-z0-9_.&-])([ugriz])(?![A-Za-z0-9_]|\.[A-Za-z])")
+
 
 def _esc(text: str) -> str:
     return html.escape(str(text), quote=True)
+
+
+def fmt_text(text: str) -> str:
+    """Format prose: `code`, *italic*, and italic standalone band letters (u, g, r, i, z).
+
+    Band letters inside `code` or abbreviations like `e.g.` and `i.e.` are untouched.
+    """
+    parts = _CODE_SPAN_RE.split(str(text))
+    out: list[str] = []
+    for idx, part in enumerate(parts):
+        if idx % 2 == 1:
+            out.append(f"<code>{_esc(part)}</code>")
+            continue
+        escaped = _esc(part)
+        escaped = _ITALIC_RE.sub(r"<i>\1</i>", escaped)
+        chunks = _I_TAG_RE.split(escaped)
+        for j, chunk in enumerate(chunks):
+            if j % 2 == 1:
+                out.append(chunk)
+            else:
+                out.append(_BAND_RE.sub(r"<i>\1</i>", chunk))
+    return "".join(out)
+
+
+def site_inputs_hash(
+    *,
+    steps_path: Path | None = None,
+    asked_path: Path | None = None,
+    stamps_path: Path | None = None,
+    stamps_dir: Path | None = None,
+) -> str:
+    """Deterministic SHA-256 of the site's own pipeline text, CSS and stamp files."""
+    h = hashlib.sha256()
+    files = [
+        steps_path or (HERE / "steps.yaml"),
+        asked_path or (HERE / "asked.yaml"),
+        stamps_path or (HERE / "stamps.json"),
+        HERE / "pipeline.css",
+    ]
+    sdir = stamps_dir or (SITE_DIR / "pipeline/stamps")
+    if sdir.is_dir():
+        files.extend(sorted(sdir.glob("*.webp")))
+    for p in files:
+        if p.is_file():
+            h.update(p.name.encode("utf-8"))
+            h.update(b"\0")
+            h.update(p.read_bytes())
+            h.update(b"\0")
+    return h.hexdigest()[:16]
 
 
 def _code_svg(kind: str) -> str:
@@ -137,20 +179,32 @@ def _safe_commits_touching(repo_dir: Path, since_ref: str, until_ref: str, files
     if not since_ref or not files:
         return [], True
     try:
+        from . import code as pc
+    except ImportError:
+        import code as pc
+    try:
         return pc.commits_touching(repo_dir, since_ref, until_ref, files), True
     except subprocess.CalledProcessError:
         return [], False
 
 
 def _render_io_box(title: str, items: list[dict]) -> str:
-    lis = "".join(f"<li><b>{_esc(it['name'])}</b> {_esc(it['text'])}</li>" for it in items)
-    return f'<div class="inputs"><h3>{_esc(title)}</h3><ul>{lis}</ul></div>'
+    lis = "".join(f"<li><b>{fmt_text(it['name'])}</b> {fmt_text(it['text'])}</li>" for it in items)
+    return f'<div class="inputs"><h3>{fmt_text(title)}</h3><ul>{lis}</ul></div>'
+
+
+def _step_num_links(sids: list[str], step_num: dict[str, int], step_names: dict[str, str]) -> str:
+    return ", ".join(
+        f'<a class="step-ref" href="#{_esc(sid)}" title="{_esc(step_names[sid])}">{step_num[sid]}</a>'
+        for sid in sids
+        if sid in step_num
+    )
 
 
 def _render_refs(items: list[dict], step_num: dict[str, int]) -> str:
     parts = []
     for it in items:
-        text = _esc(it["what"])
+        text = fmt_text(it["what"])
         steps = it.get("steps") or []
         if steps:
             links = [f'<a class="step-ref" href="#{_esc(sid)}">{step_num[sid]}</a>' for sid in steps if sid in step_num]
@@ -174,9 +228,8 @@ def _render_step_panel(
     repo = step.get("repo", "shapepipe")
     sha = edge_info[repo]["sha"]
 
-    # Left column: text, failure notice (if stale), choices.
     paras = [p.strip() for p in str(step.get("text") or "").split("\n\n") if p.strip()]
-    txt_html = "".join(f"<p>{_esc(p)}</p>" for p in paras)
+    txt_html = "".join(f"<p>{fmt_text(p)}</p>" for p in paras)
 
     if meta["failed_checks"]:
         unique_details = list(dict.fromkeys(f["detail"] for f in meta["failed_checks"]))
@@ -197,11 +250,10 @@ def _render_step_panel(
                 else ""
             )
             choices_html += (
-                f'<div class="{cls}"><b>{_esc(ch["name"])}</b>'
-                f'<span>{_esc(ch["why"])}</span>{fail_note}</div>'
+                f'<div class="{cls}"><b>{fmt_text(ch["name"])}</b>'
+                f'<span>{fmt_text(ch["why"])}</span>{fail_note}</div>'
             )
 
-    # Right column: takes, gives, code, evidence, stamp caption, state of this text.
     takes_html = _render_refs(step.get("takes") or [], step_num)
     gives_html = _render_refs(step.get("gives") or [], step_num)
 
@@ -227,21 +279,22 @@ def _render_step_panel(
             code_bits.append(f"Workflow rules: {r_str} (modules: {m_str}).")
         else:
             code_bits.append(f"Workflow rules: {r_str}.")
-    sci_pkgs = [p for p in meta["outside_packages"] if p in pkg_roles or p not in BASE_PACKAGES]
+    sci_pkgs = [p for p in meta["own_outside_packages"] if p in pkg_roles or p not in BASE_PACKAGES]
     if sci_pkgs:
         code_bits.append("Outside packages: " + ", ".join(f"<code>{_esc(p)}</code>" for p in sci_pkgs) + ".")
+    if meta["programs"]:
+        code_bits.append("Outside programs: " + ", ".join(f"<code>{_esc(p)}</code>" for p in meta["programs"]) + ".")
     code_p = f"<p>{' '.join(code_bits)}</p>" if code_bits else ""
 
     ev_html = ""
     if step.get("evidence"):
-        ev_links = ", ".join(f'<a href="{_esc(e["href"])}">{_esc(e["name"])}</a>' for e in step["evidence"])
+        ev_links = ", ".join(f'<a href="{_esc(e["href"])}">{fmt_text(e["name"])}</a>' for e in step["evidence"])
         ev_html = f"<h4>Evidence</h4><p>{ev_links}</p>"
 
     cap_html = ""
     if stamp_info.get("caption"):
-        cap_html = f"<h4>Stamp</h4><p>{_esc(stamp_info['caption'])}</p>"
+        cap_html = f"<h4>Stamp</h4><p>{fmt_text(stamp_info['caption'])}</p>"
 
-    # State of this text
     read_at = str(step.get("read_at") or "")
     state_parts = []
     if read_at:
@@ -298,11 +351,11 @@ def _render_request_row(req: dict, step_num: dict[str, int], tested_tag: str, *,
     )
     note_bits = []
     if req.get("note"):
-        note_bits.append(req["note"])
+        note_bits.append(fmt_text(req["note"]))
     if req.get("decided"):
-        note_bits.append(f"Decided otherwise: {req['decided']}")
+        note_bits.append(f"Decided otherwise: {fmt_text(req['decided'])}")
     if req["hand"] and req.get("hand_reason"):
-        note_bits.append(f"Entered by hand: {req['hand_reason']}")
+        note_bits.append(f"Entered by hand: {fmt_text(req['hand_reason'])}")
     full_note = " ".join(note_bits).strip()
 
     cols = [
@@ -316,15 +369,15 @@ def _render_request_row(req: dict, step_num: dict[str, int], tested_tag: str, *,
         if full_note:
             body = (
                 f'<div class="req-title">{num_link}'
-                f"<details><summary>{_esc(req['what'])}{hand_badge}</summary>"
-                f"<p>{_esc(full_note)}</p></details></div>"
+                f"<details><summary>{fmt_text(req['what'])}{hand_badge}</summary>"
+                f"<p>{full_note}</p></details></div>"
             )
         else:
-            body = f'<div class="req-title">{num_link}<b>{_esc(req["what"])}</b>{hand_badge}</div>'
+            body = f'<div class="req-title">{num_link}<b>{fmt_text(req["what"])}</b>{hand_badge}</div>'
         return f'<div class="row">{body}{marks_html}</div>'
 
-    note_p = f"<p>{_esc(full_note)}</p>" if full_note else ""
-    return f'<div class="row"><div>{num_link}<b>{_esc(req["what"])}</b>{hand_badge}{note_p}</div>{marks_html}</div>'
+    note_p = f"<p>{full_note}</p>" if full_note else ""
+    return f'<div class="row"><div>{num_link}<b>{fmt_text(req["what"])}</b>{hand_badge}{note_p}</div>{marks_html}</div>'
 
 
 PIPELINE_JS = """<script>
@@ -411,6 +464,19 @@ def build(
     out_dir: Path | None = None,
 ) -> dict:
     """Build pipeline.html, pipeline.json, and pipeline.css."""
+    import yaml
+
+    if str(PAGES_DIR) not in sys.path:
+        sys.path.insert(0, str(PAGES_DIR))
+    from build import page as write_site_page
+
+    try:
+        from . import checks as chk
+        from . import code as pc
+    except ImportError:
+        import checks as chk
+        import code as pc
+
     sp_dir = Path(shapepipe_dir).resolve()
     spv_dir = Path(sp_validation_dir).resolve()
     out_root = Path(out_dir).resolve() if out_dir else SITE_DIR
@@ -419,6 +485,7 @@ def build(
     asked_doc = yaml.safe_load((asked_path or HERE / "asked.yaml").read_text(encoding="utf-8")) or []
     stamps_file = stamps_path or (HERE / "stamps.json")
     stamps_meta = json.loads(stamps_file.read_text(encoding="utf-8")) if stamps_file.is_file() else {}
+    inputs_sha = site_inputs_hash(steps_path=steps_path, asked_path=asked_path, stamps_path=stamps_path)
 
     sp_edge_ref = _resolve_edge_ref(sp_dir)
     spv_edge_ref = _resolve_edge_ref(spv_dir)
@@ -448,16 +515,31 @@ def build(
 
         steps_list: list[dict] = steps_doc["steps"]
         step_num = {s["id"]: i + 1 for i, s in enumerate(steps_list)}
+        step_names = {s["id"]: s["name"] for s in steps_list}
         pkg_roles: dict[str, str] = steps_doc.get("packages") or {}
+        prog_roles: dict[str, str] = steps_doc.get("programs") or {}
+        absent_spec: list[dict] = steps_doc.get("absent") or []
 
-        # Evaluate steps against edge and compute reachable packages & git history.
+        # Identify rules shared across multiple steps (e.g. tile_photometry).
+        rule_counts: dict[tuple[str, str], int] = {}
+        for step in steps_list:
+            repo = step.get("repo", "shapepipe")
+            for r in step.get("rules") or []:
+                rule_counts[(repo, r)] = rule_counts.get((repo, r), 0) + 1
+
         step_meta: dict[str, dict] = {}
-        pkg_to_steps: dict[str, list[str]] = {}
+        own_pkg_to_steps: dict[str, list[str]] = {}
+        all_pkg_to_steps: dict[str, list[str]] = {}
+        own_prog_to_steps: dict[str, list[str]] = {}
+        all_prog_to_steps: dict[str, list[str]] = {}
 
         for step in steps_list:
             sid = step["id"]
             repo = step.get("repo", "shapepipe")
             co = edge_repos[repo]
+            rules = step.get("rules") or []
+            files = step.get("files") or []
+            shared = {r for r in rules if rule_counts.get((repo, r), 0) > 1}
 
             failed_checks: list[dict] = []
             for c, ok, detail in chk.evaluate_all(step.get("checks") or [], edge_repos, repo):
@@ -473,20 +555,34 @@ def build(
                         failed_checks.append({"scope": f"choice:{ch['name']}", "check": c, "detail": detail})
                 choice_failures.append(cfails)
 
+            # Own sources (excluding shared utilities like file_io.py / str_handler.py).
+            own_files, own_outside = co.step_own_sources(files, rules, shared_rules=shared)
+            own_pkgs = sorted(own_outside)
+            for p in own_pkgs:
+                if sid not in own_pkg_to_steps.setdefault(p, []):
+                    own_pkg_to_steps[p].append(sid)
+
+            own_progs = sorted(co.programs(own_files))
+            for prog in own_progs:
+                if sid not in own_prog_to_steps.setdefault(prog, []):
+                    own_prog_to_steps[prog].append(sid)
+
+            # Full reachability across rule entries (for absent verification and modules list).
             entries: list[str] = []
             modules: list[str] = []
-            for r in step.get("rules") or []:
+            for r in rules:
                 entries.extend(co.rule_entries(r))
                 modules.extend(co.rule_modules(r))
             if not entries:
-                entries = [f for f in (step.get("files") or []) if f.endswith(".py")]
-            _, outside = co.reachable(entries)
-            outside_pkgs = sorted(outside)
-            for p in outside_pkgs:
-                if sid not in pkg_to_steps.setdefault(p, []):
-                    pkg_to_steps[p].append(sid)
+                entries = [f for f in files if f.endswith(".py")]
+            full_files, full_outside = co.reachable(entries)
+            for p in full_outside:
+                if sid not in all_pkg_to_steps.setdefault(p, []):
+                    all_pkg_to_steps[p].append(sid)
+            for prog in co.programs(full_files):
+                if sid not in all_prog_to_steps.setdefault(prog, []):
+                    all_prog_to_steps[prog].append(sid)
 
-            files = step.get("files") or []
             read_at = str(step.get("read_at") or "")
             since_read, read_at_found = _safe_commits_touching(repo_dirs[repo], read_at, edge_info[repo]["sha"], files)
             since_tested, _ = _safe_commits_touching(
@@ -502,7 +598,9 @@ def build(
                 "failed_checks": failed_checks,
                 "choice_failures": choice_failures,
                 "modules": list(dict.fromkeys(modules)),
-                "outside_packages": outside_pkgs,
+                "own_outside_packages": own_pkgs,
+                "outside_packages": sorted(full_outside),
+                "programs": own_progs,
                 "commits_since_read": since_read[:5],
                 "commits_since_read_total": len(since_read),
                 "changed_since_tested": bool(since_tested),
@@ -542,7 +640,7 @@ def build(
     for li, lane in enumerate(lanes_spec):
         lid = lane["id"]
         lsteps = lanes_by_id.get(lid, [])
-        buf = [f'<section class="lane wide"><h2>{_esc(lane["name"])} <span>{_esc(lane.get("note", ""))}</span></h2>']
+        buf = [f'<section class="lane wide"><h2><span>{fmt_text(lane["name"])}</span> <span class="lane-sub">{fmt_text(lane.get("note", ""))}</span></h2>']
         if li == 0 and steps_doc.get("inputs"):
             buf.append(_render_io_box("What comes in", steps_doc["inputs"]))
         for idx, step in enumerate(lsteps):
@@ -569,10 +667,10 @@ def build(
                 f'data-takes="{_esc(",".join(takes_ids))}" data-gives="{_esc(",".join(gives_ids))}">'
                 f'<span class="stamp"><img src="pipeline/stamps/{_esc(sid)}.webp" alt="{_esc(alt)}"></span>'
                 f'<span class="card-body">'
-                f'<h3 id="step-h-{_esc(sid)}"><b>{step_num[sid]}</b>{_esc(step["name"])}</h3>'
-                f'<p>{_esc(step["card"])}</p>'
-                f'<span class="code {_esc(kind)}">{_code_svg(kind)}{_esc(step["code"]["label"])}</span>'
-                f'<span class="was">v2.0.1: {_esc(step["before"])}</span>'
+                f'<h3 id="step-h-{_esc(sid)}"><b>{step_num[sid]}</b><span>{fmt_text(step["name"])}</span></h3>'
+                f'<p>{fmt_text(step["card"])}</p>'
+                f'<span class="code {_esc(kind)}">{_code_svg(kind)}{fmt_text(step["code"]["label"])}</span>'
+                f'<span class="was">v2.0.1: {fmt_text(step["before"])}</span>'
                 f"{stale_html}"
                 f"</span></a>"
             )
@@ -582,40 +680,94 @@ def build(
         buf.append("</section>")
         lanes_html.append("".join(buf))
 
-    # Outside code in the survey table.
-    sci_rows = []
-    base_loaded = []
+    # Compact "Outside code" section (~10 lines).
+    test_step_id = "test" if "test" in step_num else steps_list[-1]["id"]
+    catalog_pkg_items: list[str] = []
+    test_only_items: list[str] = []
+    base_loaded: set[str] = set()
     packages_json: dict[str, dict] = {}
-    for pkg in sorted(pkg_to_steps):
-        sids = pkg_to_steps[pkg]
+
+    for pkg in sorted(own_pkg_to_steps):
+        sids = own_pkg_to_steps[pkg]
         if pkg in pkg_roles or pkg not in BASE_PACKAGES:
-            role = pkg_roles.get(pkg, "")
+            role = pkg_roles.get(pkg, "").strip()
             packages_json[pkg] = {"steps": sids, "role": role}
-            step_links = ", ".join(
-                f'<a class="step-ref" href="#{_esc(s)}">{step_num[s]}&nbsp;{_esc(next(x["name"] for x in steps_list if x["id"] == s))}</a>'
-                for s in sids
-            )
-            sci_rows.append(f"<tr><td><code>{_esc(pkg)}</code></td><td>{step_links}</td><td>{_esc(role)}</td></tr>")
+            if sids == [test_step_id]:
+                short_role = role.rstrip(".")
+                if short_role:
+                    test_only_items.append(f"<code>{_esc(pkg)}</code> ({fmt_text(short_role)})")
+                else:
+                    test_only_items.append(f"<code>{_esc(pkg)}</code>")
+            else:
+                links = _step_num_links(sids, step_num, step_names)
+                role_html = f" {fmt_text(role.rstrip('.'))}" if role else ""
+                catalog_pkg_items.append(
+                    f'<li><b><code>{_esc(pkg)}</code></b>{role_html} <span class="pkg-steps">({links})</span></li>'
+                )
         else:
-            base_loaded.append(pkg)
+            base_loaded.add(pkg)
+    for pkg in all_pkg_to_steps:
+        if pkg in BASE_PACKAGES and pkg not in pkg_roles:
+            base_loaded.add(pkg)
+
+    # Programs sentence.
+    if own_prog_to_steps:
+        prog_bits = []
+        for prog in sorted(own_prog_to_steps):
+            sids = own_prog_to_steps[prog]
+            links = _step_num_links(sids, step_num, step_names)
+            role = prog_roles.get(prog, "").strip().rstrip(".")
+            if role:
+                prog_bits.append(f"<code>{_esc(prog)}</code> ({fmt_text(role)}; {links})")
+            else:
+                prog_bits.append(f"<code>{_esc(prog)}</code> ({links})")
+        programs_p = f'<p class="out-line"><b>Outside programs started:</b> {", ".join(prog_bits)}.</p>'
+    else:
+        programs_p = '<p class="out-line">No step starts an outside program.</p>'
+
+    # Tests-only line.
+    test_only_p = ""
+    if test_only_items:
+        tnum = step_num[test_step_id]
+        test_only_p = (
+            f'<p class="out-line"><b>Tests only (<a class="step-ref" href="#{_esc(test_step_id)}">{tnum}</a>):</b> '
+            f"{', '.join(test_only_items)}.</p>"
+        )
+
+    # Computed "No step loads or starts:" line from `absent:`.
+    absent_confirmed: list[str] = []
+    absent_found: list[dict] = []
+    for entry in absent_spec:
+        name = entry["name"]
+        hit_pkgs = [p for p in (entry.get("packages") or []) if p in all_pkg_to_steps]
+        hit_progs = [p for p in (entry.get("programs") or []) if p in all_prog_to_steps]
+        if hit_pkgs or hit_progs:
+            hit_steps = sorted(
+                {s for p in hit_pkgs for s in all_pkg_to_steps[p]}
+                | {s for p in hit_progs for s in all_prog_to_steps[p]},
+                key=lambda s: step_num.get(s, 99),
+            )
+            absent_found.append({"name": name, "packages": hit_pkgs, "programs": hit_progs, "steps": hit_steps})
+        else:
+            absent_confirmed.append(name)
+
+    absent_p = (
+        f'<p class="out-line"><b>No step loads or starts:</b> {", ".join(fmt_text(n) for n in absent_confirmed)}.</p>'
+        if absent_confirmed
+        else ""
+    )
 
     preferred_order = ["numpy", "scipy", "astropy"]
     base_sorted = [p for p in preferred_order if p in base_loaded] + sorted(p for p in base_loaded if p not in preferred_order)
-    outside_section = ""
-    if sci_rows or base_sorted:
-        table_html = (
-            '<div class="scroll wide"><table class="pkgs"><thead><tr><th>Package</th><th>Steps</th><th>Role</th></tr></thead>'
-            f"<tbody>{''.join(sci_rows)}</tbody></table></div>"
-            if sci_rows
-            else ""
-        )
-        base_p = (
-            f'<p class="pkgs-base">Numerical, plotting and file-format libraries also loaded: '
-            f"{', '.join(f'<code>{_esc(p)}</code>' for p in base_sorted)}.</p>"
-            if base_sorted
-            else ""
-        )
-        outside_section = f"<h2>Outside code in the survey</h2>{table_html}{base_p}"
+    base_p = (
+        f'<p class="pkgs-base">Also loaded for numerics, plotting and file formats: '
+        f"{', '.join(f'<code>{_esc(p)}</code>' for p in base_sorted)}.</p>"
+        if base_sorted
+        else ""
+    )
+
+    pkg_list_html = f'<ul class="pkg-grid wide">{"".join(catalog_pkg_items)}</ul>' if catalog_pkg_items else ""
+    outside_section = f'<section class="outside-code wide"><h2>Outside code</h2>{programs_p}{pkg_list_html}{test_only_p}{absent_p}{base_p}</section>'
 
     # Requests grouped: not in, in part, new since tested, in tested (last in two columns, notes on click).
     g_not = [r for r in req_records if r["edge"] == "not"]
@@ -648,7 +800,6 @@ def build(
         asks_buf.append("</div>")
     asks_buf.append("</div>")
 
-    # Live status line under the lede.
     live_html = (
         f'<p class="live" data-sp-sha="{_esc(edge_sp_info["sha"])}" data-spv-sha="{_esc(edge_spv_info["sha"])}">'
         f"<i></i><span>Read from ShapePipe at "
@@ -675,10 +826,8 @@ def build(
         "<p>The page is rebuilt from the code twice an hour when ShapePipe or sp_validation has moved. Each statement about a step is tied to a check on the code. If a check fails, the step says so here until its text is corrected.</p>"
     )
 
-    # Copy pipeline.css alongside pages.css and write pipeline.html via shared page().
     (out_root / "pipeline.css").write_text((HERE / "pipeline.css").read_text(encoding="utf-8"), encoding="utf-8")
 
-    # Temporarily redirect build.site if out_dir differs from SITE_DIR.
     import build as site_build
 
     prev_site = site_build.site
@@ -699,6 +848,7 @@ def build(
 
     report = {
         "built_at": datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"),
+        "site_inputs_sha": inputs_sha,
         "tested": {
             "tag": tested_tag,
             "shapepipe": tested_sp_info,
@@ -712,7 +862,12 @@ def build(
             {k: v for k, v in step_meta[s["id"]].items() if k != "choice_failures"}
             for s in steps_list
         ],
+        "programs": {p: sorted(sids, key=lambda s: step_num.get(s, 99)) for p, sids in sorted(own_prog_to_steps.items())},
         "packages": packages_json,
+        "absent": {
+            "confirmed": absent_confirmed,
+            "found": absent_found,
+        },
         "requests": req_records,
     }
     (out_root / "pipeline.json").write_text(json.dumps(report, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
@@ -721,13 +876,19 @@ def build(
 
 def main(argv: list[str] | None = None) -> int:
     ap = argparse.ArgumentParser(description="Build pipeline.html and pipeline.json from repository clones.")
-    ap.add_argument("--shapepipe", required=True, help="Path to ShapePipe git clone")
-    ap.add_argument("--sp-validation", required=True, help="Path to sp_validation git clone")
+    ap.add_argument("--shapepipe", help="Path to ShapePipe git clone")
+    ap.add_argument("--sp-validation", help="Path to sp_validation git clone")
     ap.add_argument("--steps", type=Path, help="Path to steps.yaml")
     ap.add_argument("--asked", type=Path, help="Path to asked.yaml")
     ap.add_argument("--stamps", type=Path, help="Path to stamps.json")
     ap.add_argument("--out", type=Path, help="Output directory (defaults to site root)")
+    ap.add_argument("--inputs-hash", action="store_true", help="Print site inputs hash and exit")
     args = ap.parse_args(argv)
+    if args.inputs_hash:
+        print(site_inputs_hash(steps_path=args.steps, asked_path=args.asked, stamps_path=args.stamps))
+        return 0
+    if not args.shapepipe or not args.sp_validation:
+        ap.error("--shapepipe and --sp-validation are required unless --inputs-hash is set")
     build(
         args.shapepipe,
         args.sp_validation,
