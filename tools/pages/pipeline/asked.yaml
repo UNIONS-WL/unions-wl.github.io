@@ -75,7 +75,7 @@
   note: The pipeline offers no other method.
 - id: no-halo-false-detections
   step: shapes
-  what: No spurious detections in bright-object halos
+  what: A rule against spurious detections in the halos of bright objects
   before: false
   checks:
   - uses:
@@ -93,6 +93,12 @@
   - uses:
       rule: tile_photometry
       name: tractor_package/tile.py::subtract_local_sky
+  - uses:
+      rule: tile_photometry
+      name: utilities/hsc.py::HscCoadd
+  - has:
+      file: src/shapepipe/utilities/hsc.py
+      text: def psf_map\(
   note: The sky is measured locally around each galaxy, the Subaru bands use Subaru PSFs, and the color aperture
     is wider.
 - id: cpu-and-gpu-dynamic
@@ -122,7 +128,7 @@
   - has:
       file: workflow/config.yaml
       text: '^nodes:'
-  note: PSF, photometry, photo-z and shapes run on both, and jobs start on whichever node is free. Masks, detection
+  note: PSF, photometry, photo-z and shapes run on both, and a run can be given nodes of both kinds. Masks, detection
     and apertures run on CPUs only.
 - id: gpu-multiband-shapes
   step: shapes
@@ -338,8 +344,8 @@
   - uses:
       rule: exp_psf
       name: psfex_reg_package/star_fit.py::write_star_fit
-  note: As a test, a second fit reserves a tenth of the stars. The effect of excluding each individual star is also
-    saved.
+  note: Up to 200 stars a CCD enter the fit. As a test, a second fit reserves a tenth of them, and the effect of
+    excluding each star is saved.
 - id: r-color-fallback-model
   step: photoz
   what: Colors for galaxies lacking bands, learned from five-band tiles
@@ -384,7 +390,7 @@
   - has:
       file: workflow/scripts/shards.py
       text: HEALPix pixel
-  note: Each block is one HEALPix pixel of the published catalog.
+  note: Each block is one pixel of that layout.
 - id: satellite-trail-finder
   step: masks
   what: Satellite trails detected and masked
@@ -647,7 +653,21 @@
     has:
       file: src/sp_validation/image_sims/generate.py
       text: narcissus\.images\.five_band
-  note: They include faint galaxies, disks and bulges, dust, color-dependent PSFs, cosmic rays and bright stars.
+  - has:
+      file: workflow/image_sims/config.yaml
+      text: (?m)^\s*fit_g:\s*true
+    repo: sp_validation
+  note: The 200 calibration tiles have them all. The default configuration still leaves some out, such as g in the
+    fit.
+  part:
+  - repo: sp_validation
+    has:
+      file: src/sp_validation/image_sims/generate.py
+      text: chromatic MegaCam
+  - repo: sp_validation
+    has:
+      file: src/sp_validation/image_sims/generate.py
+      text: narcissus\.images\.five_band
 - id: psf-leakage-full-range
   step: test
   what: PSF leakage and B-modes from 1 to 250′
@@ -665,12 +685,44 @@
     uses:
       rule: rho_tau_stats
       name: sp_validation/rho_tau.py::get_rho_tau_w_cov
-  note: The calculation covers this range. The code cannot establish whether every figure does.
+  - has:
+      file: src/sp_validation/dashboard/versions.py
+      text: \A(?![\s\S]*scale_cut=\(12\.0, 83\.0\))
+    repo: sp_validation
+  note: The statistics cover this range. Some figures of B-modes still take 12 to 83′ as their default.
+  part:
+  - repo: sp_validation
+    has:
+      file: src/sp_validation/cosmo_val/core.py
+      text: theta_max=250
+  - repo: sp_validation
+    uses:
+      rule: cv_pure_eb
+      name: sp_validation/b_modes.py::pure_eb_operator
+  - repo: sp_validation
+    uses:
+      rule: rho_tau_stats
+      name: sp_validation/rho_tau.py::get_rho_tau_w_cov
 - id: paper-ii-bmode-plots
   step: test
-  what: B-mode figures as in Paper II
-  before: true
+  what: B-mode figures of Paper II, and no others, in Lightcone
+  before: part
   checks:
+  - has:
+      file: src/sp_validation/dashboard/versions.py
+      text: 'def '
+    repo: sp_validation
+  - has:
+      file: papers/tomographic/catalog/analyses/data_vectors/astra.yaml
+      text: \A(?![\s\S]*_b_tomo_figure:)
+    repo: sp_validation
+  - has:
+      file: papers/tomographic/catalog/analyses/data_vectors/astra.yaml
+      text: pte_matrices
+    repo: sp_validation
+  note: Its scripts are in sp_validation, and its comparison of versions is in Lightcone. Other B-mode figures are
+    still defined there.
+  part:
   - repo: sp_validation
     has:
       file: papers/non_tomographic/bmodes/scripts/cosebis_version_comparison.py
@@ -691,7 +743,6 @@
     has:
       file: papers/non_tomographic/bmodes/scripts/harmonic_space_pte_matrices.py
       text: 'def '
-  note: Its five scripts are part of sp_validation.
 - id: keep-size-cut-at-9
   step: calibrate
   what: Galaxies up to nine times the PSF area, without larger stamps
@@ -742,3 +793,173 @@
   note: This survey retains the ngmix model.
   decided:
     date: 21 December 2026
+- id: recalibration-columns-in-catalog
+  step: calibrate
+  what: Calibrated catalog with all columns needed to recalibrate it
+  before: false
+  checks:
+  - repo: sp_validation
+    has:
+      file: src/sp_validation/sample/pipeline.py
+      text: NGMIX_G1_1P
+  note: It keeps calibrated shapes, weights and PSF moments. The sheared versions, which a new response needs, are
+    in the uncut catalog only.
+- id: real-sky-balrog-in-imsims
+  step: test
+  what: Simulated galaxies drawn into real images
+  before: false
+  checks:
+  - repo: sp_validation
+    has:
+      file: workflow/image_sims/config.yaml
+      text: '^  bg:'
+  - repo: sp_validation
+    has:
+      file: src/sp_validation/image_sims/generate.py
+      text: \bbg\s*=
+  note: The specification lists this as an option. The workflow draws them on a simulated sky only.
+- id: self-staging-imsim-workflow
+  step: test
+  what: Simulations that fetch their own inputs from public sources
+  before: false
+  checks:
+  - repo: sp_validation
+    has:
+      file: workflow/rules/image_sims.smk
+      text: ^rule im_stage
+  note: The workflow reads files that were prepared by hand on one cluster.
+- id: hats-to-fits-export-script
+  step: catalog
+  what: A script in the release that writes the catalog as FITS
+  before: false
+  checks:
+  - repo: sp_validation
+    has:
+      file: src/sp_validation/hats.py
+      text: def .*fits
+  - has:
+      file: workflow/scripts/publish_pixel.py
+      text: fits
+  note: Neither repository has one.
+- id: tile-mask-fraction-cut
+  step: calibrate
+  what: A test whether heavily masked tiles should be left out
+  before: false
+  checks:
+  - repo: sp_validation
+    has:
+      file: config/calibration/mask_per_image_detection.yaml
+      text: mask_frac
+  note: Neither such a test nor a cut is in the code.
+- id: des-y6-color-star-selection
+  step: psf
+  what: PSF stars selected as in DES Y6
+  before: false
+  checks:
+  - has:
+      file: workflow/config/cfis/star_selection_gaia_single.setools
+      text: unwise|colour_cut|color_locus
+  part:
+  - has:
+      file: workflow/config/cfis/star_selection_gaia_single.setools
+      text: gaia_single\(
+  note: Stars are selected by size and by Gaia's list of single stars. The selection in color that DES uses is not
+    in the pipeline.
+- id: hats-pixel-publication-in-stream
+  step: catalog
+  what: Each block published in the catalog's final format when it is done
+  before: false
+  checks:
+  - has:
+      file: workflow/scripts/shards.py
+      text: publish_pixel|build_hats_pixel
+  part:
+  - has:
+      file: workflow/scripts/publish_pixel.py
+      text: def publish\(
+  note: The code that writes a pixel of the published catalog exists. The survey run uploads each block as an archive
+    instead.
+- id: faint-limit-r-24p5
+  step: calibrate
+  what: Sources limited to r < 24.5
+  before: false
+  checks:
+  - repo: sp_validation
+    has:
+      file: config/calibration/mask_per_image_detection.yaml
+      text: 24\.5
+  part:
+  - repo: sp_validation
+    has:
+      file: papers/tomographic/catalog/options.yaml
+      text: 'r_limit: 24\.5'
+  note: The test catalogs have this limit. The default selection does not.
+- id: commit-provenance-in-outputs
+  step: catalog
+  what: The commit of the code recorded in every product
+  before: false
+  checks:
+  - has:
+      file: workflow/scripts/merged_hdf5.py
+      text: code_head
+  - has:
+      file: src/shapepipe/modules/make_cat_package/make_cat.py
+      text: code_head
+  part:
+  - has:
+      file: workflow/scripts/merged_hdf5.py
+      text: code_head
+  - has:
+      file: workflow/scripts/build_hats_pixel.py
+      text: def metadata\(
+  note: Merged catalogs and published pixels record it. The files of single tiles do not.
+- id: self-consistent-psf-in-imsims
+  step: test
+  what: A PSF fitted to simulated stars, as on real images
+  before: false
+  checks:
+  - repo: sp_validation
+    has:
+      file: workflow/image_sims/config.yaml
+      text: 'psf_model: fitted'
+  - repo: sp_validation
+    has:
+      file: src/sp_validation/image_sims/generate.py
+      text: bright_stars=bool
+  note: The simulated images contain realistic stars, and the pipeline fits its PSF to them.
+- id: namaster-catalog-cl-default
+  step: test
+  what: Power spectra from the catalog, with a map version kept
+  before: part
+  checks:
+  - repo: sp_validation
+    has:
+      file: src/sp_validation/cosmo_val/core.py
+      text: cell_method="catalog"
+  - repo: sp_validation
+    has:
+      file: src/sp_validation/pseudo_cl.py
+      text: NmtFieldCatalog
+  - repo: sp_validation
+    has:
+      file: src/sp_validation/pseudo_cl.py
+      text: gaussian_covariance
+  note: Catalog-based spectra and their Gaussian covariance are the default.
+- id: coverage-and-defect-maps
+  step: masks
+  what: Maps of pointings, exposures and defects
+  before: part
+  checks:
+  - has:
+      file: workflow/rules/exposure.smk
+      text: --npoint \{output\.npoint\}
+  - has:
+      file: workflow/rules/exposure.smk
+      text: --ntaken \{output\.ntaken\}
+  - has:
+      file: workflow/rules/exposure.smk
+      text: --nexp \{output\.nexp\}
+  - has:
+      file: workflow/rules/exposure.smk
+      text: --nflagged \{output\.nflagged\}
+  note: They show pointings, exposures taken, exposures with a valid PSF, and flagged pixels.

@@ -1,6 +1,6 @@
 {
-  "built_at": "2026-12-29T21:43:17Z",
-  "site_inputs_sha": "74fb2243a05e38b9",
+  "built_at": "2026-12-29T21:50:23Z",
+  "site_inputs_sha": "f3d879109a5e6418",
   "tested": {
     "tag": "survey-2",
     "shapepipe": {
@@ -702,7 +702,7 @@
     {
       "id": "no-halo-false-detections",
       "step": "shapes",
-      "what": "No spurious detections in bright-object halos",
+      "what": "A rule against spurious detections in the halos of bright objects",
       "note": "A detection must rise 3σ above the light around it. A small fraction of spurious detections remains.",
       "decided": "",
       "before": "not",
@@ -729,7 +729,7 @@
       "id": "cpu-and-gpu-dynamic",
       "step": "shapes",
       "what": "Every step on CPU or GPU, scheduled on any free hardware",
-      "note": "PSF, photometry, photo-z and shapes run on both, and jobs start on whichever node is free. Masks, detection and apertures run on CPUs only.",
+      "note": "PSF, photometry, photo-z and shapes run on both, and a run can be given nodes of both kinds. Masks, detection and apertures run on CPUs only.",
       "decided": "",
       "before": "not",
       "tested": "part",
@@ -893,7 +893,7 @@
       "id": "psf-all-stars-validation",
       "step": "psf",
       "what": "Galaxy PSFs come from a fit to every star",
-      "note": "As a test, a second fit reserves a tenth of the stars. The effect of excluding each individual star is also saved.",
+      "note": "Up to 200 stars a CCD enter the fit. As a test, a second fit reserves a tenth of them, and the effect of excluding each star is saved.",
       "decided": "",
       "before": "not",
       "tested": "in",
@@ -932,7 +932,7 @@
       "id": "healpix-tiled-shards",
       "step": "catalog",
       "what": "Blocks of tiles that match the catalog's HEALPix layout",
-      "note": "Each block is one HEALPix pixel of the published catalog.",
+      "note": "Each block is one pixel of that layout.",
       "decided": "",
       "before": "not",
       "tested": "part",
@@ -1167,40 +1167,47 @@
       "id": "narcissus-all-effects",
       "step": "test",
       "what": "Simulations including all effects of the real sky together",
-      "note": "They include faint galaxies, disks and bulges, dust, color-dependent PSFs, cosmic rays and bright stars.",
+      "note": "The 200 calibration tiles have them all. The default configuration still leaves some out, such as g in the fit.",
       "decided": "",
       "before": "not",
-      "tested": "in",
-      "edge": "in",
+      "tested": "part",
+      "edge": "part",
       "hand": false,
       "hand_reason": "",
-      "failed_checks_edge": []
+      "failed_checks_edge": [
+        "has workflow/image_sims/config.yaml: pattern '(?m)^\\\\s*fit_g:\\\\s*true' not matched"
+      ]
     },
     {
       "id": "psf-leakage-full-range",
       "step": "test",
       "what": "PSF leakage and B-modes from 1 to 250′",
-      "note": "The calculation covers this range. The code cannot establish whether every figure does.",
+      "note": "The statistics cover this range. Some figures of B-modes still take 12 to 83′ as their default.",
       "decided": "",
       "before": "part",
       "tested": "in",
-      "edge": "in",
+      "edge": "part",
       "hand": false,
       "hand_reason": "",
-      "failed_checks_edge": []
+      "failed_checks_edge": [
+        "has src/sp_validation/dashboard/versions.py: pattern '\\\\A(?![\\\\s\\\\S]*scale_cut=\\\\(12\\\\.0, 83\\\\.0\\\\))' not matched"
+      ]
     },
     {
       "id": "paper-ii-bmode-plots",
       "step": "test",
-      "what": "B-mode figures as in Paper II",
-      "note": "Its five scripts are part of sp_validation.",
+      "what": "B-mode figures of Paper II, and no others, in Lightcone",
+      "note": "Its scripts are in sp_validation, and its comparison of versions is in Lightcone. Other B-mode figures are still defined there.",
       "decided": "",
-      "before": "in",
-      "tested": "in",
-      "edge": "in",
+      "before": "part",
+      "tested": "part",
+      "edge": "part",
       "hand": false,
       "hand_reason": "",
-      "failed_checks_edge": []
+      "failed_checks_edge": [
+        "has papers/tomographic/catalog/analyses/data_vectors/astra.yaml: pattern '\\\\A(?![\\\\s\\\\S]*_b_tomo_figure:)' not matched",
+        "has papers/tomographic/catalog/analyses/data_vectors/astra.yaml: pattern 'pte_matrices' not matched"
+      ]
     },
     {
       "id": "keep-size-cut-at-9",
@@ -1267,6 +1274,182 @@
       "failed_checks_edge": [
         "ini config_tile_Mc.ini MAKE_CAT_RUNNER.SHAPE_MEASUREMENT_TYPE: expected 'genshear', got 'ngmix'"
       ]
+    },
+    {
+      "id": "recalibration-columns-in-catalog",
+      "step": "calibrate",
+      "what": "Calibrated catalog with all columns needed to recalibrate it",
+      "note": "It keeps calibrated shapes, weights and PSF moments. The sheared versions, which a new response needs, are in the uncut catalog only.",
+      "decided": "",
+      "before": "not",
+      "tested": "not",
+      "edge": "not",
+      "hand": false,
+      "hand_reason": "",
+      "failed_checks_edge": [
+        "has src/sp_validation/sample/pipeline.py: pattern 'NGMIX_G1_1P' not matched"
+      ]
+    },
+    {
+      "id": "real-sky-balrog-in-imsims",
+      "step": "test",
+      "what": "Simulated galaxies drawn into real images",
+      "note": "The specification lists this as an option. The workflow draws them on a simulated sky only.",
+      "decided": "",
+      "before": "not",
+      "tested": "not",
+      "edge": "not",
+      "hand": false,
+      "hand_reason": "",
+      "failed_checks_edge": [
+        "has workflow/image_sims/config.yaml: pattern '^  bg:' not matched",
+        "has src/sp_validation/image_sims/generate.py: pattern '\\\\bbg\\\\s*=' not matched"
+      ]
+    },
+    {
+      "id": "self-staging-imsim-workflow",
+      "step": "test",
+      "what": "Simulations that fetch their own inputs from public sources",
+      "note": "The workflow reads files that were prepared by hand on one cluster.",
+      "decided": "",
+      "before": "not",
+      "tested": "not",
+      "edge": "not",
+      "hand": false,
+      "hand_reason": "",
+      "failed_checks_edge": [
+        "has workflow/rules/image_sims.smk: pattern '^rule im_stage' not matched"
+      ]
+    },
+    {
+      "id": "hats-to-fits-export-script",
+      "step": "catalog",
+      "what": "A script in the release that writes the catalog as FITS",
+      "note": "Neither repository has one.",
+      "decided": "",
+      "before": "not",
+      "tested": "not",
+      "edge": "not",
+      "hand": false,
+      "hand_reason": "",
+      "failed_checks_edge": [
+        "has src/sp_validation/hats.py: pattern 'def .*fits' not matched",
+        "has workflow/scripts/publish_pixel.py: pattern 'fits' not matched"
+      ]
+    },
+    {
+      "id": "tile-mask-fraction-cut",
+      "step": "calibrate",
+      "what": "A test whether heavily masked tiles should be left out",
+      "note": "Neither such a test nor a cut is in the code.",
+      "decided": "",
+      "before": "not",
+      "tested": "not",
+      "edge": "not",
+      "hand": false,
+      "hand_reason": "",
+      "failed_checks_edge": [
+        "has config/calibration/mask_per_image_detection.yaml: pattern 'mask_frac' not matched"
+      ]
+    },
+    {
+      "id": "des-y6-color-star-selection",
+      "step": "psf",
+      "what": "PSF stars selected as in DES Y6",
+      "note": "Stars are selected by size and by Gaia's list of single stars. The selection in color that DES uses is not in the pipeline.",
+      "decided": "",
+      "before": "not",
+      "tested": "part",
+      "edge": "part",
+      "hand": false,
+      "hand_reason": "",
+      "failed_checks_edge": [
+        "has workflow/config/cfis/star_selection_gaia_single.setools: pattern 'unwise|colour_cut|color_locus' not matched"
+      ]
+    },
+    {
+      "id": "hats-pixel-publication-in-stream",
+      "step": "catalog",
+      "what": "Each block published in the catalog's final format when it is done",
+      "note": "The code that writes a pixel of the published catalog exists. The survey run uploads each block as an archive instead.",
+      "decided": "",
+      "before": "not",
+      "tested": "part",
+      "edge": "part",
+      "hand": false,
+      "hand_reason": "",
+      "failed_checks_edge": [
+        "has workflow/scripts/shards.py: pattern 'publish_pixel|build_hats_pixel' not matched"
+      ]
+    },
+    {
+      "id": "faint-limit-r-24p5",
+      "step": "calibrate",
+      "what": "Sources limited to r < 24.5",
+      "note": "The test catalogs have this limit. The default selection does not.",
+      "decided": "",
+      "before": "not",
+      "tested": "not",
+      "edge": "part",
+      "hand": false,
+      "hand_reason": "",
+      "failed_checks_edge": [
+        "has config/calibration/mask_per_image_detection.yaml: pattern '24\\\\.5' not matched"
+      ]
+    },
+    {
+      "id": "commit-provenance-in-outputs",
+      "step": "catalog",
+      "what": "The commit of the code recorded in every product",
+      "note": "Merged catalogs and published pixels record it. The files of single tiles do not.",
+      "decided": "",
+      "before": "not",
+      "tested": "part",
+      "edge": "part",
+      "hand": false,
+      "hand_reason": "",
+      "failed_checks_edge": [
+        "has src/shapepipe/modules/make_cat_package/make_cat.py: pattern 'code_head' not matched"
+      ]
+    },
+    {
+      "id": "self-consistent-psf-in-imsims",
+      "step": "test",
+      "what": "A PSF fitted to simulated stars, as on real images",
+      "note": "The simulated images contain realistic stars, and the pipeline fits its PSF to them.",
+      "decided": "",
+      "before": "not",
+      "tested": "in",
+      "edge": "in",
+      "hand": false,
+      "hand_reason": "",
+      "failed_checks_edge": []
+    },
+    {
+      "id": "namaster-catalog-cl-default",
+      "step": "test",
+      "what": "Power spectra from the catalog, with a map version kept",
+      "note": "Catalog-based spectra and their Gaussian covariance are the default.",
+      "decided": "",
+      "before": "part",
+      "tested": "in",
+      "edge": "in",
+      "hand": false,
+      "hand_reason": "",
+      "failed_checks_edge": []
+    },
+    {
+      "id": "coverage-and-defect-maps",
+      "step": "masks",
+      "what": "Maps of pointings, exposures and defects",
+      "note": "They show pointings, exposures taken, exposures with a valid PSF, and flagged pixels.",
+      "decided": "",
+      "before": "part",
+      "tested": "in",
+      "edge": "in",
+      "hand": false,
+      "hand_reason": "",
+      "failed_checks_edge": []
     }
   ]
 }

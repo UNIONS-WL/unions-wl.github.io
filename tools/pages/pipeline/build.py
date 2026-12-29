@@ -492,9 +492,10 @@ syncHash();
       const rc=await fetch(`https://api.github.com/repos/CosmoStat/${repo}/compare/${base}...${head}`);
       if(rc.ok){ahead+=(await rc.json()).ahead_by||0}else{ok=false}
     }
-    out.textContent=ok&&ahead>0
-      ?`Newest code is ${ahead} commit${ahead===1?'':'s'} ahead; this page follows within half an hour.`
-      :'Newest code is ahead; this page follows within half an hour.';
+    const newest=Math.max(...[[c1,spSha],[c2,spvSha]].filter(([c,s])=>c.sha!==s).map(([c])=>Date.parse(c.commit.committer.date)));
+    const late=Date.now()-newest>3*3600e3;
+    out.textContent=`The newest code is ${ok&&ahead>0?`${ahead} commit${ahead===1?'':'s'} `:''}ahead. `
+      +(late?'This page has not followed for three hours or more, so its rebuild may have failed.':'This page follows within half an hour.');
   }catch(_){}
 })();
 </script>"""
