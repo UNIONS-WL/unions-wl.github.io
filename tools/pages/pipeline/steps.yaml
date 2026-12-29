@@ -437,7 +437,8 @@ steps:
     Each tile sets its own zero points from the colors of its single Gaia stars. The model is fitted once, on the original coadds. Fluxes that enter a redshift are remeasured on every sheared image in step 7.
   choices:
   - name: Our own fitter
-    why: and not Tractor or PhotoPipe. It uses the same sky and PSF as the shape measurement.
+    why: and not Tractor or PhotoPipe. It fits all bands jointly and takes the PSF in r from the same exposures
+      as the shape measurement.
     checks:
     - setting:
         photometry.bands: u,g,r,i,z/z2

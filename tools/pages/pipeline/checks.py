@@ -11,9 +11,9 @@ from pathlib import Path
 import yaml
 
 try:
-    from .code import Checkout, get_dotted
+    from .checkout import Checkout, get_dotted
 except ImportError:
-    from code import Checkout, get_dotted
+    from checkout import Checkout, get_dotted
 
 CHECK_KEYS = ("setting", "ini", "runs", "loads", "loads_not", "uses", "has", "record", "version", "hand")
 

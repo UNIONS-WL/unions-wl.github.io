@@ -188,9 +188,9 @@ def _safe_commits_touching(repo_dir: Path, since_ref: str, until_ref: str, files
     if not since_ref or not files:
         return [], True
     try:
-        from . import code as pc
+        from . import checkout as pc
     except ImportError:
-        import code as pc
+        import checkout as pc
     try:
         return pc.commits_touching(repo_dir, since_ref, until_ref, files), True
     except subprocess.CalledProcessError:
@@ -472,6 +472,7 @@ function syncHash(){
 }
 window.addEventListener('hashchange',syncHash);
 syncHash();
+if(innerWidth<=480)document.querySelectorAll('details.fold').forEach(d=>d.open=false);
 (async()=>{
   const el=document.querySelector('.live');
   const out=el?.querySelector('.live-check');
@@ -519,10 +520,10 @@ def build(
 
     try:
         from . import checks as chk
-        from . import code as pc
+        from . import checkout as pc
     except ImportError:
         import checks as chk
-        import code as pc
+        import checkout as pc
 
     sp_dir = Path(shapepipe_dir).resolve()
     spv_dir = Path(sp_validation_dir).resolve()
@@ -876,7 +877,7 @@ def build(
             asks_buf.extend(_render_request_row(r, step_num, tested_tag) for r in group)
 
     if g_in:
-        asks_buf.append(f"<h3>In {_esc(tested_tag)} ({len(g_in)})</h3>")
+        asks_buf.append(f'<details class="fold" open><summary><h3>In {_esc(tested_tag)} ({len(g_in)})</h3></summary>')
         mini_head = f'<div class="row mini-head"><div></div><div>v2.0.1</div><div>{_esc(tested_tag)}</div><div>newest</div></div>'
         mini_head2 = f'<div class="row mini-head second"><div></div><div>v2.0.1</div><div>{_esc(tested_tag)}</div><div>newest</div></div>'
         asks_buf.append('<div class="asks-two">')
@@ -884,14 +885,17 @@ def build(
         if len(g_in) > 1:
             asks_buf.append(mini_head2)
         asks_buf.extend(_render_request_row(r, step_num, tested_tag, compact=True) for r in g_in)
-        asks_buf.append("</div>")
+        asks_buf.append("</div></details>")
 
     if g_decided:
-        asks_buf.append(f"<h3>Decided otherwise ({len(g_decided)})</h3>")
+        asks_buf.append(f'<details class="fold" open><summary><h3>Decided otherwise ({len(g_decided)})</h3></summary>')
         asks_buf.extend(_render_request_row(r, step_num, tested_tag) for r in g_decided)
+        asks_buf.append("</details>")
 
     asks_buf.append("</div>")
 
+    pictures = ("The pictures are drawings for now; cutouts of one real tile will replace them."
+                if stamps_meta.get("drawn") else "The pictures follow one patch of real sky through them.")
     live_html = (
         f'<p class="live" data-sp-sha="{_esc(edge_sp_info["sha"])}" data-spv-sha="{_esc(edge_spv_info["sha"])}">'
         f"<i></i><span>Read from ShapePipe at "
@@ -903,7 +907,7 @@ def build(
 
     body = (
         "<h1>Pipeline</h1>"
-        '<p class="lede">Nine steps take UNIONS images to a calibrated shear catalog. The pictures follow one patch of sky through them. Choose a step to see how it works, which choices were made and what code runs.</p>'
+        f'<p class="lede">Nine steps take UNIONS images to a calibrated shear catalog. {pictures} Choose a step to see how it works, which choices were made and what code runs.</p>'
         f"{live_html}"
         f'<div class="legend code-key wide">'
         f'<span class="code ours">{_code_svg("ours")}written for UNIONS</span>'

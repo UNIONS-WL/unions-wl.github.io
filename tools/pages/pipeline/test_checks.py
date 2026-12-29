@@ -1,4 +1,4 @@
-"""Tests for pipeline/code.py and pipeline/checks.py: every check kind once true and once false."""
+"""Tests for pipeline/checkout.py and pipeline/checks.py: every check kind once true and once false."""
 from __future__ import annotations
 
 import subprocess
@@ -9,7 +9,7 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).parent))
 import checks
-import code as pipeline_code
+import checkout as pipeline_code
 
 
 def _write(root: Path, rel: str, text: str) -> None:
@@ -394,7 +394,8 @@ def run(conn):
         self.assertEqual(set(progs), {"psfex", "funpack"})
 
     def test_fmt_text_bands_and_markup(self) -> None:
-        import build as pipeline_build
+        sys.path.insert(0, str(Path(__file__).parents[1]))
+        from pipeline import build as pipeline_build
 
         self.assertEqual(
             pipeline_build.fmt_text("in u, g, r, i and z."),

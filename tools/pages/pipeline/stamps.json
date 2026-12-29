@@ -1,38 +1,39 @@
 {
-  "masks": {
-    "alt": "Simulated single exposure with cosmic rays, bleed trail and satellite trail highlighted in orange.",
-    "caption": "Toy stand-in: single r-band exposure with masked defects highlighted in orange."
-  },
-  "psf": {
-    "alt": "Focal plane layout of CCDs with PSF ellipticity whiskers.",
-    "caption": "Toy stand-in: focal-plane PSF ellipticity across the CCD array."
-  },
-  "detect": {
-    "alt": "Coadd image with blue outlines around detected objects.",
-    "caption": "Toy stand-in: r-band coadd with detected object footprints in blue."
-  },
-  "photometry": {
-    "alt": "Multi-band color image of the same patch of sky.",
-    "caption": "Toy stand-in: multi-band color view of the patch."
-  },
-  "photoz": {
-    "alt": "Five-band galaxy fluxes and redshift probability curve.",
-    "caption": "Toy stand-in: five-band fluxes and template redshift distribution."
-  },
-  "shapes": {
-    "alt": "Five sheared metacalibration images in a cross with detection outlines.",
-    "caption": "Toy stand-in: unsheared image at center surrounded by four sheared copies."
-  },
-  "catalog": {
-    "alt": "Dimmed coadd overlaid with fitted galaxy ellipses.",
-    "caption": "Toy stand-in: dimmed coadd with fitted galaxy shapes overlaid."
-  },
-  "calibrate": {
-    "alt": "Two-dimensional grid of mean shear response across size and signal-to-noise bins.",
-    "caption": "Toy stand-in: mean shear response across size and S/N bins."
-  },
-  "test": {
-    "alt": "Simulated sky patch with known shear.",
-    "caption": "Toy stand-in: simulated tile for shear recovery and null tests."
-  }
+ "drawn": true,
+ "masks": {
+  "alt": "Simulated single exposure with cosmic rays, bleed trail and satellite trail highlighted in orange.",
+  "caption": "Drawing: single r-band exposure with masked defects highlighted in orange."
+ },
+ "psf": {
+  "alt": "Focal plane layout of CCDs with PSF ellipticity whiskers.",
+  "caption": "Drawing: focal-plane PSF ellipticity across the CCD array."
+ },
+ "detect": {
+  "alt": "Coadd image with blue outlines around detected objects.",
+  "caption": "Drawing: r-band coadd with detected object footprints in blue."
+ },
+ "photometry": {
+  "alt": "Multi-band color image of the same patch of sky.",
+  "caption": "Drawing: multi-band color view of the patch."
+ },
+ "photoz": {
+  "alt": "Five-band galaxy fluxes and redshift probability curve.",
+  "caption": "Drawing: five-band fluxes and template redshift distribution."
+ },
+ "shapes": {
+  "alt": "Five sheared metacalibration images in a cross with detection outlines.",
+  "caption": "Drawing: unsheared image at center surrounded by four sheared copies."
+ },
+ "catalog": {
+  "alt": "Dimmed coadd overlaid with fitted galaxy ellipses.",
+  "caption": "Drawing: dimmed coadd with fitted galaxy shapes overlaid."
+ },
+ "calibrate": {
+  "alt": "Two-dimensional grid of mean shear response across size and signal-to-noise bins.",
+  "caption": "Drawing: mean shear response across size and S/N bins."
+ },
+ "test": {
+  "alt": "Simulated sky patch with known shear.",
+  "caption": "Drawing: simulated tile for shear recovery and null tests."
+ }
 }
