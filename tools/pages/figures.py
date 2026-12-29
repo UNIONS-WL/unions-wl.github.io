@@ -51,9 +51,7 @@ def m(d):
 
 def bands_m(d):
     x = d["m"]
-    s = [series("<i>r</i>, <i>g</i> and <i>z</i>", "new", x["rgz"]), series("<i>r</i> alone", "grey", x["ronly"], shape="square")]
-    for q, n in zip(s, ("r, g and z", "r alone")):
-        q["name"] = n
+    s = [series("r, g and z", "new", x["rgz"]), series("r alone", "grey", x["ronly"], shape="square")]
     return fig(points(s, "m  [10⁻³]", (-10, 15), "Shear bias in all bands and in r alone by magnitude", x=x["bins"],
                       xlabel="true r magnitude", rule_after=0),
                f"<b>Multiplicative bias in all bands and in <i>r</i> alone,</b> on the same {x['pairs']} pairs of simulated tiles." + M_CAPTION,
@@ -72,7 +70,7 @@ def gain(d):
 
 def bands_map(d):
     key = legend([{"name": f"{n}, {a} deg²", "cls": c, "shape": "square"} for n, a, c in (("r, g and z", "3,372", "new"), ("r and g", "1,605", "third"), ("r and z", "31", "gold"), ("r alone", "525", "grey"))])
-    return fig(key + '<img src="bands-map.png" alt="Map of the survey by the bands that each tile has" style="width:100%;max-width:760px">', "<b>Bands available for the shapes in each tile of the survey,</b> with declination on the left. The areas leave out parts of tiles that Subaru did not cover.")
+    return fig(key + '<img src="bands-map.png" alt="Map of the survey by the bands that each tile has" style="width:100%;max-width:760px">', "<b>Bands available for the shapes in each tile of the survey,</b> with declination on the left. The areas leave out parts of tiles that Subaru did not cover, before removing star and defect masks.")
 
 
 def excess(d):
@@ -146,9 +144,9 @@ def xisys(d):
     return fig(by_angle(d, "share", "share of ξ₊ from the PSF  [%]", (-2, 11.5), "Share of the shear correlation that the PSF adds, from 1 to 250 arcmin",
                         curves=[{"name": "leakage and model errors as set below", "cls": "here"}])
                + '<div class="ctls">' + slider("al", "Leakage α", -.03, .03, .0001, .0014, 4) + slider("er", "Errors of the PSF model, relative to v2.0.1", 0, 2, .05, 1, 2) + '</div><p class="set">'
-               + button("v2.0.1", al=.0014, er=1) + button("no leakage", al=0, er=1) + button("no model errors", al=.0014, er=0) + button("leakage at our limit, 0.015", al=.015, er=0) + "</p>",
-               "<b>Contribution of the PSF to the shear correlation ξ₊ at each angle,</b> for galaxies at <i>r</i> &lt; 24.5 taken as one sample. "
-               "Filled points are both catalogs on the same 992 tiles, and open points are v2.0.1 on its whole area. Bars hold 68%. The mean ellipticity of the PSF is subtracted, and ξ₊ is a theoretical prediction. The dashed line is α²ρ₀ + 2αβρ₂ + β²ρ₁ from the PSF of v2.0.1 on its whole area, and the sliders change it.",
+               + button("v2.0.1, one-point α", al=.0014, er=1) + button("no leakage", al=0, er=1) + button("no model errors", al=.0014, er=0) + button("leakage at our limit, 0.015", al=.015, er=0) + "</p>",
+               "<b>Contribution of the PSF to the shear correlation ξ₊ at each angle,</b> for galaxies taken as one sample. "
+               "Filled points are both catalogs on the same 992 tiles at <i>r</i> &lt; 24.5, and open points are v2.0.1 as released on its whole area. Bars hold 68%. The mean ellipticity of the PSF is subtracted, and ξ₊ is a theoretical prediction. The dashed line is the three-term model α²ρ₀ + 2αβρ₂ + β²ρ₁ from the PSF of v2.0.1 on its whole area (omitting the PSF size-error terms ρ₃ to ρ₅), and the sliders change it.",
                table(["θ [arcmin]", "v2.0.1, same tiles [%]", "new catalog [%]", "v2.0.1, whole survey [%]"], rows), "xisys")
 
 
@@ -226,7 +224,7 @@ def power(d):
     all_ = points([series("v2.0.1, whole survey", "old open", whole["bb"], x=whole["ell"], shape="square")], ylim=around_zero(whole["bb"], [(1.75, 0)]),
                   alt="B-mode power spectrum of v2.0.1 on its whole area", **MULTIPOLES)
     rows = [[a, f"{q:.3f}", f"{p:.3f}", f"{w:.3f}"] for (a, p), (_, q), (_, w) in zip(new["power"], old["power"], whole["power"])]
-    return fig(legend([V2, NEW], [ADDED]) + f"<h4>Both catalogs on the same tiles</h4><p class=chance>{chance((old, 'v2.0.1'), (new, 'the new catalog'))}</p>{same}"
+    return fig(legend([V2, dict(name="v2.0.1, whole survey", cls="old open", shape="square"), NEW], [ADDED]) + f"<h4>Both catalogs on the same tiles</h4><p class=chance>{chance((old, 'v2.0.1'), (new, 'the new catalog'))}</p>{same}"
                f"<h4>v2.0.1 on its whole area, {whole['area']:,.0f} deg²</h4><p class=chance>{chance((whole, 'v2.0.1'))}</p>{all_}" + amplitude("amp2"),
                "<b>B-mode power spectrum,</b> times the multipole, in 12 bands. The noise and the E-mode that the mask leaks are subtracted. The dashed line is the additive B-mode with the amplitude A of the slider.", id="power") \
         + table(["multipoles", "<i>p</i>, v2.0.1 on the same tiles", "<i>p</i>, new catalog", "<i>p</i>, v2.0.1 on its whole area"], rows)
@@ -242,18 +240,19 @@ def script_data(d, page):
 def evidence(d):
     k, b = d["leak"], d["bmodes"]
     rows = [
-        ["Shear bias <i>m</i>, blends included", f"({cell(d['m']['all'], 1)}) × 10⁻³", "within two errors of 0", '<a href="metadetection.html">metadetection</a>'],
+        ["Shear bias <i>m</i>, blends included", f"({cell(d['m']['all'], 1)}) × 10⁻³ (+3.7 ± 0.9 with 4-sim mean response; smaller-shear test pending)", "within two errors of 0", '<a href="metadetection.html">metadetection</a>'],
         ["Shift of <i>m</i> from <i>g</i> and <i>z</i>", f"({cell(d['m']['diff'], 1)}) × 10⁻³", "3 × 10⁻³", '<a href="bands.html">bands</a>'],
         ["Shear information from <i>g</i> and <i>z</i>, <i>r</i> &lt; 24.5", f"{cell(d['gain']['rgz_245'], 1)}%", "above zero by three errors", '<a href="bands.html">bands</a>'],
+        ["Additional information from <i>g</i> on top of <i>r</i> and <i>z</i>, <i>r</i> &lt; 24.5", f"<b>{cell(d['gain']['g_on_rz_245'], 1)}%, misses limit</b>", "at least 3%", '<a href="bands.html">bands</a>'],
         ["PSF contribution to ξ₊, 20 to 30′", "0.3% (−0.1 to 0.8%)", "10%; v2.0.1 has 1.3%", '<a href="psf.html">PSF, 1 to 250′</a>'],
-        ["PSF contribution to ξ₊, 100 to 250′", "at most 0.8%, with 68% errors of 1 to 3%", "10%; v2.0.1 has 1.5 to 4%", '<a href="psf.html">PSF, 1 to 250′</a>'],
+        ["PSF contribution to ξ₊, 100 to 250′", "median at most 0.8%, with 68% errors of 1 to 3%", "10%; v2.0.1 has 1.5 to 4% on same tiles (2.5 to 4.1% whole area)", '<a href="psf.html">PSF, 1 to 250′</a>'],
         ["PSF area on held-out stars", f"{cell(d['psf_area'], 3)}%", "0.25%", '<a href="psf.html">PSF</a>'],
         ["B-modes, 1 to 250′", f"<i>p</i> = {b['ranges'][0]['p']:.2f}", "<i>p</i> &gt; 0.01", '<a href="b-modes.html">B-modes</a>'],
         ["Additive B-mode, amplitude <i>A</i>", cell(b["additive"], 2), f"<i>p</i> &gt; 0.01; v2.0.1 has {cell(d['bmodes_v2_whole']['additive'], 2)} on its whole area", '<a href="b-modes.html">B-modes</a>'],
         ["Euclid galaxies found, <i>r</i> &lt; 24.5", f"{cell(d['euclid']['found_245'], 1)[1:]}%", "no more than 0.5 points below the DR6 catalog’s 88.4%", '<a href="#comparison">comparison</a>'],
         ["Detections not in Euclid's list, <i>r</i> &lt; 24.5", f"<b>{cell(d['euclid']['nothing_245'], 1)[1:]}%, fails</b>", "at most 0.5 points above the DR6 catalog’s 1.1%", '<a href="#comparison">comparison</a>'],
         ["Photo-<i>z</i> scatter with the same code", cell(d["euclid"]["photoz_scatter"], 4)[1:], "not above PhotoPipe’s 0.0365", '<a href="#comparison">comparison</a>'],
-        ["Repeat scatter of faint colors", "<b>fails</b> in <i>u</i>&nbsp;−&nbsp;<i>g</i>, <i>r</i>&nbsp;−&nbsp;<i>i</i> and <i>i</i>&nbsp;−&nbsp;<i>z</i>", "at most 5% above PhotoPipe’s", '<a href="#comparison">comparison</a>'],
+        ["Repeat scatter of faint colors", "<b>fails</b> in <i>u</i>&nbsp;−&nbsp;<i>g</i>, <i>g</i>&nbsp;−&nbsp;<i>r</i>, <i>r</i>&nbsp;−&nbsp;<i>i</i> and <i>i</i>&nbsp;−&nbsp;<i>z</i>", "at most 5% above PhotoPipe’s", '<a href="#comparison">comparison</a>'],
     ]
     return table(["test", "result", "limit", "details"], rows)
 
