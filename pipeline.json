@@ -1,0 +1,647 @@
+{
+  "built_at": "2026-12-29T21:20:22Z",
+  "tested": {
+    "tag": "survey-2",
+    "shapepipe": {
+      "sha": "9e0cae238c14a022faacb71373c43df47ce1ea9c",
+      "short": "9e0cae238",
+      "date": "2026-12-28T08:55:44+01:00",
+      "subject": "The fit's PSF has the light of the coadd's stars, as the search's does"
+    },
+    "sp_validation": {
+      "sha": "720343f611e7dd3c0253a043c0cf0d56d7acc011",
+      "short": "720343f6",
+      "date": "2026-12-28T07:45:24Z",
+      "subject": "Merge remote-tracking branch 'origin/edge' into feat/score-magnitude-limit"
+    }
+  },
+  "edge": {
+    "shapepipe": {
+      "sha": "3d860319be99c4f1cb2d9f84b4d8f35189df5e4c",
+      "short": "3d860319b",
+      "date": "2026-12-29T21:06:07+01:00",
+      "subject": "The rule for detections in halos, measured on 26 real tiles and six simulated pairs"
+    },
+    "sp_validation": {
+      "sha": "4fc5e35e11b763020eda2669d15a5a7c89db7330",
+      "short": "4fc5e35e",
+      "date": "2026-12-29T16:46:07+01:00",
+      "subject": "The path test looks for redshift_path where cosmo_val opens it"
+    }
+  },
+  "steps": [
+    {
+      "id": "masks",
+      "repo": "shapepipe",
+      "read_at": "3d860319b",
+      "read_at_found": true,
+      "stale": false,
+      "failed_checks": [],
+      "modules": [
+        "split_exp_runner",
+        "weightmask_runner"
+      ],
+      "outside_packages": [
+        "astropy",
+        "galsim",
+        "h5py",
+        "healsparse",
+        "hpgeom",
+        "modopt",
+        "numba",
+        "numpy",
+        "scipy",
+        "weightmask",
+        "yaml"
+      ],
+      "commits_since_read": [],
+      "commits_since_read_total": 0,
+      "changed_since_tested": false,
+      "commits_since_tested_total": 0
+    },
+    {
+      "id": "psf",
+      "repo": "shapepipe",
+      "read_at": "3d860319b",
+      "read_at_found": true,
+      "stale": false,
+      "failed_checks": [],
+      "modules": [
+        "detection_runner",
+        "mask_query_runner",
+        "setools_runner",
+        "psfex_reg_runner",
+        "psfex_interp_runner"
+      ],
+      "outside_packages": [
+        "astropy",
+        "cs_util",
+        "fitsio",
+        "galsim",
+        "h5py",
+        "healpy",
+        "healsparse",
+        "hpgeom",
+        "jax",
+        "matplotlib",
+        "modopt",
+        "numba",
+        "numpy",
+        "pandas",
+        "pyarrow",
+        "pylab",
+        "scipy",
+        "sqlitedict"
+      ],
+      "commits_since_read": [],
+      "commits_since_read_total": 0,
+      "changed_since_tested": false,
+      "commits_since_tested_total": 0
+    },
+    {
+      "id": "detect",
+      "repo": "shapepipe",
+      "read_at": "3d860319b",
+      "read_at_found": true,
+      "stale": false,
+      "failed_checks": [],
+      "modules": [
+        "tile_photometry_runner"
+      ],
+      "outside_packages": [
+        "astropy",
+        "cs_util",
+        "fitsio",
+        "galsim",
+        "h5py",
+        "healpy",
+        "healsparse",
+        "hpgeom",
+        "jax",
+        "modopt",
+        "ngmix",
+        "numba",
+        "numpy",
+        "pandas",
+        "pyarrow",
+        "pylab",
+        "scipy",
+        "sqlitedict"
+      ],
+      "commits_since_read": [],
+      "commits_since_read_total": 0,
+      "changed_since_tested": false,
+      "commits_since_tested_total": 0
+    },
+    {
+      "id": "photometry",
+      "repo": "shapepipe",
+      "read_at": "3d860319b",
+      "read_at_found": true,
+      "stale": false,
+      "failed_checks": [],
+      "modules": [
+        "tile_photometry_runner"
+      ],
+      "outside_packages": [
+        "astropy",
+        "cs_util",
+        "fitsio",
+        "galsim",
+        "h5py",
+        "healpy",
+        "healsparse",
+        "hpgeom",
+        "jax",
+        "modopt",
+        "ngmix",
+        "numba",
+        "numpy",
+        "pandas",
+        "pyarrow",
+        "pylab",
+        "scipy",
+        "sqlitedict"
+      ],
+      "commits_since_read": [],
+      "commits_since_read_total": 0,
+      "changed_since_tested": true,
+      "commits_since_tested_total": 3
+    },
+    {
+      "id": "photoz",
+      "repo": "shapepipe",
+      "read_at": "3d860319b",
+      "read_at_found": true,
+      "stale": false,
+      "failed_checks": [],
+      "modules": [
+        "tile_photometry_runner"
+      ],
+      "outside_packages": [
+        "astropy",
+        "cs_util",
+        "fitsio",
+        "galsim",
+        "h5py",
+        "healpy",
+        "healsparse",
+        "hpgeom",
+        "jax",
+        "modopt",
+        "ngmix",
+        "numba",
+        "numpy",
+        "pandas",
+        "pyarrow",
+        "pylab",
+        "scipy",
+        "sqlitedict"
+      ],
+      "commits_since_read": [],
+      "commits_since_read_total": 0,
+      "changed_since_tested": false,
+      "commits_since_tested_total": 0
+    },
+    {
+      "id": "shapes",
+      "repo": "shapepipe",
+      "read_at": "3d860319b",
+      "read_at_found": true,
+      "stale": false,
+      "failed_checks": [],
+      "modules": [
+        "psfex_interp_runner",
+        "ngmix_runner"
+      ],
+      "outside_packages": [
+        "astropy",
+        "cs_util",
+        "fitsio",
+        "galsim",
+        "h5py",
+        "healpy",
+        "hpgeom",
+        "jax",
+        "modopt",
+        "ngmix",
+        "numba",
+        "numpy",
+        "pandas",
+        "pyarrow",
+        "pylab",
+        "scipy",
+        "sqlitedict"
+      ],
+      "commits_since_read": [],
+      "commits_since_read_total": 0,
+      "changed_since_tested": true,
+      "commits_since_tested_total": 7
+    },
+    {
+      "id": "catalog",
+      "repo": "shapepipe",
+      "read_at": "3d860319b",
+      "read_at_found": true,
+      "stale": false,
+      "failed_checks": [],
+      "modules": [
+        "make_cat_runner"
+      ],
+      "outside_packages": [
+        "astropy",
+        "cs_util",
+        "fitsio",
+        "galsim",
+        "genshear",
+        "h5py",
+        "healpy",
+        "healsparse",
+        "hpgeom",
+        "jax",
+        "modopt",
+        "ngmix",
+        "numba",
+        "numpy",
+        "pandas",
+        "pyarrow",
+        "pylab",
+        "scipy",
+        "sqlitedict"
+      ],
+      "commits_since_read": [],
+      "commits_since_read_total": 0,
+      "changed_since_tested": true,
+      "commits_since_tested_total": 1
+    },
+    {
+      "id": "calibrate",
+      "repo": "sp_validation",
+      "read_at": "4fc5e35e",
+      "read_at_found": true,
+      "stale": false,
+      "failed_checks": [],
+      "modules": [],
+      "outside_packages": [
+        "astropy",
+        "cs_util",
+        "dask",
+        "h5py",
+        "hats",
+        "healpy",
+        "healsparse",
+        "hpgeom",
+        "importlib_metadata",
+        "joblib",
+        "lsdb",
+        "numpy",
+        "pandas",
+        "pyarrow",
+        "regions",
+        "scipy",
+        "tqdm",
+        "vos",
+        "yaml"
+      ],
+      "commits_since_read": [],
+      "commits_since_read_total": 0,
+      "changed_since_tested": true,
+      "commits_since_tested_total": 1
+    },
+    {
+      "id": "test",
+      "repo": "sp_validation",
+      "read_at": "4fc5e35e",
+      "read_at_found": true,
+      "stale": false,
+      "failed_checks": [],
+      "modules": [],
+      "outside_packages": [
+        "astropy",
+        "camb",
+        "cosmo_numba",
+        "cs_util",
+        "dask",
+        "h5py",
+        "hats",
+        "healpy",
+        "healsparse",
+        "hpgeom",
+        "importlib_metadata",
+        "joblib",
+        "lenspack",
+        "lsdb",
+        "matplotlib",
+        "mpl_toolkits",
+        "numpy",
+        "pandas",
+        "pyarrow",
+        "pyccl",
+        "pymaster",
+        "regions",
+        "sacc",
+        "scipy",
+        "seaborn",
+        "shear_psf_leakage",
+        "smokescreen",
+        "sympy",
+        "tqdm",
+        "treecorr",
+        "vos",
+        "yaml"
+      ],
+      "commits_since_read": [],
+      "commits_since_read_total": 0,
+      "changed_since_tested": true,
+      "commits_since_tested_total": 2
+    }
+  ],
+  "packages": {
+    "camb": {
+      "steps": [
+        "test"
+      ],
+      "role": "Matter power spectra for the fiducial cosmology."
+    },
+    "cosmo_numba": {
+      "steps": [
+        "test"
+      ],
+      "role": ""
+    },
+    "cs_util": {
+      "steps": [
+        "psf",
+        "detect",
+        "photometry",
+        "photoz",
+        "shapes",
+        "catalog",
+        "calibrate",
+        "test"
+      ],
+      "role": ""
+    },
+    "galsim": {
+      "steps": [
+        "masks",
+        "psf",
+        "detect",
+        "photometry",
+        "photoz",
+        "shapes",
+        "catalog"
+      ],
+      "role": "Adaptive-moment star shapes and shear simulation utilities."
+    },
+    "genshear": {
+      "steps": [
+        "catalog"
+      ],
+      "role": ""
+    },
+    "healpy": {
+      "steps": [
+        "psf",
+        "detect",
+        "photometry",
+        "photoz",
+        "shapes",
+        "catalog",
+        "calibrate",
+        "test"
+      ],
+      "role": "HEALPix spherical geometry and dust map lookups."
+    },
+    "healsparse": {
+      "steps": [
+        "masks",
+        "psf",
+        "detect",
+        "photometry",
+        "photoz",
+        "catalog",
+        "calibrate",
+        "test"
+      ],
+      "role": "Sparse high-resolution sky masks and exposure coverage maps."
+    },
+    "hpgeom": {
+      "steps": [
+        "masks",
+        "psf",
+        "detect",
+        "photometry",
+        "photoz",
+        "shapes",
+        "catalog",
+        "calibrate",
+        "test"
+      ],
+      "role": "Fast HEALPix pixel indexing for masks and Gaia tables."
+    },
+    "jax": {
+      "steps": [
+        "psf",
+        "detect",
+        "photometry",
+        "photoz",
+        "shapes",
+        "catalog"
+      ],
+      "role": "Differentiable focal-plane pixel PSF fit and multi-band photometry optimization."
+    },
+    "lenspack": {
+      "steps": [
+        "test"
+      ],
+      "role": "Shear two-point and E/B-mode estimators."
+    },
+    "modopt": {
+      "steps": [
+        "masks",
+        "psf",
+        "detect",
+        "photometry",
+        "photoz",
+        "shapes",
+        "catalog"
+      ],
+      "role": ""
+    },
+    "ngmix": {
+      "steps": [
+        "detect",
+        "photometry",
+        "photoz",
+        "shapes",
+        "catalog"
+      ],
+      "role": "Observation containers shared with the compiled fitting kernels."
+    },
+    "numba": {
+      "steps": [
+        "masks",
+        "psf",
+        "detect",
+        "photometry",
+        "photoz",
+        "shapes",
+        "catalog"
+      ],
+      "role": "Compiled CPU kernels for metacalibration, detection and Gaussian fitting."
+    },
+    "pyccl": {
+      "steps": [
+        "test"
+      ],
+      "role": "Cosmological theory predictions for blinding and validation."
+    },
+    "pymaster": {
+      "steps": [
+        "test"
+      ],
+      "role": "Pseudo-Cl angular power spectra and mode decoupling."
+    },
+    "shear_psf_leakage": {
+      "steps": [
+        "test"
+      ],
+      "role": "Rho and tau PSF systematics statistics and leakage fits."
+    },
+    "smokescreen": {
+      "steps": [
+        "test"
+      ],
+      "role": "Blind cosmology draw for catalog concealment."
+    },
+    "sympy": {
+      "steps": [
+        "test"
+      ],
+      "role": ""
+    },
+    "treecorr": {
+      "steps": [
+        "test"
+      ],
+      "role": "Two-point correlation functions for PSF leakage and B-mode tests."
+    },
+    "weightmask": {
+      "steps": [
+        "masks"
+      ],
+      "role": "Per-exposure defect masks and calibrated inverse-variance weights."
+    }
+  },
+  "requests": [
+    {
+      "id": "single-exposure-once",
+      "step": "masks",
+      "what": "Each exposure processed once across blocks",
+      "note": "Each shard currently masks and fits its own exposures. Sharing masks across shards would add coordination complexity.",
+      "decided": "",
+      "before": "not",
+      "tested": "not",
+      "edge": "not",
+      "hand": false,
+      "hand_reason": "",
+      "failed_checks_edge": [
+        "setting shared_exposure_cache: expected True, got None"
+      ]
+    },
+    {
+      "id": "photometry-on-exposures",
+      "step": "photometry",
+      "what": "Photometry on single exposures across all bands",
+      "note": "Multi-band photometry runs on coadds; shapes fit individual r exposures alongside Subaru g and z coadds.",
+      "decided": "",
+      "before": "not",
+      "tested": "part",
+      "edge": "part",
+      "hand": false,
+      "hand_reason": "",
+      "failed_checks_edge": [
+        "setting photometry.on_exposures_all_bands: expected True, got None"
+      ]
+    },
+    {
+      "id": "halo-detections-rise",
+      "step": "shapes",
+      "what": "No detections in the halos of bright objects",
+      "note": "A detection must rise above the surrounding halo light before entering the catalog.",
+      "decided": "",
+      "before": "not",
+      "tested": "not",
+      "edge": "in",
+      "hand": false,
+      "hand_reason": "",
+      "failed_checks_edge": []
+    },
+    {
+      "id": "shapes-from-g",
+      "step": "shapes",
+      "what": "Shapes from g as well as r and z",
+      "note": "Metadetection detects and fits shapes jointly across r, Subaru g and Subaru z wherever those bands exist.",
+      "decided": "",
+      "before": "not",
+      "tested": "in",
+      "edge": "in",
+      "hand": false,
+      "hand_reason": "",
+      "failed_checks_edge": []
+    },
+    {
+      "id": "pixel-psf-with-color",
+      "step": "psf",
+      "what": "Our own focal-plane pixel PSF model with color",
+      "note": "Fits all 40 CCDs simultaneously in JAX with brighter-fatter and color terms.",
+      "decided": "",
+      "before": "not",
+      "tested": "in",
+      "edge": "in",
+      "hand": false,
+      "hand_reason": "",
+      "failed_checks_edge": []
+    },
+    {
+      "id": "flat-fields-in-masks",
+      "step": "masks",
+      "what": "Flat fields included in exposure masks",
+      "note": "Master flat-field flags are combined with weightmask per exposure.",
+      "decided": "",
+      "before": "not",
+      "tested": "in",
+      "edge": "in",
+      "hand": false,
+      "hand_reason": "",
+      "failed_checks_edge": []
+    },
+    {
+      "id": "serial-cti-correction",
+      "step": "masks",
+      "what": "Serial CTI correction per amplifier",
+      "note": "Inverted per amplifier during exposure splitting before masking and PSF fitting.",
+      "decided": "",
+      "before": "not",
+      "tested": "in",
+      "edge": "in",
+      "hand": false,
+      "hand_reason": "",
+      "failed_checks_edge": []
+    },
+    {
+      "id": "blinded-validation",
+      "step": "test",
+      "what": "Validation products remain blinded end to end",
+      "note": "All two-point cosmic shear data vectors stay shifted by a hidden cosmology until unblinding.",
+      "decided": "",
+      "before": "in",
+      "tested": "in",
+      "edge": "in",
+      "hand": true,
+      "hand_reason": "Confirmed by blinded workflow policy, 29 December 2026.",
+      "failed_checks_edge": []
+    }
+  ]
+}

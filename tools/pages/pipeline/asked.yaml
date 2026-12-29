@@ -1,0 +1,68 @@
+# Sample requests (stand-in until pipeline-page-text lands).
+- id: single-exposure-once
+  step: masks
+  what: Each exposure processed once across blocks
+  before: false
+  checks:
+    - setting: {shared_exposure_cache: true}
+  note: Each shard currently masks and fits its own exposures. Sharing masks across shards would add coordination complexity.
+
+- id: photometry-on-exposures
+  step: photometry
+  what: Photometry on single exposures across all bands
+  before: false
+  checks:
+    - setting: {photometry.on_exposures_all_bands: true}
+  part:
+    - setting: {photometry.bands: "u,g,r,i,z/z2"}
+  note: Multi-band photometry runs on coadds; shapes fit individual r exposures alongside Subaru g and z coadds.
+
+- id: halo-detections-rise
+  step: shapes
+  what: No detections in the halos of bright objects
+  before: false
+  checks:
+    - uses: {rule: tile_ngmix, name: "ngmix_package/per_image_detection.py::rise"}
+  note: A detection must rise above the surrounding halo light before entering the catalog.
+
+- id: shapes-from-g
+  step: shapes
+  what: Shapes from g as well as r and z
+  before: false
+  checks:
+    - setting: {hsc_g_dir: {set: true}, hsc_z_dir: {set: true}}
+  note: Metadetection detects and fits shapes jointly across r, Subaru g and Subaru z wherever those bands exist.
+
+- id: pixel-psf-with-color
+  step: psf
+  what: Our own focal-plane pixel PSF model with color
+  before: false
+  checks:
+    - setting: {psf_model: fitted, psfex_reg_prior: stack5}
+    - loads: {rule: exp_psf, package: jax}
+  note: Fits all 40 CCDs simultaneously in JAX with brighter-fatter and color terms.
+
+- id: flat-fields-in-masks
+  step: masks
+  what: Flat fields included in exposure masks
+  before: false
+  checks:
+    - setting: {inputs.flats: {set: true}}
+    - runs: {rule: exp_weightmask, module: weightmask_runner}
+  note: Master flat-field flags are combined with weightmask per exposure.
+
+- id: serial-cti-correction
+  step: masks
+  what: Serial CTI correction per amplifier
+  before: false
+  checks:
+    - ini: {file: config_exp_Sp.ini, key: SPLIT_EXP_RUNNER.CORRECT_SERIAL_CTI, is: "True"}
+  note: Inverted per amplifier during exposure splitting before masking and PSF fitting.
+
+- id: blinded-validation
+  step: test
+  what: Validation products remain blinded end to end
+  before: true
+  checks:
+    - hand: Confirmed by blinded workflow policy, 29 December 2026.
+  note: All two-point cosmic shear data vectors stay shifted by a hidden cosmology until unblinding.

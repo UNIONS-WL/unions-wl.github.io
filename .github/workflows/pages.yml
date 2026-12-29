@@ -2,6 +2,8 @@ name: Deploy Pages
 on:
   push:
     branches: [master]
+  schedule:
+    - cron: '7,37 * * * *'
   workflow_dispatch:
 permissions:
   contents: read
@@ -17,10 +19,62 @@ jobs:
       name: github-pages
       url: ${{ steps.deployment.outputs.page_url }}
     steps:
+      - name: Check whether ShapePipe or sp_validation moved
+        id: check
+        if: github.event_name == 'schedule'
+        run: |
+          set -euo pipefail
+          deployed=$(curl -fsSL https://unions-wl.github.io/pipeline.json || true)
+          if [ -z "$deployed" ]; then
+            echo "changed=true" >> "$GITHUB_OUTPUT"
+            exit 0
+          fi
+          read -r d_sp d_spv d_tag < <(python3 -c '
+          import json, sys
+          d = json.loads(sys.argv[1])
+          print(d["edge"]["shapepipe"]["sha"], d["edge"]["sp_validation"]["sha"], d["tested"]["tag"])
+          ' "$deployed" || echo "none none none")
+          r_sp=$(git ls-remote https://github.com/CosmoStat/shapepipe.git refs/heads/edge | awk '{print $1}')
+          r_spv=$(git ls-remote https://github.com/CosmoStat/sp_validation.git refs/heads/edge | awk '{print $1}')
+          r_tag=$(git ls-remote --tags --refs https://github.com/CosmoStat/shapepipe.git 'refs/tags/survey-*' | awk '{sub("refs/tags/","",$2); print $2}' | sort -V | tail -n 1)
+          echo "deployed: sp=$d_sp spv=$d_spv tag=$d_tag"
+          echo "remote:   sp=$r_sp spv=$r_spv tag=$r_tag"
+          if [ "$r_sp" = "$d_sp" ] && [ "$r_spv" = "$d_spv" ] && [ "$r_tag" = "$d_tag" ]; then
+            echo "changed=false" >> "$GITHUB_OUTPUT"
+          else
+            echo "changed=true" >> "$GITHUB_OUTPUT"
+          fi
+
       - uses: actions/checkout@v4
+        if: github.event_name != 'schedule' || steps.check.outputs.changed == 'true'
+
+      - uses: actions/setup-python@v5
+        if: github.event_name != 'schedule' || steps.check.outputs.changed == 'true'
+        with:
+          python-version: '3.12'
+
+      - name: Rebuild pipeline page from newest code
+        if: github.event_name != 'schedule' || steps.check.outputs.changed == 'true'
+        run: |
+          set -uo pipefail
+          pip install --quiet pyyaml
+          if git clone --quiet --filter=blob:none --no-checkout --branch edge https://github.com/CosmoStat/shapepipe.git /tmp/shapepipe \
+             && git clone --quiet --filter=blob:none --no-checkout --branch edge https://github.com/CosmoStat/sp_validation.git /tmp/sp_validation \
+             && python3 tools/pages/pipeline/build.py --shapepipe /tmp/shapepipe --sp-validation /tmp/sp_validation; then
+            echo "Pipeline page rebuilt."
+          else
+            echo "::warning::Pipeline page build failed; deploying the rest of the site with the committed pipeline page."
+            git checkout -- pipeline.html pipeline.json pipeline.css 2>/dev/null || true
+          fi
+
       - uses: actions/configure-pages@v5
+        if: github.event_name != 'schedule' || steps.check.outputs.changed == 'true'
+
       - uses: actions/upload-pages-artifact@v3
+        if: github.event_name != 'schedule' || steps.check.outputs.changed == 'true'
         with:
           path: '.'
+
       - id: deployment
         uses: actions/deploy-pages@v4
+        if: github.event_name != 'schedule' || steps.check.outputs.changed == 'true'

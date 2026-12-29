@@ -8,8 +8,9 @@ Cail approved this organization on 29 December 2026. It is fixed.
 
 | address | what it is | changes when |
 |---|---|---|
-| `/` | a short introduction and links to the four parts | a part is added, with Cail's yes |
+| `/` | a short introduction and links to the five parts | a part is added, with Cail's yes |
 | `/progress.html` | the running story: why, where the work stands, what is next, a dated log | often |
+| `/pipeline.html` | the nine steps of the pipeline, whose code runs and which requests are in, read from the code | when ShapePipe or sp_validation moves |
 | `/explainers/` | one page a topic: the effect, interactive, with its evidence; the case for the new catalog on top | a result comes in |
 | `/analyses.html` | ShapePipe, sp_validation and the Report in Lightcone | the Lightcone build changes |
 | `/status.html` | versions of the catalog and the steps before the survey run; the only status board | a step is done |
@@ -29,6 +30,8 @@ Cail approved this organization on 29 December 2026. It is fixed.
 ## How it is made
 
 `python3 tools/pages/build.py [survey-2]` writes the pages from `tools/pages/content/` (text), `data/<version>.json` and `data/fixed.json` (numbers), `figures.py`, `js/` and `pages.css`. Edit those and never the output. Each topic page has a script `js/<page>.js` that computes its interactive figures in the browser from the same data files; `js/lib.js` holds what they share. A script draws a curve into a chart of `charts.py` through `chart(svg).curve(...)`, so a model and the measured points share one figure. `data/bmodes.py` writes the B-modes of both catalogs from the scores of the fiber `unions/the-case-for-the-new-catalog/b-modes-on-the-same-sky`. `data/bands.py` writes the gain from *g* and *z* and draws the map of bands. `data/psf_by_angle.py` and `data/bmode_template.py` write the numbers that the PSF and B-mode sliders use.
+
+`tools/pages/pipeline/build.py` writes `pipeline.html` and `pipeline.json` from `tools/pages/pipeline/steps.yaml`, `asked.yaml`, `stamps.json`, `pipeline.css`, and clones of ShapePipe and `sp_validation`, checking every claim against the newest `survey-*` tag and the heads of `edge`. `tools/pages/build.py` calls it when `--shapepipe` and `--sp-validation` are given, and `.github/workflows/pages.yml` checks twice an hour whether either repository has moved and rebuilds when it has.
 
 `tools/lightcone/build.sbatch` exports the two Studios and the Report on a cluster and runs the same script. `node tools/lightcone/check.mjs <base url> <screenshot dir>` opens every page in a headless browser.
 
