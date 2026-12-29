@@ -1,68 +1,735 @@
-# Sample requests (stand-in until pipeline-page-text lands).
-- id: single-exposure-once
-  step: masks
-  what: Each exposure processed once across blocks
-  before: false
-  checks:
-    - setting: {shared_exposure_cache: true}
-  note: Each shard currently masks and fits its own exposures. Sharing masks across shards would add coordination complexity.
-
-- id: photometry-on-exposures
-  step: photometry
-  what: Photometry on single exposures across all bands
-  before: false
-  checks:
-    - setting: {photometry.on_exposures_all_bands: true}
-  part:
-    - setting: {photometry.bands: "u,g,r,i,z/z2"}
-  note: Multi-band photometry runs on coadds; shapes fit individual r exposures alongside Subaru g and z coadds.
-
-- id: halo-detections-rise
+- id: full-r-area
   step: shapes
-  what: No detections in the halos of bright objects
-  before: false
+  what: Shapes over the full r area, with fallbacks for missing bands
+  before: part
   checks:
-    - uses: {rule: tile_ngmix, name: "ngmix_package/per_image_detection.py::rise"}
-  note: A detection must rise above the surrounding halo light before entering the catalog.
-
+  - has:
+      file: workflow/scripts/tile_universe.py
+      text: def read_tile_bands\(
+  - has:
+      file: workflow/rules/tile.smk
+      text: def hsc_env\(
+  - uses:
+      rule: tile_vignets
+      name: jax_psf_package/colour_term.py::galaxy_fallback_spectral_moments
+  note: Each tile is measured in its available bands. A galaxy with too few bands is assigned an average color for
+    its PSF.
 - id: shapes-from-g
   step: shapes
-  what: Shapes from g as well as r and z
+  what: Shapes from g as well as r
   before: false
   checks:
-    - setting: {hsc_g_dir: {set: true}, hsc_z_dir: {set: true}}
-  note: Metadetection detects and fits shapes jointly across r, Subaru g and Subaru z wherever those bands exist.
-
-- id: pixel-psf-with-color
-  step: psf
-  what: Our own focal-plane pixel PSF model with color
+  - setting:
+      hsc_g_dir:
+        set: true
+  - setting:
+      hsc_g_colour: true
+  - ini:
+      file: config_tile_Ng.ini
+      key: NGMIX_RUNNER.HSC_G_DIR
+      is: ${SP_HSC_G_DIR:-}
+  note: Subaru g is used where it exists, with a color-dependent PSF.
+- id: shapes-from-z
+  step: shapes
+  what: Shapes from z as well as r
   before: false
   checks:
-    - setting: {psf_model: fitted, psfex_reg_prior: stack5}
-    - loads: {rule: exp_psf, package: jax}
-  note: Fits all 40 CCDs simultaneously in JAX with brighter-fatter and color terms.
-
-- id: flat-fields-in-masks
+  - setting:
+      hsc_z_dir:
+        set: true
+  - ini:
+      file: config_tile_Ng.ini
+      key: NGMIX_RUNNER.HSC_Z_DIR
+      is: ${SP_HSC_Z_DIR:-}
+  note: Subaru z is used where it exists.
+- id: metadetect-all-fitted-bands
+  step: shapes
+  what: Metadetection in every fitted band
+  before: false
+  checks:
+  - setting:
+      hsc_z_dir:
+        set: true
+  - setting:
+      hsc_g_dir:
+        set: true
+  - has:
+      file: src/shapepipe/modules/ngmix_package/ngmix.py
+      text: DETECTION_SCALE = \{
+  - repo: sp_validation
+    has:
+      file: config/calibration/mask_per_image_detection.yaml
+      text: 'gal_snr_min_band: both'
+  note: Detection sums r, g and z, and the S/N cut uses all three.
+- id: metadetection-in-pipeline
+  step: shapes
+  what: Metadetection as the shape measurement method
+  before: false
+  checks:
+  - uses:
+      rule: tile_ngmix
+      name: ngmix_package/per_image_detection.py::decide
+  - uses:
+      rule: tile_make_cat
+      name: make_cat_package/make_cat.py::expand_slots
+  note: The pipeline offers no other method.
+- id: no-halo-false-detections
+  step: shapes
+  what: No spurious detections in bright-object halos
+  before: false
+  checks:
+  - uses:
+      rule: tile_ngmix
+      name: ngmix_package/per_image_detection.py::rise
+  - has:
+      file: src/shapepipe/modules/ngmix_package/per_image_detection.py
+      text: NSIG_RISE = 3\.0
+  note: A detection must rise 3σ above the light around it. A small fraction of spurious detections remains.
+- id: faint-color-repeatability
+  step: photometry
+  what: Colors of faint galaxies as repeatable as PhotoPipe's
+  before: false
+  checks:
+  - uses:
+      rule: tile_photometry
+      name: tractor_package/tile.py::subtract_local_sky
+  note: The sky is measured locally around each galaxy, the Subaru bands use Subaru PSFs, and the color aperture
+    is wider.
+- id: cpu-and-gpu-dynamic
+  step: shapes
+  what: Every step on CPU or GPU, scheduled on any free hardware
+  before: false
+  checks:
+  - loads:
+      rule: exp_weightmask
+      package: jax
+  - has:
+      file: workflow/scripts/shards.py
+      text: def cmd_take\(
+  part:
+  - loads:
+      rule: exp_psf
+      package: jax
+  - loads:
+      rule: tile_photometry
+      package: jax
+  - loads:
+      rule: tile_ngmix
+      package: jax
+  - has:
+      file: workflow/scripts/shards.py
+      text: def cmd_take\(
+  - has:
+      file: workflow/config.yaml
+      text: '^nodes:'
+  note: PSF, photometry, photo-z and shapes run on both, and jobs start on whichever node is free. Masks, detection
+    and apertures run on CPUs only.
+- id: gpu-multiband-shapes
+  step: shapes
+  what: Multi-band shape measurement on a GPU
+  before: false
+  checks:
+  - uses:
+      rule: tile_ngmix
+      name: ngmix_package/jax_backend.py::JaxEngine
+  - has:
+      file: workflow/rules/tile.smk
+      text: \*\*hsc_env\(wc\.tile\)
+  - has:
+      file: src/shapepipe/modules/ngmix_package/jax_backend.py
+      text: n_bands
+  note: The GPU fits the same bands as the CPU.
+- id: one-program-detect-phot
+  step: photometry
+  what: One program for detection and photometry
+  before: false
+  checks:
+  - runs:
+      rule: tile_photometry
+      module: tile_photometry_runner
+  - uses:
+      rule: tile_photometry
+      name: detection_package/detection.py::detect_image
+  - uses:
+      rule: tile_photometry
+      name: tractor_package/tractor.py::TractorPhotometry
+  - uses:
+      rule: tile_photometry
+      name: frostz_package/frostz.py::FrostzBundle
+  note: They are one step and share the prepared images.
+- id: exposures-processed-once
   step: masks
-  what: Flat fields included in exposure masks
+  what: Each exposure processed once
   before: false
   checks:
-    - setting: {inputs.flats: {set: true}}
-    - runs: {rule: exp_weightmask, module: weightmask_runner}
-  note: Master flat-field flags are combined with weightmask per exposure.
-
-- id: serial-cti-correction
-  step: masks
-  what: Serial CTI correction per amplifier
+  - has:
+      file: workflow/scripts/shards.py
+      text: shared_exp_cache
+  part:
+  - has:
+      file: workflow/rules/tile.smk
+      text: 'rule tile_exp_forest:'
+  - has:
+      file: workflow/config.yaml
+      text: 'publish_exp:'
+  note: Exposures are processed once per block and again in each block needing them, 2.6 times on average. Sharing
+    results between blocks was judged to cost more than it saves.
+- id: photometry-on-exposures
+  step: photometry
+  what: Photometry on individual exposures, as for the shapes
   before: false
   checks:
-    - ini: {file: config_exp_Sp.ini, key: SPLIT_EXP_RUNNER.CORRECT_SERIAL_CTI, is: "True"}
-  note: Inverted per amplifier during exposure splitting before masking and PSF fitting.
-
-- id: blinded-validation
-  step: test
-  what: Validation products remain blinded end to end
+  - has:
+      file: workflow/config/cfis/config_tile_Ph.ini
+      text: ME_IMAGE_EXP_DIR
+  part:
+  - uses:
+      rule: tile_ngmix
+      name: ngmix_package/aperture.py::fluxes
+  - uses:
+      rule: tile_make_cat
+      name: aperture_photometry_package/aperture_photometry.py::metacal_flux
+  note: Only the r aperture fluxes on sheared images use exposures. Other bands and the model fit use coadds.
+- id: faint-and-bright-fluxes
+  step: photometry
+  what: Accurate total fluxes of faint galaxies and of very bright sources
+  before: false
+  checks:
+  - uses:
+      rule: tile_photometry
+      name: detection_package/psf_filter.py::coadd_r_psfs
+  - uses:
+      rule: tile_photometry
+      name: tractor_package/scenes.py::bin_factor
+  - has:
+      file: src/shapepipe/modules/tractor_package/tractor.py
+      text: model_errs = np\.where
+  note: Bright galaxies have larger stamps, saturated stars are fitted as point sources, and r uses the PSF of the
+    exposures.
+- id: no-counter-stretch
+  step: detect
+  what: No tuned parameter in the detection filter
   before: true
   checks:
-    - hand: Confirmed by blinded workflow policy, 29 December 2026.
-  note: All two-point cosmic shear data vectors stay shifted by a hidden cosmology until unblinding.
+  - ini:
+      file: config_tile_Ph.ini
+      key: TILE_PHOTOMETRY_RUNNER.KERNEL_FILE
+      is: $SP_CONFIG/gauss_3.0_7x7.conv
+  - uses:
+      rule: tile_photometry
+      name: detection_package/choice.py::choose
+  - has:
+      file: src/shapepipe/modules/detection_package/choice.py
+      text: compact round filter
+  note: A filter stretched against the PSF needed one. A round filter now defines the segmentation, and the PSF
+    itself determines detection.
+- id: same-detection-stars-galaxies
+  step: detect
+  what: One detection code for stars, tiles and sheared images
+  before: true
+  checks:
+  - uses:
+      rule: exp_psf
+      name: utilities/detection.py::detect
+  - uses:
+      rule: tile_photometry
+      name: utilities/detection.py::detect
+  - has:
+      file: src/shapepipe/modules/ngmix_package/per_image_detection.py
+      text: from shapepipe\.utilities(?:\.detection)? import
+  part:
+  - uses:
+      rule: exp_psf
+      name: utilities/detection.py::detect
+  - uses:
+      rule: tile_photometry
+      name: utilities/detection.py::detect
+  - uses:
+      rule: tile_ngmix
+      name: detection_package/choice.py::choose
+  note: All share the detection criteria. On the sheared images, separate code still deblends neighbors.
+- id: everything-ours-plus-gaia
+  step: catalog
+  what: No input from another UNIONS catalog
+  before: false
+  checks:
+  - setting:
+      gaia_star_cat:
+        set: true
+  - setting:
+      gaia_binary_cat:
+        set: true
+  - setting:
+      photometry.bands: u,g,r,i,z/z2
+  - runs:
+      rule: tile_photometry
+      module: tile_photometry_runner
+  note: The inputs are images, Gaia, a dust map, public spectra and the UNIONS sky masks.
+- id: no-photopipe-no-bins
+  step: photoz
+  what: No PhotoPipe, and no redshift bins in the catalog
+  before: part
+  checks:
+  - setting:
+      photometry.photoz_weights:
+        set: true
+  - has:
+      file: workflow/scripts/run_config.py
+      text: PHOTOZ_WEIGHTS = "frostz_bundle-v3-own\.npz"
+  - has:
+      file: workflow/config/cfis/final_cat_frostz.param
+      text: ^Z_PHOT$
+  note: Photo-z are trained on our own fluxes. The 3×2pt analysis defines the bins.
+- id: replace-sextractor-tractor
+  step: photometry
+  what: Our own code in place of SExtractor and Tractor
+  before: false
+  checks:
+  - runs:
+      rule: tile_photometry
+      module: tile_photometry_runner
+  - runs:
+      rule: exp_psf
+      module: detection_runner
+  - loads_not:
+      rule: tile_photometry
+      package: tractor
+  - uses:
+      rule: tile_photometry
+      name: tractor_package/tractor.py::TractorPhotometry
+  note: No step loads or runs either of them.
+- id: own-chromatic-psf
+  step: psf
+  what: Our own chromatic PSF model over the whole focal plane
+  before: false
+  checks:
+  - setting:
+      psf_model: fitted
+  - setting:
+      psfex_reg_prior: stack5
+  - setting:
+      gaia_colour_cat:
+        set: true
+  - uses:
+      rule: exp_psf
+      name: jax_psf_package/chromatic.py::resolve_exposure_chromatic
+  - uses:
+      rule: exp_psf
+      name: jax_psf_package/pipeline.py::jax_nonaffine_star_fields
+  - uses:
+      rule: exp_split
+      name: split_exp_package/serial_cti.py::correct_serial_cti
+  - uses:
+      rule: tile_ngmix
+      name: ngmix_package/exposures.py::with_wing
+  note: The model jointly fits the pixels of all 40 CCDs, with color and brightness terms.
+- id: psf-all-stars-validation
+  step: psf
+  what: Galaxy PSFs come from a fit to every star
+  before: false
+  checks:
+  - has:
+      file: workflow/config/cfis/star_selection_gaia_single.setools
+      text: RATIO = 10
+  - ini:
+      file: config_tile_PiViVi_fitted.ini
+      key: PSFEX_INTERP_RUNNER.GALAXIES_HELD_OUT
+      is: ${SP_PSF_GALAXIES_HELD_OUT:-False}
+  - uses:
+      rule: exp_psf
+      name: psfex_reg_package/star_fit.py::write_star_fit
+  note: As a test, a second fit reserves a tenth of the stars. The effect of excluding each individual star is also
+    saved.
+- id: r-color-fallback-model
+  step: photoz
+  what: Colors for galaxies lacking bands, learned from five-band tiles
+  before: false
+  checks:
+  - uses:
+      rule: tile_vignets
+      name: jax_psf_package/colour_term.py::galaxy_fallback_spectral_moments
+  - has:
+      file: src/shapepipe/modules/jax_psf_package/_galaxy_colour_tables.py
+      text: GALAXY_UR_BLN
+  - has:
+      file: src/shapepipe/modules/frostz_package/fit_colour_relation.py
+      text: 'def '
+  note: One table is binned in r magnitude, another in r and u − r.
+- id: stream-tile-by-tile
+  step: catalog
+  what: Images downloaded when needed and deleted afterward
+  before: false
+  checks:
+  - setting:
+      clean: true
+  - has:
+      file: workflow/scripts/shards.py
+      text: class Stream
+  - has:
+      file: workflow/config.yaml
+      text: 'images_gb: 1200'
+  note: Downloads proceed block by block. Compressed copies can be kept.
+- id: healpix-tiled-shards
+  step: catalog
+  what: Blocks of tiles that match the catalog's HEALPix layout
+  before: false
+  checks:
+  - has:
+      file: workflow/scripts/shards.py
+      text: HEALPix pixel
+  - has:
+      file: workflow/scripts/build_hats_pixel.py
+      text: hats\.properties
+  part:
+  - has:
+      file: workflow/scripts/shards.py
+      text: HEALPix pixel
+  note: Each block is one HEALPix pixel of the published catalog.
+- id: satellite-trail-finder
+  step: masks
+  what: Satellite trails detected and masked
+  before: false
+  checks:
+  - setting:
+      exposure_masking: weightmask
+  - version:
+      weightmask: 0.4.1
+  - uses:
+      rule: exp_weightmask
+      name: weightmask_package/weightmask.py::load_weightmask_config
+  note: The trail finder of weightmask runs on every r exposure.
+- id: flats-in-masks
+  step: masks
+  what: Flat fields used in the masks
+  before: false
+  checks:
+  - setting:
+      inputs.flats:
+        set: true
+  - ini:
+      file: config_exp_Wm.ini
+      key: WEIGHTMASK_RUNNER.FLAT_DIR
+      is: ${SP_INPUT_FLATS:-}
+  - uses:
+      rule: exp_weightmask
+      name: weightmask_package/weightmask.py::resolve_flat_bad_mask
+  note: They flag bad pixels without modifying the weights.
+- id: des-y6-defect-weighting
+  step: shapes
+  what: Defects weighted as in DES Y6
+  before: part
+  checks:
+  - has:
+      file: src/shapepipe/modules/ngmix_package/ngmix.py
+      text: DEFECT_WEIGHTING = "des_y6"
+  note: On simulated tiles, shape scatter is lower if a defect and its three quarter-turn rotations have zero weight.
+  decided: after a comparison on simulated tiles, 25 December 2026
+- id: pointings-and-epochs-columns
+  step: catalog
+  what: Numbers of pointings and of exposures as columns
+  before: part
+  checks:
+  - has:
+      file: workflow/config/cfis/final_cat.param
+      text: ^N_POINT$
+  - has:
+      file: workflow/config/cfis/final_cat.param
+      text: ^N_EPOCH$
+  - has:
+      file: src/shapepipe/modules/make_cat_package/make_cat.py
+      text: final_cat\["N_POINT"\]
+  note: '`N_POINT` and `N_EPOCH`.'
+- id: reproducible-astra-lightcone
+  step: test
+  what: Everything reproducible with ASTRA and Lightcone
+  before: part
+  checks:
+  - has:
+      file: pyproject.toml
+      text: \[tool\.lightcone
+  - repo: sp_validation
+    has:
+      file: pyproject.toml
+      text: \[tool\.lightcone
+  part:
+  - has:
+      file: astra.yaml
+      text: 'spec_version:'
+  - repo: sp_validation
+    has:
+      file: astra.yaml
+      text: 'spec_version:'
+  - repo: sp_validation
+    has:
+      file: pyproject.toml
+      text: \[tool\.lightcone
+  note: The catalog and 3×2pt analyses run in Lightcone. ShapePipe runs in Snakemake, with its choices recorded
+    in ASTRA files.
+  decided: in this form, 26 December 2026
+- id: pixel-scale-from-header
+  step: photometry
+  what: Pixel scales from the image headers
+  before: part
+  checks:
+  - uses:
+      rule: tile_photometry
+      name: tractor_package/tile.py::pixel_scale_arcsec
+  - has:
+      file: src/shapepipe/modules/aperture_photometry_package/aperture_photometry.py
+      text: pixel_scale_arcsec
+  part:
+  - uses:
+      rule: tile_photometry
+      name: tractor_package/tile.py::pixel_scale_arcsec
+  note: The model fit uses the header scale. Stellar halos and coadd apertures still use a constant.
+- id: uberseg-neighbors
+  step: shapes
+  what: Pixels closer to a neighbor excluded from the fit (UberSeg)
+  before: true
+  checks:
+  - uses:
+      rule: tile_ngmix
+      name: ngmix_package/per_image_detection.py::row_on_stamp
+  - has:
+      file: src/shapepipe/modules/ngmix_package/per_image_detection.py
+      text: UberSeg
+  note: The mask is recomputed on each sheared image.
+- id: sheldon-noise-and-ngmix
+  step: shapes
+  what: Sheldon's noise correction and ngmix's Gaussian model
+  before: part
+  checks:
+  - uses:
+      rule: tile_ngmix
+      name: ngmix_package/numba_metacal.py::metacal_epoch
+  - has:
+      file: src/shapepipe/modules/ngmix_package/numba_metacal.py
+      text: FusionFilter
+  - ini:
+      file: config_tile_Mc.ini
+      key: MAKE_CAT_RUNNER.SHAPE_MEASUREMENT_TYPE
+      is: ngmix
+  note: Our own fitting engines implement both.
+- id: masks-as-columns-cut-later
+  step: catalog
+  what: Masks stored as columns, cuts applied later
+  before: true
+  checks:
+  - has:
+      file: workflow/config/cfis/config_tile_Mc.ini
+      text: MASK_EXT_PATHS =
+  - has:
+      file: workflow/config/cfis/config_tile_Mc.ini
+      text: 1024_Maximask
+  note: ShapePipe writes eleven mask columns and removes no galaxy.
+- id: joint-multi-exposure-shapes
+  step: shapes
+  what: One joint fit to all exposures of a galaxy
+  before: true
+  checks:
+  - uses:
+      rule: tile_ngmix
+      name: ngmix_package/ngmix.py::do_per_image_metacal
+  - runs:
+      rule: tile_vignets
+      module: psfex_interp_runner
+  note: The fit also includes the Subaru g and z coadds.
+- id: no-good-seeing-cut
+  step: shapes
+  what: Exposures with good seeing retained
+  before: true
+  checks:
+  - has:
+      file: src/shapepipe/modules/ngmix_package/batches.py
+      text: SHARP_PSF_SIGMA
+  - uses:
+      rule: tile_ngmix
+      name: ngmix_package/numba_metacal.py::metacal_epoch
+  part:
+  - uses:
+      rule: tile_ngmix
+      name: ngmix_package/numba_metacal.py::metacal_epoch
+  note: No exposure is cut on its seeing.
+- id: clean-tagged-survey-run
+  step: catalog
+  what: The survey run from one tested commit
+  before: false
+  checks:
+  - has:
+      file: workflow/Snakefile
+      text: SNAPSHOT_JSON
+  - has:
+      file: workflow/scripts/shards.py
+      text: 'claims:'
+  note: Every job runs one commit in one container and records both.
+- id: survey-starts-on-candide
+  step: catalog
+  what: The survey on Candide first, then on every free cluster
+  before: false
+  checks:
+  - has:
+      file: workflow/config.yaml
+      text: '^  candide:'
+  - has:
+      file: workflow/config.yaml
+      text: '^  trillium:'
+  - has:
+      file: workflow/config.yaml
+      text: '^  fir:'
+  - has:
+      file: workflow/scripts/claims.py
+      text: 'def '
+  note: Candide, Trillium and Fir share one list of blocks.
+- id: simplicity-and-one-way
+  step: catalog
+  what: A single pipeline path, without unused options
+  before: false
+  checks:
+  - loads_not:
+      rule: tile_make_cat
+      package: genshear
+  - has:
+      file: workflow/scripts/run_config.py
+      text: def unknown_keys\(
+  part:
+  - has:
+      file: workflow/scripts/run_config.py
+      text: def unknown_keys\(
+  - runs:
+      rule: tile_photometry
+      module: tile_photometry_runner
+  - uses:
+      rule: tile_ngmix
+      name: ngmix_package/per_image_detection.py::decide
+  note: Most unused options are removed. Some older modules and an unused branch for the genshear estimator remain.
+- id: narcissus-calls-shapepipe
+  step: test
+  what: Simulations that run this pipeline and not a copy
+  before: false
+  checks:
+  - repo: sp_validation
+    loads:
+      rule: im_generate
+      package: narcissus
+  - repo: sp_validation
+    has:
+      file: workflow/rules/image_sims.smk
+      text: sp run
+  note: Narcissus renders the images, and ShapePipe processes them from detection to shapes.
+- id: one-image-sim-route
+  step: test
+  what: A single workflow for image simulations
+  before: false
+  checks:
+  - repo: sp_validation
+    loads:
+      rule: im_generate
+      package: narcissus
+  - repo: sp_validation
+    uses:
+      rule: im_mbias
+      name: sp_validation/image_sims/score.py::score_runs
+  note: sp_validation runs Narcissus and ShapePipe and computes the bias.
+- id: narcissus-all-effects
+  step: test
+  what: Simulations including all effects of the real sky together
+  before: false
+  checks:
+  - repo: sp_validation
+    has:
+      file: src/sp_validation/image_sims/generate.py
+      text: chromatic MegaCam
+  - repo: sp_validation
+    has:
+      file: src/sp_validation/image_sims/generate.py
+      text: narcissus\.images\.five_band
+  note: They include faint galaxies, disks and bulges, dust, color-dependent PSFs, cosmic rays and bright stars.
+- id: psf-leakage-full-range
+  step: test
+  what: PSF leakage and B-modes from 1 to 250′
+  before: part
+  checks:
+  - repo: sp_validation
+    has:
+      file: src/sp_validation/cosmo_val/core.py
+      text: theta_max=250
+  - repo: sp_validation
+    uses:
+      rule: cv_pure_eb
+      name: sp_validation/b_modes.py::pure_eb_operator
+  - repo: sp_validation
+    uses:
+      rule: rho_tau_stats
+      name: sp_validation/rho_tau.py::get_rho_tau_w_cov
+  note: The calculation covers this range. The code cannot establish whether every figure does.
+- id: paper-ii-bmode-plots
+  step: test
+  what: B-mode figures as in Paper II
+  before: true
+  checks:
+  - repo: sp_validation
+    has:
+      file: papers/non_tomographic/bmodes/scripts/cosebis_version_comparison.py
+      text: 'def '
+  - repo: sp_validation
+    has:
+      file: papers/non_tomographic/bmodes/scripts/pure_eb_version_comparison.py
+      text: 'def '
+  - repo: sp_validation
+    has:
+      file: papers/non_tomographic/bmodes/scripts/cl_version_comparison.py
+      text: 'def '
+  - repo: sp_validation
+    has:
+      file: papers/non_tomographic/bmodes/scripts/config_space_pte_matrices.py
+      text: 'def '
+  - repo: sp_validation
+    has:
+      file: papers/non_tomographic/bmodes/scripts/harmonic_space_pte_matrices.py
+      text: 'def '
+  note: Its five scripts are part of sp_validation.
+- id: keep-size-cut-at-9
+  step: calibrate
+  what: Galaxies up to nine times the PSF area, without larger stamps
+  before: true
+  checks:
+  - has:
+      file: src/shapepipe/modules/ngmix_package/ngmix.py
+      text: STAMP_SIZE = 51
+  - repo: sp_validation
+    has:
+      file: config/calibration/mask_per_image_detection.yaml
+      text: 'gal_rel_size_max: 9'
+  note: Galaxies above that area would add 1.6% to the shear information.
+- id: subaru-per-exposure
+  step: shapes
+  what: Individual Subaru exposures in place of coadds
+  before: false
+  checks:
+  - has:
+      file: workflow/config.yaml
+      text: '^hsc_z_exposures:'
+  note: On real tiles the coadd did as well, once its PSF left out missing visits. Single exposures would need 1.2
+    million CCD images.
+  decided: after a comparison on real tiles, 26 December 2026
+- id: color-gradients-in-psf
+  step: psf
+  what: Internal galaxy color gradients included in the PSF
+  before: false
+  checks:
+  - has:
+      file: src/shapepipe/modules/jax_psf_package/chromatic.py
+      text: color_gradient
+  note: The estimated bias is far below 10⁻³.
+  decided: left out for this version, 24 December 2026
+- id: new-shape-method-before-run
+  step: shapes
+  what: A new shape estimator in place of ngmix's Gaussian
+  before: false
+  checks:
+  - ini:
+      file: config_tile_Mc.ini
+      key: MAKE_CAT_RUNNER.SHAPE_MEASUREMENT_TYPE
+      is: genshear
+  note: This survey retains the ngmix model.
+  decided: 21 December 2026

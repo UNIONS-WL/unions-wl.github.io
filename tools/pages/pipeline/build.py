@@ -136,7 +136,7 @@ def _mark_svg(state: str, col_label: str) -> str:
 
 
 def _resolve_edge_ref(repo_dir: Path) -> str:
-    for ref in ("HEAD", "refs/remotes/origin/edge", "refs/heads/edge"):
+    for ref in ("refs/remotes/origin/edge", "HEAD"):
         res = subprocess.run(
             ["git", "-C", str(repo_dir), "rev-parse", "--verify", "--quiet", ref],
             capture_output=True,
@@ -279,6 +279,8 @@ def _render_step_panel(
             code_bits.append(f"Workflow rules: {r_str} (modules: {m_str}).")
         else:
             code_bits.append(f"Workflow rules: {r_str}.")
+    if step["code"].get("note"):
+        code_bits.append(fmt_text(step["code"]["note"]))
     sci_pkgs = [p for p in meta["own_outside_packages"] if p in pkg_roles or p not in BASE_PACKAGES]
     if sci_pkgs:
         code_bits.append("Outside packages: " + ", ".join(f"<code>{_esc(p)}</code>" for p in sci_pkgs) + ".")
@@ -815,7 +817,7 @@ def build(
         f"{live_html}"
         f'<div class="legend code-key wide">'
         f'<span class="code ours">{_code_svg("ours")}written for UNIONS</span>'
-        f'<span class="code after">{_code_svg("after")}written for UNIONS after a published method</span>'
+        f'<span class="code after">{_code_svg("after")}written for UNIONS, following a published method</span>'
         f'<span class="code outside">{_code_svg("outside")}outside package</span></div>'
         f"{''.join(lanes_html)}"
         f"{outside_section}"

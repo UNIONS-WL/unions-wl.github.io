@@ -1,6 +1,6 @@
 {
-  "built_at": "2026-12-29T21:32:43Z",
-  "site_inputs_sha": "160ea3b0133ae26f",
+  "built_at": "2026-12-29T21:38:42Z",
+  "site_inputs_sha": "d23d62662040c350",
   "tested": {
     "tag": "survey-2",
     "shapepipe": {
@@ -44,8 +44,6 @@
       ],
       "own_outside_packages": [
         "astropy",
-        "healsparse",
-        "hpgeom",
         "numba",
         "numpy",
         "scipy",
@@ -56,7 +54,6 @@
         "astropy",
         "galsim",
         "h5py",
-        "healsparse",
         "hpgeom",
         "modopt",
         "numba",
@@ -89,6 +86,7 @@
         "astropy",
         "cs_util",
         "galsim",
+        "h5py",
         "jax",
         "matplotlib",
         "numba",
@@ -118,8 +116,8 @@
       "programs": [],
       "commits_since_read": [],
       "commits_since_read_total": 0,
-      "changed_since_tested": false,
-      "commits_since_tested_total": 0
+      "changed_since_tested": true,
+      "commits_since_tested_total": 2
     },
     {
       "id": "detect",
@@ -218,7 +216,7 @@
       ],
       "commits_since_read_total": 1,
       "changed_since_tested": true,
-      "commits_since_tested_total": 4
+      "commits_since_tested_total": 9
     },
     {
       "id": "photoz",
@@ -228,19 +226,23 @@
       "stale": false,
       "failed_checks": [],
       "modules": [
-        "tile_photometry_runner"
+        "tile_photometry_runner",
+        "make_cat_runner"
       ],
       "own_outside_packages": [
+        "h5py",
         "jax",
         "numba",
         "numpy",
-        "pyarrow"
+        "pyarrow",
+        "scipy"
       ],
       "outside_packages": [
         "astropy",
         "cs_util",
         "fitsio",
         "galsim",
+        "genshear",
         "h5py",
         "healpy",
         "healsparse",
@@ -276,13 +278,15 @@
       "own_outside_packages": [
         "astropy",
         "cs_util",
+        "fitsio",
         "galsim",
         "jax",
         "modopt",
         "ngmix",
         "numba",
         "numpy",
-        "scipy"
+        "scipy",
+        "sqlitedict"
       ],
       "outside_packages": [
         "astropy",
@@ -304,10 +308,17 @@
         "sqlitedict"
       ],
       "programs": [],
-      "commits_since_read": [],
-      "commits_since_read_total": 0,
+      "commits_since_read": [
+        {
+          "sha": "d3b1ae66b8ec6d9fd25ed086e9ae5795627c0e5a",
+          "short": "d3b1ae66b",
+          "date": "2026-12-29",
+          "subject": "Colors take the sky close around each galaxy, Subaru's own PSF and a wider aperture"
+        }
+      ],
+      "commits_since_read_total": 1,
       "changed_since_tested": true,
-      "commits_since_tested_total": 7
+      "commits_since_tested_total": 16
     },
     {
       "id": "catalog",
@@ -322,9 +333,13 @@
       "own_outside_packages": [
         "astropy",
         "h5py",
+        "healsparse",
+        "hpgeom",
         "numpy",
         "pyarrow",
-        "sqlitedict"
+        "scipy",
+        "sqlitedict",
+        "yaml"
       ],
       "outside_packages": [
         "astropy",
@@ -347,11 +362,23 @@
         "scipy",
         "sqlitedict"
       ],
-      "programs": [],
-      "commits_since_read": [],
-      "commits_since_read_total": 0,
+      "programs": [
+        "sacct",
+        "scancel",
+        "squeue",
+        "taskset"
+      ],
+      "commits_since_read": [
+        {
+          "sha": "d3b1ae66b8ec6d9fd25ed086e9ae5795627c0e5a",
+          "short": "d3b1ae66b",
+          "date": "2026-12-29",
+          "subject": "Colors take the sky close around each galaxy, Subaru's own PSF and a wider aperture"
+        }
+      ],
+      "commits_since_read_total": 1,
       "changed_since_tested": true,
-      "commits_since_tested_total": 1
+      "commits_since_tested_total": 6
     },
     {
       "id": "calibrate",
@@ -409,7 +436,7 @@
       "commits_since_read": [],
       "commits_since_read_total": 0,
       "changed_since_tested": true,
-      "commits_since_tested_total": 1
+      "commits_since_tested_total": 3
     },
     {
       "id": "test",
@@ -422,6 +449,7 @@
       "own_outside_packages": [
         "astropy",
         "camb",
+        "colorama",
         "cosmo_numba",
         "cs_util",
         "dask",
@@ -436,6 +464,7 @@
         "lsdb",
         "matplotlib",
         "mpl_toolkits",
+        "narcissus",
         "numpy",
         "pandas",
         "pyarrow",
@@ -450,12 +479,14 @@
         "sympy",
         "tqdm",
         "treecorr",
+        "uncertainties",
         "vos",
         "yaml"
       ],
       "outside_packages": [
         "astropy",
         "camb",
+        "colorama",
         "cosmo_numba",
         "cs_util",
         "dask",
@@ -470,6 +501,7 @@
         "lsdb",
         "matplotlib",
         "mpl_toolkits",
+        "narcissus",
         "numpy",
         "pandas",
         "pyarrow",
@@ -484,21 +516,38 @@
         "sympy",
         "tqdm",
         "treecorr",
+        "uncertainties",
         "vos",
         "yaml"
       ],
       "programs": [
+        "rsync",
         "vcp"
       ],
       "commits_since_read": [],
       "commits_since_read_total": 0,
       "changed_since_tested": true,
-      "commits_since_tested_total": 2
+      "commits_since_tested_total": 11
     }
   ],
   "programs": {
     "funpack": [
       "photometry"
+    ],
+    "rsync": [
+      "test"
+    ],
+    "sacct": [
+      "catalog"
+    ],
+    "scancel": [
+      "catalog"
+    ],
+    "squeue": [
+      "catalog"
+    ],
+    "taskset": [
+      "catalog"
     ],
     "vcp": [
       "calibrate",
@@ -510,13 +559,19 @@
       "steps": [
         "test"
       ],
-      "role": "matter power"
+      "role": "theory"
+    },
+    "colorama": {
+      "steps": [
+        "test"
+      ],
+      "role": ""
     },
     "cosmo_numba": {
       "steps": [
         "test"
       ],
-      "role": "fast correlation kernels"
+      "role": "E and B modes"
     },
     "cs_util": {
       "steps": [
@@ -525,7 +580,7 @@
         "calibrate",
         "test"
       ],
-      "role": "Shared CosmoStat catalog and astronomy helpers."
+      "role": ""
     },
     "galsim": {
       "steps": [
@@ -533,7 +588,7 @@
         "detect",
         "shapes"
       ],
-      "role": "Adaptive-moment star shapes and shear utilities."
+      "role": "measures the moments of stars and PSFs, and converts between pixel and sky coordinates"
     },
     "healpy": {
       "steps": [
@@ -541,24 +596,24 @@
         "calibrate",
         "test"
       ],
-      "role": "HEALPix geometry and dust map lookups."
+      "role": "reads the dust map"
     },
     "healsparse": {
       "steps": [
-        "masks",
+        "catalog",
         "calibrate",
         "test"
       ],
-      "role": "Sparse high-resolution sky masks and coverage maps."
+      "role": "stores the sky masks and the maps of exposures"
     },
     "hpgeom": {
       "steps": [
-        "masks",
         "photometry",
+        "catalog",
         "calibrate",
         "test"
       ],
-      "role": "Fast HEALPix pixel indexing for masks and Gaia tables."
+      "role": ""
     },
     "jax": {
       "steps": [
@@ -567,25 +622,38 @@
         "photoz",
         "shapes"
       ],
-      "role": "Focal-plane pixel PSF fit and multi-band photometry optimization."
+      "role": "compiles our fits for GPUs, and the PSF fit for CPUs as well"
     },
     "lenspack": {
       "steps": [
         "test"
       ],
-      "role": "E/B-mode estimators"
+      "role": ""
+    },
+    "lsdb": {
+      "steps": [
+        "calibrate",
+        "test"
+      ],
+      "role": "reads the survey catalog block by block"
     },
     "modopt": {
       "steps": [
         "shapes"
       ],
-      "role": "Signal-processing statistics helpers."
+      "role": ""
+    },
+    "narcissus": {
+      "steps": [
+        "test"
+      ],
+      "role": "our simulations"
     },
     "ngmix": {
       "steps": [
         "shapes"
       ],
-      "role": "Observation containers shared with the compiled fitting kernels."
+      "role": "provides containers and priors; its own fit does not run"
     },
     "numba": {
       "steps": [
@@ -596,49 +664,55 @@
         "photoz",
         "shapes"
       ],
-      "role": "Compiled CPU kernels for masking, detection and Gaussian fitting."
+      "role": "compiles our detection and fits for CPUs"
     },
     "pyccl": {
       "steps": [
         "test"
       ],
-      "role": "theory predictions"
+      "role": "theory"
     },
     "pymaster": {
       "steps": [
         "test"
       ],
-      "role": "pseudo-Cl spectra"
+      "role": "power spectra (NaMaster)"
     },
     "shear_psf_leakage": {
       "steps": [
         "test"
       ],
-      "role": "PSF leakage fits"
+      "role": "PSF leakage"
     },
     "smokescreen": {
       "steps": [
         "test"
       ],
-      "role": "blinding draw"
+      "role": ""
     },
     "sympy": {
       "steps": [
         "test"
       ],
-      "role": "symbolic algebra"
+      "role": ""
     },
     "treecorr": {
       "steps": [
         "test"
       ],
-      "role": "two-point correlations"
+      "role": "correlation functions"
+    },
+    "uncertainties": {
+      "steps": [
+        "test"
+      ],
+      "role": ""
     },
     "weightmask": {
       "steps": [
         "masks"
       ],
-      "role": "Defect masks and calibrated inverse-variance weights."
+      "role": "finds saturated pixels, cosmic rays and satellite trails, and makes the noise maps"
     }
   },
   "absent": {
@@ -646,50 +720,22 @@
       "SExtractor",
       "PSFEx",
       "the original Tractor",
-      "SWarp",
-      "PhotoPipe"
+      "MCCD",
+      "Piff",
+      "metacal",
+      "the original frostz"
     ],
     "found": []
   },
   "requests": [
     {
-      "id": "single-exposure-once",
-      "step": "masks",
-      "what": "Each exposure processed once across blocks",
-      "note": "Each shard currently masks and fits its own exposures. Sharing masks across shards would add coordination complexity.",
-      "decided": "",
-      "before": "not",
-      "tested": "not",
-      "edge": "not",
-      "hand": false,
-      "hand_reason": "",
-      "failed_checks_edge": [
-        "setting shared_exposure_cache: expected True, got None"
-      ]
-    },
-    {
-      "id": "photometry-on-exposures",
-      "step": "photometry",
-      "what": "Photometry on single exposures across all bands",
-      "note": "Multi-band photometry runs on coadds; shapes fit individual r exposures alongside Subaru g and z coadds.",
-      "decided": "",
-      "before": "not",
-      "tested": "part",
-      "edge": "part",
-      "hand": false,
-      "hand_reason": "",
-      "failed_checks_edge": [
-        "setting photometry.on_exposures_all_bands: expected True, got None"
-      ]
-    },
-    {
-      "id": "halo-detections-rise",
+      "id": "full-r-area",
       "step": "shapes",
-      "what": "No detections in the halos of bright objects",
-      "note": "A detection must rise above the surrounding halo light before entering the catalog.",
+      "what": "Shapes over the full r area, with fallbacks for missing bands",
+      "note": "Each tile is measured in its available bands. A galaxy with too few bands is assigned an average color for its PSF.",
       "decided": "",
-      "before": "not",
-      "tested": "not",
+      "before": "part",
+      "tested": "in",
       "edge": "in",
       "hand": false,
       "hand_reason": "",
@@ -698,8 +744,8 @@
     {
       "id": "shapes-from-g",
       "step": "shapes",
-      "what": "Shapes from g as well as r and z",
-      "note": "Metadetection detects and fits shapes jointly across r, Subaru g and Subaru z wherever those bands exist.",
+      "what": "Shapes from g as well as r",
+      "note": "Subaru g is used where it exists, with a color-dependent PSF.",
       "decided": "",
       "before": "not",
       "tested": "in",
@@ -709,10 +755,10 @@
       "failed_checks_edge": []
     },
     {
-      "id": "pixel-psf-with-color",
-      "step": "psf",
-      "what": "Our own focal-plane pixel PSF model with color",
-      "note": "Fits all 40 CCDs simultaneously in JAX with brighter-fatter and color terms.",
+      "id": "shapes-from-z",
+      "step": "shapes",
+      "what": "Shapes from z as well as r",
+      "note": "Subaru z is used where it exists.",
       "decided": "",
       "before": "not",
       "tested": "in",
@@ -722,10 +768,133 @@
       "failed_checks_edge": []
     },
     {
-      "id": "flat-fields-in-masks",
+      "id": "metadetect-all-fitted-bands",
+      "step": "shapes",
+      "what": "Metadetection in every fitted band",
+      "note": "Detection sums r, g and z, and the S/N cut uses all three.",
+      "decided": "",
+      "before": "not",
+      "tested": "in",
+      "edge": "in",
+      "hand": false,
+      "hand_reason": "",
+      "failed_checks_edge": []
+    },
+    {
+      "id": "metadetection-in-pipeline",
+      "step": "shapes",
+      "what": "Metadetection as the shape measurement method",
+      "note": "The pipeline offers no other method.",
+      "decided": "",
+      "before": "not",
+      "tested": "in",
+      "edge": "in",
+      "hand": false,
+      "hand_reason": "",
+      "failed_checks_edge": []
+    },
+    {
+      "id": "no-halo-false-detections",
+      "step": "shapes",
+      "what": "No spurious detections in bright-object halos",
+      "note": "A detection must rise 3σ above the light around it. A small fraction of spurious detections remains.",
+      "decided": "",
+      "before": "not",
+      "tested": "not",
+      "edge": "in",
+      "hand": false,
+      "hand_reason": "",
+      "failed_checks_edge": []
+    },
+    {
+      "id": "faint-color-repeatability",
+      "step": "photometry",
+      "what": "Colors of faint galaxies as repeatable as PhotoPipe's",
+      "note": "The sky is measured locally around each galaxy, the Subaru bands use Subaru PSFs, and the color aperture is wider.",
+      "decided": "",
+      "before": "not",
+      "tested": "not",
+      "edge": "in",
+      "hand": false,
+      "hand_reason": "",
+      "failed_checks_edge": []
+    },
+    {
+      "id": "cpu-and-gpu-dynamic",
+      "step": "shapes",
+      "what": "Every step on CPU or GPU, scheduled on any free hardware",
+      "note": "PSF, photometry, photo-z and shapes run on both, and jobs start on whichever node is free. Masks, detection and apertures run on CPUs only.",
+      "decided": "",
+      "before": "not",
+      "tested": "part",
+      "edge": "part",
+      "hand": false,
+      "hand_reason": "",
+      "failed_checks_edge": [
+        "loads exp_weightmask: 'jax' not imported"
+      ]
+    },
+    {
+      "id": "gpu-multiband-shapes",
+      "step": "shapes",
+      "what": "Multi-band shape measurement on a GPU",
+      "note": "The GPU fits the same bands as the CPU.",
+      "decided": "",
+      "before": "not",
+      "tested": "in",
+      "edge": "in",
+      "hand": false,
+      "hand_reason": "",
+      "failed_checks_edge": []
+    },
+    {
+      "id": "one-program-detect-phot",
+      "step": "photometry",
+      "what": "One program for detection and photometry",
+      "note": "They are one step and share the prepared images.",
+      "decided": "",
+      "before": "not",
+      "tested": "in",
+      "edge": "in",
+      "hand": false,
+      "hand_reason": "",
+      "failed_checks_edge": []
+    },
+    {
+      "id": "exposures-processed-once",
       "step": "masks",
-      "what": "Flat fields included in exposure masks",
-      "note": "Master flat-field flags are combined with weightmask per exposure.",
+      "what": "Each exposure processed once",
+      "note": "Exposures are processed once per block and again in each block needing them, 2.6 times on average. Sharing results between blocks was judged to cost more than it saves.",
+      "decided": "",
+      "before": "not",
+      "tested": "part",
+      "edge": "part",
+      "hand": false,
+      "hand_reason": "",
+      "failed_checks_edge": [
+        "has workflow/scripts/shards.py: pattern 'shared_exp_cache' not matched"
+      ]
+    },
+    {
+      "id": "photometry-on-exposures",
+      "step": "photometry",
+      "what": "Photometry on individual exposures, as for the shapes",
+      "note": "Only the r aperture fluxes on sheared images use exposures. Other bands and the model fit use coadds.",
+      "decided": "",
+      "before": "not",
+      "tested": "part",
+      "edge": "part",
+      "hand": false,
+      "hand_reason": "",
+      "failed_checks_edge": [
+        "has workflow/config/cfis/config_tile_Ph.ini: pattern 'ME_IMAGE_EXP_DIR' not matched"
+      ]
+    },
+    {
+      "id": "faint-and-bright-fluxes",
+      "step": "photometry",
+      "what": "Accurate total fluxes of faint galaxies and of very bright sources",
+      "note": "Bright galaxies have larger stamps, saturated stars are fitted as point sources, and r uses the PSF of the exposures.",
       "decided": "",
       "before": "not",
       "tested": "in",
@@ -735,30 +904,449 @@
       "failed_checks_edge": []
     },
     {
-      "id": "serial-cti-correction",
-      "step": "masks",
-      "what": "Serial CTI correction per amplifier",
-      "note": "Inverted per amplifier during exposure splitting before masking and PSF fitting.",
-      "decided": "",
-      "before": "not",
-      "tested": "in",
-      "edge": "in",
-      "hand": false,
-      "hand_reason": "",
-      "failed_checks_edge": []
-    },
-    {
-      "id": "blinded-validation",
-      "step": "test",
-      "what": "Validation products remain blinded end to end",
-      "note": "All two-point cosmic shear data vectors stay shifted by a hidden cosmology until unblinding.",
+      "id": "no-counter-stretch",
+      "step": "detect",
+      "what": "No tuned parameter in the detection filter",
+      "note": "A filter stretched against the PSF needed one. A round filter now defines the segmentation, and the PSF itself determines detection.",
       "decided": "",
       "before": "in",
       "tested": "in",
       "edge": "in",
-      "hand": true,
-      "hand_reason": "Confirmed by blinded workflow policy, 29 December 2026.",
+      "hand": false,
+      "hand_reason": "",
       "failed_checks_edge": []
+    },
+    {
+      "id": "same-detection-stars-galaxies",
+      "step": "detect",
+      "what": "One detection code for stars, tiles and sheared images",
+      "note": "All share the detection criteria. On the sheared images, separate code still deblends neighbors.",
+      "decided": "",
+      "before": "in",
+      "tested": "part",
+      "edge": "part",
+      "hand": false,
+      "hand_reason": "",
+      "failed_checks_edge": [
+        "has src/shapepipe/modules/ngmix_package/per_image_detection.py: pattern 'from shapepipe\\\\.utilities(?:\\\\.detection)? import' not matched"
+      ]
+    },
+    {
+      "id": "everything-ours-plus-gaia",
+      "step": "catalog",
+      "what": "No input from another UNIONS catalog",
+      "note": "The inputs are images, Gaia, a dust map, public spectra and the UNIONS sky masks.",
+      "decided": "",
+      "before": "not",
+      "tested": "in",
+      "edge": "in",
+      "hand": false,
+      "hand_reason": "",
+      "failed_checks_edge": []
+    },
+    {
+      "id": "no-photopipe-no-bins",
+      "step": "photoz",
+      "what": "No PhotoPipe, and no redshift bins in the catalog",
+      "note": "Photo-z are trained on our own fluxes. The 3×2pt analysis defines the bins.",
+      "decided": "",
+      "before": "part",
+      "tested": "in",
+      "edge": "in",
+      "hand": false,
+      "hand_reason": "",
+      "failed_checks_edge": []
+    },
+    {
+      "id": "replace-sextractor-tractor",
+      "step": "photometry",
+      "what": "Our own code in place of SExtractor and Tractor",
+      "note": "No step loads or runs either of them.",
+      "decided": "",
+      "before": "not",
+      "tested": "in",
+      "edge": "in",
+      "hand": false,
+      "hand_reason": "",
+      "failed_checks_edge": []
+    },
+    {
+      "id": "own-chromatic-psf",
+      "step": "psf",
+      "what": "Our own chromatic PSF model over the whole focal plane",
+      "note": "The model jointly fits the pixels of all 40 CCDs, with color and brightness terms.",
+      "decided": "",
+      "before": "not",
+      "tested": "in",
+      "edge": "in",
+      "hand": false,
+      "hand_reason": "",
+      "failed_checks_edge": []
+    },
+    {
+      "id": "psf-all-stars-validation",
+      "step": "psf",
+      "what": "Galaxy PSFs come from a fit to every star",
+      "note": "As a test, a second fit reserves a tenth of the stars. The effect of excluding each individual star is also saved.",
+      "decided": "",
+      "before": "not",
+      "tested": "in",
+      "edge": "in",
+      "hand": false,
+      "hand_reason": "",
+      "failed_checks_edge": []
+    },
+    {
+      "id": "r-color-fallback-model",
+      "step": "photoz",
+      "what": "Colors for galaxies lacking bands, learned from five-band tiles",
+      "note": "One table is binned in r magnitude, another in r and u − r.",
+      "decided": "",
+      "before": "not",
+      "tested": "in",
+      "edge": "in",
+      "hand": false,
+      "hand_reason": "",
+      "failed_checks_edge": []
+    },
+    {
+      "id": "stream-tile-by-tile",
+      "step": "catalog",
+      "what": "Images downloaded when needed and deleted afterward",
+      "note": "Downloads proceed block by block. Compressed copies can be kept.",
+      "decided": "",
+      "before": "not",
+      "tested": "in",
+      "edge": "in",
+      "hand": false,
+      "hand_reason": "",
+      "failed_checks_edge": []
+    },
+    {
+      "id": "healpix-tiled-shards",
+      "step": "catalog",
+      "what": "Blocks of tiles that match the catalog's HEALPix layout",
+      "note": "Each block is one HEALPix pixel of the published catalog.",
+      "decided": "",
+      "before": "not",
+      "tested": "part",
+      "edge": "in",
+      "hand": false,
+      "hand_reason": "",
+      "failed_checks_edge": []
+    },
+    {
+      "id": "satellite-trail-finder",
+      "step": "masks",
+      "what": "Satellite trails detected and masked",
+      "note": "The trail finder of weightmask runs on every r exposure.",
+      "decided": "",
+      "before": "not",
+      "tested": "in",
+      "edge": "in",
+      "hand": false,
+      "hand_reason": "",
+      "failed_checks_edge": []
+    },
+    {
+      "id": "flats-in-masks",
+      "step": "masks",
+      "what": "Flat fields used in the masks",
+      "note": "They flag bad pixels without modifying the weights.",
+      "decided": "",
+      "before": "not",
+      "tested": "in",
+      "edge": "in",
+      "hand": false,
+      "hand_reason": "",
+      "failed_checks_edge": []
+    },
+    {
+      "id": "des-y6-defect-weighting",
+      "step": "shapes",
+      "what": "Defects weighted as in DES Y6",
+      "note": "On simulated tiles, shape scatter is lower if a defect and its three quarter-turn rotations have zero weight.",
+      "decided": "after a comparison on simulated tiles, 25 December 2026",
+      "before": "part",
+      "tested": "not",
+      "edge": "not",
+      "hand": false,
+      "hand_reason": "",
+      "failed_checks_edge": [
+        "has src/shapepipe/modules/ngmix_package/ngmix.py: pattern 'DEFECT_WEIGHTING = \"des_y6\"' not matched"
+      ]
+    },
+    {
+      "id": "pointings-and-epochs-columns",
+      "step": "catalog",
+      "what": "Numbers of pointings and of exposures as columns",
+      "note": "`N_POINT` and `N_EPOCH`.",
+      "decided": "",
+      "before": "part",
+      "tested": "in",
+      "edge": "in",
+      "hand": false,
+      "hand_reason": "",
+      "failed_checks_edge": []
+    },
+    {
+      "id": "reproducible-astra-lightcone",
+      "step": "test",
+      "what": "Everything reproducible with ASTRA and Lightcone",
+      "note": "The catalog and 3×2pt analyses run in Lightcone. ShapePipe runs in Snakemake, with its choices recorded in ASTRA files.",
+      "decided": "in this form, 26 December 2026",
+      "before": "part",
+      "tested": "part",
+      "edge": "part",
+      "hand": false,
+      "hand_reason": "",
+      "failed_checks_edge": [
+        "has pyproject.toml: pattern '\\\\[tool\\\\.lightcone' not matched"
+      ]
+    },
+    {
+      "id": "pixel-scale-from-header",
+      "step": "photometry",
+      "what": "Pixel scales from the image headers",
+      "note": "The model fit uses the header scale. Stellar halos and coadd apertures still use a constant.",
+      "decided": "",
+      "before": "part",
+      "tested": "part",
+      "edge": "part",
+      "hand": false,
+      "hand_reason": "",
+      "failed_checks_edge": [
+        "has src/shapepipe/modules/aperture_photometry_package/aperture_photometry.py: pattern 'pixel_scale_arcsec' not matched"
+      ]
+    },
+    {
+      "id": "uberseg-neighbors",
+      "step": "shapes",
+      "what": "Pixels closer to a neighbor excluded from the fit (UberSeg)",
+      "note": "The mask is recomputed on each sheared image.",
+      "decided": "",
+      "before": "in",
+      "tested": "in",
+      "edge": "in",
+      "hand": false,
+      "hand_reason": "",
+      "failed_checks_edge": []
+    },
+    {
+      "id": "sheldon-noise-and-ngmix",
+      "step": "shapes",
+      "what": "Sheldon's noise correction and ngmix's Gaussian model",
+      "note": "Our own fitting engines implement both.",
+      "decided": "",
+      "before": "part",
+      "tested": "in",
+      "edge": "in",
+      "hand": false,
+      "hand_reason": "",
+      "failed_checks_edge": []
+    },
+    {
+      "id": "masks-as-columns-cut-later",
+      "step": "catalog",
+      "what": "Masks stored as columns, cuts applied later",
+      "note": "ShapePipe writes eleven mask columns and removes no galaxy.",
+      "decided": "",
+      "before": "in",
+      "tested": "in",
+      "edge": "in",
+      "hand": false,
+      "hand_reason": "",
+      "failed_checks_edge": []
+    },
+    {
+      "id": "joint-multi-exposure-shapes",
+      "step": "shapes",
+      "what": "One joint fit to all exposures of a galaxy",
+      "note": "The fit also includes the Subaru g and z coadds.",
+      "decided": "",
+      "before": "in",
+      "tested": "in",
+      "edge": "in",
+      "hand": false,
+      "hand_reason": "",
+      "failed_checks_edge": []
+    },
+    {
+      "id": "no-good-seeing-cut",
+      "step": "shapes",
+      "what": "Exposures with good seeing retained",
+      "note": "No exposure is cut on its seeing.",
+      "decided": "",
+      "before": "in",
+      "tested": "part",
+      "edge": "in",
+      "hand": false,
+      "hand_reason": "",
+      "failed_checks_edge": []
+    },
+    {
+      "id": "clean-tagged-survey-run",
+      "step": "catalog",
+      "what": "The survey run from one tested commit",
+      "note": "Every job runs one commit in one container and records both.",
+      "decided": "",
+      "before": "not",
+      "tested": "in",
+      "edge": "in",
+      "hand": false,
+      "hand_reason": "",
+      "failed_checks_edge": []
+    },
+    {
+      "id": "survey-starts-on-candide",
+      "step": "catalog",
+      "what": "The survey on Candide first, then on every free cluster",
+      "note": "Candide, Trillium and Fir share one list of blocks.",
+      "decided": "",
+      "before": "not",
+      "tested": "in",
+      "edge": "in",
+      "hand": false,
+      "hand_reason": "",
+      "failed_checks_edge": []
+    },
+    {
+      "id": "simplicity-and-one-way",
+      "step": "catalog",
+      "what": "A single pipeline path, without unused options",
+      "note": "Most unused options are removed. Some older modules and an unused branch for the genshear estimator remain.",
+      "decided": "",
+      "before": "not",
+      "tested": "part",
+      "edge": "part",
+      "hand": false,
+      "hand_reason": "",
+      "failed_checks_edge": [
+        "loads_not tile_make_cat: 'genshear' imported by ['src/shapepipe/modules/genshear_package/genshear_measure.py']"
+      ]
+    },
+    {
+      "id": "narcissus-calls-shapepipe",
+      "step": "test",
+      "what": "Simulations that run this pipeline and not a copy",
+      "note": "Narcissus renders the images, and ShapePipe processes them from detection to shapes.",
+      "decided": "",
+      "before": "not",
+      "tested": "in",
+      "edge": "in",
+      "hand": false,
+      "hand_reason": "",
+      "failed_checks_edge": []
+    },
+    {
+      "id": "one-image-sim-route",
+      "step": "test",
+      "what": "A single workflow for image simulations",
+      "note": "sp_validation runs Narcissus and ShapePipe and computes the bias.",
+      "decided": "",
+      "before": "not",
+      "tested": "in",
+      "edge": "in",
+      "hand": false,
+      "hand_reason": "",
+      "failed_checks_edge": []
+    },
+    {
+      "id": "narcissus-all-effects",
+      "step": "test",
+      "what": "Simulations including all effects of the real sky together",
+      "note": "They include faint galaxies, disks and bulges, dust, color-dependent PSFs, cosmic rays and bright stars.",
+      "decided": "",
+      "before": "not",
+      "tested": "in",
+      "edge": "in",
+      "hand": false,
+      "hand_reason": "",
+      "failed_checks_edge": []
+    },
+    {
+      "id": "psf-leakage-full-range",
+      "step": "test",
+      "what": "PSF leakage and B-modes from 1 to 250′",
+      "note": "The calculation covers this range. The code cannot establish whether every figure does.",
+      "decided": "",
+      "before": "part",
+      "tested": "in",
+      "edge": "in",
+      "hand": false,
+      "hand_reason": "",
+      "failed_checks_edge": []
+    },
+    {
+      "id": "paper-ii-bmode-plots",
+      "step": "test",
+      "what": "B-mode figures as in Paper II",
+      "note": "Its five scripts are part of sp_validation.",
+      "decided": "",
+      "before": "in",
+      "tested": "in",
+      "edge": "in",
+      "hand": false,
+      "hand_reason": "",
+      "failed_checks_edge": []
+    },
+    {
+      "id": "keep-size-cut-at-9",
+      "step": "calibrate",
+      "what": "Galaxies up to nine times the PSF area, without larger stamps",
+      "note": "Galaxies above that area would add 1.6% to the shear information.",
+      "decided": "",
+      "before": "in",
+      "tested": "in",
+      "edge": "in",
+      "hand": false,
+      "hand_reason": "",
+      "failed_checks_edge": []
+    },
+    {
+      "id": "subaru-per-exposure",
+      "step": "shapes",
+      "what": "Individual Subaru exposures in place of coadds",
+      "note": "On real tiles the coadd did as well, once its PSF left out missing visits. Single exposures would need 1.2 million CCD images.",
+      "decided": "after a comparison on real tiles, 26 December 2026",
+      "before": "not",
+      "tested": "not",
+      "edge": "not",
+      "hand": false,
+      "hand_reason": "",
+      "failed_checks_edge": [
+        "has workflow/config.yaml: pattern '^hsc_z_exposures:' not matched"
+      ]
+    },
+    {
+      "id": "color-gradients-in-psf",
+      "step": "psf",
+      "what": "Internal galaxy color gradients included in the PSF",
+      "note": "The estimated bias is far below 10⁻³.",
+      "decided": "left out for this version, 24 December 2026",
+      "before": "not",
+      "tested": "not",
+      "edge": "not",
+      "hand": false,
+      "hand_reason": "",
+      "failed_checks_edge": [
+        "has src/shapepipe/modules/jax_psf_package/chromatic.py: pattern 'color_gradient' not matched"
+      ]
+    },
+    {
+      "id": "new-shape-method-before-run",
+      "step": "shapes",
+      "what": "A new shape estimator in place of ngmix's Gaussian",
+      "note": "This survey retains the ngmix model.",
+      "decided": "21 December 2026",
+      "before": "not",
+      "tested": "not",
+      "edge": "not",
+      "hand": false,
+      "hand_reason": "",
+      "failed_checks_edge": [
+        "ini config_tile_Mc.ini MAKE_CAT_RUNNER.SHAPE_MEASUREMENT_TYPE: expected 'genshear', got 'ngmix'"
+      ]
     }
   ]
 }

@@ -1,406 +1,1204 @@
-# Sample pipeline steps (stand-in until pipeline-page-text lands).
 lanes:
-  - id: exposure
-    name: Each r exposure
-    note: 40 CCDs, about 7 exposures behind each point of sky
-  - id: tile
-    name: Each tile
-    note: half a degree, with coadds in u, g, r, i and z
-  - id: survey
-    name: The survey
-    note: all tiles together
-
+- id: exposure
+  name: Each r exposure
+  note: 40 CCDs, with three exposures on 85% of the area
+- id: tile
+  name: Each tile
+  note: half a degree on a side, with coadds in u, g, r, i and z
+- id: survey
+  name: The survey
+  note: all tiles together, calibrated and tested
 inputs:
-  - name: r exposures
-    text: of MegaCam, detrended at CFHT
-  - name: Coadds
-    text: in u and r (CFHT), g and z (Subaru), i and z (Pan-STARRS)
-  - name: Gaia
-    text: stars, a dust map, and spectra to train the photo-z
-  - name: Sky masks
-    text: of UNIONS, written as columns
-
+- name: r exposures
+  text: of MegaCam, detrended at CFHT, with their flags, weights and flat fields
+- name: Coadds
+  text: in u and r (CFHT), g and z (Subaru), i and z (Pan-STARRS)
+- name: Gaia stars
+  text: with their proper motions and colors, and which of them are single
+- name: Sky masks
+  text: of UNIONS, and a map of Galactic dust
+- name: Spectroscopic redshifts
+  text: from public surveys, to train the photo-z
 outputs:
-  - name: Galaxies
-    text: with shapes in g, r and z, fluxes in five bands and redshifts
-  - name: PSF and star
-    text: catalogs, for the null tests
-  - name: Maps
-    text: of exposures and defects
-
-programs:
-  funpack: fallback FITS decompression
-  vcp: CADC mask download
-
-absent:
-  - name: SExtractor
-    packages: [sep]
-    programs: [sex, source-extractor]
-  - name: PSFEx
-    packages: []
-    programs: [psfex]
-  - name: the original Tractor
-    packages: [tractor]
-    programs: []
-  - name: SWarp
-    packages: []
-    programs: [swarp]
-  - name: PhotoPipe
-    packages: []
-    programs: [photopipe]
-
+- name: A shear catalog
+  text: with shapes from r, g and z, fluxes in five bands, redshifts, weights and the shear response that calibrates
+    them
+- name: A star catalog
+  text: with the PSF at stars reserved from its fit, for the tests
+- name: Maps
+  text: of pointings, exposures and defects
 packages:
-  weightmask: Defect masks and calibrated inverse-variance weights.
-  jax: Focal-plane pixel PSF fit and multi-band photometry optimization.
-  galsim: Adaptive-moment star shapes and shear utilities.
-  numba: Compiled CPU kernels for masking, detection and Gaussian fitting.
-  ngmix: Observation containers shared with the compiled fitting kernels.
-  healsparse: Sparse high-resolution sky masks and coverage maps.
-  healpy: HEALPix geometry and dust map lookups.
-  hpgeom: Fast HEALPix pixel indexing for masks and Gaia tables.
-  cs_util: Shared CosmoStat catalog and astronomy helpers.
-  modopt: Signal-processing statistics helpers.
-  treecorr: two-point correlations
-  pyccl: theory predictions
-  pymaster: pseudo-Cl spectra
-  camb: matter power
-  lenspack: E/B-mode estimators
-  shear_psf_leakage: PSF leakage fits
-  smokescreen: blinding draw
-  cosmo_numba: fast correlation kernels
-  sympy: symbolic algebra
-
+  weightmask: finds saturated pixels, cosmic rays and satellite trails, and makes the noise maps
+  galsim: measures the moments of stars and PSFs, and converts between pixel and sky coordinates
+  ngmix: provides containers and priors; its own fit does not run
+  jax: compiles our fits for GPUs, and the PSF fit for CPUs as well
+  numba: compiles our detection and fits for CPUs
+  healsparse: stores the sky masks and the maps of exposures
+  healpy: reads the dust map
+  genshear: another shear estimator, imported by a branch that no run takes
+  lsdb: reads the survey catalog block by block
+  narcissus: our simulations
+  treecorr: correlation functions
+  pymaster: power spectra (NaMaster)
+  cosmo_numba: E and B modes
+  shear_psf_leakage: PSF leakage
+  pyccl: theory
+  camb: theory
 steps:
-  - id: masks
-    lane: exposure
-    name: Masks
-    card: Streaks and lost charge of the readout are corrected. Bad pixels, cosmic rays and satellite trails get no weight.
-    code:
-      kind: outside
-      label: weightmask, with our corrections
-    before: the flags delivered by CFHT
-    text: |-
-      Each MegaCam exposure is split into its 40 CCDs, with readout pickup and serial charge-transfer inefficiency corrected per amplifier.
+- id: masks
+  lane: exposure
+  name: Masks
+  card: Electronic pickup and serial charge trails are corrected. Bad pixels, cosmic rays and satellite trails get
+    zero weight, and a noise map is made.
+  code:
+    kind: outside
+    label: weightmask, with our corrections
+    note: Our corrections are applied first. weightmask is an astroai package, which we changed in one respect,
+      concerning cosmic rays on bright galaxies.
+  before: the flags and weights delivered by CFHT
+  text: |
+    The MegaCam readout leaves two artifacts that mimic galaxy shapes. Electronic pickup adds faint stripes, and serial charge-transfer inefficiency leaves a charge trail behind each source along the rows. Our code subtracts the pickup stripes, which are common to all CCDs read by one controller, and returns the trailed charge to its pixel.
 
-      Bad pixels, saturation, bleed trails, cosmic rays and satellite trails are then flagged with weightmask, which also incorporates master flat-field flags and scales the inverse-variance weight maps used downstream.
-    choices:
-      - name: Serial CTI inverted per amplifier
-        why: and not left uncorrected as in v2.0.1. Removes trailing charge along the readout direction before PSF fitting.
-        checks:
-          - ini: {file: config_exp_Sp.ini, key: SPLIT_EXP_RUNNER.CORRECT_SERIAL_CTI, is: "True"}
-      - name: Per-exposure weightmask weights and flags
-        why: and not the delivered CFHT flags alone. Flags cosmic rays, trails and bleeds consistently and calibrates pixel inverse variance.
-        checks:
-          - setting: {exposure_masking: weightmask}
-          - runs: {rule: exp_weightmask, module: weightmask_runner}
-          - loads: {rule: exp_weightmask, package: weightmask}
-    takes:
-      - what: Detrended MegaCam exposures and master flats
-        steps: []
-    gives:
-      - what: Single-CCD images, weights and defect flags
-        steps: [psf, shapes]
-    repo: shapepipe
-    rules: [exp_split, exp_weightmask, exp_maps]
-    files:
-      - src/shapepipe/modules/split_exp_package/split_exp.py
-      - src/shapepipe/modules/split_exp_package/serial_cti.py
-      - src/shapepipe/modules/weightmask_package/weightmask.py
-    evidence: []
-    read_at: 3d860319b
+    The weightmask package then identifies saturated pixels, cosmic rays and satellite trails on each CCD and builds a noise map. We supply two further sources of bad pixels, the delivered flags and the flat fields. A flagged pixel has zero weight in the PSF and shape fits. The coadds used in later steps are made elsewhere. There, light that appears in one band alone, such as a ghost or a satellite trail, is masked in that band.
+  choices:
+  - name: Pickup stripes and charge trails are corrected in the pixels
+    why: because the stripes mimic elongated galaxies, and the trails alter ellipticities where the two amplifiers
+      of a CCD meet.
     checks:
-      - setting: {exposure_masking: weightmask}
-      - version: {weightmask: "0.4.1"}
-
-  - id: psf
-    lane: exposure
-    name: PSF
-    card: One model is fitted to the pixels of single Gaia stars on all 40 CCDs at once. It follows brightness and color.
-    code:
-      kind: ours
-      label: Ours
-    before: PSFEx, one CCD at a time
-    text: |-
-      The PSF of an exposure is one model for the pixels of all its stars, on 40 CCDs together. It varies smoothly over the focal plane, follows a star's brightness (the brighter-fatter effect), and has a term for the color of the object, because the atmosphere and the lenses spread blue and red light differently.
-
-      Only stars that Gaia DR4 shows to be single enter the fit. A tenth of them is held out of a second fit, and a CCD whose held-out stars disagree with the model is left out.
-    choices:
-      - name: One fit to the pixels of 40 CCDs
-        why: and not PSFEx on each CCD, or a correction on top of PSFEx. It shares stars between CCDs, so that a CCD with few stars has a good PSF too.
-        checks:
-          - setting: {psf_model: fitted}
-          - runs: {rule: exp_psf, module: psfex_reg_runner}
-          - loads: {rule: exp_psf, package: jax}
-          - record: {star_selection_psf.psf_modelling_software: jax_pixel_nonaffine}
-      - name: 90% of the stars in the fit, 10% held out
-        why: and not 80 and 20. Galaxies get a fit to all of them.
-        checks:
-          - ini: {file: config_exp_jax_psf.ini, key: PSFEX_REG_RUNNER.FILE_PATTERN, is: "star_split_ratio_90, star_split_ratio_10"}
-      - name: Refraction and lens color included
-        why: and not an achromatic PSF. Evaluates each galaxy's PSF at its own color.
-        checks:
-          - setting: {psfex_reg_prior: stack5}
-    takes:
-      - what: Masked exposures
-        steps: [masks]
-      - what: Single stars and colors from Gaia
-        steps: []
-    gives:
-      - what: The PSF at any place and color
-        steps: [detect, shapes, test]
-    repo: shapepipe
-    rules: [exp_psf]
-    files:
-      - src/shapepipe/modules/jax_psf_package/pixel_field.py
-      - src/shapepipe/modules/jax_psf_package/chromatic.py
-      - src/shapepipe/modules/psfex_reg_runner.py
-    evidence:
-      - name: PSF explainer
-        href: explainers/psf.html
-    read_at: 3d860319b
+    - ini:
+        file: config_exp_Sp.ini
+        key: SPLIT_EXP_RUNNER.CORRECT_SERIAL_CTI
+        is: 'True'
+    - uses:
+        rule: exp_split
+        name: split_exp_package/readout_pickup.py::subtract_pickup
+    - uses:
+        rule: exp_split
+        name: split_exp_package/serial_cti.py::correct_serial_cti
+  - name: Masks and noise maps come from weightmask
+    why: and not from the delivered flags alone, which miss satellite trails and flag the cores of stars in good
+      seeing.
     checks:
-      - setting: {psf_model: fitted}
-      - loads: {rule: exp_psf, package: galsim}
-
-  - id: detect
-    lane: tile
-    name: Detection
-    card: Objects are found on the r coadd, filtered with its own PSF, and split from their neighbors.
-    code:
-      kind: ours
-      label: Ours
-    before: SExtractor and the DR6 catalog
-    text: |-
-      Objects are detected on the r-band coadd using a filter matched to the exposures' fitted PSF and deblended from neighbors inside tile_photometry_runner.
-    choices:
-      - name: Our own PSF-matched tile detection
-        why: and not SExtractor or the external DR6 catalog. Keeps detection consistent with downstream photometry.
-        checks:
-          - runs: {rule: tile_photometry, module: tile_photometry_runner}
-    takes:
-      - what: Fitted exposure PSFs
-        steps: [psf]
-    gives:
-      - what: Tile object detections and prepared planes
-        steps: [photometry, shapes]
-    repo: shapepipe
-    rules: [tile_photometry]
-    files:
-      - src/shapepipe/modules/detection_package/detection.py
-      - src/shapepipe/modules/detection_package/psf_filter.py
-    evidence:
-      - name: New catalog comparison
-        href: explainers/new-catalog.html#comparison
-    read_at: 3d860319b
+    - setting:
+        exposure_masking: weightmask
+    - runs:
+        rule: exp_weightmask
+        module: weightmask_runner
+    - loads:
+        rule: exp_weightmask
+        package: weightmask
+    - version:
+        weightmask: 0.4.1
+    - ini:
+        file: config_exp_Wm.ini
+        key: WEIGHTMASK_RUNNER.PRESERVE_SURVEY_MASK
+        is: 'True'
+    - uses:
+        rule: exp_weightmask
+        name: weightmask_package/weightmask.py::build_survey_badpix_mask
+  - name: Flat fields flag bad pixels but do not modify the weights
+    why: because the weights follow the measured noise better without them.
     checks:
-      - record: {detection.tile_detection: own}
+    - setting:
+        inputs.flats:
+          set: true
+    - ini:
+        file: config_exp_Wm.ini
+        key: WEIGHTMASK_RUNNER.FLAT_DIR
+        is: ${SP_INPUT_FLATS:-}
+    - uses:
+        rule: exp_weightmask
+        name: weightmask_package/weightmask.py::resolve_flat_bad_mask
+  takes:
+  - what: r exposures with their flags, weights and flat fields
+    steps: []
+  gives:
+  - what: corrected CCD images with masks and noise maps
+    steps:
+    - psf
+    - shapes
+  - what: maps of exposures and defects
+    steps:
+    - catalog
+  repo: shapepipe
+  rules:
+  - exp_split
+  - exp_weightmask
+  files:
+  - src/shapepipe/modules/split_exp_package/split_exp.py
+  - src/shapepipe/modules/split_exp_package/readout_pickup.py
+  - src/shapepipe/modules/split_exp_package/serial_cti.py
+  - src/shapepipe/modules/weightmask_package/weightmask.py
+  - src/shapepipe/modules/weightmask_runner.py
+  evidence:
+  - name: Reasons for a new catalog
+    href: explainers/new-catalog.html
+  read_at: d3b1ae66b
+  checks:
+  - setting:
+      exposure_masking: weightmask
+  - setting:
+      inputs.flats:
+        set: true
+  - ini:
+      file: config_exp_Sp.ini
+      key: SPLIT_EXP_RUNNER.N_HDU
+      is: '40'
+  - ini:
+      file: config_exp_Sp.ini
+      key: SPLIT_EXP_RUNNER.CORRECT_SERIAL_CTI
+      is: 'True'
+  - runs:
+      rule: exp_split
+      module: split_exp_runner
+  - runs:
+      rule: exp_weightmask
+      module: weightmask_runner
+  - loads:
+      rule: exp_weightmask
+      package: weightmask
+  - version:
+      weightmask: 0.4.1
+  - uses:
+      rule: exp_split
+      name: split_exp_package/readout_pickup.py::subtract_pickup
+  - uses:
+      rule: exp_split
+      name: split_exp_package/serial_cti.py::correct_serial_cti
+  - uses:
+      rule: exp_weightmask
+      name: weightmask_package/weightmask.py::compute_flat_bad_mask
+  - uses:
+      rule: tile_photometry
+      name: tractor_package/tile.py::lone_light_masks
+- id: psf
+  lane: exposure
+  name: PSF
+  card: One model is fitted jointly to the pixels of single Gaia stars on all 40 CCDs. It varies with position,
+    brightness and color.
+  code:
+    kind: ours
+    label: Ours
+    note: The module is still called `psfex_reg_runner`, and its files keep the format of PSFEx. PSFEx itself does
+      not run.
+  before: PSFEx, one CCD at a time
+  text: |
+    PSF errors propagate into the shear. We fit one model to the pixels of all stars in an exposure. The PSF varies smoothly across the focal plane, so a CCD with few stars benefits from stars on neighboring CCDs. The model has a brightness term, because bright stars appear broader on the detector (the brighter-fatter effect), and a color term, because the atmosphere and optics spread blue and red light differently. Galaxies are fainter than these stars and have different colors.
 
-  - id: photometry
-    lane: tile
-    name: Photometry
-    card: A galaxy model is fitted to every object in all bands together, neighbors included.
-    code:
-      kind: after
-      label: Ours, after Tractor
-    before: PhotoPipe, outside the pipeline
-    text: |-
-      Every detected object is fitted jointly across u, g, r, i and z with neighbors included, following Tractor's forced-photometry model inside ShapePipe.
-    choices:
-      - name: Five-band forced photometry inside the pipeline
-        why: and not PhotoPipe externally. Produces consistent fluxes for photo-z and PSF color evaluation.
-        checks:
-          - setting: {photometry.bands: "u,g,r,i,z/z2"}
-    takes:
-      - what: Tile detections and multi-band coadds
-        steps: [detect]
-    gives:
-      - what: Multi-band fluxes
-        steps: [photoz, catalog]
-    repo: shapepipe
-    rules: [tile_photometry]
-    files:
-      - src/shapepipe/modules/tractor_package/tractor.py
-    evidence:
-      - name: New catalog comparison
-        href: explainers/new-catalog.html#comparison
-    read_at: 3d860319b
+    Only stars that Gaia identifies as single enter the fit. A second fit reserves a tenth of them, and a CCD whose reserved stars disagree with the model is rejected. The astrometry of each CCD is also refit to Gaia at the epoch of the exposure.
+  choices:
+  - name: One joint fit to the pixels of all 40 CCDs
+    why: and not PSFEx on each CCD. The CCDs share their stars.
     checks:
-      - setting: {photometry.bands: {set: true}}
-
-  - id: photoz
-    lane: tile
-    name: Photo-z and color
-    card: Templates give each galaxy a redshift, and the color at which the PSF is evaluated.
-    code:
-      kind: after
-      label: Ours, after frostz
-    before: none
-    text: |-
-      Template weights fit a photometric redshift and spectral color moments from each galaxy's dereddened five-band fluxes, supplying the color at which the chromatic PSF is evaluated.
-    choices:
-      - name: Photometric redshifts and spectral moments from frostz
-        why: and not achromatic mean colors alone. Supplies per-galaxy colors for the chromatic PSF.
-        checks:
-          - setting: {photometry.photoz_weights: {set: true}}
-          - setting: {photometry.dust_map: {set: true}}
-    takes:
-      - what: Multi-band fluxes and dust map
-        steps: [photometry]
-    gives:
-      - what: Photo-z and galaxy color moments
-        steps: [shapes, catalog]
-    repo: shapepipe
-    rules: [tile_photometry]
-    files:
-      - src/shapepipe/modules/frostz_package/frostz.py
-    evidence: []
-    read_at: 3d860319b
+    - setting:
+        psf_model: fitted
+    - runs:
+        rule: exp_psf
+        module: psfex_reg_runner
+    - loads:
+        rule: exp_psf
+        package: jax
+    - uses:
+        rule: exp_psf
+        name: jax_psf_package/pipeline.py::run_standalone_rung2_exposure
+  - name: The PSF depends on color
+    why: and not only on position. A model without a color term would assign galaxies the stellar PSF.
     checks:
-      - setting: {photometry.photoz_weights: {set: true}}
-
-  - id: shapes
-    lane: tile
-    name: Shapes
-    card: Each patch is sheared four ways, its galaxies are found again, and fitted in g, r and z together.
-    code:
-      kind: after
-      label: Ours, after ngmix
-    before: ngmix on r, objects found once
-    text: |-
-      Each patch of sky is metacalibrated by shearing the images in four directions, detecting objects again on every sheared image, and fitting Gaussian shapes jointly across r, Subaru g and Subaru z.
-
-      Detections in the halos of bright stars and galaxies must stand above the surrounding light via the rise criterion.
-    choices:
-      - name: Per-image metadetection across g, r and z
-        why: and not detecting once on r alone. Removes most multiplicative bias from blending and adds 21% shear information from g and z.
-        checks:
-          - setting: {hsc_g_dir: {set: true}, hsc_z_dir: {set: true}}
-          - runs: {rule: tile_ngmix, module: ngmix_runner}
-          - loads: {rule: tile_ngmix, package: numba}
-      - name: Spurious halo detections filtered by rise
-        why: and not keeping peaks sitting inside bright-object halos.
-        checks:
-          - uses: {rule: tile_ngmix, name: "ngmix_package/per_image_detection.py::rise"}
-    takes:
-      - what: Masked exposures, PSFs, detections and galaxy colors
-        steps: [masks, psf, detect, photoz]
-    gives:
-      - what: Five-sheared-image galaxy shapes
-        steps: [catalog]
-    repo: shapepipe
-    rules: [tile_vignets, tile_ngmix]
-    files:
-      - src/shapepipe/modules/ngmix_package/ngmix.py
-      - src/shapepipe/modules/ngmix_package/per_image_detection.py
-      - src/shapepipe/modules/ngmix_package/numba_metacal.py
-    evidence:
-      - name: Metadetection explainer
-        href: explainers/metadetection.html
-      - name: Bands explainer
-        href: explainers/bands.html
-    read_at: 3d860319b
+    - setting:
+        psfex_reg_prior: stack5
+    - setting:
+        gaia_colour_cat:
+          set: true
+    - uses:
+        rule: exp_psf
+        name: jax_psf_package/chromatic.py::resolve_exposure_chromatic
+    - has:
+        file: src/shapepipe/modules/jax_psf_package/gp_kernel.py
+        text: holding ``\(bf_g1, bf_g2\)`` at zero
+  - name: Galaxies use the fit to all stars
+    why: and not one that leaves some out. The fit without a tenth of the stars is a test.
     checks:
-      - setting: {ngmix_backend: numba}
-      - setting: {hsc_g_colour: true}
-
-  - id: catalog
-    lane: tile
-    name: Catalog
-    card: Every galaxy keeps its fluxes, redshift and shape on each sheared image. Nothing is cut.
-    code:
-      kind: ours
-      label: Ours
-    before: the same
-    text: |-
-      Tile chunks are joined with UNIONS sky-mask columns, Tractor photometry, frostz redshifts and per-sheared-image aperture fluxes without applying sample cuts.
-    choices:
-      - name: Sky masks attached as columns, nothing cut
-        why: and not discarding objects inside ShapePipe. Lets downstream sample selection and masks be revised without rerunning tiles.
-        checks:
-          - runs: {rule: tile_make_cat, module: make_cat_runner}
-          - setting: {inputs.masks: {set: true}}
-    takes:
-      - what: Shapes, photometry and photo-z
-        steps: [photometry, photoz, shapes]
-    gives:
-      - what: Uncut per-tile and merged HDF5 catalogs
-        steps: [calibrate]
-    repo: shapepipe
-    rules: [tile_make_cat, final_cat_merge]
-    files:
-      - src/shapepipe/modules/make_cat_runner.py
-      - src/shapepipe/modules/make_cat_package/make_cat.py
-    evidence: []
-    read_at: 3d860319b
+    - setting:
+        gaia_binary_cat:
+          set: true
+    - ini:
+        file: config_exp_jax_psf.ini
+        key: PSFEX_INTERP_RUNNER.STAR_THRESH
+        is: '10'
+    - ini:
+        file: config_exp_jax_psf.ini
+        key: PSFEX_INTERP_RUNNER.RESERVE_MAX_DG
+        is: '0.04'
+    - has:
+        file: workflow/config/cfis/star_selection_gaia_single.setools
+        text: RATIO = 10
+  - name: Astrometry is refit to Gaia
+    why: because the delivered positions are off by up to 24 milliarcseconds, which blurs a galaxy observed in several
+      exposures.
     checks:
-      - runs: {rule: tile_make_cat, module: make_cat_runner}
+    - uses:
+        rule: exp_psf
+        name: utilities/wcs_refine.py::refine_exposure_headers
+  takes:
+  - what: corrected CCD images
+    steps:
+    - masks
+  - what: Gaia stars with their colors
+    steps: []
+  gives:
+  - what: the PSF at any position, brightness and color
+    steps:
+    - detect
+    - photometry
+    - shapes
+  - what: reserved stars, excluded from the fit
+    steps:
+    - test
+  repo: shapepipe
+  rules:
+  - exp_psf
+  files:
+  - src/shapepipe/modules/psfex_reg_runner.py
+  - src/shapepipe/modules/jax_psf_package/pipeline.py
+  - src/shapepipe/modules/jax_psf_package/pixel_field.py
+  - src/shapepipe/modules/jax_psf_package/gp_kernel.py
+  - src/shapepipe/modules/jax_psf_package/chromatic.py
+  - src/shapepipe/modules/jax_psf_package/colour_term.py
+  - src/shapepipe/modules/psfex_interp_package/psfex_interp.py
+  - src/shapepipe/utilities/wcs_refine.py
+  evidence:
+  - name: PSF explainer
+    href: explainers/psf.html
+  read_at: d3b1ae66b
+  checks:
+  - setting:
+      psf_model: fitted
+  - setting:
+      psfex_reg_prior: stack5
+  - setting:
+      gaia_binary_cat:
+        set: true
+  - setting:
+      gaia_colour_cat:
+        set: true
+  - runs:
+      rule: exp_psf
+      module: detection_runner
+  - runs:
+      rule: exp_psf
+      module: setools_runner
+  - runs:
+      rule: exp_psf
+      module: psfex_reg_runner
+  - runs:
+      rule: exp_psf
+      module: psfex_interp_runner
+  - loads:
+      rule: exp_psf
+      package: jax
+  - loads:
+      rule: exp_psf
+      package: galsim
+  - ini:
+      file: config_exp_jax_psf.ini
+      key: PSFEX_INTERP_RUNNER.STAMP_PHASE
+      is: 'True'
+  - uses:
+      rule: exp_psf
+      name: jax_psf_package/pipeline.py::jax_nonaffine_star_fields
+  - uses:
+      rule: exp_psf
+      name: utilities/wcs_refine.py::refine_exposure_headers
+- id: detect
+  lane: tile
+  name: Detection
+  card: Objects are detected on the r coadd. A PSF-matched filter selects the detections, and a round filter defines
+    their segmentation and deblends neighbors.
+  code:
+    kind: after
+    label: Ours, following SExtractor
+    note: SExtractor does not run. The output columns keep its names and definitions.
+  before: SExtractor and the DR6 catalog
+  text: |
+    This step produces the object list for the photometry. The coadd is filtered with its own PSF, the optimal filter for faint objects, and features above 4σ are detections. The segmentation is drawn on an image smoothed with a small round filter. A PSF-shaped segmentation would merge pairs more readily along one direction than along the other. Two peaks count as two objects if the fainter one rises 2σ above the saddle between them.
 
-  - id: calibrate
-    lane: survey
-    name: Sample and response
-    card: Cuts on size, S/N and masks select the galaxies. Their mean response to the artificial shear calibrates the shapes.
-    code:
-      kind: ours
-      label: Ours
-    before: one response per galaxy type
-    text: |-
-      Downstream in sp_validation, sample cuts on size, S/N and sky masks select the shear catalog, and the mean metadetection response calibrates the galaxy shapes across the survey.
-    choices:
-      - name: Joint metadetection response calibration
-        why: and not separate per-galaxy response estimates. Accounts for selection response across all five sheared catalogs.
-        checks:
-          - has: {file: src/sp_validation/response.py, text: "def "}
-    takes:
-      - what: Uncut merged catalog
-        steps: [catalog]
-    gives:
-      - what: Calibrated shear catalog and footprint mask
-        steps: [test]
-    repo: sp_validation
-    rules: [calibrated_sample, bin_responses]
-    files:
-      - src/sp_validation/response.py
-      - src/sp_validation/masks.py
-    evidence:
-      - name: Metadetection explainer
-        href: explainers/metadetection.html
-    read_at: 4fc5e35e
+    This list does not determine which galaxies enter the shear catalog. For the shear, detection is repeated on every sheared image in step 6. The same code detects the stars for step 2.
+  choices:
+  - name: Separate filters for detection and segmentation
+    why: and not a single round filter, with which the faintest objects would be preferentially oriented relative
+      to the PSF.
     checks:
-      - loads: {rule: calibrated_sample, package: healsparse}
+    - ini:
+        file: config_tile_Ph.ini
+        key: TILE_PHOTOMETRY_RUNNER.PSF_MODEL
+        is: ${SP_PSF}
+    - ini:
+        file: config_tile_Ph.ini
+        key: TILE_PHOTOMETRY_RUNNER.KERNEL_FILE
+        is: $SP_CONFIG/gauss_3.0_7x7.conv
+    - uses:
+        rule: tile_photometry
+        name: detection_package/psf_filter.py::tile_filtered
+    - uses:
+        rule: tile_photometry
+        name: detection_package/choice.py::choose
+  - name: Our own detection
+    why: and not SExtractor or the DR6 catalog. Metadetection must repeat detection on sheared images, which a finished
+      catalog does not allow.
+    checks:
+    - runs:
+        rule: tile_photometry
+        module: tile_photometry_runner
+    - uses:
+        rule: tile_photometry
+        name: utilities/detection.py::detect
+    - uses:
+        rule: exp_psf
+        name: utilities/detection.py::detect
+  - name: Peaks on brighter objects must rise above their light
+    why: because a threshold above the sky background alone would accept noise in a halo as an object.
+    checks:
+    - uses:
+        rule: tile_photometry
+        name: utilities/detection.py::segment
+    - uses:
+        rule: tile_photometry
+        name: utilities/detection.py::wings
+    - has:
+        file: src/shapepipe/utilities/detection.py
+        text: DEPTH = 2\.0
+  takes:
+  - what: the r coadd
+    steps: []
+  - what: the PSF of its exposures
+    steps:
+    - psf
+  gives:
+  - what: a list of objects
+    steps:
+    - photometry
+    - catalog
+  repo: shapepipe
+  rules:
+  - tile_photometry
+  files:
+  - src/shapepipe/utilities/detection.py
+  - src/shapepipe/modules/detection_package/detection.py
+  - src/shapepipe/modules/detection_package/choice.py
+  - src/shapepipe/modules/detection_package/psf_filter.py
+  - src/shapepipe/modules/detection_package/native_detection.py
+  evidence:
+  - name: Metadetection explainer
+    href: explainers/metadetection.html
+  - name: Reasons for a new catalog
+    href: explainers/new-catalog.html
+  read_at: d3b1ae66b
+  checks:
+  - runs:
+      rule: tile_photometry
+      module: tile_photometry_runner
+  - ini:
+      file: config_tile_Ph.ini
+      key: TILE_PHOTOMETRY_RUNNER.PSF_FILTERED_THRESHOLD
+      is: '4.0'
+  - ini:
+      file: config_tile_Ph.ini
+      key: TILE_PHOTOMETRY_RUNNER.THRESHOLD
+      is: '1.0'
+  - ini:
+      file: config_tile_Ph.ini
+      key: TILE_PHOTOMETRY_RUNNER.MIN_AREA
+      is: '3'
+  - uses:
+      rule: tile_photometry
+      name: detection_package/detection.py::detect_image
+  - uses:
+      rule: tile_photometry
+      name: detection_package/psf_filter.py::tile_filtered
+  - uses:
+      rule: tile_photometry
+      name: detection_package/choice.py::choose
+  - uses:
+      rule: tile_photometry
+      name: detection_package/native_detection.py::native_columns
+- id: photometry
+  lane: tile
+  name: Photometry
+  card: A model of each object and its neighbors is fitted to all bands jointly. Gaia stars set the zero points
+    of every tile.
+  code:
+    kind: after
+    label: Ours, following Tractor
+    note: The folder is called `tractor_package`. The original Tractor is not loaded.
+  before: PhotoPipe, run outside this pipeline
+  text: |
+    Each object has one galaxy profile, common to all bands, which is convolved with the PSF of each band. Close neighbors are fitted jointly, so that overlapping light is counted only once. This is the method of Tractor, which we reimplemented to run on CPUs and GPUs.
 
-  - id: test
-    lane: survey
-    name: Tests
-    card: The same code runs on simulated sky with a known shear. The real catalog is tested for PSF leakage and B-modes.
-    code:
-      kind: ours
-      label: Ours, with Narcissus
-    before: SKiLLS simulations
-    text: |-
-      The pipeline is verified both on simulated sky tiles with known shear and on real data through PSF rho/tau leakage fits and COSEBIs, pure E/B and pseudo-Cl B-mode null tests from 1 to 250 arcmin.
-    choices:
-      - name: PSF leakage and B-mode null tests from 1 to 250 arcmin
-        why: and not restricting to narrow intermediate scales. Checks systematics across the full survey scale range.
-        checks:
-          - loads: {rule: scorecard_measure, package: treecorr}
-          - loads: {rule: scorecard_measure, package: pymaster}
-    takes:
-      - what: Calibrated catalog and exposure PSFs
-        steps: [psf, calibrate]
-    gives:
-      - what: Scorecards, null tests and blinded shear products
-        steps: []
-    repo: sp_validation
-    rules: [scorecard_measure, scorecard_bmodes, scorecard_score]
-    files:
-      - src/sp_validation/b_modes.py
-      - src/sp_validation/rho_tau.py
-      - src/sp_validation/scorecard/measure.py
-    evidence:
-      - name: B-modes explainer
-        href: explainers/b-modes.html
-      - name: PSF explainer
-        href: explainers/psf.html
-    read_at: 4fc5e35e
+    Each tile sets its own zero points from the colors of its single Gaia stars. The model is fitted once, on the original coadds. Fluxes that enter a redshift are remeasured on every sheared image in step 7.
+  choices:
+  - name: Our own fitter
+    why: and not Tractor or PhotoPipe. It uses the same sky and PSF as the shape measurement.
     checks:
-      - loads: {rule: scorecard_measure, package: shear_psf_leakage}
+    - setting:
+        photometry.bands: u,g,r,i,z/z2
+    - loads:
+        rule: tile_photometry
+        package: jax
+    - loads_not:
+        rule: tile_photometry
+        package: tractor
+    - uses:
+        rule: tile_photometry
+        name: tractor_package/tractor.py::fit_tile_arrays
+  - name: The sky is measured locally around each object
+    why: and not as one smooth surface per tile. Faint-galaxy colors then agree between overlapping tiles.
+    checks:
+    - uses:
+        rule: tile_photometry
+        name: tractor_package/tile.py::subtract_local_sky
+  - name: The PSF in r is the sum of the PSFs of the exposures
+    why: and not one built from stars on the coadd. It follows the seeing discontinuities at exposure boundaries.
+    checks:
+    - uses:
+        rule: tile_photometry
+        name: detection_package/psf_filter.py::coadd_r_psfs
+  - name: Zero points from the Gaia stars of each tile
+    why: and not the archive zero points alone. Photo-z then vary less from tile to tile.
+    checks:
+    - uses:
+        rule: tile_photometry
+        name: tractor_package/gaia_zp.py::calibrate_gaia_zeropoints
+    - uses:
+        rule: tile_make_cat
+        name: tractor_package/gaia_zp.py::calibrate_gaia_zeropoints
+  takes:
+  - what: the list of objects
+    steps:
+    - detect
+  - what: the PSF in r
+    steps:
+    - psf
+  - what: coadds in all bands, Gaia stars and a dust map
+    steps: []
+  gives:
+  - what: fluxes in every band
+    steps:
+    - photoz
+    - catalog
+  - what: sky-subtracted coadds
+    steps:
+    - shapes
+    - catalog
+  repo: shapepipe
+  rules:
+  - tile_photometry
+  files:
+  - src/shapepipe/modules/tile_photometry_runner.py
+  - src/shapepipe/modules/tractor_package/tractor.py
+  - src/shapepipe/modules/tractor_package/jax_backend.py
+  - src/shapepipe/modules/tractor_package/scenes.py
+  - src/shapepipe/modules/tractor_package/tile.py
+  - src/shapepipe/modules/tractor_package/gaia_zp.py
+  - src/shapepipe/modules/tractor_package/calibration.py
+  - src/shapepipe/modules/aperture_photometry_package/aperture_photometry.py
+  evidence:
+  - name: Reasons for a new catalog
+    href: explainers/new-catalog.html
+  read_at: d3b1ae66b
+  checks:
+  - setting:
+      photometry.bands: u,g,r,i,z/z2
+  - setting:
+      photometry.dust_map:
+        set: true
+  - runs:
+      rule: tile_photometry
+      module: tile_photometry_runner
+  - loads:
+      rule: tile_photometry
+      package: jax
+  - loads_not:
+      rule: tile_photometry
+      package: tractor
+  - uses:
+      rule: tile_photometry
+      name: tractor_package/tractor.py::TractorPhotometry
+  - uses:
+      rule: tile_photometry
+      name: tractor_package/scenes.py::plan_scenes
+  - uses:
+      rule: tile_photometry
+      name: tractor_package/gaia_zp.py::calibrate_gaia_zeropoints
+  - uses:
+      rule: tile_photometry
+      name: tractor_package/tractor.py::prepare_hsc
+  - ini:
+      file: config_tile_Ph.ini
+      key: TILE_PHOTOMETRY_RUNNER.SKY_REFIT_SIGMA
+      is: '5.0'
+  - ini:
+      file: config_tile_Ph.ini
+      key: TILE_PHOTOMETRY_RUNNER.UNFITTED_MAP
+      is: ${SP_UNFITTED_MAP:-}
+- id: photoz
+  lane: tile
+  name: Photo-z and color
+  card: Galaxy templates are fitted to the fluxes. They give each galaxy a redshift and the color at which its PSF
+    is evaluated.
+  code:
+    kind: after
+    label: Ours, following frostz
+    note: '`frostz_package` is a version of frostz inside ShapePipe.'
+  before: none
+  text: |
+    The fluxes of each object, corrected for Galactic extinction, are compared with a library of galaxy templates. This yields a probability for every redshift and type. The library was trained on our own fluxes of galaxies with public spectroscopic redshifts. The method is that of frostz, by Calum Murray.
+
+    The same fit gives each galaxy's spectral energy distribution within the r and g bands, the color that the PSF of step 2 requires. A galaxy with too few bands gets the average color at its magnitude. The pipeline defines no redshift bins; the 3×2pt analysis does.
+  choices:
+  - name: Redshift and PSF color come from one fit
+    why: and not from PhotoPipe, so that both are based on our own fluxes.
+    checks:
+    - setting:
+        photometry.photoz_weights:
+          set: true
+    - ini:
+        file: config_tile_Ph.ini
+        key: TILE_PHOTOMETRY_RUNNER.FROSTZ_FLUX_MODE
+        is: shape_weighted
+    - uses:
+        rule: tile_photometry
+        name: frostz_package/frostz.py::FrostzBundle
+    - has:
+        file: workflow/scripts/run_config.py
+        text: PHOTOZ_WEIGHTS = "frostz_bundle-v3-own\.npz"
+    - has:
+        file: src/shapepipe/modules/frostz_package/frostz.py
+        text: SUMMARIES = \("Z_PHOT", "Z_MC", "Z_SIGMA", "ODDS", "CHI2_MIN"\)
+  - name: An average color where bands are missing
+    why: and not an achromatic PSF. The full r area can then be used.
+    checks:
+    - uses:
+        rule: tile_vignets
+        name: jax_psf_package/colour_term.py::galaxy_fallback_spectral_moments
+  - name: Redshifts are remeasured on every sheared image
+    why: in step 7. The response then includes galaxies that shear moves across a redshift-bin boundary.
+    checks:
+    - ini:
+        file: config_tile_Mc.ini
+        key: MAKE_CAT_RUNNER.APERTURE_BUNDLE
+        is: ${SP_PHOTOZ_WEIGHTS:-}
+    - uses:
+        rule: tile_make_cat
+        name: aperture_photometry_package/aperture_photometry.py::measure
+  takes:
+  - what: fluxes
+    steps:
+    - photometry
+  - what: trained templates
+    steps: []
+  gives:
+  - what: a color for the PSF of each galaxy
+    steps:
+    - shapes
+  - what: redshifts
+    steps:
+    - catalog
+  repo: shapepipe
+  rules:
+  - tile_photometry
+  - tile_make_cat
+  files:
+  - src/shapepipe/modules/frostz_package/frostz.py
+  - src/shapepipe/modules/frostz_package/fit_colour_relation.py
+  - src/shapepipe/modules/jax_psf_package/_galaxy_colour_tables.py
+  evidence:
+  - name: PSF explainer
+    href: explainers/psf.html
+  - name: Reasons for a new catalog
+    href: explainers/new-catalog.html
+  read_at: d3b1ae66b
+  checks:
+  - setting:
+      photometry.photoz_weights:
+        set: true
+  - setting:
+      hsc_g_colour: true
+  - ini:
+      file: config_tile_Ph.ini
+      key: TILE_PHOTOMETRY_RUNNER.FROSTZ_MIN_BANDS
+      is: '2'
+  - uses:
+      rule: tile_photometry
+      name: frostz_package/frostz.py::FrostzBundle
+  - uses:
+      rule: tile_make_cat
+      name: aperture_photometry_package/aperture_photometry.py::measure
+- id: shapes
+  lane: tile
+  name: Shapes
+  card: The images are sheared in four ways. On each of them, galaxies are detected anew and fitted jointly in r,
+    g and z.
+  code:
+    kind: after
+    label: Ours, following ngmix
+    note: The module is called `ngmix_runner` and runs our own fitting engines. From the ngmix package it uses containers
+      and priors.
+  before: ngmix on r, objects detected once
+  text: |
+    This step is metadetection. An image patch is deconvolved from its PSF, sheared by 1% in four ways and reconvolved with a round PSF. On each of these images and on the unsheared one, we detect galaxies, separate neighbors and fit a Gaussian to every galaxy. The change in mean shape between the images is the shear response. It includes galaxies that appear, vanish or merge under shear.
+
+    Detection and fitting use all r exposures, and the Subaru g and z coadds where they exist. Every exposure has its own PSF at the galaxy's color. Pixels closer to a neighbor are excluded from the fit.
+  choices:
+  - name: Detection is repeated on every image, in all bands
+    why: and not run once on the r coadd. The response would then lack galaxies that shear makes appear or merge,
+      and the shear would be underestimated.
+    checks:
+    - uses:
+        rule: tile_ngmix
+        name: ngmix_package/per_image_detection.py::decide
+    - uses:
+        rule: tile_ngmix
+        name: ngmix_package/per_image_detection.py::rise
+    - setting:
+        hsc_z_dir:
+          set: true
+    - setting:
+        hsc_g_dir:
+          set: true
+  - name: r, g and z are fitted jointly
+    why: and not r alone. Where all three exist, g and z add about a fifth to the shear information. Where a band
+      is missing, the fit uses the others.
+    checks:
+    - setting:
+        hsc_z_dir:
+          set: true
+    - setting:
+        hsc_g_dir:
+          set: true
+    - setting:
+        hsc_g_colour: true
+    - ini:
+        file: config_tile_Ng.ini
+        key: NGMIX_RUNNER.HSC_Z_DIR
+        is: ${SP_HSC_Z_DIR:-}
+    - ini:
+        file: config_tile_Ng.ini
+        key: NGMIX_RUNNER.HSC_G_DIR
+        is: ${SP_HSC_G_DIR:-}
+  - name: ngmix's Gaussian model, in our own code
+    why: and not a new estimator. The code runs on CPU and GPU with the same result.
+    checks:
+    - setting:
+        ngmix_backend: numba
+    - uses:
+        rule: tile_ngmix
+        name: ngmix_package/numba_metacal.py::metacal_epoch
+    - uses:
+        rule: tile_ngmix
+        name: ngmix_package/jax_backend.py::JaxEngine
+    - loads_not:
+        rule: tile_ngmix
+        package: metacal
+  - name: A detection must rise above the surrounding light
+    why: and not only above the sky background. In the halos of bright stars and galaxies noise alone would be detected.
+    checks:
+    - uses:
+        rule: tile_ngmix
+        name: ngmix_package/per_image_detection.py::rise
+    - has:
+        file: src/shapepipe/modules/ngmix_package/per_image_detection.py
+        text: NSIG_RISE = 3\.0
+  - name: Defects and their three quarter-turn rotations have zero weight
+    why: so that a bad column introduces no preferred orientation.
+    checks:
+    - has:
+        file: src/shapepipe/modules/ngmix_package/ngmix.py
+        text: DEFECT_WEIGHTING = "fourfold_zero"
+    - has:
+        file: src/shapepipe/modules/ngmix_package/ngmix.py
+        text: STAMP_SIZE = 51
+    - uses:
+        rule: tile_ngmix
+        name: ngmix_package/defect_interpolation.py::fourfold
+  takes:
+  - what: corrected r images
+    steps:
+    - masks
+  - what: the PSF
+    steps:
+    - psf
+  - what: sky-subtracted g and z coadds
+    steps:
+    - photometry
+  - what: the color of each galaxy
+    steps:
+    - photoz
+  gives:
+  - what: shapes on the five images, and fluxes in r, g and z
+    steps:
+    - catalog
+  repo: shapepipe
+  rules:
+  - tile_vignets
+  - tile_ngmix
+  files:
+  - src/shapepipe/modules/ngmix_runner.py
+  - src/shapepipe/modules/ngmix_package/ngmix.py
+  - src/shapepipe/modules/ngmix_package/per_image_detection.py
+  - src/shapepipe/modules/ngmix_package/exposures.py
+  - src/shapepipe/modules/ngmix_package/numba_metacal.py
+  - src/shapepipe/modules/ngmix_package/jax_metacal.py
+  - src/shapepipe/modules/ngmix_package/jax_backend.py
+  - src/shapepipe/modules/ngmix_package/defect_interpolation.py
+  - src/shapepipe/modules/ngmix_package/aperture.py
+  - src/shapepipe/utilities/hsc.py
+  evidence:
+  - name: Metadetection explainer
+    href: explainers/metadetection.html
+  - name: Multi-band shapes explainer
+    href: explainers/bands.html
+  read_at: d3b1ae66b
+  checks:
+  - setting:
+      hsc_z_dir:
+        set: true
+  - setting:
+      hsc_g_dir:
+        set: true
+  - setting:
+      hsc_g_colour: true
+  - runs:
+      rule: tile_vignets
+      module: psfex_interp_runner
+  - runs:
+      rule: tile_ngmix
+      module: ngmix_runner
+  - loads:
+      rule: tile_ngmix
+      package: ngmix
+  - loads:
+      rule: tile_ngmix
+      package: numba
+  - loads:
+      rule: tile_ngmix
+      package: jax
+  - loads_not:
+      rule: tile_ngmix
+      package: metacal
+  - uses:
+      rule: tile_ngmix
+      name: ngmix_package/per_image_detection.py::decide
+  - uses:
+      rule: tile_ngmix
+      name: ngmix_package/per_image_detection.py::rise
+  - uses:
+      rule: tile_ngmix
+      name: ngmix_package/aperture.py::fluxes
+  - uses:
+      rule: tile_ngmix
+      name: utilities/hsc.py::psf_wrong_at
+- id: catalog
+  lane: tile
+  name: Catalog
+  card: Shapes, fluxes and redshifts are merged. Fluxes and redshifts are remeasured on each of the five metadetection
+    images. Masks become columns, and no cuts are applied.
+  code:
+    kind: ours
+    label: Ours
+  before: r shapes and masks only
+  text: |
+    Every galaxy has a row with its shape on each of the five images, one unsheared and four sheared. Aperture fluxes in every band are measured on the same images, and each image has its own photo-z. A cut on redshift or color is a selection, whose shear response can be measured from these columns.
+
+    Sky masks, exposure counts and quality flags are written as columns. No galaxy is removed here, so a different sample requires no rerun. The survey is processed in blocks of about 13 tiles, one HEALPix pixel each. A job downloads the images of its block and deletes them when it finishes.
+  choices:
+  - name: Masks and flags are columns
+    why: and not cuts. The sample is selected in step 8.
+    checks:
+    - ini:
+        file: config_tile_Mc.ini
+        key: MAKE_CAT_RUNNER.SAVE_PSF_DATA
+        is: 'True'
+    - has:
+        file: workflow/config/cfis/config_tile_Mc.ini
+        text: 1024_Maximask
+    - has:
+        file: workflow/config/cfis/final_cat.param
+        text: ^N_POINT$
+  - name: Fluxes and redshifts on each sheared image
+    why: and not on the unsheared one alone, because a redshift bin has its own shear response.
+    checks:
+    - runs:
+        rule: tile_make_cat
+        module: make_cat_runner
+    - uses:
+        rule: tile_make_cat
+        name: aperture_photometry_package/aperture_photometry.py::measure
+    - uses:
+        rule: tile_make_cat
+        name: make_cat_package/make_cat.py::drop_doubles
+  - name: Images are downloaded block by block
+    why: and not all at once. The survey needs 68 TB of images and holds about 1.2 TB at a time.
+    checks:
+    - setting:
+        clean: true
+    - has:
+        file: workflow/scripts/shards.py
+        text: HEALPix pixel
+  takes:
+  - what: shapes and fluxes on the five images
+    steps:
+    - shapes
+  - what: the list of objects, with fluxes and redshifts
+    steps:
+    - detect
+    - photometry
+    - photoz
+  - what: maps of exposures
+    steps:
+    - masks
+  - what: UNIONS sky masks
+    steps: []
+  gives:
+  - what: one table of all galaxies, uncut
+    steps:
+    - calibrate
+    - test
+  repo: shapepipe
+  rules:
+  - tile_make_cat
+  - final_cat_merge
+  - star_cat_merge
+  - exposure_maps
+  files:
+  - src/shapepipe/modules/make_cat_runner.py
+  - src/shapepipe/modules/make_cat_package/make_cat.py
+  - src/shapepipe/modules/aperture_photometry_package/aperture_photometry.py
+  - src/shapepipe/modules/aperture_photometry_package/apertures.py
+  - workflow/scripts/merge_final_cat.py
+  - workflow/scripts/exp_maps.py
+  - workflow/scripts/shards.py
+  evidence:
+  - name: Reasons for a new catalog
+    href: explainers/new-catalog.html
+  read_at: d3b1ae66b
+  checks:
+  - runs:
+      rule: tile_make_cat
+      module: make_cat_runner
+  - ini:
+      file: config_tile_Mc.ini
+      key: MAKE_CAT_RUNNER.SHAPE_MEASUREMENT_TYPE
+      is: ngmix
+  - ini:
+      file: config_tile_Mc.ini
+      key: MAKE_CAT_RUNNER.APERTURE_BUNDLE
+      is: ${SP_PHOTOZ_WEIGHTS:-}
+  - uses:
+      rule: tile_make_cat
+      name: make_cat_package/make_cat.py::expand_slots
+  - uses:
+      rule: tile_make_cat
+      name: make_cat_package/make_cat.py::drop_doubles
+  - uses:
+      rule: tile_make_cat
+      name: aperture_photometry_package/aperture_photometry.py::measure
+  - has:
+      file: workflow/config/cfis/final_cat.param
+      text: ^N_POINT$
+- id: calibrate
+  lane: survey
+  name: Sample and response
+  card: Masks and cuts on S/N and size select galaxies separately on each of the five metadetection images. Differences
+    between the images calibrate the shear.
+  code:
+    kind: ours
+    label: Ours
+  before: DES weights and a single global response
+  text: |
+    The sample is selected in sp_validation, a second repository. A galaxy must lie outside the masks, with S/N above 7 and an area between 0.2 and 9 times that of the PSF. The cuts are applied separately to each of the five images (one unsheared, four sheared), so that the response includes the effect of the cuts. A galaxy's weight depends on its S/N, size and ellipticity, and is chosen to maximize the information on shear.
+
+    The shear response is measured in cells of r-band seeing and of the PSF area of the fitted bands relative to r, separately for galaxies fitted in r, in r and g, in r and z, and in all three. The mean shape divided by the response is the shear.
+  choices:
+  - name: Weights that depend on ellipticity, with looser cuts
+    why: and not DES weights with tighter cuts, which use less of the information.
+    checks:
+    - has:
+        file: config/calibration/mask_per_image_detection.yaml
+        text: 'weight_scheme: score'
+    - has:
+        file: config/calibration/mask_per_image_detection.yaml
+        text: 'gal_snr_min: 7'
+    - has:
+        file: config/calibration/mask_per_image_detection.yaml
+        text: 'gal_rel_size_min: 0\.2'
+    - uses:
+        rule: calibrated_sample
+        name: sp_validation/score_weight.py::score_shapes
+  - name: A joint response for shape, detection and cuts
+    why: and not the sum of a shear response and a selection response, which omits detection.
+    checks:
+    - has:
+        file: config/calibration/mask_per_image_detection.yaml
+        text: 'response_estimator: joint'
+    - has:
+        file: config/calibration/mask_per_image_detection.yaml
+        text: 'ignore_bits: 19'
+    - uses:
+        rule: calibrated_sample
+        name: sp_validation/response.py::accumulate
+  - name: The response depends on seeing and on the fitted bands
+    why: and not one number for the survey. Galaxies fitted without g or z respond differently.
+    checks:
+    - has:
+        file: config/calibration/mask_per_image_detection.yaml
+        text: 'seeing_edges:'
+    - has:
+        file: config/calibration/mask_per_image_detection.yaml
+        text: 'psf_ratio_edges:'
+    - uses:
+        rule: bin_responses
+        name: sp_validation/response.py::seeing_step
+  - name: Circular masks around bright stars and nearby galaxies
+    why: in addition to the UNIONS masks, because stellar light extends farther in g and z.
+    checks:
+    - has:
+        file: config/calibration/mask_per_image_detection.yaml
+        text: 'MASK_STAR_LIGHT:'
+    - has:
+        file: config/calibration/mask_per_image_detection.yaml
+        text: 'MASK_BRIGHT_STARS:'
+    - uses:
+        rule: calibrated_sample
+        name: sp_validation/circles.py::inside
+  takes:
+  - what: the uncut catalog
+    steps:
+    - catalog
+  - what: weights trained on simulated tiles, and bright-star circular masks
+    steps: []
+  gives:
+  - what: the shear catalog
+    steps:
+    - test
+  repo: sp_validation
+  rules:
+  - calibrated_sample
+  - bin_responses
+  files:
+  - src/sp_validation/sample/pipeline.py
+  - src/sp_validation/sample/bins.py
+  - src/sp_validation/sample/export.py
+  - src/sp_validation/response.py
+  - src/sp_validation/score_weight.py
+  - src/sp_validation/masks.py
+  - src/sp_validation/circles.py
+  - config/calibration/mask_per_image_detection.yaml
+  evidence:
+  - name: Metadetection explainer
+    href: explainers/metadetection.html
+  - name: Multi-band shapes explainer
+    href: explainers/bands.html
+  read_at: 5b9ab6f2
+  checks:
+  - has:
+      file: config/calibration/mask_per_image_detection.yaml
+      text: 'weight_scheme: score'
+  - has:
+      file: config/calibration/mask_per_image_detection.yaml
+      text: 'response_estimator: joint'
+  - has:
+      file: config/calibration/mask_per_image_detection.yaml
+      text: 'gal_snr: NGMIX_SNR'
+  - has:
+      file: config/calibration/mask_per_image_detection.yaml
+      text: 'gal_snr_min_band: both'
+  - has:
+      file: config/calibration/mask_per_image_detection.yaml
+      text: 'gal_snr_min: 7'
+  - has:
+      file: config/calibration/mask_per_image_detection.yaml
+      text: 'gal_rel_size_min: 0\.2'
+  - has:
+      file: config/calibration/mask_per_image_detection.yaml
+      text: 'gal_rel_size_max: 9'
+  - has:
+      file: config/calibration/mask_per_image_detection.yaml
+      text: 'MASK_STAR_LIGHT:'
+  - has:
+      file: config/calibration/mask_per_image_detection.yaml
+      text: 'MASK_BRIGHT_STARS:'
+  - uses:
+      rule: calibrated_sample
+      name: sp_validation/response.py::accumulate
+  - uses:
+      rule: calibrated_sample
+      name: sp_validation/score_weight.py::score_shapes
+  - uses:
+      rule: calibrated_sample
+      name: sp_validation/circles.py::inside
+  - uses:
+      rule: bin_responses
+      name: sp_validation/sample/bins.py::tomographic_bins
+- id: test
+  lane: survey
+  name: Tests
+  card: The same pipeline measures simulated images with a known shear, which gives its bias. The real catalog is
+    tested for PSF leakage and B-modes.
+  code:
+    kind: ours
+    label: Ours, with Narcissus
+    note: Narcissus is our own simulation code. TreeCorr and NaMaster compute the correlations and power spectra.
+  before: SKiLLS simulations, and null tests
+  text: |
+    Narcissus simulates a sky with realistic galaxies, stars, dust, PSFs and cosmic rays, sheared by a known amount. ShapePipe runs on these images as on real ones. Comparing the measured with the input shear gives the multiplicative bias m.
+
+    On the real sky the shear is unknown, so we test quantities that should vanish: the correlation of galaxy shapes with the PSF, the B-modes and the mean shear. The first two are measured on all angular scales from 1 to 250′. Other checks search for gaps in the detection list, duplicate detections and excess objects around bright stars.
+  choices:
+  - name: The whole pipeline runs on the simulated images
+    why: and not the shape measurement alone, so that detection, PSF and photometry are tested as well.
+    checks:
+    - loads:
+        rule: im_generate
+        package: narcissus
+    - uses:
+        rule: im_mbias
+        name: sp_validation/image_sims/score.py::score_runs
+  - name: PSF leakage and B-modes on all angular scales
+    why: from 1 to 250′, and not a single average over a chosen range.
+    checks:
+    - has:
+        file: src/sp_validation/cosmo_val/core.py
+        text: theta_max=250
+    - uses:
+        rule: cv_pure_eb
+        name: sp_validation/b_modes.py::pure_eb_operator
+    - uses:
+        rule: rho_tau_stats
+        name: sp_validation/rho_tau.py::get_rho_tau_w_cov
+  - name: B-modes as in Paper II
+    why: with the same statistics and figures, so that catalog versions can be compared.
+    checks:
+    - has:
+        file: papers/non_tomographic/bmodes/scripts/cosebis_version_comparison.py
+        text: 'def '
+    - has:
+        file: papers/non_tomographic/bmodes/scripts/pure_eb_version_comparison.py
+        text: 'def '
+    - has:
+        file: papers/non_tomographic/bmodes/scripts/cl_version_comparison.py
+        text: 'def '
+    - has:
+        file: papers/non_tomographic/bmodes/scripts/config_space_pte_matrices.py
+        text: 'def '
+    - has:
+        file: papers/non_tomographic/bmodes/scripts/harmonic_space_pte_matrices.py
+        text: 'def '
+  takes:
+  - what: the shear catalog
+    steps:
+    - calibrate
+  - what: reserved stars, excluded from the PSF fit
+    steps:
+    - psf
+  - what: the list of detections
+    steps:
+    - catalog
+  gives:
+  - what: the bias m, the PSF leakage and the B-modes
+    steps: []
+  repo: sp_validation
+  rules:
+  - im_generate
+  - im_mbias
+  - rho_tau_stats
+  - cv_pure_eb
+  - cv_cosebis
+  files:
+  - src/sp_validation/image_sims/generate.py
+  - src/sp_validation/image_sims/score.py
+  - src/sp_validation/detection_checks.py
+  - src/sp_validation/rho_tau.py
+  - src/sp_validation/b_modes.py
+  - src/sp_validation/cosmo_val/core.py
+  - src/sp_validation/cosmo_val/psf_systematics.py
+  - workflow/rules/image_sims.smk
+  - workflow/rules/cosmo_val.smk
+  evidence:
+  - name: B-modes explainer
+    href: explainers/b-modes.html
+  - name: PSF explainer
+    href: explainers/psf.html
+  - name: Analyses in Lightcone
+    href: analyses.html
+  read_at: 5b9ab6f2
+  checks:
+  - loads:
+      rule: im_generate
+      package: narcissus
+  - loads:
+      rule: cv_pure_eb
+      package: cosmo_numba
+  - loads:
+      rule: cv_pure_eb
+      package: treecorr
+  - loads:
+      rule: rho_tau_stats
+      package: shear_psf_leakage
+  - uses:
+      rule: cv_pure_eb
+      name: sp_validation/b_modes.py::pure_eb_operator
+  - uses:
+      rule: rho_tau_stats
+      name: sp_validation/rho_tau.py::get_rho_tau_w_cov
+  - has:
+      file: src/sp_validation/detection_checks.py
+      text: def main\(
+  - has:
+      file: papers/non_tomographic/bmodes/scripts/cosebis_version_comparison.py
+      text: 'def '
+  - has:
+      file: papers/non_tomographic/bmodes/scripts/config_space_pte_matrices.py
+      text: 'def '
+absent:
+- name: SExtractor
+  packages:
+  - sep
+  - sextractor
+  programs:
+  - sex
+  - source-extractor
+  - sextractor
+- name: PSFEx
+  packages:
+  - psfex
+  programs:
+  - psfex
+- name: the original Tractor
+  packages:
+  - tractor
+  - astrometry
+  programs: []
+- name: MCCD
+  packages:
+  - mccd
+  programs: []
+- name: Piff
+  packages:
+  - piff
+  programs: []
+- name: metacal
+  packages:
+  - metacal
+  programs: []
+- name: the original frostz
+  packages:
+  - frostz
+  programs: []
+utilities:
+  funpack: unpacks images
+  vcp: copies to the archive
+  rsync: copies files
+  squeue: Slurm
+  sacct: Slurm
+  scancel: Slurm
+  taskset: places processes on cores
