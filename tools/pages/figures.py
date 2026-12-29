@@ -77,12 +77,12 @@ def leak(d):
 
 def euclid(d):
     out = []
-    for k, title, top in (("found", "Euclid galaxies found  [%]", 100), ("nothing", "detections without a Euclid source  [%]", 18)):
+    for k, title, top in (("found", "Euclid galaxies found  [%]", 100), ("nothing", "detections not in Euclid's list  [%]", 18)):
         s = [series("DR6 catalog", "old", d["dr6"][k], x=d["dr6"]["x"], shape="square", dx=-3), series("new pipeline", "new", d["euclid"][k], x=d["euclid"]["x"], dx=3)]
         out.append(f"<div><h4>{title}</h4>" + points(s, "%", (0, top), title, xlim=(18, 25.5), xticks=range(18, 26), xlabel="r magnitude", height=300, W=430) + "</div>")
     rows = [[f"{x:g}", *(cell(d[c][k][i], 1) for k in ("found", "nothing") for c in ("dr6", "euclid"))] for i, x in enumerate(d["dr6"]["x"])]
     return fig('<div class="pair">' + "".join(out) + "</div>", "<b>Both catalogs against Euclid DR1,</b> on 26 tiles and before any cut, outside the star masks. "
-               "Left is the share of Euclid's galaxies with a detection within 1″, right the share of detections with no Euclid source within 1″.",
+               "Left is the share of Euclid's galaxies with a detection within 1″, right the share of detections with no entry in Euclid's list within 1″.",
                table(["r", "found, DR6", "found, new", "no source, DR6", "no source, new"], rows))
 
 
@@ -100,26 +100,40 @@ def leak_v2(d):
 ANGLE = dict(xlim=(1, 260), log=True, xticks=(1, 3, 10, 30, 100, 250), xlabel="separation θ  [arcmin]")
 
 
+def by_angle(d, key, ylabel, ylim, alt, digits=2, whole=True, **kw):
+    s = [("v2.0.1, same tiles", "old", "square", d["psf_v2"], -4), ("new catalog", "new", "circle", d["psf_new"], 0)]
+    if whole:
+        s.insert(1, ("v2.0.1, whole survey", "old open", "square", d["psf_v2_whole"], 4))
+    return points([{"name": n, "cls": c, "shape": m, "x": q["theta"], "y": [v[0] for v in q[key]],
+                    "err": [v[1] if len(v) == 2 else v[1:] for v in q[key]], "dx": dx} for n, c, m, q, dx in s],
+                  ylabel, ylim, alt, digits=digits, height=350, **ANGLE, **kw)
+
+
 def xisys(d):
-    v, n = d["xisys_v2"], d["xisys"]
-    s = [{"name": "new catalog", "cls": "new", "x": n["theta"], "y": [q[0] for q in n["share"]], "err": [(q[0] - q[1], q[2] - q[0]) for q in n["share"]]}]
-    lines = [{"name": "v2.0.1, mean PSF ellipticity left in", "cls": "old", "x": v["theta"], "y": v["mean_left_in"]},
-             {"name": "v2.0.1, mean PSF ellipticity subtracted", "cls": "old", "x": v["theta"], "y": v["mean_off"], "dash": True}]
-    rows = [[f"{t:g}", f"{a:.1f}", f"{b:.1f}", f"{q[0]:.1f} ({q[1]:.1f} to {q[2]:.1f})".replace("-", "−")]
-            for t, a, b, q in zip(v["theta"], v["mean_left_in"], v["mean_off"], n["share"])]
-    return fig(points(s, "share of ξ₊ from the PSF  [%]", (-5, 36), "Share of the shear correlation that the PSF adds, from 1 to 250 arcmin", curves=lines, height=360, **ANGLE),
-               f"<b>Contribution of the PSF to the shear correlation ξ₊ at each angle,</b> for all galaxies. v2.0.1 is measured on the whole survey, and the new catalog on the {d['tiles']} test tiles, "
-               "with its mean subtracted. Bars hold 68%. The PSF's contribution is measured, and ξ₊ is a theoretical prediction.",
-               table(["θ [arcmin]", "v2.0.1, mean left in", "v2.0.1, mean subtracted", "new catalog (68%)"], rows))
+    s = lambda v: f"{v[0]:.1f} ({v[0]-v[1]:.1f} to {v[0]+v[2]:.1f})".replace("-", "−")
+    rows = [[f"{t:g}", s(a), s(b), s(c)] for t, a, b, c in zip(d["psf_new"]["theta"], d["psf_v2"]["share"], d["psf_new"]["share"], d["psf_v2_whole"]["share"])]
+    return fig(by_angle(d, "share", "share of ξ₊ from the PSF  [%]", (-2, 11.5), "Share of the shear correlation that the PSF adds, from 1 to 250 arcmin"),
+               "<b>Contribution of the PSF to the shear correlation ξ₊ at each angle,</b> for galaxies at <i>r</i> &lt; 24.5 taken as one sample. "
+               "Filled points are both catalogs on the same 992 tiles, and open points are v2.0.1 on its whole area. Bars hold 68%. The mean ellipticity of the PSF is subtracted, and ξ₊ is a theoretical prediction.",
+               table(["θ [arcmin]", "v2.0.1, same tiles [%]", "new catalog [%]", "v2.0.1, whole survey [%]"], rows))
 
 
 def rho1(d):
-    v, n = d["xisys_v2"], d["xisys"]
-    keep = [i for i, t in enumerate(n["theta"]) if t > 5]
-    s = [{"name": "new catalog", "cls": "new", "x": [n["theta"][i] for i in keep], "y": [n["rho1"][i][0] for i in keep], "err": [n["rho1"][i][1] for i in keep]}]
-    lines = [{"name": "v2.0.1", "cls": "old", "x": [v["theta"][i] for i in keep], "y": [v["rho1"][i] for i in keep]}]
-    return fig(points(s, "ρ₁  [10⁻⁹]", (-110, 90), "Correlation of the errors of the PSF model from 5 to 250 arcmin", curves=lines, height=320, **(ANGLE | dict(xlim=(5, 260), xticks=(5, 10, 30, 100, 250)))),
-               "<b>Correlation of the PSF model's ellipticity errors, ρ₁,</b> on stars left out of the fit, with the mean subtracted. Below 5′ both are positive, and the new model's is about 0.5 to 0.7 times that of v2.0.1.")
+    return fig(by_angle(d, "theta_rho1", "θ × ρ₁  [10⁻⁶ arcmin]", (-2, 5), "Correlation of the errors of the PSF model from 1 to 250 arcmin"),
+               "<b>Correlation ρ₁ of the PSF model's ellipticity errors,</b> times the angle, on stars left out of the fit.")
+
+
+def alpha(d):
+    return fig(by_angle(d, "alpha", "leakage α(θ)", (-.04, .04), "Leakage of the PSF's ellipticity from 1 to 250 arcmin", digits=3),
+               "<b>Leakage α at each angle,</b> the correlation of the galaxies' shapes with the PSF's ellipticity over that of the PSF's ellipticity with itself.")
+
+
+def color(d):
+    s = [{"name": n, "cls": c, "shape": m, "x": q["x"], "y": [v[0] for v in q["alpha"]], "err": [v[1] for v in q["alpha"]]}
+         for n, c, m, q in (("v2.0.1", "old", "square", d["color_v2"]), ("new catalog", "new", "circle", d["color_new"]))]
+    return fig(points(s, "leakage α of the r PSF", (-.03, .05), "Leakage of the r PSF by color of the galaxy", xlim=(0, 2.3), xticks=(0, .5, 1, 1.5, 2),
+                      xlabel="g − i of the galaxies", digits=3, height=300),
+               "<b>Leakage by color of the galaxies,</b> on the same tiles. The bins in color are not matched in magnitude or size.")
 
 
 def leak_g(d):
@@ -147,16 +161,16 @@ def evidence(d):
     rows = [
         ["Shear bias <i>m</i>, blends included", f"({cell(d['m']['all'], 1)}) × 10⁻³", "within two errors of 0", '<a href="metadetection.html">metadetection</a>'],
         ["Shift of <i>m</i> from <i>g</i> and <i>z</i>", f"({cell(d['m']['diff'], 1)}) × 10⁻³", "3 × 10⁻³, for 100 pairs", '<a href="bands.html">bands</a>'],
-        ["PSF contribution to ξ₊, 20 to 30′", "0.2% (0 to 0.7%)", "10%; v2.0.1 has 1.7 to 3.7%", '<a href="psf.html">PSF, 1 to 250′</a>'],
-        ["PSF contribution to ξ₊, 100 to 250′", "below 2.4% at 68%", "10%; v2.0.1 has 4 to 35%", '<a href="psf.html">PSF, 1 to 250′</a>'],
+        ["PSF contribution to ξ₊, 20 to 30′", "0.3% (−0.1 to 0.8%)", "10%; v2.0.1 has 1.3%", '<a href="psf.html">PSF, 1 to 250′</a>'],
+        ["PSF contribution to ξ₊, 100 to 250′", "at most 0.8%, with 68% errors of 1 to 3%", "10%; v2.0.1 has 1.5 to 4%", '<a href="psf.html">PSF, 1 to 250′</a>'],
         ["PSF area on held-out stars", f"{cell(d['psf_area'], 3)}%", "0.25%", '<a href="psf.html">PSF</a>'],
         ["B-modes, 1 to 250′", f"<i>p</i> = {b['ranges'][0]['p']:.2f}", "<i>p</i> &gt; 0.01", '<a href="b-modes.html">B-modes</a>'],
         ["Euclid galaxies found, <i>r</i> &lt; 24.5", f"{cell(d['euclid']['found_245'], 1)[1:]}%", "no more than 0.5 points below the DR6 catalog’s 88.4%", '<a href="#comparison">comparison</a>'],
-        ["Detections without a Euclid source, <i>r</i> &lt; 24.5", f"<b>{cell(d['euclid']['nothing_245'], 1)[1:]}%, fails</b>", "at most 0.5 points above the DR6 catalog’s 1.1%", '<a href="#comparison">comparison</a>'],
+        ["Detections not in Euclid's list, <i>r</i> &lt; 24.5", f"<b>{cell(d['euclid']['nothing_245'], 1)[1:]}%, fails</b>", "at most 0.5 points above the DR6 catalog’s 1.1%", '<a href="#comparison">comparison</a>'],
         ["Photo-<i>z</i> scatter with the same code", cell(d["euclid"]["photoz_scatter"], 4)[1:], "not above PhotoPipe’s 0.0365", '<a href="#comparison">comparison</a>'],
         ["Repeat scatter of faint colors", "<b>fails</b> in <i>u</i>&nbsp;−&nbsp;<i>g</i>, <i>r</i>&nbsp;−&nbsp;<i>i</i> and <i>i</i>&nbsp;−&nbsp;<i>z</i>", "at most 5% above PhotoPipe’s", '<a href="#comparison">comparison</a>'],
     ]
     return table(["test", "result", "limit", "details"], rows)
 
 
-FIGURES = {f.__name__: f for f in (once, once_short, m, bands_m, excess, leak, leak_v2, xisys, rho1, leak_g, cosebis, power, euclid)}
+FIGURES = {f.__name__: f for f in (once, once_short, m, bands_m, excess, leak, leak_v2, xisys, rho1, alpha, color, leak_g, cosebis, power, euclid)}
