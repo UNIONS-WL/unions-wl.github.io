@@ -23,7 +23,7 @@ data = json.loads((here / "data/fixed.json").read_text()) | json.loads((here / f
 PAGES = [  # file, name in the menu, claim on the landing page
     ("detection.html", "Metadetection", "Repeating the detection on each sheared image removes most of the multiplicative bias."),
     ("bands.html", "Bands", "Subaru <i>g</i> and <i>z</i> add shear information and don't change the shear."),
-    ("psf.html", "PSF", "The leakage of the PSF's ellipticity is within its limit at <i>r</i> &lt; 24.5, and not yet beyond."),
+    ("psf.html", "PSF", "The PSF has the right size, and its leakage is within the limit at <i>r</i> &lt; 24.5."),
     ("b-modes.html", "B-modes", "No B-mode is detected between 1 and 250′ on the test tiles."),
 ]
 

@@ -7,10 +7,18 @@
 <h2>Size and shape on held-out stars</h2>
 <p>We leave some stars out of every fit and compare the model with them. The mean area agrees to {{pm:psf_area:3}}%, where the limit is 0.25%. The correlation of the residual ellipticities, ρ₁, is ({{pm:rho1:1}})&nbsp;×&nbsp;10⁻⁹ at 12 to 83′, where the limit is 10&nbsp;×&nbsp;10⁻⁹.</p>
 <h2>Leakage into the shear</h2>
-<p>The leakage α is the fraction of the PSF's ellipticity that remains in the mean shape of the galaxies. It should be zero. The figure separates galaxies at <i>r</i>&nbsp;=&nbsp;24.5 and compares the search in all bands with a search in <i>r</i> alone, on the same tiles.</p>
+<p>The leakage α is the fraction of the PSF's ellipticity that remains in the mean shape of the galaxies. It should be zero. We measured it in v2.0.1 and in the new catalog on the same tiles.</p>
+{{fig:leak_v2}}
+<p>For galaxies at <i>r</i>&nbsp;&lt;&nbsp;24.5 both catalogs are within the limit, v2.0.1 with {{pm:leak_v2.limit.0:3}} and the new one with {{pm:leak.search_all.1:3}}. The average leakage is therefore not a reason for the new catalog. The two differ in three other respects.</p>
+<ul>
+<li><b>Faint galaxies.</b> Beyond <i>r</i>&nbsp;=&nbsp;24.5, v2.0.1 has α&nbsp;=&nbsp;{{pm:leak_v2.limit.1:2}}. These galaxies carry 4% of its weight, and 18% of the weight of the new catalog, where α is {{pm:leak.search_all.2:3}}.</li>
+<li><b>Galaxy size.</b> In v2.0.1, α rises from −0.02 for small galaxies to +0.02 for large ones. The new catalog shows no significant trend. Such a trend can also come from sorting galaxies by a noisy size.</li>
+<li><b>PSF size.</b> On the whole survey, v2.0.1 has α&nbsp;=&nbsp;+0.012&nbsp;±&nbsp;0.003 when errors of the PSF model are fitted separately, by correlation with stars. A mean error of −0.66% in the PSF's size and noise in the PSF fit offset it in the average above. In the new model the size error is {{pm:psf_area:3}}%, too small to hide a leakage.</li>
+</ul>
+<h2>The band used for the search</h2>
+<p>The next figure compares the search in all bands with a search in <i>r</i> alone, both with the new pipeline. The search in <i>r</i> alone leaves {{pm:leak.search_r.2:3}} beyond <i>r</i>&nbsp;=&nbsp;24.5, which the search in all bands removes. The galaxies then follow the PSF of the <i>g</i> images.</p>
 {{fig:leak}}
-<p>Below <i>r</i>&nbsp;=&nbsp;24.5 the leakage is within the limit for both. Beyond it, the search in <i>r</i> alone leaves {{pm:leak.search_r.2:3}}, which the search in all bands removes. The galaxies then follow the PSF of the <i>g</i> images.</p>
 {{fig:leak_g}}
 <p>The leakage follows the band that is used for the search. We infer that it is a selection effect, in which the orientation of a faint galaxy relative to the PSF decides whether it passes the detection limit, and not an error of either PSF model.</p>
-<div class="limits"><h3 style="margin-top:0">Limits of this evidence</h3><p>Leakage is not removed beyond <i>r</i>&nbsp;=&nbsp;24.5. Below it, the search in all bands shifts α by −0.005&nbsp;±&nbsp;0.001 against the search in <i>r</i>. The shift comes from the newly detected galaxies, and we don't know why they prefer one direction. v2.0.1 on the same tiles is being measured with the same estimator.</p></div>
-<div class="facts"><b>Limits.</b> Fixed on 24 December, before any of the {{v:tiles}} tiles had run. The leakage at <i>r</i>&nbsp;&lt;&nbsp;24.5 was measured on 29 December against the same limit. <b>Version.</b> ShapePipe <code>{{v:commit}}</code>.</div>
+<div class="limits"><h3 style="margin-top:0">Limits of this evidence</h3><p>Beyond <i>r</i>&nbsp;=&nbsp;24.5 the leakage of the <i>g</i> PSF is twice the limit. Below it, the search in all bands shifts α by −0.005&nbsp;±&nbsp;0.001 against the search in <i>r</i>. The shift comes from the newly detected galaxies, and we don't know why they prefer one direction. The bins of v2.0.1 between <i>r</i>&nbsp;=&nbsp;22 and 24.5 have errors above half the limit and decide nothing by themselves.</p></div>
+<div class="facts"><b>Limits.</b> Fixed on 24 December, before any of the {{v:tiles}} tiles had run. The leakage at <i>r</i>&nbsp;&lt;&nbsp;24.5 and in v2.0.1 was measured on 29 December against the same limit. Bins in size had no limit, and we apply the same number. <b>Version.</b> ShapePipe <code>{{v:commit}}</code>.</div>

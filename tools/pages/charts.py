@@ -50,7 +50,7 @@ def points(series, ylabel, ylim, alt, x=None, xlabel="", xlim=None, log=False, b
     """Points with errors against categories (`x` a list of names) or numbers (each series has its own `x`).
 
     A series is {name, cls, y, err, shape?, x?}; None leaves a point out. `bands` are (lo, hi) or
-    (lo, hi, label), shaded across the plot. Returns legend and SVG.
+    (lo, hi, label), shaded across the plot. A point below the plot becomes an arrow with its value. Returns legend and SVG.
     """
     names = x if xlim is None else None
     two = any("|" in n for n in names) if names else False
@@ -94,6 +94,11 @@ def points(series, ylabel, ylim, alt, x=None, xlabel="", xlim=None, log=False, b
             if y is None:
                 continue
             px = (sx(i) if names else sx(s["x"][i])) + dx
+            if y < ylim[0]:
+                foot = sy(ylim[0])
+                out.append(f'<path d="M{px:.1f} {foot-34:.1f}V{foot-3:.1f}m-5 -8l5 8l5 -8" fill="none" class="e {s["cls"]}"/>'
+                           + text(px - 9, foot - 14, f"{signed(y, 2)} ± {e:.2f}", "end"))
+                continue
             where = names[i].replace("|", " ") if names else f"{s['x'][i]:g}"
             tip = f'{s["name"]}, {where}: {signed(y, digits)} ± {e:.{digits}f}'
             out.append(f'<g><title>{escape(tip)}</title><rect x="{px-9:.1f}" y="{T}" width="18" height="{ph}" fill="transparent"/>'

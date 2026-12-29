@@ -8,11 +8,11 @@ def fig(body, caption, tab=""):
 
 
 def series(name, cls, pairs, **kw):
-    return {"name": name, "cls": cls, "y": [p[0] for p in pairs], "err": [p[1] for p in pairs], **kw}
+    return {"name": name, "cls": cls, "y": [p and p[0] for p in pairs], "err": [p and p[1] for p in pairs], **kw}
 
 
 def cell(p, d):
-    return f"{signed(p[0], d)} ± {p[1]:.{d}f}"
+    return f"{signed(p[0], d)} ± {p[1]:.{d}f}" if p else "no galaxies"
 
 
 def once(d):
@@ -75,6 +75,17 @@ def leak(d):
                f"<b>Leakage of the <i>r</i> PSF</b> on {d['tiles']} real tiles.")
 
 
+def leak_v2(d):
+    old, new, out = d["leak_v2"], d["leak_new"], []
+    for k, label in (("mag", "r magnitude"), ("size", "galaxy size T over PSF size")):
+        s = [series("v2.0.1", "old", old[k], shape="square"), series("new catalog", "new", new[k])]
+        out.append(points(s, "leakage α of the r PSF", (-.05, .05), f"Leakage of the r PSF by {label} in v2.0.1 and the new catalog",
+                          x=old[k + "_bins"], xlabel=label, bands=[(-.015, .015, "limit")], digits=3, height=300))
+    rows = [[b, cell(p, 3), cell(q, 3)] for k in ("mag", "size") for b, p, q in zip(old[k + "_bins"], old[k], new[k])]
+    return fig("".join(out), f"<b>Leakage of the <i>r</i> PSF in both catalogs,</b> on the same {new['tiles']} tiles with the same estimator. "
+               "Each catalog has its own cuts and weights, and each bin its own response.", table(["bin", "v2.0.1", "new catalog"], rows))
+
+
 def leak_g(d):
     return fig(points([series("r > 24.5", "new", d["leak"]["faint_r_z_g"])], "leakage α at r > 24.5", (-.07, .03),
                       "Leakage of the r, z and g PSF at r > 24.5", x=["r PSF", "z PSF", "g PSF"], bands=[(-.015, .015, "limit")], digits=3, height=280),
@@ -108,4 +119,4 @@ def evidence(d):
     return table(["test", "result", "limit", "details"], rows)
 
 
-FIGURES = {f.__name__: f for f in (once, once_short, m, bands_m, excess, leak, leak_g, cosebis, power)}
+FIGURES = {f.__name__: f for f in (once, once_short, m, bands_m, excess, leak, leak_v2, leak_g, cosebis, power)}
