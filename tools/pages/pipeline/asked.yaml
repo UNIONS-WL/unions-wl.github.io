@@ -423,7 +423,9 @@
       file: src/shapepipe/modules/ngmix_package/ngmix.py
       text: DEFECT_WEIGHTING = "des_y6"
   note: On simulated tiles, shape scatter is lower if a defect and its three quarter-turn rotations have zero weight.
-  decided: after a comparison on simulated tiles, 25 December 2026
+  decided:
+    date: 25 December 2026
+    why: after a comparison on simulated tiles
 - id: pointings-and-epochs-columns
   step: catalog
   what: Numbers of pointings and of exposures as columns
@@ -465,7 +467,9 @@
       text: \[tool\.lightcone
   note: The catalog and 3×2pt analyses run in Lightcone. ShapePipe runs in Snakemake, with its choices recorded
     in ASTRA files.
-  decided: in this form, 26 December 2026
+  decided:
+    date: 26 December 2026
+    why: in this form
 - id: pixel-scale-from-header
   step: photometry
   what: Pixel scales from the image headers
@@ -711,7 +715,9 @@
       text: '^hsc_z_exposures:'
   note: On real tiles the coadd did as well, once its PSF left out missing visits. Single exposures would need 1.2
     million CCD images.
-  decided: after a comparison on real tiles, 26 December 2026
+  decided:
+    date: 26 December 2026
+    why: after a comparison on real tiles
 - id: color-gradients-in-psf
   step: psf
   what: Internal galaxy color gradients included in the PSF
@@ -721,7 +727,9 @@
       file: src/shapepipe/modules/jax_psf_package/chromatic.py
       text: color_gradient
   note: The estimated bias is far below 10⁻³.
-  decided: left out for this version, 24 December 2026
+  decided:
+    date: 24 December 2026
+    why: left out for this version
 - id: new-shape-method-before-run
   step: shapes
   what: A new shape estimator in place of ngmix's Gaussian
@@ -732,4 +740,5 @@
       key: MAKE_CAT_RUNNER.SHAPE_MEASUREMENT_TYPE
       is: genshear
   note: This survey retains the ngmix model.
-  decided: 21 December 2026
+  decided:
+    date: 21 December 2026

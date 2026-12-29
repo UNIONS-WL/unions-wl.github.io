@@ -24,8 +24,8 @@ GH_REPOS = {
     "sp_validation": "CosmoStat/sp_validation",
 }
 
-# Base numerical, plotting and file-format libraries summarized in one sentence
-# unless steps.yaml assigns them a science role under `packages:`.
+# Base numerical, plotting, utility and file-format libraries summarized in one sentence
+# so the Outside code list keeps only packages that do science.
 BASE_PACKAGES = {
     "numpy",
     "scipy",
@@ -49,6 +49,15 @@ BASE_PACKAGES = {
     "tqdm",
     "vos",
     "importlib_metadata",
+    "cs_util",
+    "modopt",
+    "hpgeom",
+    "healpy",
+    "colorama",
+    "uncertainties",
+    "sympy",
+    "lenspack",
+    "smokescreen",
 }
 
 CODE_ICONS = {
@@ -215,6 +224,37 @@ def _render_refs(items: list[dict], step_num: dict[str, int]) -> str:
     return "<p>" + "; ".join(parts) + "</p>" if parts else "<p>None</p>"
 
 
+def _fmt_decided(decided) -> str:
+    """Format a `decided` field ({date, why} or string) as a short sentence."""
+    if not decided:
+        return ""
+    if isinstance(decided, dict):
+        date = str(decided.get("date") or "").strip()
+        why = str(decided.get("why") or "").strip().rstrip(".")
+        if date and why:
+            return f"Decided {fmt_text(date)}, {fmt_text(why)}."
+        if date:
+            return f"Decided {fmt_text(date)}."
+        if why:
+            return f"Decided {fmt_text(why)}."
+        return ""
+    text = str(decided).strip().rstrip(".")
+    m = re.match(r"^(.*),\s*(\d{1,2}\s+[A-Z][a-z]+\s+\d{4})$", text)
+    if m:
+        return f"Decided {fmt_text(m.group(2))}, {fmt_text(m.group(1))}."
+    return f"Decided {fmt_text(text)}."
+
+
+def _join_and(items: list[str]) -> str:
+    if not items:
+        return ""
+    if len(items) == 1:
+        return items[0]
+    if len(items) == 2:
+        return f"{items[0]} and {items[1]}"
+    return ", ".join(items[:-1]) + f" and {items[-1]}"
+
+
 def _render_step_panel(
     step: dict,
     meta: dict,
@@ -222,7 +262,7 @@ def _render_step_panel(
     edge_info: dict[str, dict],
     tested_tag: str,
     stamp_info: dict,
-    pkg_roles: dict[str, str],
+    utilities: dict[str, str],
 ) -> str:
     sid = step["id"]
     repo = step.get("repo", "shapepipe")
@@ -258,16 +298,19 @@ def _render_step_panel(
     gives_html = _render_refs(step.get("gives") or [], step_num)
 
     files = step.get("files") or []
-    files_ul = (
-        "<ul>"
-        + "".join(
-            f'<li><a href="{_esc(_gh_blob(repo, sha, f))}"><code>{_esc(_short_file(f))}</code></a></li>'
-            for f in files
+    def _file_li(f: str) -> str:
+        return f'<li><a href="{_esc(_gh_blob(repo, sha, f))}"><code>{_esc(_short_file(f))}</code></a></li>'
+
+    if len(files) <= 3:
+        files_ul = f"<ul>{''.join(_file_li(f) for f in files)}</ul>" if files else ""
+    else:
+        n_more = len(files) - 3
+        noun = "file" if n_more == 1 else "files"
+        files_ul = (
+            f"<ul>{''.join(_file_li(f) for f in files[:3])}</ul>"
+            f'<details class="more-files"><summary>{n_more} more {noun}</summary>'
+            f"<ul>{''.join(_file_li(f) for f in files[3:])}</ul></details>"
         )
-        + "</ul>"
-        if files
-        else ""
-    )
 
     code_bits = []
     rules = step.get("rules") or []
@@ -281,11 +324,12 @@ def _render_step_panel(
             code_bits.append(f"Workflow rules: {r_str}.")
     if step["code"].get("note"):
         code_bits.append(fmt_text(step["code"]["note"]))
-    sci_pkgs = [p for p in meta["own_outside_packages"] if p in pkg_roles or p not in BASE_PACKAGES]
+    sci_pkgs = [p for p in meta["own_outside_packages"] if p not in BASE_PACKAGES]
     if sci_pkgs:
         code_bits.append("Outside packages: " + ", ".join(f"<code>{_esc(p)}</code>" for p in sci_pkgs) + ".")
-    if meta["programs"]:
-        code_bits.append("Outside programs: " + ", ".join(f"<code>{_esc(p)}</code>" for p in meta["programs"]) + ".")
+    sci_progs = [p for p in meta["programs"] if p not in utilities]
+    if sci_progs:
+        code_bits.append("Outside programs: " + ", ".join(f"<code>{_esc(p)}</code>" for p in sci_progs) + ".")
     code_p = f"<p>{' '.join(code_bits)}</p>" if code_bits else ""
 
     ev_html = ""
@@ -295,7 +339,7 @@ def _render_step_panel(
 
     cap_html = ""
     if stamp_info.get("caption"):
-        cap_html = f"<h4>Stamp</h4><p>{fmt_text(stamp_info['caption'])}</p>"
+        cap_html = f"<h4>Picture</h4><p>{fmt_text(stamp_info['caption'])}</p>"
 
     read_at = str(step.get("read_at") or "")
     state_parts = []
@@ -355,7 +399,7 @@ def _render_request_row(req: dict, step_num: dict[str, int], tested_tag: str, *,
     if req.get("note"):
         note_bits.append(fmt_text(req["note"]))
     if req.get("decided"):
-        note_bits.append(f"Decided otherwise: {fmt_text(req['decided'])}")
+        note_bits.append(f'<span class="decided-line">{_fmt_decided(req["decided"])}</span>')
     if req["hand"] and req.get("hand_reason"):
         note_bits.append(f"Entered by hand: {fmt_text(req['hand_reason'])}")
     full_note = " ".join(note_bits).strip()
@@ -520,6 +564,7 @@ def build(
         step_names = {s["id"]: s["name"] for s in steps_list}
         pkg_roles: dict[str, str] = steps_doc.get("packages") or {}
         prog_roles: dict[str, str] = steps_doc.get("programs") or {}
+        utilities: dict[str, str] = steps_doc.get("utilities") or {}
         absent_spec: list[dict] = steps_doc.get("absent") or []
 
         # Identify rules shared across multiple steps (e.g. tile_photometry).
@@ -676,7 +721,7 @@ def build(
                 f"{stale_html}"
                 f"</span></a>"
             )
-            buf.append(_render_step_panel(step, meta, step_num, edge_info, tested_tag, sinfo, pkg_roles))
+            buf.append(_render_step_panel(step, meta, step_num, edge_info, tested_tag, sinfo, utilities))
         if li == len(lanes_spec) - 1 and steps_doc.get("outputs"):
             buf.append(_render_io_box("What comes out", steps_doc["outputs"]))
         buf.append("</section>")
@@ -691,7 +736,7 @@ def build(
 
     for pkg in sorted(own_pkg_to_steps):
         sids = own_pkg_to_steps[pkg]
-        if pkg in pkg_roles or pkg not in BASE_PACKAGES:
+        if pkg not in BASE_PACKAGES:
             role = pkg_roles.get(pkg, "").strip()
             packages_json[pkg] = {"steps": sids, "role": role}
             if sids == [test_step_id]:
@@ -709,14 +754,15 @@ def build(
         else:
             base_loaded.add(pkg)
     for pkg in all_pkg_to_steps:
-        if pkg in BASE_PACKAGES and pkg not in pkg_roles:
+        if pkg in BASE_PACKAGES:
             base_loaded.add(pkg)
 
-    # Programs sentence.
-    if own_prog_to_steps:
+    # Programs sentence: science programs vs file/job utilities.
+    sci_progs = {p: sids for p, sids in own_prog_to_steps.items() if p not in utilities}
+    if sci_progs:
         prog_bits = []
-        for prog in sorted(own_prog_to_steps):
-            sids = own_prog_to_steps[prog]
+        for prog in sorted(sci_progs):
+            sids = sci_progs[prog]
             links = _step_num_links(sids, step_num, step_names)
             role = prog_roles.get(prog, "").strip().rstrip(".")
             if role:
@@ -725,7 +771,20 @@ def build(
                 prog_bits.append(f"<code>{_esc(prog)}</code> ({links})")
         programs_p = f'<p class="out-line"><b>Outside programs started:</b> {", ".join(prog_bits)}.</p>'
     else:
-        programs_p = '<p class="out-line">No step starts an outside program.</p>'
+        programs_p = '<p class="out-line">No step starts an outside program for its science.</p>'
+
+    util_labels: list[str] = []
+    for prog, desc in utilities.items():
+        if prog not in own_prog_to_steps and prog not in all_prog_to_steps:
+            continue
+        label = desc if desc and desc[0].isupper() else prog
+        if label not in util_labels:
+            util_labels.append(label)
+    util_p = (
+        f'<p class="util-line">For files and jobs the pipeline uses {_join_and([_esc(u) for u in util_labels])}.</p>'
+        if util_labels
+        else ""
+    )
 
     # Tests-only line.
     test_only_p = ""
@@ -762,20 +821,45 @@ def build(
     preferred_order = ["numpy", "scipy", "astropy"]
     base_sorted = [p for p in preferred_order if p in base_loaded] + sorted(p for p in base_loaded if p not in preferred_order)
     base_p = (
-        f'<p class="pkgs-base">Also loaded for numerics, plotting and file formats: '
+        f'<p class="pkgs-base">Also loaded for numerics, plotting, utilities and file formats: '
         f"{', '.join(f'<code>{_esc(p)}</code>' for p in base_sorted)}.</p>"
         if base_sorted
         else ""
     )
 
     pkg_list_html = f'<ul class="pkg-grid wide">{"".join(catalog_pkg_items)}</ul>' if catalog_pkg_items else ""
-    outside_section = f'<section class="outside-code wide"><h2>Outside code</h2>{programs_p}{pkg_list_html}{test_only_p}{absent_p}{base_p}</section>'
+    outside_section = f'<section class="outside-code wide"><h2>Outside code</h2>{programs_p}{util_p}{pkg_list_html}{test_only_p}{absent_p}{base_p}</section>'
 
-    # Requests grouped: not in, in part, new since tested, in tested (last in two columns, notes on click).
-    g_not = [r for r in req_records if r["edge"] == "not"]
+    # Requests grouped: Not in (without decided), In part, New since tag, In tag (2 cols), Decided otherwise.
+    g_not = [r for r in req_records if r["edge"] == "not" and not r["decided"]]
     g_part = [r for r in req_records if r["edge"] == "part"]
     g_new = [r for r in req_records if r["edge"] == "in" and r["tested"] != "in"]
     g_in = [r for r in req_records if r["edge"] == "in" and r["tested"] == "in"]
+    g_decided = [r for r in req_records if r["edge"] == "not" and r["decided"]]
+
+    summary_clauses: list[str] = []
+    if g_in:
+        summary_clauses.append(
+            f"{len(g_in)} {'is' if len(g_in) == 1 else 'are'} in the tested version <code>{_esc(tested_tag)}</code>"
+        )
+    if g_new:
+        summary_clauses.append(f"{len(g_new)} came in since")
+    if g_part:
+        summary_clauses.append(f"{len(g_part)} {'is' if len(g_part) == 1 else 'are'} in part")
+    if g_not:
+        summary_clauses.append(f"{len(g_not)} {'is' if len(g_not) == 1 else 'are'} not in")
+    if g_decided:
+        summary_clauses.append(f"{len(g_decided)} {'was' if len(g_decided) == 1 else 'were'} decided otherwise")
+    if len(summary_clauses) > 1:
+        summary_body = ", ".join(summary_clauses[:-1]) + f", and {summary_clauses[-1]}"
+    elif summary_clauses:
+        summary_body = summary_clauses[0]
+    else:
+        summary_body = "none are listed"
+    req_intro = (
+        f"<p>Of {len(req_records)} requests, {summary_body}. "
+        "The two right columns are computed from the code each time this page is built.</p>"
+    )
 
     asks_buf = [
         '<div class="asks wide">',
@@ -800,6 +884,11 @@ def build(
             asks_buf.append(mini_head2)
         asks_buf.extend(_render_request_row(r, step_num, tested_tag, compact=True) for r in g_in)
         asks_buf.append("</div>")
+
+    if g_decided:
+        asks_buf.append(f"<h3>Decided otherwise ({len(g_decided)})</h3>")
+        asks_buf.extend(_render_request_row(r, step_num, tested_tag) for r in g_decided)
+
     asks_buf.append("</div>")
 
     live_html = (
@@ -820,12 +909,12 @@ def build(
         f'<span class="code after">{_code_svg("after")}written for UNIONS, following a published method</span>'
         f'<span class="code outside">{_code_svg("outside")}outside package</span></div>'
         f"{''.join(lanes_html)}"
-        f"{outside_section}"
         "<h2>Requests and their state</h2>"
-        "<p>A mark is filled where the code does what was asked. The two right columns are computed from the code each time this page is built.</p>"
+        f"{req_intro}"
         f"{''.join(asks_buf)}"
+        f"{outside_section}"
         "<h2>How this page stays current</h2>"
-        "<p>The page is rebuilt from the code twice an hour when ShapePipe or sp_validation has moved. Each statement about a step is tied to a check on the code. If a check fails, the step says so here until its text is corrected.</p>"
+        "<p>GitHub rebuilds this page within half an hour of a change to the code. Each statement about a step is tied to checks on the code. If one fails, the step says so until its text is corrected. Each step also names the commit at which its text was last read.</p>"
     )
 
     (out_root / "pipeline.css").write_text((HERE / "pipeline.css").read_text(encoding="utf-8"), encoding="utf-8")

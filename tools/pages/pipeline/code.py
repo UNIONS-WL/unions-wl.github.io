@@ -94,6 +94,9 @@ class Checkout:
                 repo = self.root.name
         self.repo = repo
         self._ast_cache: dict[str, ast.AST | None] = {}
+        self._imports_cache: dict[str, list[tuple[int, str | None, list[str]]]] = {}
+        self._symbols_cache: dict[str, tuple[set[str], set[str], dict[str, set[str]]]] = {}
+        self._programs_cache: dict[str, set[str]] = {}
         self._ini_cache: dict[str, configparser.ConfigParser | None] = {}
         self._reach_cache: dict[tuple[str, ...], tuple[set[str], dict[str, set[str]]]] = {}
 
@@ -318,6 +321,27 @@ class Checkout:
             return ".".join(parts), True
         return "", False
 
+    def _file_imports(self, rel_path: str) -> list[tuple[int, str | None, list[str]]]:
+        if rel_path not in self._imports_cache:
+            tree = self._parse_ast(rel_path)
+            if tree is None:
+                self._imports_cache[rel_path] = []
+            else:
+                visitor = _ImportVisitor()
+                visitor.visit(tree)
+                self._imports_cache[rel_path] = visitor.imports
+        return self._imports_cache[rel_path]
+
+    def _file_symbols(self, rel_path: str) -> tuple[set[str], set[str], dict[str, set[str]]]:
+        """Return (names, attrs, import_aliases) referenced in `rel_path` outside import statements."""
+        if rel_path not in self._symbols_cache:
+            tree = self._parse_ast(rel_path)
+            if tree is None:
+                self._symbols_cache[rel_path] = (set(), set(), {})
+            else:
+                self._symbols_cache[rel_path] = _collect_symbols(tree)
+        return self._symbols_cache[rel_path]
+
     def reachable(self, entry_files: list[str] | tuple[str, ...]) -> tuple[set[str], dict[str, set[str]]]:
         """Follow AST imports from entry_files.
 
@@ -338,16 +362,14 @@ class Checkout:
             if rel in visited or not (self.root / rel).is_file():
                 continue
             visited.add(rel)
-            tree = self._parse_ast(rel)
-            if tree is None:
+            imports = self._file_imports(rel)
+            if not imports:
                 continue
-            visitor = _ImportVisitor()
-            visitor.visit(tree)
 
             cur_pkg, _ = self._module_of_file(rel)
             cur_dir = (self.root / rel).parent
 
-            for level, module, names in visitor.imports:
+            for level, module, names in imports:
                 if level > 0:
                     if not cur_pkg:
                         continue
@@ -465,14 +487,12 @@ class Checkout:
             if rel in visited or not is_own(rel) or not (self.root / rel).is_file():
                 continue
             visited.add(rel)
-            tree = self._parse_ast(rel)
-            if tree is None:
+            imports = self._file_imports(rel)
+            if not imports:
                 continue
-            visitor = _ImportVisitor()
-            visitor.visit(tree)
             cur_pkg, _ = self._module_of_file(rel)
             cur_dir = (self.root / rel).parent
-            for level, module, names in visitor.imports:
+            for level, module, names in imports:
                 local_targets: list[str] = []
                 if level > 0:
                     if not cur_pkg:
@@ -495,10 +515,10 @@ class Checkout:
         """Outside programs started by `files` via subprocess, os.system, or module_runner executes."""
         found: dict[str, set[str]] = {}
         for rel in files:
-            tree = self._parse_ast(rel)
-            if tree is None:
-                continue
-            for prog in _extract_programs(tree):
+            if rel not in self._programs_cache:
+                tree = self._parse_ast(rel)
+                self._programs_cache[rel] = _extract_programs(tree) if tree is not None else set()
+            for prog in self._programs_cache[rel]:
                 if prog and prog not in _IGNORED_PROGRAMS:
                     found.setdefault(prog, set()).add(rel)
         return found
@@ -524,13 +544,12 @@ class Checkout:
             return False
 
         for rel in files:
-            tree = self._parse_ast(rel)
-            if tree is None:
+            if rel == def_file:
                 continue
-            skip = def_node if rel == def_file else None
-            if _tree_names_symbol(tree, leaf_name, skip=skip):
+            names, attrs, aliases = self._file_symbols(rel)
+            if leaf_name in attrs or leaf_name in names or (aliases.get(leaf_name, set()) & names):
                 return True
-        return False
+        return _tree_names_symbol(def_tree, leaf_name, skip=def_node)
 
     @cached_property
     def astra_committed(self) -> dict[str, str]:
@@ -623,18 +642,67 @@ def _resolve_cmd_node(node: ast.AST, env: dict[str, str]) -> str:
     return ""
 
 
+def _collect_symbols(tree: ast.AST) -> tuple[set[str], set[str], dict[str, set[str]]]:
+    """Single-pass symbol index for a file (names, attributes, and import aliases)."""
+    names: set[str] = set()
+    attrs: set[str] = set()
+    aliases: dict[str, set[str]] = {}
+
+    def walk(node: ast.AST) -> None:
+        if isinstance(node, ast.ImportFrom):
+            for a in node.names:
+                if a.asname:
+                    aliases.setdefault(a.name, set()).add(a.asname)
+            return
+        if isinstance(node, ast.Import):
+            return
+        if isinstance(node, ast.Name):
+            names.add(node.id)
+        elif isinstance(node, ast.Attribute):
+            attrs.add(node.attr)
+        for child in ast.iter_child_nodes(node):
+            walk(child)
+
+    walk(tree)
+    return names, attrs, aliases
+
+
 def _extract_programs(tree: ast.AST) -> set[str]:
-    """Find external executable names declared or launched in `tree`."""
+    """Find external executable names declared or launched in `tree` in a single AST pass."""
     progs: set[str] = set()
     imports_sp_execute = False
-    for n in ast.walk(tree):
+    for n in getattr(tree, "body", []):
         if isinstance(n, ast.ImportFrom) and n.module and "execute" in n.module:
             if any(a.name == "execute" for a in n.names):
                 imports_sp_execute = True
 
+    def check_expr(node: ast.AST, env: dict[str, str]) -> None:
+        if isinstance(node, ast.Call) and node.args:
+            fn = node.func
+            is_subproc = (
+                isinstance(fn, ast.Attribute)
+                and isinstance(fn.value, ast.Name)
+                and (
+                    (fn.value.id == "subprocess" and fn.attr in ("run", "Popen", "call", "check_call", "check_output"))
+                    or (fn.value.id == "os" and (fn.attr in ("system", "popen") or fn.attr.startswith(("exec", "spawn"))))
+                )
+            )
+            is_sp_exec = imports_sp_execute and isinstance(fn, ast.Name) and fn.id == "execute"
+            if is_subproc or is_sp_exec:
+                if b := _resolve_cmd_node(node.args[0], env):
+                    progs.add(b)
+        for child in ast.iter_child_nodes(node):
+            if not isinstance(child, (ast.FunctionDef, ast.AsyncFunctionDef, ast.ClassDef)):
+                check_expr(child, env)
+
     def scan_scope(stmts: list[ast.stmt], parent_env: dict[str, str]) -> None:
+        nonlocal imports_sp_execute
         env = dict(parent_env)
         for node in stmts:
+            if isinstance(node, ast.ImportFrom) and node.module and "execute" in node.module:
+                if any(a.name == "execute" for a in node.names):
+                    imports_sp_execute = True
+                continue
             if isinstance(node, (ast.FunctionDef, ast.AsyncFunctionDef, ast.ClassDef)):
                 for dec in node.decorator_list:
                     if isinstance(dec, ast.Call):
@@ -651,32 +719,25 @@ def _extract_programs(tree: ast.AST) -> set[str]:
                     for tgt in node.targets:
                         if isinstance(tgt, ast.Name):
                             env[tgt.id] = val
-            # Recurse into compound statement bodies so assignments inside try/except/if/with are tracked.
-            for attr in ("body", "orelse", "finalbody"):
-                sub_stmts = getattr(node, attr, None)
-                if isinstance(sub_stmts, list) and sub_stmts and isinstance(sub_stmts[0], ast.stmt):
-                    scan_scope(sub_stmts, env)
-            if isinstance(node, ast.Try):
-                for h in node.handlers:
-                    scan_scope(h.body, env)
-            for sub in ast.walk(node):
-                if isinstance(sub, (ast.FunctionDef, ast.AsyncFunctionDef, ast.ClassDef)):
-                    continue
-                if not isinstance(sub, ast.Call) or not sub.args:
-                    continue
-                fn = sub.func
-                is_subproc = (
-                    isinstance(fn, ast.Attribute)
-                    and isinstance(fn.value, ast.Name)
-                    and (
-                        (fn.value.id == "subprocess" and fn.attr in ("run", "Popen", "call", "check_call", "check_output"))
-                        or (fn.value.id == "os" and (fn.attr in ("system", "popen") or fn.attr.startswith(("exec", "spawn"))))
-                    )
-                )
-                is_sp_exec = imports_sp_execute and isinstance(fn, ast.Name) and fn.id == "execute"
-                if is_subproc or is_sp_exec:
-                    if b := _resolve_cmd_node(sub.args[0], env):
-                        progs.add(b)
+                check_expr(node.value, env)
+                continue
+            if isinstance(node, (ast.If, ast.For, ast.AsyncFor, ast.While, ast.With, ast.AsyncWith, ast.Try)):
+                for fld in ("test", "iter", "items"):
+                    part = getattr(node, fld, None)
+                    if isinstance(part, ast.AST):
+                        check_expr(part, env)
+                    elif isinstance(part, list):
+                        for item in part:
+                            check_expr(item, env)
+                for attr in ("body", "orelse", "finalbody"):
+                    sub_stmts = getattr(node, attr, None)
+                    if isinstance(sub_stmts, list) and sub_stmts:
+                        scan_scope(sub_stmts, env)
+                if isinstance(node, ast.Try):
+                    for h in node.handlers:
+                        scan_scope(h.body, env)
+                continue
+            check_expr(node, env)
 
     scan_scope(getattr(tree, "body", []), {})
     return progs

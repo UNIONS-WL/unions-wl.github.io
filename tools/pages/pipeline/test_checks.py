@@ -408,6 +408,18 @@ def run(conn):
             pipeline_build.fmt_text("z/z2, Photo-z and `u, g, r`"),
             "<i>z</i>/z2, Photo-z and <code>u, g, r</code>",
         )
+        self.assertEqual(
+            pipeline_build._fmt_decided({"date": "26 December 2026", "why": "after a comparison on real tiles"}),
+            "Decided 26 December 2026, after a comparison on real tiles.",
+        )
+        self.assertEqual(
+            pipeline_build._fmt_decided({"date": "21 December 2026"}),
+            "Decided 21 December 2026.",
+        )
+        self.assertEqual(
+            pipeline_build._fmt_decided("after a test, 25 December 2026"),
+            "Decided 25 December 2026, after a test.",
+        )
 
 
 if __name__ == "__main__":

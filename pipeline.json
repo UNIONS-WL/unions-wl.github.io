@@ -1,6 +1,6 @@
 {
-  "built_at": "2026-12-29T21:38:42Z",
-  "site_inputs_sha": "d23d62662040c350",
+  "built_at": "2026-12-29T21:43:17Z",
+  "site_inputs_sha": "74fb2243a05e38b9",
   "tested": {
     "tag": "survey-2",
     "shapepipe": {
@@ -34,7 +34,7 @@
     {
       "id": "masks",
       "repo": "shapepipe",
-      "read_at": "3d860319b",
+      "read_at": "d3b1ae66b",
       "read_at_found": true,
       "stale": false,
       "failed_checks": [],
@@ -71,7 +71,7 @@
     {
       "id": "psf",
       "repo": "shapepipe",
-      "read_at": "3d860319b",
+      "read_at": "d3b1ae66b",
       "read_at_found": true,
       "stale": false,
       "failed_checks": [],
@@ -122,7 +122,7 @@
     {
       "id": "detect",
       "repo": "shapepipe",
-      "read_at": "3d860319b",
+      "read_at": "d3b1ae66b",
       "read_at_found": true,
       "stale": false,
       "failed_checks": [],
@@ -165,7 +165,7 @@
     {
       "id": "photometry",
       "repo": "shapepipe",
-      "read_at": "3d860319b",
+      "read_at": "d3b1ae66b",
       "read_at_found": true,
       "stale": false,
       "failed_checks": [],
@@ -206,22 +206,15 @@
       "programs": [
         "funpack"
       ],
-      "commits_since_read": [
-        {
-          "sha": "d3b1ae66b8ec6d9fd25ed086e9ae5795627c0e5a",
-          "short": "d3b1ae66b",
-          "date": "2026-12-29",
-          "subject": "Colors take the sky close around each galaxy, Subaru's own PSF and a wider aperture"
-        }
-      ],
-      "commits_since_read_total": 1,
+      "commits_since_read": [],
+      "commits_since_read_total": 0,
       "changed_since_tested": true,
       "commits_since_tested_total": 9
     },
     {
       "id": "photoz",
       "repo": "shapepipe",
-      "read_at": "3d860319b",
+      "read_at": "d3b1ae66b",
       "read_at_found": true,
       "stale": false,
       "failed_checks": [],
@@ -267,7 +260,7 @@
     {
       "id": "shapes",
       "repo": "shapepipe",
-      "read_at": "3d860319b",
+      "read_at": "d3b1ae66b",
       "read_at_found": true,
       "stale": false,
       "failed_checks": [],
@@ -308,22 +301,15 @@
         "sqlitedict"
       ],
       "programs": [],
-      "commits_since_read": [
-        {
-          "sha": "d3b1ae66b8ec6d9fd25ed086e9ae5795627c0e5a",
-          "short": "d3b1ae66b",
-          "date": "2026-12-29",
-          "subject": "Colors take the sky close around each galaxy, Subaru's own PSF and a wider aperture"
-        }
-      ],
-      "commits_since_read_total": 1,
+      "commits_since_read": [],
+      "commits_since_read_total": 0,
       "changed_since_tested": true,
       "commits_since_tested_total": 16
     },
     {
       "id": "catalog",
       "repo": "shapepipe",
-      "read_at": "3d860319b",
+      "read_at": "d3b1ae66b",
       "read_at_found": true,
       "stale": false,
       "failed_checks": [],
@@ -365,25 +351,17 @@
       "programs": [
         "sacct",
         "scancel",
-        "squeue",
-        "taskset"
+        "squeue"
       ],
-      "commits_since_read": [
-        {
-          "sha": "d3b1ae66b8ec6d9fd25ed086e9ae5795627c0e5a",
-          "short": "d3b1ae66b",
-          "date": "2026-12-29",
-          "subject": "Colors take the sky close around each galaxy, Subaru's own PSF and a wider aperture"
-        }
-      ],
-      "commits_since_read_total": 1,
+      "commits_since_read": [],
+      "commits_since_read_total": 0,
       "changed_since_tested": true,
       "commits_since_tested_total": 6
     },
     {
       "id": "calibrate",
       "repo": "sp_validation",
-      "read_at": "4fc5e35e",
+      "read_at": "5b9ab6f2",
       "read_at_found": true,
       "stale": false,
       "failed_checks": [],
@@ -441,7 +419,7 @@
     {
       "id": "test",
       "repo": "sp_validation",
-      "read_at": "4fc5e35e",
+      "read_at": "5b9ab6f2",
       "read_at_found": true,
       "stale": false,
       "failed_checks": [],
@@ -546,9 +524,6 @@
     "squeue": [
       "catalog"
     ],
-    "taskset": [
-      "catalog"
-    ],
     "vcp": [
       "calibrate",
       "test"
@@ -561,26 +536,11 @@
       ],
       "role": "theory"
     },
-    "colorama": {
-      "steps": [
-        "test"
-      ],
-      "role": ""
-    },
     "cosmo_numba": {
       "steps": [
         "test"
       ],
       "role": "E and B modes"
-    },
-    "cs_util": {
-      "steps": [
-        "psf",
-        "shapes",
-        "calibrate",
-        "test"
-      ],
-      "role": ""
     },
     "galsim": {
       "steps": [
@@ -590,14 +550,6 @@
       ],
       "role": "measures the moments of stars and PSFs, and converts between pixel and sky coordinates"
     },
-    "healpy": {
-      "steps": [
-        "photometry",
-        "calibrate",
-        "test"
-      ],
-      "role": "reads the dust map"
-    },
     "healsparse": {
       "steps": [
         "catalog",
@@ -605,15 +557,6 @@
         "test"
       ],
       "role": "stores the sky masks and the maps of exposures"
-    },
-    "hpgeom": {
-      "steps": [
-        "photometry",
-        "catalog",
-        "calibrate",
-        "test"
-      ],
-      "role": ""
     },
     "jax": {
       "steps": [
@@ -623,25 +566,6 @@
         "shapes"
       ],
       "role": "compiles our fits for GPUs, and the PSF fit for CPUs as well"
-    },
-    "lenspack": {
-      "steps": [
-        "test"
-      ],
-      "role": ""
-    },
-    "lsdb": {
-      "steps": [
-        "calibrate",
-        "test"
-      ],
-      "role": "reads the survey catalog block by block"
-    },
-    "modopt": {
-      "steps": [
-        "shapes"
-      ],
-      "role": ""
     },
     "narcissus": {
       "steps": [
@@ -684,29 +608,11 @@
       ],
       "role": "PSF leakage"
     },
-    "smokescreen": {
-      "steps": [
-        "test"
-      ],
-      "role": ""
-    },
-    "sympy": {
-      "steps": [
-        "test"
-      ],
-      "role": ""
-    },
     "treecorr": {
       "steps": [
         "test"
       ],
       "role": "correlation functions"
-    },
-    "uncertainties": {
-      "steps": [
-        "test"
-      ],
-      "role": ""
     },
     "weightmask": {
       "steps": [
@@ -1066,7 +972,10 @@
       "step": "shapes",
       "what": "Defects weighted as in DES Y6",
       "note": "On simulated tiles, shape scatter is lower if a defect and its three quarter-turn rotations have zero weight.",
-      "decided": "after a comparison on simulated tiles, 25 December 2026",
+      "decided": {
+        "date": "25 December 2026",
+        "why": "after a comparison on simulated tiles"
+      },
       "before": "part",
       "tested": "not",
       "edge": "not",
@@ -1094,7 +1003,10 @@
       "step": "test",
       "what": "Everything reproducible with ASTRA and Lightcone",
       "note": "The catalog and 3×2pt analyses run in Lightcone. ShapePipe runs in Snakemake, with its choices recorded in ASTRA files.",
-      "decided": "in this form, 26 December 2026",
+      "decided": {
+        "date": "26 December 2026",
+        "why": "in this form"
+      },
       "before": "part",
       "tested": "part",
       "edge": "part",
@@ -1308,7 +1220,10 @@
       "step": "shapes",
       "what": "Individual Subaru exposures in place of coadds",
       "note": "On real tiles the coadd did as well, once its PSF left out missing visits. Single exposures would need 1.2 million CCD images.",
-      "decided": "after a comparison on real tiles, 26 December 2026",
+      "decided": {
+        "date": "26 December 2026",
+        "why": "after a comparison on real tiles"
+      },
       "before": "not",
       "tested": "not",
       "edge": "not",
@@ -1323,7 +1238,10 @@
       "step": "psf",
       "what": "Internal galaxy color gradients included in the PSF",
       "note": "The estimated bias is far below 10⁻³.",
-      "decided": "left out for this version, 24 December 2026",
+      "decided": {
+        "date": "24 December 2026",
+        "why": "left out for this version"
+      },
       "before": "not",
       "tested": "not",
       "edge": "not",
@@ -1338,7 +1256,9 @@
       "step": "shapes",
       "what": "A new shape estimator in place of ngmix's Gaussian",
       "note": "This survey retains the ngmix model.",
-      "decided": "21 December 2026",
+      "decided": {
+        "date": "21 December 2026"
+      },
       "before": "not",
       "tested": "not",
       "edge": "not",
