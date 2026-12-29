@@ -115,3 +115,4 @@ main.pipe{max-width:1000px}.pipe>*{max-width:740px}.pipe>.wide{max-width:none}
  a{color:inherit;text-decoration:none}
 }
 .fold>summary{list-style:none;color:inherit}.fold>summary::-webkit-details-marker{display:none}.fold>summary h3{display:inline-block}.fold>summary::after{content:"\00a0▾";font:13px var(--sans);color:var(--soft)}.fold:not([open])>summary::after{content:"\00a0▸"}
+.pic{margin:0 0 14px!important;padding:0!important;border:0!important;background:none!important}.pic img{width:100%;max-width:340px;height:auto;border-radius:3px}.pic figcaption{font:14px/1.45 var(--sans);color:var(--soft);margin-top:7px;max-width:340px}

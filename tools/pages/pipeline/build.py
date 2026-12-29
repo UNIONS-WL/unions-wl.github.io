@@ -339,7 +339,10 @@ def _render_step_panel(
 
     cap_html = ""
     if stamp_info.get("caption"):
-        cap_html = f"<h4>Picture</h4><p>{fmt_text(stamp_info['caption'])}</p>"
+        cap_html = (
+            f'<figure class="pic"><img src="pipeline/stamps/{_esc(step["id"])}.webp" width="440" height="440" loading="lazy" '
+            f'alt="{_esc(stamp_info.get("alt", ""))}"><figcaption>{fmt_text(stamp_info["caption"])}</figcaption></figure>'
+        )
 
     read_at = str(step.get("read_at") or "")
     state_parts = []
@@ -376,11 +379,11 @@ def _render_step_panel(
     return (
         f'<section class="panel" id="panel-{_esc(sid)}" role="region" aria-labelledby="step-h-{_esc(sid)}">'
         f'<div class="txt">{txt_html}{choices_html}</div>'
-        f'<div class="fact">'
+        f'<div class="fact">{cap_html}'
         f"<h4>Takes</h4>{takes_html}"
         f"<h4>Gives</h4>{gives_html}"
         f"<h4>Code</h4>{files_ul}{code_p}"
-        f"{ev_html}{cap_html}"
+        f"{ev_html}"
         f"<h4>State of this text</h4>{''.join(state_parts)}"
         f"</div></section>"
     )
@@ -894,8 +897,8 @@ def build(
 
     asks_buf.append("</div>")
 
-    pictures = ("The pictures are drawings for now; cutouts of one real tile will replace them."
-                if stamps_meta.get("drawn") else "The pictures follow one patch of real sky through them.")
+    pictures = ("The pictures follow one patch of sky that a satellite crossed during one exposure. Its trail is masked in step 1, "
+                "is still there in the coadds of steps 3 and 4, which are made elsewhere, and is gone from the shapes in step 6.")
     live_html = (
         f'<p class="live" data-sp-sha="{_esc(edge_sp_info["sha"])}" data-spv-sha="{_esc(edge_spv_info["sha"])}">'
         f"<i></i><span>Read from ShapePipe at "

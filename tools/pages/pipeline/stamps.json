@@ -1,39 +1,38 @@
 {
- "drawn": true,
  "masks": {
-  "alt": "Simulated single exposure with cosmic rays, bleed trail and satellite trail highlighted in orange.",
-  "caption": "Drawing: single r-band exposure with masked defects highlighted in orange."
+  "caption": "One r exposure of a patch 40″ wide on tile 130.325. Pixels without weight are orange. They belong to the trail of a satellite and to cosmic rays.",
+  "alt": "Single r-band exposure cutout of a 40-arcsecond patch of sky showing a bright diagonal satellite trail and cosmic-ray hits masked in orange."
  },
  "psf": {
-  "alt": "Focal plane layout of CCDs with PSF ellipticity whiskers.",
-  "caption": "Drawing: focal-plane PSF ellipticity across the CCD array."
+  "caption": "The ellipticity of the fitted PSF on the 40 CCDs of the same exposure. Each line shows its direction and its size, which is 6% at most. The patch lies on the outlined CCD.",
+  "alt": "Layout of the 40 MegaCam CCDs with cream line segments showing the smooth focal-plane variation of the fitted PSF ellipticity across the mosaic."
  },
  "detect": {
-  "alt": "Coadd image with blue outlines around detected objects.",
-  "caption": "Drawing: r-band coadd with detected object footprints in blue."
+  "caption": "The same patch on the r coadd, with the outlines of the detected objects. The coadd was made elsewhere and holds a remnant of the trail, and parts of it are detected. Step 6 no longer finds them.",
+  "alt": "Night-toned r-band coadd cutout of the 40-arcsecond patch with light-blue outlines drawn around each detected galaxy, star, and split pair."
  },
  "photometry": {
-  "alt": "Multi-band color image of the same patch of sky.",
-  "caption": "Drawing: multi-band color view of the patch."
+  "caption": "The patch in color, from g (Subaru), r (CFHT) and z (Subaru). The remnant of the trail is green because it is in r alone.",
+  "alt": "Color astronomical image of the 40-arcsecond patch built from g, r, and z coadds, showing blue, golden, and red galaxies and stars against a dark sky."
  },
  "photoz": {
-  "alt": "Five-band galaxy fluxes and redshift probability curve.",
-  "caption": "Drawing: five-band fluxes and template redshift distribution."
+  "caption": "A galaxy of r = 22.7 in the patch. Above are its fluxes in u, g, r, i and z with the best template, and below is the probability of its redshift, 0.66 ± 0.05.",
+  "alt": "Two-part diagram showing five colored flux measurements with error bars along a fitted template curve above a peaked photometric redshift posterior distribution."
  },
  "shapes": {
-  "alt": "Five sheared metacalibration images in a cross with detection outlines.",
-  "caption": "Drawing: unsheared image at center surrounded by four sheared copies."
+  "caption": "In the middle is the patch after metacalibration, and around it the change of the image under a shear of 1% in four directions. The trail is gone, because its pixels have no weight. Each image has detections of its own, in blue.",
+  "alt": "Cross of five square insets showing the unsheared metacalibrated patch in the center and four sheared-minus-unsheared difference maps around it, with blue detection outlines."
  },
  "catalog": {
-  "alt": "Dimmed coadd overlaid with fitted galaxy ellipses.",
-  "caption": "Drawing: dimmed coadd with fitted galaxy shapes overlaid."
+  "caption": "The fitted ellipses on the dimmed coadd. Blue galaxies are in the shear sample. Gray objects are not, such as stars and small or faint objects.",
+  "alt": "Dimmed r-band coadd cutout overlaid with fitted galaxy ellipses, with shear-sample galaxies outlined in light blue and excluded objects in grey."
  },
  "calibrate": {
-  "alt": "Two-dimensional grid of mean shear response across size and signal-to-noise bins.",
-  "caption": "Drawing: mean shear response across size and S/N bins."
+  "caption": "The mean response to shear in cells of S/N (upward) and of size relative to the PSF (to the right), on 995 test tiles. It rises from 0.12 to 1.12.",
+  "alt": "Eight-by-eight color grid shaded from dark indigo in the lower left to bright cream in the upper right, representing mean shear response across bins of signal-to-noise and size."
  },
  "test": {
-  "alt": "Simulated sky patch with known shear.",
-  "caption": "Drawing: simulated tile for shear recovery and null tests."
+  "caption": "A patch of the same width on a simulated tile, drawn by Narcissus with a known shear.",
+  "alt": "Night-toned 40-arcsecond cutout of a simulated r-band sky tile showing synthetic galaxies and a close pair with the same stretch and noise texture as the real coadd."
  }
 }

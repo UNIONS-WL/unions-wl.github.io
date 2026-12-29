@@ -133,7 +133,7 @@ steps:
   evidence:
   - name: Reasons for a new catalog
     href: explainers/new-catalog.html
-  read_at: d3b1ae66b
+  read_at: 15a034c3a
   checks:
   - setting:
       exposure_masking: weightmask
@@ -269,7 +269,7 @@ steps:
   evidence:
   - name: PSF explainer
     href: explainers/psf.html
-  read_at: d3b1ae66b
+  read_at: 15a034c3a
   checks:
   - setting:
       psf_model: fitted
@@ -392,7 +392,7 @@ steps:
     href: explainers/metadetection.html
   - name: Reasons for a new catalog
     href: explainers/new-catalog.html
-  read_at: d3b1ae66b
+  read_at: 15a034c3a
   checks:
   - runs:
       rule: tile_photometry
@@ -505,7 +505,7 @@ steps:
   evidence:
   - name: Reasons for a new catalog
     href: explainers/new-catalog.html
-  read_at: d3b1ae66b
+  read_at: 15a034c3a
   checks:
   - setting:
       photometry.bands: u,g,r,i,z/z2
@@ -617,7 +617,7 @@ steps:
     href: explainers/psf.html
   - name: Reasons for a new catalog
     href: explainers/new-catalog.html
-  read_at: d3b1ae66b
+  read_at: 15a034c3a
   checks:
   - setting:
       photometry.photoz_weights:
@@ -758,7 +758,7 @@ steps:
     href: explainers/metadetection.html
   - name: Multi-band shapes explainer
     href: explainers/bands.html
-  read_at: d3b1ae66b
+  read_at: 15a034c3a
   checks:
   - setting:
       hsc_z_dir:
@@ -881,7 +881,7 @@ steps:
   evidence:
   - name: Reasons for a new catalog
     href: explainers/new-catalog.html
-  read_at: d3b1ae66b
+  read_at: 15a034c3a
   checks:
   - runs:
       rule: tile_make_cat
@@ -999,7 +999,7 @@ steps:
     href: explainers/metadetection.html
   - name: Multi-band shapes explainer
     href: explainers/bands.html
-  read_at: 5b9ab6f2
+  read_at: 51ca45c0
   checks:
   - has:
       file: config/calibration/mask_per_image_detection.yaml
@@ -1131,7 +1131,7 @@ steps:
     href: explainers/psf.html
   - name: Analyses in Lightcone
     href: analyses.html
-  read_at: 5b9ab6f2
+  read_at: 51ca45c0
   checks:
   - loads:
       rule: im_generate

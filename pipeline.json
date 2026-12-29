@@ -1,6 +1,6 @@
 {
-  "built_at": "2026-12-29T21:55:22Z",
-  "site_inputs_sha": "09e5198367b72e72",
+  "built_at": "2026-12-29T23:46:29Z",
+  "site_inputs_sha": "d8feffcfd3ad2e55",
   "tested": {
     "tag": "survey-2",
     "shapepipe": {
@@ -18,23 +18,23 @@
   },
   "edge": {
     "shapepipe": {
-      "sha": "d3b1ae66b8ec6d9fd25ed086e9ae5795627c0e5a",
-      "short": "d3b1ae66b",
-      "date": "2026-12-29T21:58:47+01:00",
-      "subject": "Colors take the sky close around each galaxy, Subaru's own PSF and a wider aperture"
+      "sha": "15a034c3aac608dcd4343702e73fc69669abfb41",
+      "short": "15a034c3a",
+      "date": "2026-12-29T22:12:54+01:00",
+      "subject": "Sort exposure list in find_exposures so order does not depend on PYTHONHASHSEED"
     },
     "sp_validation": {
-      "sha": "5b9ab6f26171678d193d2f8354319f2daaf50541",
-      "short": "5b9ab6f2",
-      "date": "2026-12-29T21:13:45Z",
-      "subject": "Add Paper II B-mode version-comparison figures and CLI to dashboard and Lightcone Studio"
+      "sha": "51ca45c0da26f007d7f02d4d506ba9df9c6da01a",
+      "short": "51ca45c0",
+      "date": "2026-12-29T22:19:02Z",
+      "subject": "Default B-mode plots to 1-250 arcmin and keep only Paper II version-comparison and PTE-matrix outputs in Lightcone"
     }
   },
   "steps": [
     {
       "id": "masks",
       "repo": "shapepipe",
-      "read_at": "d3b1ae66b",
+      "read_at": "15a034c3a",
       "read_at_found": true,
       "stale": false,
       "failed_checks": [],
@@ -65,13 +65,13 @@
       "programs": [],
       "commits_since_read": [],
       "commits_since_read_total": 0,
-      "changed_since_tested": false,
-      "commits_since_tested_total": 0
+      "changed_since_tested": true,
+      "commits_since_tested_total": 1
     },
     {
       "id": "psf",
       "repo": "shapepipe",
-      "read_at": "d3b1ae66b",
+      "read_at": "15a034c3a",
       "read_at_found": true,
       "stale": false,
       "failed_checks": [],
@@ -117,12 +117,12 @@
       "commits_since_read": [],
       "commits_since_read_total": 0,
       "changed_since_tested": true,
-      "commits_since_tested_total": 2
+      "commits_since_tested_total": 4
     },
     {
       "id": "detect",
       "repo": "shapepipe",
-      "read_at": "d3b1ae66b",
+      "read_at": "15a034c3a",
       "read_at_found": true,
       "stale": false,
       "failed_checks": [],
@@ -159,13 +159,13 @@
       "programs": [],
       "commits_since_read": [],
       "commits_since_read_total": 0,
-      "changed_since_tested": false,
-      "commits_since_tested_total": 0
+      "changed_since_tested": true,
+      "commits_since_tested_total": 1
     },
     {
       "id": "photometry",
       "repo": "shapepipe",
-      "read_at": "d3b1ae66b",
+      "read_at": "15a034c3a",
       "read_at_found": true,
       "stale": false,
       "failed_checks": [],
@@ -214,7 +214,7 @@
     {
       "id": "photoz",
       "repo": "shapepipe",
-      "read_at": "d3b1ae66b",
+      "read_at": "15a034c3a",
       "read_at_found": true,
       "stale": false,
       "failed_checks": [],
@@ -260,7 +260,7 @@
     {
       "id": "shapes",
       "repo": "shapepipe",
-      "read_at": "d3b1ae66b",
+      "read_at": "15a034c3a",
       "read_at_found": true,
       "stale": false,
       "failed_checks": [],
@@ -288,6 +288,7 @@
         "galsim",
         "h5py",
         "healpy",
+        "healsparse",
         "hpgeom",
         "jax",
         "modopt",
@@ -304,12 +305,12 @@
       "commits_since_read": [],
       "commits_since_read_total": 0,
       "changed_since_tested": true,
-      "commits_since_tested_total": 16
+      "commits_since_tested_total": 17
     },
     {
       "id": "catalog",
       "repo": "shapepipe",
-      "read_at": "d3b1ae66b",
+      "read_at": "15a034c3a",
       "read_at_found": true,
       "stale": false,
       "failed_checks": [],
@@ -356,12 +357,12 @@
       "commits_since_read": [],
       "commits_since_read_total": 0,
       "changed_since_tested": true,
-      "commits_since_tested_total": 6
+      "commits_since_tested_total": 7
     },
     {
       "id": "calibrate",
       "repo": "sp_validation",
-      "read_at": "5b9ab6f2",
+      "read_at": "51ca45c0",
       "read_at_found": true,
       "stale": false,
       "failed_checks": [],
@@ -419,7 +420,7 @@
     {
       "id": "test",
       "repo": "sp_validation",
-      "read_at": "5b9ab6f2",
+      "read_at": "51ca45c0",
       "read_at_found": true,
       "stale": false,
       "failed_checks": [],
@@ -1186,12 +1187,10 @@
       "decided": "",
       "before": "part",
       "tested": "in",
-      "edge": "part",
+      "edge": "in",
       "hand": false,
       "hand_reason": "",
-      "failed_checks_edge": [
-        "has src/sp_validation/dashboard/versions.py: pattern '\\\\A(?![\\\\s\\\\S]*scale_cut=\\\\(12\\\\.0, 83\\\\.0\\\\))' not matched"
-      ]
+      "failed_checks_edge": []
     },
     {
       "id": "paper-ii-bmode-plots",
@@ -1201,13 +1200,10 @@
       "decided": "",
       "before": "part",
       "tested": "part",
-      "edge": "part",
+      "edge": "in",
       "hand": false,
       "hand_reason": "",
-      "failed_checks_edge": [
-        "has papers/tomographic/catalog/analyses/data_vectors/astra.yaml: pattern '\\\\A(?![\\\\s\\\\S]*_b_tomo_figure:)' not matched",
-        "has papers/tomographic/catalog/analyses/data_vectors/astra.yaml: pattern 'pte_matrices' not matched"
-      ]
+      "failed_checks_edge": []
     },
     {
       "id": "keep-size-cut-at-9",
