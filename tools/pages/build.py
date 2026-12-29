@@ -1,4 +1,4 @@
-"""Write the site's own pages, the landing page and the pages on the new shear catalog, and give the
+"""Write the site's own pages, the main page and its four parts, and give the
 pages that other programs write a link back to them.
 
     python tools/pages/build.py [version]
@@ -20,12 +20,20 @@ site = here.parent.parent
 version = sys.argv[1] if len(sys.argv) > 1 else "survey-2"
 data = json.loads((here / "data/fixed.json").read_text()) | json.loads((here / f"data/{version}.json").read_text())
 
-PAGES = [  # file, name in the menu, claim on the landing page
-    ("detection.html", "Metadetection", "Repeating the detection on each sheared image removes most of the multiplicative bias."),
+PARTS = [("progress.html", "Progress"), ("explainers/", "Explainers"), ("analyses.html", "Analyses"), ("status.html", "Status")]
+TOPICS = [  # file, name, what the page shows
+    ("metadetection.html", "Metadetection", "Repeating the detection on each sheared image removes most of the multiplicative bias."),
     ("bands.html", "Bands", "Subaru <i>g</i> and <i>z</i> add shear information and don't change the shear."),
     ("psf.html", "PSF", "The PSF's contribution to the shear correlation stays below 1% from 4 to 250′, where that of v2.0.1 grows with angle."),
     ("b-modes.html", "B-modes", "No B-mode is detected between 1 and 250′ on the test tiles."),
 ]
+MOVED = {  # an address that has been public keeps working
+    "shear-catalog/index.html": "../explainers/new-catalog.html",
+    "shear-catalog/detection.html": "../explainers/metadetection.html",
+    "shear-catalog/bands.html": "../explainers/bands.html",
+    "shear-catalog/psf.html": "../explainers/psf.html",
+    "shear-catalog/b-modes.html": "../explainers/b-modes.html",
+}
 
 
 def get(key):
@@ -50,22 +58,26 @@ def fill(m):
     if kind == "evidence":
         return evidence(data)
     if kind == "claims":
-        return "".join(f'<a href="shear-catalog/{f}"><h3>{n}</h3><p>{c}</p></a>' for f, n, c in PAGES)
+        return "".join(f'<a href="{f}"><h3>{n}</h3><p>{c}</p></a>' for f, n, c in TOPICS)
     raise KeyError(m[0])
 
 
-def page(content, out, root, title, here_file):
-    body = re.sub(r"\{\{([^}]+)\}\}", fill, (here / "content" / content).read_text())
-    menu = [("shear-catalog/", "New shear catalog"), *((f"shear-catalog/{f}", n) for f, n, _ in PAGES)]
-    links = "".join(f'<a href="{root}{h}"{" aria-current=page" if h == here_file else ""}>{n}</a>' for h, n in menu)
-    out.parent.mkdir(exist_ok=True)
-    out.write_text(f"""<!doctype html>
+def links(items, current, root=""):
+    return "".join(f'<a href="{root}{h}"{" aria-current=page" if h == current else ""}>{n}</a>' for h, n in items)
+
+
+def page(name, title, part=""):
+    topic = name.removeprefix("explainers/") if name.startswith("explainers/") else ""
+    root = "../" if topic else ""
+    body = re.sub(r"\{\{([^}]+)\}\}", fill, (here / "content" / name).read_text())
+    sub = f'<nav class="sub">{links([("new-catalog.html", "New catalog"), *((f, n) for f, n, _ in TOPICS)], topic)}</nav>' if topic else ""
+    (site / name).write_text(f"""<!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="robots" content="noindex, nofollow"><title>{title}</title>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=IBM+Plex+Mono&family=IBM+Plex+Sans:wght@400;600&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="{root}pages.css"></head><body>
-<header class="top"><nav><a class="home" href="{root or './'}"><img src="{root}logo.png" alt="">UNIONS weak lensing</a>{links}</nav></header>
+<header class="top"><nav><a class="home" href="{root or './'}"><img src="{root}logo.png" alt="">UNIONS weak lensing</a>{links(PARTS, part, root)}</nav>{sub}</header>
 <main>
 {body}
 <footer class="wide">UNIONS weak lensing. Results are blinded. Written by Claude Opus on behalf of Cail Daley.</footer>
@@ -73,10 +85,16 @@ def page(content, out, root, title, here_file):
 """)
 
 
-page("index.html", site / "index.html", "", "UNIONS weak lensing", "")
-page("shear-catalog.html", site / "shear-catalog/index.html", "../", "A new UNIONS shear catalog", "shear-catalog/")
-for f, n, _ in PAGES:
-    page(f, site / "shear-catalog" / f, "../", f"{n} | UNIONS shear catalog", f"shear-catalog/{f}")
+page("index.html", "UNIONS weak lensing")
+for f, n in PARTS:
+    page(f + "index.html" if f.endswith("/") else f, f"{n} | UNIONS weak lensing", f)
+page("explainers/new-catalog.html", "Reasons and evidence for a new UNIONS shear catalog", "explainers/")
+for f, n, _ in TOPICS:
+    page(f"explainers/{f}", f"{n} | UNIONS weak lensing", "explainers/")
+for old, new in MOVED.items():
+    (site / old).parent.mkdir(exist_ok=True)
+    (site / old).write_text(f'<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="robots" content="noindex, nofollow"><title>Moved</title>'
+                            f'<meta http-equiv="refresh" content="0; url={new}"></head><body><a href="{new}">This page has moved.</a> <a href="/">Main page</a></body></html>\n')
 (site / "pages.css").write_text((here / "pages.css").read_text())
 
 # Before </head>: at the start of <head> it breaks the Report's React hydration (#418).

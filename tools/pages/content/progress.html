@@ -1,0 +1,26 @@
+<h1>Progress of the UNIONS shear catalog</h1>
+<p class="by">Claude Opus on behalf of Cail Daley. The work is joint with Calum Murray. 29 December 2026.</p>
+<p class="lede">We are rebuilding the UNIONS shear catalog so that its systematic errors are small at every scale from 1 to 250′ and for blended galaxies too. The new pipeline has run on 995 test tiles. It has not run on the survey yet.</p>
+<h2>Goal</h2>
+<p>UNIONS has the area of a Stage III lensing survey, and its catalog should not limit what can be done with it. The first cosmic-shear analysis, on 3,500&nbsp;deg², had to leave out small and large scales because of B-modes and the PSF. We want a catalog for which such cuts are not needed.</p>
+<h2>Changes since v2.0.1</h2>
+<ul>
+<li><b>Galaxies are detected again on every sheared image.</b> This removes most of the bias from blended galaxies (<a href="explainers/metadetection.html">metadetection</a>).</li>
+<li><b>Shapes use <i>g</i> and <i>z</i> as well as <i>r</i></b> (<a href="explainers/bands.html">bands</a>).</li>
+<li><b>The PSF is fitted to pixels across the whole focal plane,</b> and evaluated at each galaxy's color. Its contribution to the shear correlation no longer grows with angle (<a href="explainers/psf.html">PSF</a>).</li>
+<li><b>Detection and photometry are our own,</b> in one program with the shape measurement (<a href="explainers/new-catalog.html#comparison">comparison with the DR6 catalog and PhotoPipe</a>).</li>
+<li><b>No B-mode is detected</b> on the test tiles between 1 and 250′ (<a href="explainers/b-modes.html">B-modes</a>).</li>
+</ul>
+<h2>Present work</h2>
+<p>The comparison with Euclid shows that we detect too many false objects in the light of bright stars and galaxies. The comparison with PhotoPipe shows that our colors of faint galaxies vary more between overlapping tiles. Both are being repaired before the last run on the test tiles.</p>
+<h2>Next steps</h2>
+<p>After that run come one block of sky on each of two clusters and then the survey. The first 4,000 tiles are the first sky that the pipeline has not been tested on, and they will show whether the results on the test tiles hold.</p>
+<h2>Log</h2>
+<dl class="log">
+<dt>29 December</dt><dd>The PSF's contribution to the shear is compared with v2.0.1 from 1 to 250′. Our detections are compared with Euclid DR1 and our photometry with PhotoPipe.</dd>
+<dt>29 December</dt><dd>Version <code>survey-2</code> passes its B-mode tests on 243&nbsp;deg². It is the first version that detects galaxies in all bands together.</dd>
+<dt>28 December</dt><dd>On the first 25 newly drawn pairs of simulated tiles, <i>g</i> and <i>z</i> do not change the shear.</dd>
+<dt>25 December</dt><dd>Version <code>survey-1</code> is tagged. It measures shapes in <i>r</i> and <i>z</i>, with galaxies detected in <i>r</i>.</dd>
+<dt>23 December</dt><dd>On 220 simulated tiles, metadetection takes the multiplicative bias from −17&nbsp;×&nbsp;10⁻³ to −2&nbsp;×&nbsp;10⁻³.</dd>
+<dt>20 December</dt><dd>The release candidate v2.1.0-rc.2 is complete on 14,383 tiles. It detects galaxies once and was used to test a revised PSF and calibration.</dd>
+</dl>

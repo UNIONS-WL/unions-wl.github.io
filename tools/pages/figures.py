@@ -145,7 +145,7 @@ def power(d):
 def evidence(d):
     k, b = d["leak"], d["bmodes"]
     rows = [
-        ["Shear bias <i>m</i>, blends included", f"({cell(d['m']['all'], 1)}) × 10⁻³", "within two errors of 0", '<a href="detection.html">metadetection</a>'],
+        ["Shear bias <i>m</i>, blends included", f"({cell(d['m']['all'], 1)}) × 10⁻³", "within two errors of 0", '<a href="metadetection.html">metadetection</a>'],
         ["Shift of <i>m</i> from <i>g</i> and <i>z</i>", f"({cell(d['m']['diff'], 1)}) × 10⁻³", "3 × 10⁻³, for 100 pairs", '<a href="bands.html">bands</a>'],
         ["PSF contribution to ξ₊, 20 to 30′", "0.2% (0 to 0.7%)", "10%; v2.0.1 has 1.7 to 3.7%", '<a href="psf.html">PSF, 1 to 250′</a>'],
         ["PSF contribution to ξ₊, 100 to 250′", "below 2.4% at 68%", "10%; v2.0.1 has 4 to 35%", '<a href="psf.html">PSF, 1 to 250′</a>'],
