@@ -84,7 +84,7 @@ def excess(d):
 
 def leak(d):
     k = d["leak"]
-    s = [series("search in all bands", "new", k["search_all"]), series("search in r alone", "grey", k["search_r"], shape="square")]
+    s = [series("detection in all bands", "new", k["search_all"]), series("detection in r alone", "grey", k["search_r"], shape="square")]
     return fig(points(s, "leakage α of the r PSF", (-.07, .03), "Leakage of the r PSF for all, bright and faint galaxies", x=k["bins"],
                       bands=[(-.015, .015, "limit")], digits=3, height=300),
                f"<b>Leakage of the <i>r</i> PSF</b> on {d['tiles']} real tiles.")
