@@ -24,7 +24,7 @@ data = json.loads((here / "data/fixed.json").read_text()) | json.loads((here / f
 PARTS = [("progress.html", "Progress"), ("explainers/", "Explainers"), ("analyses.html", "Analyses"), ("status.html", "Status")]
 TOPICS = [  # file, name, what the page shows
     ("metadetection.html", "Metadetection", "Repeating the detection on each sheared image removes most of the multiplicative bias."),
-    ("bands.html", "Bands", "Subaru <i>g</i> and <i>z</i> add shear information and don't change the shear."),
+    ("bands.html", "Bands", "Subaru <i>g</i> and <i>z</i> add 21% shear information where both exist and don't change the shear."),
     ("psf.html", "PSF", "The PSF's contribution to the shear correlation stays below 1% from 4 to 250′. In v2.0.1 it grows to about 4%."),
     ("b-modes.html", "B-modes", "No B-mode is detected between 1 and 250′ on the test tiles. v2.0.1 has a small one on its whole area."),
 ]

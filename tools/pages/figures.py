@@ -60,6 +60,21 @@ def bands_m(d):
                table(["magnitude", "r, g and z", "r alone"], [[b.replace("|", ", "), cell(p, 1), cell(q, 1)] for b, p, q in zip(x["bins"], x["rgz"], x["ronly"])]))
 
 
+def gain(d):
+    g, W = d["gain"], 430
+    a = [series("r, g and z", "new", g["rgz"]), series("r and z", "gold", g["rz"], shape="diamond"), series("r and g", "third", g["rg"], shape="square")]
+    out = [f"<div><h4>{t}</h4>" + points(s, "gain in information  [%]", (-8, 56), f"Gain in shear information, {t}", x=g["bins"], xlabel="galaxies brighter than r", height=320, W=W, key=False) + "</div>"
+           for t, s in ((f"{g['tiles_gz']} tiles with g and z", a), (f"{g['tiles_g']} tiles with g alone", [series("r and g", "third", g["rg_only"], shape="square")]))]
+    rows = [[b, *(cell(g[k][i], 1) for k in ("rgz", "rz", "rg", "rg_only"))] for i, b in enumerate(g["bins"])]
+    return fig(legend(a) + '<div class="pair">' + "".join(out) + "</div>", "<b>Gain in shear information over <i>r</i> alone on the same real tiles,</b> for all galaxies brighter than the magnitude on the axis. "
+               "The errors come from leaving out one tile at a time.", table(["r below", "r, g, z [%]", "r, z [%]", "r, g [%]", "r, g on tiles without z [%]"], rows))
+
+
+def bands_map(d):
+    key = legend([{"name": f"{n}, {a} deg²", "cls": c, "shape": "square"} for n, a, c in (("r, g and z", "3,372", "new"), ("r and g", "1,605", "third"), ("r and z", "31", "gold"), ("r alone", "525", "grey"))])
+    return fig(key + '<img src="bands-map.png" alt="Map of the survey by the bands that each tile has" style="width:100%;max-width:760px">', "<b>Bands available for the shapes in each tile of the survey,</b> with declination on the left. The areas leave out parts of tiles that Subaru did not cover.")
+
+
 def excess(d):
     e = d["excess"]
     s = [series("50 real tiles", "new", e["real"]), series("220 simulated tiles", "grey", e["sim"], shape="square")]
@@ -228,7 +243,8 @@ def evidence(d):
     k, b = d["leak"], d["bmodes"]
     rows = [
         ["Shear bias <i>m</i>, blends included", f"({cell(d['m']['all'], 1)}) × 10⁻³", "within two errors of 0", '<a href="metadetection.html">metadetection</a>'],
-        ["Shift of <i>m</i> from <i>g</i> and <i>z</i>", f"({cell(d['m']['diff'], 1)}) × 10⁻³", "3 × 10⁻³, for 100 pairs", '<a href="bands.html">bands</a>'],
+        ["Shift of <i>m</i> from <i>g</i> and <i>z</i>", f"({cell(d['m']['diff'], 1)}) × 10⁻³", "3 × 10⁻³", '<a href="bands.html">bands</a>'],
+        ["Shear information from <i>g</i> and <i>z</i>, <i>r</i> &lt; 24.5", f"{cell(d['gain']['rgz_245'], 1)}%", "above zero by three errors", '<a href="bands.html">bands</a>'],
         ["PSF contribution to ξ₊, 20 to 30′", "0.3% (−0.1 to 0.8%)", "10%; v2.0.1 has 1.3%", '<a href="psf.html">PSF, 1 to 250′</a>'],
         ["PSF contribution to ξ₊, 100 to 250′", "at most 0.8%, with 68% errors of 1 to 3%", "10%; v2.0.1 has 1.5 to 4%", '<a href="psf.html">PSF, 1 to 250′</a>'],
         ["PSF area on held-out stars", f"{cell(d['psf_area'], 3)}%", "0.25%", '<a href="psf.html">PSF</a>'],
@@ -242,4 +258,4 @@ def evidence(d):
     return table(["test", "result", "limit", "details"], rows)
 
 
-FIGURES = {f.__name__: f for f in (toy_m, once, once_short, m, bands_m, excess, leak, leak_v2, xisys, rho1, alpha, color, leak_g, cosebis, pure, power, euclid)}
+FIGURES = {f.__name__: f for f in (toy_m, once, once_short, m, bands_m, gain, bands_map, excess, leak, leak_v2, xisys, rho1, alpha, color, leak_g, cosebis, pure, power, euclid)}

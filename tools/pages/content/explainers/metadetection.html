@@ -18,7 +18,7 @@
 <h2>Bias on simulated tiles</h2>
 <p>The figure compares both methods on 220 simulated tiles with a known shear. Images, cuts and estimator are the same, and only the detection differs. Galaxies without a close neighbor give the same answer. With a neighbor at 1 to 1.5″ the shear from one detection is too low by 16%. This is the range of distances where the sketch places the bias. It is smaller here than in the sketch, because real pairs have more diverse sizes and brightness.</p>
 {{fig:once}}
-<p>These tiles were measured in <i>r</i>, with the PSF model of December's release candidate, which explains about −3 of the remaining bias. The current version gives <i>m</i>&nbsp;=&nbsp;({{pm:m.all:1}})&nbsp;×&nbsp;10⁻³ on {{v:m.pairs}} newly drawn pairs of tiles, with <i>g</i> and <i>z</i> where they exist. We are now measuring these new tiles with one detection as well.</p>
+<p>These tiles were measured in <i>r</i>, with the PSF model of December's release candidate, which explains about −3 of the remaining bias. The current version gives <i>m</i>&nbsp;=&nbsp;({{pm:m.all:1}})&nbsp;×&nbsp;10⁻³ on {{v:m.pairs}} newly drawn pairs of tiles, with <i>g</i> and <i>z</i> where they exist. We are now measuring ten pairs of an older set with one detection as well.</p>
 {{fig:m}}
 
 <h2>The same effect on the real sky</h2>
@@ -27,5 +27,5 @@
 <p>The simulation predicts the size of the effect and its dependence on the distance of the neighbor. Within 1.5″ the real sky shows more than the simulation, at about 2σ. Real galaxies have internal structure that the simulated profiles lack, and detection may split them, but we have not tested this explanation.</p>
 
 {{script:metadetection}}
-<div class="limits"><h3 style="margin-top:0">Limits of this evidence</h3><p>The comparison on the real sky tests one detection against metadetection, so an error that both share would not appear. The simulated galaxies have smooth profiles. A possible bias of galaxies with a neighbor at 1 to 3″ is being tested on 100 pairs of tiles.</p></div>
+<div class="limits"><h3 style="margin-top:0">Limits of this evidence</h3><p>The comparison on the real sky tests one detection against metadetection, so an error that both share would not appear. The simulated galaxies have smooth profiles. On the {{v:m.pairs}} new pairs, galaxies with a neighbor at 1 to 3″ show no bias of their own. They contribute 0.6&nbsp;±&nbsp;0.7 to <i>m</i> in <i>r</i> alone. If the response is averaged over all simulations, instead of over those with the other shear component, <i>m</i> rises to 3.7&nbsp;±&nbsp;0.9. We suspect that the applied shear of 0.025 is too large for a linear response, and will test it with a smaller one.</p></div>
 <div class="facts"><b>Limit.</b> <i>m</i> within two standard errors of zero at <i>r</i>&nbsp;&lt;&nbsp;24.5, fixed on 28 December before the new pairs were read. <b>Version.</b> ShapePipe <code>{{v:commit}}</code> for the new pairs, the release candidate <code>v2.1.0-rc.2</code> with either detection for the 220 tiles. <b>Errors.</b> The larger of a jackknife over pairs of tiles and one over 5′ cells.</div>
