@@ -13,11 +13,21 @@
 <p>v2.0.1 keeps only objects that are also in the MegaPipe catalog of the DR6 <i>r</i> coadds, made by Stephen Gwyn. That catalog is a good list of galaxies. However, it is one list, and metadetection needs five: one for the unsheared image and one for each of four sheared images. These can only be made from images that exist inside the shear measurement.</p>
 <p>The case for our own photometry is different, because it isn't strictly required. The size of the PSF depends on the color of the source. It changes by 1.7% in area per magnitude of <i>r</i>&nbsp;−&nbsp;<i>i</i>, and an error of 1% in the area biases the shear by about 8&nbsp;×&nbsp;10⁻³. Every galaxy therefore needs a color. PhotoPipe has colors for the galaxies of the DR6 catalog, and matching by position would give most of ours one. We measure colors ourselves so that every galaxy we detect has one from the same images, masks and PSF models as its shape. The simulated tiles then go through the same photometry as the real ones, so its errors are part of the calibration.</p>
 
+<h2 id="comparison">Comparison with the DR6 catalog and PhotoPipe</h2>
+<p>We compared the detections with Euclid DR1, whose images are sharper and deeper and which neither catalog used. Down to <i>r</i>&nbsp;=&nbsp;23 both find the same galaxies. Beyond that ours finds more, mostly because of <i>g</i> and <i>z</i>. At <i>r</i>&nbsp;&lt;&nbsp;24.5 it has {{pm:euclid.found_245:1}}% of Euclid's galaxies and the DR6 catalog {{pm:dr6.found_245:1}}%.</p>
+{{fig:euclid}}
+<p>The DR6 catalog is purer. {{pm:euclid.nothing_245:2}}% of our detections have no Euclid source, against {{pm:dr6.nothing_245:2}}% of its detections, and this misses the limit that we had set. Most of ours lie in the halo of a bright star or galaxy, and one of our own twelve detection checks, which counts detections around stars, fails for the same reason. After the cuts for shear they carry {{pm:euclid.nothing_weight:2}}% of the weight, where v2.0.1 has {{pm:dr6.nothing_weight:2}}%. If all of those near stars were starlight, <i>m</i> would be too low by 2.5&nbsp;×&nbsp;10⁻³. The simulated tiles contain stars as well, so part of this is already in the measured <i>m</i>. The DR6 catalog also separates more pairs closer than 2″, because our combined image is often blurrier than <i>r</i>.</p>
+<p>We compared the photometry through photometric redshifts. The same code, trained in the same way on the same spectra, gives a scatter of {{pm:euclid.photoz_scatter:4}} with our fluxes and {{pm:dr6.photoz_scatter:4}} with PhotoPipe's. The share of errors beyond 0.15 is {{pm:euclid.photoz_outliers:1}}% and {{pm:dr6.photoz_outliers:1}}%. PhotoPipe's colors of faint galaxies agree better between overlapping tiles, in <i>u</i>&nbsp;−&nbsp;<i>g</i> by a factor of two to three.</p>
+<p>The new catalog therefore goes deeper, and it is not cleaner. The reason for our own detection remains that metadetection has to repeat it on every sheared image.</p>
+
 <h2>The use of <i>g</i> and <i>z</i></h2>
 <p>Each additional band contributes an independent image of the same galaxy, taken with another camera. Detection and shape fit combine <i>r</i> with Subaru <i>g</i> and <i>z</i> wherever a tile has them. On the simulated tiles this adds {{v:info_gain.all}}% shear information at <i>r</i>&nbsp;&lt;&nbsp;24.5. It adds {{v:info_gain.z}}% on tiles with <i>z</i> and {{v:info_gain.noz}}% on tiles with <i>g</i> alone. It must not change the shear, and <i>m</i> shifts by ({{pm:m.diff:1}})&nbsp;×&nbsp;10⁻³ against <i>r</i> alone on the same tiles (<a href="bands.html">bands page</a>).</p>
 
+<h2>Cost and reproducibility</h2>
+<p>A tile takes 4 to 5 core-hours on current processors, for shapes in three bands and photometry in five. v2.0.1 took about 7 on a cluster with similar processors, for shapes in <i>r</i> without photometry. No tile has run with both on the same machine. The pipeline runs on CPUs and on GPUs. On two tiles that ran both ways, fewer than 0.1% of the galaxies changed their shear by more than a tenth of its error.</p>
+
 <h2>Evidence</h2>
-<p>We fixed a limit for each test before we read its result. The table gives the results on the {{v:tiles}} test tiles and on {{v:m.pairs}} pairs of simulated tiles.</p>
+<p>We fixed a limit for each test before we read its result. The table gives the results on the {{v:tiles}} test tiles or parts of them, and on {{v:m.pairs}} pairs of simulated tiles. Two tests fail.</p>
 <div class="wide">{{evidence}}</div>
 
 <div class="limits"><h3 style="margin-top:0">Limits of the present evidence</h3>
@@ -27,5 +37,5 @@
 <li>Whether galaxies with a neighbor at 1 to 3″ keep a small bias is open. Another 50 pairs of simulated tiles will test it on 30 December, by a rule that is already fixed.</li>
 <li>The test tiles have been used for each version of the pipeline. The first tiles of the survey run will be the first independent sky.</li>
 <li>v2.0.1 also passes the test of the average PSF leakage on these tiles. The new catalog improves on it for faint galaxies and in the size of the PSF (<a href="psf.html">PSF page</a>).</li>
-<li>We are still comparing our detections and photometry with the DR6 catalog and PhotoPipe on the same tiles, and measuring the B-modes of v2.0.1 on the same area. The results will be added here.</li>
+<li>We are still measuring the B-modes of v2.0.1 on the same area, and what <i>g</i> and <i>z</i> add on real tiles. The results will be added here.</li>
 </ul></div>

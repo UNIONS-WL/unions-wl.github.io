@@ -41,7 +41,8 @@ def fill(m):
         return str(get(arg[0]))
     if kind == "pm":
         (v, e), d = get(arg[0]), int(arg[1])
-        return f"{v:+.{d}f}&nbsp;±&nbsp;{e:.{d}f}".replace("-", "−")
+        sign = "" if arg[0].startswith(("euclid", "dr6")) else "+"  # shares and widths have no sign
+        return f"{v:{sign}.{d}f}&nbsp;±&nbsp;{e:.{d}f}".replace("-", "−")
     if kind == "abs":
         return f"{abs(get(arg[0])[0]) / 10:.{int(arg[1])}f}"
     if kind == "fig":

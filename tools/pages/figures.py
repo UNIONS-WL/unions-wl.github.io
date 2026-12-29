@@ -75,6 +75,17 @@ def leak(d):
                f"<b>Leakage of the <i>r</i> PSF</b> on {d['tiles']} real tiles.")
 
 
+def euclid(d):
+    out = []
+    for k, title, top in (("found", "Euclid galaxies found  [%]", 100), ("nothing", "detections without a Euclid source  [%]", 18)):
+        s = [series("DR6 catalog", "old", d["dr6"][k], x=d["dr6"]["x"], shape="square", dx=-3), series("new pipeline", "new", d["euclid"][k], x=d["euclid"]["x"], dx=3)]
+        out.append(f"<div><h4>{title}</h4>" + points(s, "%", (0, top), title, xlim=(18, 25.5), xticks=range(18, 26), xlabel="r magnitude", height=300, W=430) + "</div>")
+    rows = [[f"{x:g}", *(cell(d[c][k][i], 1) for k in ("found", "nothing") for c in ("dr6", "euclid"))] for i, x in enumerate(d["dr6"]["x"])]
+    return fig('<div class="pair">' + "".join(out) + "</div>", "<b>Both catalogs against Euclid DR1,</b> on 26 tiles and before any cut, outside the star masks. "
+               "Left is the share of Euclid's galaxies with a detection within 1″, right the share of detections with no Euclid source within 1″.",
+               table(["r", "found, DR6", "found, new", "no source, DR6", "no source, new"], rows))
+
+
 def leak_v2(d):
     old, new, out = d["leak_v2"], d["leak_new"], []
     for k, label in (("mag", "r magnitude"), ("size", "galaxy size T over PSF size")):
@@ -115,8 +126,12 @@ def evidence(d):
         ["PSF area on held-out stars", f"{cell(d['psf_area'], 3)}%", "0.25%", '<a href="psf.html">PSF</a>'],
         ["B-modes, 12 to 83′", f"<i>p</i> = {b['ranges'][1]['p']:.2f}", "<i>p</i> &gt; 0.01", '<a href="b-modes.html">B-modes</a>'],
         ["B-modes, 1 to 250′", f"<i>p</i> = {b['ranges'][3]['p']:.2f}", "<i>p</i> &gt; 0.01", '<a href="b-modes.html">B-modes</a>'],
+        ["Euclid galaxies found, <i>r</i> &lt; 24.5", f"{cell(d['euclid']['found_245'], 1)[1:]}%", "no more than 0.5 points below the DR6 catalog’s 88.4%", '<a href="#comparison">comparison</a>'],
+        ["Detections without a Euclid source, <i>r</i> &lt; 24.5", f"<b>{cell(d['euclid']['nothing_245'], 1)[1:]}%, fails</b>", "at most 0.5 points above the DR6 catalog’s 1.1%", '<a href="#comparison">comparison</a>'],
+        ["Photo-<i>z</i> scatter with the same code", cell(d["euclid"]["photoz_scatter"], 4)[1:], "not above PhotoPipe’s 0.0365", '<a href="#comparison">comparison</a>'],
+        ["Repeat scatter of faint colors", "<b>fails</b> in <i>u</i>&nbsp;−&nbsp;<i>g</i>, <i>r</i>&nbsp;−&nbsp;<i>i</i> and <i>i</i>&nbsp;−&nbsp;<i>z</i>", "at most 5% above PhotoPipe’s", '<a href="#comparison">comparison</a>'],
     ]
     return table(["test", "result", "limit", "details"], rows)
 
 
-FIGURES = {f.__name__: f for f in (once, once_short, m, bands_m, excess, leak, leak_v2, leak_g, cosebis, power)}
+FIGURES = {f.__name__: f for f in (once, once_short, m, bands_m, excess, leak, leak_v2, leak_g, cosebis, power, euclid)}
