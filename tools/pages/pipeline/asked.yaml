@@ -802,8 +802,14 @@
     has:
       file: src/sp_validation/sample/pipeline.py
       text: NGMIX_G1_1P
-  note: It keeps calibrated shapes, weights and PSF moments. The sheared versions, which a new response needs, are
-    in the uncut catalog only.
+  note: Keeping sheared columns on NOSHEAR-selected rows alone omits the 2.7–2.9% of rows crossing into sheared
+    branches, biasing R_joint by -3.9% (v2.0.0) to +3.1% (candidate_995). Keeping the five-branch union plus all
+    35 columns grows the catalog 4.29x on v2.0.0 (16.0 -> 68.6 GB; 46.7 GB in float32) and 3.93x on candidate_995
+    (2.28x in float32), and mixes unselected rows into the base catalog. Custom recalibrations read only the needed
+    columns from the columnar comprehensive HATS catalog.
+  decided:
+    date: 29 December 2026
+    why: 3.9–4.3x larger and needs ~3% non-NOSHEAR rows for exact selection response
 - id: real-sky-balrog-in-imsims
   step: test
   what: Simulated galaxies drawn into real images
@@ -817,7 +823,8 @@
     has:
       file: src/sp_validation/image_sims/generate.py
       text: \bbg\s*=
-  note: The specification lists this as an option. The workflow draws them on a simulated sky only.
+  note: Setting bg=real injects sheared SKiLLS galaxies onto real CFIS single exposures with strict Balrog noise
+    ordering, coadds with SWarp, runs ShapePipe, and scores m on truth-matched injected galaxies.
 - id: self-staging-imsim-workflow
   step: test
   what: Simulations that fetch their own inputs from public sources
@@ -827,7 +834,8 @@
     has:
       file: workflow/rules/image_sims.smk
       text: ^rule im_stage
-  note: The workflow reads files that were prepared by hand on one cluster.
+  note: rule im_stage (sp_validation.image_sims.stage) fetches SKiLLS, five-band kit priors, photo-z weights,
+    tile headers, real exposures, and PSFEx models from CADC VOSpace and public releases into an empty directory.
 - id: hats-to-fits-export-script
   step: catalog
   what: A script in the release that writes the catalog as FITS
@@ -836,11 +844,12 @@
   - repo: sp_validation
     has:
       file: src/sp_validation/hats.py
-      text: def .*fits
-  - has:
-      file: workflow/scripts/publish_pixel.py
-      text: fits
-  note: Neither repository has one.
+      text: def export_hats_to_fits
+  - repo: sp_validation
+    has:
+      file: pyproject.toml
+      text: hats-to-fits = "sp_validation\.hats:main"
+  note: hats-to-fits (sp_validation.hats) exports the published catalog, a sky box or cone, or chosen columns as FITS.
 - id: tile-mask-fraction-cut
   step: calibrate
   what: A test whether heavily masked tiles should be left out
@@ -850,7 +859,13 @@
     has:
       file: config/calibration/mask_per_image_detection.yaml
       text: mask_frac
-  note: Neither such a test nor a cut is in the code.
+  note: Measured on all 995 tiles of candidate_995 against pre-registered limits on unmasked density, R_joint,
+    mean shear, and PSF star residuals. Median masked fraction is 11.9% (3 tiles >= 0.35, 2 tiles >= 0.50); all
+    four checks pass, and dropping f_mask >= 0.35 shifts global mean shear by < 3e-6. Recorded in catalogue astra.yaml
+    with no tile cut added.
+  decided:
+    date: 29 December 2026
+    why: all four diagnostics pass on the 995 tiles; no tile cut needed
 - id: des-y6-color-star-selection
   step: psf
   what: PSF stars selected as in DES Y6
