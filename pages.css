@@ -30,7 +30,7 @@ figcaption b:first-child{font-weight:600}
 .t{font:13.5px var(--sans);fill:var(--soft)}.ax{fill:var(--ink)}
 .grid{stroke:var(--grid)}.zero{stroke:var(--ink);stroke-width:1.2}.rule,.tick{stroke:var(--rule)}
 .band{fill:#d9cdb2;opacity:.5}
-.e{stroke-width:2}.m{stroke:var(--card);stroke-width:1.5}
+.e{stroke-width:2}.line{fill:none;stroke-width:2.2}.line.old{fill:none;stroke:var(--old)}.m{stroke:var(--card);stroke-width:1.5}
 .new{fill:var(--new)}.e.new{stroke:var(--new)}.old{fill:var(--old)}.e.old{stroke:var(--old)}
 .third{fill:var(--third)}.e.third{stroke:var(--third)}.grey{fill:var(--grey)}.e.grey{stroke:var(--grey)}
 .scroll{overflow-x:auto}table{border-collapse:collapse;font:15px/1.4 var(--sans);margin:4px 0 12px}

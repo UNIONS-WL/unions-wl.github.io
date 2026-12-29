@@ -36,21 +36,25 @@ def marker(shape, x, y, cls):
     return f'<circle cx="{x:.1f}" cy="{y:.1f}" r="5" class="m {cls}"/>'
 
 
-def legend(series):
-    if len(series) < 2:
+def legend(series, curves=()):
+    if len(series) + len(curves) < 2:
         return ""
     keys = "".join(
         f'<span><svg width="14" height="14" viewBox="0 0 14 14" aria-hidden="true">'
         f'{marker(s.get("shape", "circle"), 7, 7, s["cls"])}</svg>{s["name"]}</span>' for s in series)
+    keys += "".join(
+        f'<span><svg width="26" height="14" viewBox="0 0 26 14" style="width:26px" aria-hidden="true"><path d="M1 7H25" class="line {c["cls"]}"'
+        f'{" stroke-dasharray='6 5'" if c.get("dash") else ""}/></svg>{c["name"]}</span>' for c in curves)
     return f'<div class="legend">{keys}</div>'
 
 
 def points(series, ylabel, ylim, alt, x=None, xlabel="", xlim=None, log=False, bands=(), height=330,
-           digits=1, rule_after=None, xticks=None, W=720):
+           digits=1, rule_after=None, xticks=None, W=720, curves=()):
     """Points with errors against categories (`x` a list of names) or numbers (each series has its own `x`).
 
     A series is {name, cls, y, err, shape?, x?}; None leaves a point out. `bands` are (lo, hi) or
-    (lo, hi, label), shaded across the plot. A point below the plot becomes an arrow with its value. Returns legend and SVG.
+    (lo, hi, label), shaded across the plot. A point below the plot becomes an arrow with its value.
+    `err` is a number or (down, up). `curves` are lines {name, cls, x, y, dash?}, cut at the top of the plot. Returns legend and SVG.
     """
     names = x if xlim is None else None
     two = any("|" in n for n in names) if names else False
@@ -87,6 +91,9 @@ def points(series, ylabel, ylim, alt, x=None, xlabel="", xlim=None, log=False, b
             out.append(text(sx(v), H - B + 21, num(v)))
     if xlabel:
         out.append(text(L + pw / 2, H - 5, xlabel, cls="t ax"))
+    for c in curves:
+        d = "M" + "L".join(f"{sx(a):.1f} {sy(clip(b)):.1f}" for a, b in zip(c["x"], c["y"]) if b <= ylim[1])
+        out.append(f'<path d="{d}" fill="none" class="line {c["cls"]}"{" stroke-dasharray='6 5'" if c.get("dash") else ""}><title>{escape(c["name"])}</title></path>')
     n = len(series)
     for k, s in enumerate(series):
         dx = (k - (n - 1) / 2) * min(20, slot / (n + 1.2)) if names else s.get("dx", 0)
@@ -100,12 +107,13 @@ def points(series, ylabel, ylim, alt, x=None, xlabel="", xlim=None, log=False, b
                            + text(px - 9, foot - 14, f"{signed(y, 2)} ± {e:.2f}", "end"))
                 continue
             where = names[i].replace("|", " ") if names else f"{s['x'][i]:g}"
-            tip = f'{s["name"]}, {where}: {signed(y, digits)} ± {e:.{digits}f}'
+            lo, hi = e if isinstance(e, (list, tuple)) else (e, e)
+            tip = f'{s["name"]}, {where}: {signed(y, digits)} ' + (f'± {lo:.{digits}f}' if lo == hi else f'(+{hi:.{digits}f}, −{lo:.{digits}f})')
             out.append(f'<g><title>{escape(tip)}</title><rect x="{px-9:.1f}" y="{T}" width="18" height="{ph}" fill="transparent"/>'
-                       f'<line x1="{px:.1f}" x2="{px:.1f}" y1="{sy(clip(y-e)):.1f}" y2="{sy(clip(y+e)):.1f}" class="e {s["cls"]}"/>'
+                       f'<line x1="{px:.1f}" x2="{px:.1f}" y1="{sy(clip(y-lo)):.1f}" y2="{sy(clip(y+hi)):.1f}" class="e {s["cls"]}"/>'
                        f'{marker(s.get("shape", "circle"), px, sy(clip(y)), s["cls"])}</g>')
     out.append("</svg>")
-    return legend(series) + "".join(out)
+    return legend(series, curves) + "".join(out)
 
 
 def table(head, rows):
