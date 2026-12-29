@@ -1,0 +1,916 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="auto">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<link rel="icon" href="data:,">
+<title>UNIONS Weak Lensing — Living Progress Narrative</title>
+<style>
+:root {
+  --bg: #ede2ce;
+  --surface: #fbf7ee;
+  --surface-alt: #f4ecdc;
+  --ink: #1b1611;
+  --ink-soft: #4a4135;
+  --ink-muted: #706453;
+  --rule: #d5c7ad;
+  --rule-strong: #bca989;
+  --cinnabar: #b93d32;
+  --teal: #1d7065;
+  --cobalt: #26519c;
+  --ochre: #9b6c16;
+  --muted-bar: #8b95a5;
+  --grid-line: #e4dac7;
+  --node-neutral: #f2ece0;
+  --node-cobalt: #edf3fc;
+  --node-teal: #eaf6f4;
+  --node-ochre: #fbf3e3;
+  --node-cinnabar: #fbeeed;
+  --shadow: 0 1px 2px rgba(27,22,17,0.05), 0 8px 24px rgba(27,22,17,0.04);
+  --serif: "Iowan Old Style", "Palatino Linotype", Georgia, serif;
+  --sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  --mono: ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace;
+}
+@media (prefers-color-scheme: dark) {
+  html[data-theme="auto"] {
+    --bg: #0e131d;
+    --surface: #151c2a;
+    --surface-alt: #1b2436;
+    --ink: #ecf1f9;
+    --ink-soft: #c1cce0;
+    --ink-muted: #8b9ab5;
+    --rule: #263248;
+    --rule-strong: #374766;
+    --cinnabar: #f27469;
+    --teal: #3cd0b5;
+    --cobalt: #6fa3ff;
+    --ochre: #f2bc52;
+    --muted-bar: #6b7a94;
+    --grid-line: #232e42;
+    --node-neutral: #1a2233;
+    --node-cobalt: #17233b;
+    --node-teal: #122927;
+    --node-ochre: #2b2314;
+    --node-cinnabar: #2e1819;
+    --shadow: 0 1px 2px rgba(0,0,0,0.35), 0 10px 28px rgba(0,0,0,0.28);
+  }
+}
+html[data-theme="dark"] {
+  --bg: #0e131d;
+  --surface: #151c2a;
+  --surface-alt: #1b2436;
+  --ink: #ecf1f9;
+  --ink-soft: #c1cce0;
+  --ink-muted: #8b9ab5;
+  --rule: #263248;
+  --rule-strong: #374766;
+  --cinnabar: #f27469;
+  --teal: #3cd0b5;
+  --cobalt: #6fa3ff;
+  --ochre: #f2bc52;
+  --muted-bar: #6b7a94;
+  --grid-line: #232e42;
+  --node-neutral: #1a2233;
+  --node-cobalt: #17233b;
+  --node-teal: #122927;
+  --node-ochre: #2b2314;
+  --node-cinnabar: #2e1819;
+  --shadow: 0 1px 2px rgba(0,0,0,0.35), 0 10px 28px rgba(0,0,0,0.28);
+}
+*, *::before, *::after { box-sizing: border-box; }
+html, body {
+  margin: 0; padding: 0;
+  background: var(--bg); color: var(--ink);
+  font-family: var(--sans); font-size: 15.5px; line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+  overflow-x: hidden;
+}
+a { color: var(--cobalt); }
+code {
+  font-family: var(--mono); font-size: 0.86em;
+  background: var(--surface-alt); padding: 1px 5px;
+  border-radius: 4px; border: 1px solid var(--rule);
+}
+.topbar {
+  position: sticky; top: 0; z-index: 40;
+  background: color-mix(in srgb, var(--surface) 92%, transparent);
+  backdrop-filter: blur(8px);
+  border-bottom: 1px solid var(--rule);
+}
+.topbar-inner {
+  max-width: 1180px; margin: 0 auto; padding: 10px 20px;
+  display: flex; align-items: center; justify-content: space-between;
+  gap: 12px; flex-wrap: wrap;
+}
+.brand {
+  font-family: var(--mono); font-size: 11.5px; letter-spacing: 0.08em;
+  text-transform: uppercase; font-weight: 700; color: var(--ink);
+  text-decoration: none; display: inline-flex; align-items: center; gap: 8px;
+}
+.brand-dot { width: 9px; height: 9px; border-radius: 50%; background: var(--teal); }
+.nav-right { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+.nav-links { display: flex; flex-wrap: wrap; gap: 4px; }
+.nav-links a {
+  font-family: var(--mono); font-size: 11.5px; color: var(--ink-soft);
+  text-decoration: none; padding: 5px 10px; border-radius: 999px;
+  border: 1px solid transparent; transition: all 0.14s ease;
+}
+.nav-links a:hover { background: var(--surface-alt); border-color: var(--rule); color: var(--ink); }
+.nav-links a.active { background: var(--ink); color: var(--surface); border-color: var(--ink); }
+.theme-btn {
+  font-family: var(--mono); font-size: 11px; padding: 5px 10px;
+  border-radius: 999px; border: 1px solid var(--rule-strong);
+  background: var(--surface-alt); color: var(--ink-soft); cursor: pointer;
+}
+.theme-btn:hover { color: var(--ink); border-color: var(--ink-muted); }
+
+.wrap { max-width: 1180px; margin: 0 auto; padding: 24px 20px 64px; }
+.hero {
+  background: var(--surface); border: 1px solid var(--rule);
+  border-radius: 16px; padding: 26px 28px 24px; box-shadow: var(--shadow);
+  margin-bottom: 18px;
+}
+.eyebrow-row { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-bottom: 10px; }
+.eyebrow {
+  font-family: var(--mono); font-size: 11px; letter-spacing: 0.1em;
+  text-transform: uppercase; color: var(--cinnabar); font-weight: 700;
+}
+.pill {
+  font-family: var(--mono); font-size: 10.5px; padding: 2px 9px;
+  border-radius: 999px; border: 1px solid var(--rule-strong);
+  background: var(--surface-alt); color: var(--ink-soft); font-weight: 600;
+}
+.pill.teal { border-color: color-mix(in srgb, var(--teal) 45%, transparent); color: var(--teal); }
+.pill.cobalt { border-color: color-mix(in srgb, var(--cobalt) 45%, transparent); color: var(--cobalt); }
+h1 {
+  font-family: var(--serif); font-size: clamp(1.75rem, 3.1vw, 2.45rem);
+  line-height: 1.15; margin: 0 0 10px; letter-spacing: -0.015em;
+}
+.lead { font-size: 16.5px; color: var(--ink-soft); max-width: 84ch; margin: 0 0 18px; }
+.kpi-grid {
+  display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px;
+}
+.kpi-card {
+  background: var(--surface-alt); border: 1px solid var(--rule);
+  border-top: 3px solid var(--teal); border-radius: 10px; padding: 13px 14px;
+}
+.kpi-card.tone-cobalt { border-top-color: var(--cobalt); }
+.kpi-card.tone-cinnabar { border-top-color: var(--cinnabar); }
+.kpi-card.tone-ochre { border-top-color: var(--ochre); }
+.kpi-val {
+  font-family: var(--serif); font-size: 1.75rem; font-weight: 700;
+  line-height: 1.1; margin-bottom: 4px; color: var(--teal);
+}
+.kpi-card.tone-cobalt .kpi-val { color: var(--cobalt); }
+.kpi-card.tone-cinnabar .kpi-val { color: var(--cinnabar); }
+.kpi-card.tone-ochre .kpi-val { color: var(--ochre); }
+.kpi-lbl { font-weight: 700; font-size: 13.5px; margin-bottom: 4px; color: var(--ink); }
+.kpi-det { font-size: 12.2px; line-height: 1.42; color: var(--ink-muted); }
+
+.surface-strip {
+  background: var(--surface); border: 1px solid var(--rule);
+  border-radius: 14px; padding: 14px 18px; margin-bottom: 18px; box-shadow: var(--shadow);
+}
+.surface-head {
+  display: flex; align-items: baseline; justify-content: space-between;
+  flex-wrap: wrap; gap: 8px; margin-bottom: 10px;
+}
+.surface-note { font-size: 12.5px; color: var(--ink-muted); }
+.surface-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; }
+.surface-item {
+  background: var(--surface-alt); border: 1px solid var(--rule);
+  border-left: 3px solid var(--teal); border-radius: 8px; padding: 10px 12px;
+}
+.surface-item.needs-human { border-left-color: var(--cinnabar); }
+.surface-k { font-weight: 700; font-size: 13px; margin-bottom: 3px; }
+.surface-v { font-size: 12.5px; color: var(--ink-soft); line-height: 1.45; }
+
+.section {
+  background: var(--surface); border: 1px solid var(--rule);
+  border-radius: 16px; padding: 24px 26px; margin-bottom: 18px;
+  box-shadow: var(--shadow);
+}
+.section h2 {
+  font-family: var(--serif); font-size: 1.42rem; line-height: 1.22;
+  margin: 0 0 10px; color: var(--ink);
+}
+.section h3 {
+  font-size: 1.05rem; margin: 18px 0 8px; color: var(--ink);
+}
+.section p { margin: 0 0 12px; color: var(--ink-soft); max-width: 84ch; }
+.prose-cols {
+  display: grid; grid-template-columns: 1.35fr 1fr; gap: 20px; align-items: start;
+}
+.scope-box {
+  background: var(--surface-alt); border: 1px solid var(--rule);
+  border-left: 3px solid var(--cobalt); border-radius: 10px; padding: 14px 16px;
+}
+.scope-box h3 { margin-top: 0; font-size: 14px; font-family: var(--mono); text-transform: uppercase; letter-spacing: 0.05em; color: var(--cobalt); }
+.scope-box ul { margin: 8px 0 0; padding-left: 18px; color: var(--ink-soft); font-size: 13.8px; }
+.scope-box li { margin-bottom: 6px; }
+
+.chart-card {
+  background: var(--surface-alt); border: 1px solid var(--rule);
+  border-radius: 12px; padding: 14px 14px 10px; margin: 16px 0;
+}
+.chart-svg { width: 100%; height: auto; display: block; }
+.chart-cap {
+  font-size: 13px; color: var(--ink-muted); margin: 8px 4px 2px;
+  line-height: 1.45;
+}
+/* SVG typography & colors */
+.svg-eyebrow { font-family: var(--mono); font-size: 10.8px; font-weight: 700; letter-spacing: 0.06em; fill: var(--ink); }
+.svg-leg { font-family: var(--sans); font-size: 11px; font-weight: 600; fill: var(--ink-soft); }
+.svg-tick { font-family: var(--sans); font-size: 10.5px; fill: var(--ink-muted); }
+.svg-xlab { font-family: var(--sans); font-size: 11.2px; font-weight: 600; fill: var(--ink); }
+.svg-val-muted { font-family: var(--sans); font-size: 11px; font-weight: 600; fill: var(--ink-muted); }
+.svg-val-strong { font-family: var(--sans); font-size: 11.4px; font-weight: 700; fill: var(--ink); }
+.svg-badge { font-family: var(--mono); font-size: 10.6px; font-weight: 700; }
+.svg-axis { stroke: var(--ink-muted); stroke-width: 1.1; }
+.svg-grid { stroke: var(--grid-line); stroke-width: 0.9; }
+.svg-err { stroke: var(--ink); stroke-width: 1.3; }
+.svg-floor { stroke: var(--ink-soft); stroke-width: 1.4; stroke-dasharray: 5 3; }
+.fill-muted { fill: var(--muted-bar); }
+.fill-teal { fill: var(--teal); }
+.fill-cobalt { fill: var(--cobalt); }
+.fill-cinnabar { fill: var(--cinnabar); }
+.fill-ochre { fill: var(--ochre); }
+.fill-teal-txt { fill: var(--teal); }
+.fill-cobalt-txt { fill: var(--cobalt); }
+.fill-cinnabar-txt { fill: var(--cinnabar); }
+.fill-ochre-txt { fill: var(--ochre); }
+.arr-slate-fill { fill: var(--ink-muted); }
+.edge-slate { stroke: var(--ink-muted); stroke-width: 1.6; }
+.edge-teal { stroke: var(--teal); stroke-width: 1.8; }
+.edge-cobalt { stroke: var(--cobalt); stroke-width: 1.8; }
+.edge-cinnabar-dash { stroke: var(--cinnabar); stroke-width: 1.5; stroke-dasharray: 5 3; }
+.node-cobalt { fill: var(--node-cobalt); stroke: var(--cobalt); stroke-width: 1.6; }
+.node-teal { fill: var(--node-teal); stroke: var(--teal); stroke-width: 1.6; }
+.node-ochre { fill: var(--node-ochre); stroke: var(--ochre); stroke-width: 1.6; }
+.node-cinnabar { fill: var(--node-cinnabar); stroke: var(--cinnabar); stroke-width: 1.6; }
+.node-neutral { fill: var(--node-neutral); stroke: var(--rule-strong); stroke-width: 1.5; }
+.node-title { font-family: var(--sans); font-size: 12.2px; font-weight: 700; fill: var(--ink); }
+.node-body { font-family: var(--sans); font-size: 10.8px; fill: var(--ink-soft); }
+
+/* Scoreboard table + mobile cards */
+.table-wrap { overflow-x: auto; border: 1px solid var(--rule); border-radius: 12px; margin-top: 12px; }
+table.sb { width: 100%; border-collapse: collapse; font-size: 13.5px; }
+table.sb th {
+  text-align: left; font-family: var(--mono); font-size: 11px;
+  text-transform: uppercase; letter-spacing: 0.06em; color: var(--ink-muted);
+  background: var(--surface-alt); padding: 10px 12px; border-bottom: 1px solid var(--rule);
+}
+table.sb td {
+  padding: 11px 12px; border-bottom: 1px solid var(--rule);
+  vertical-align: top; color: var(--ink-soft); line-height: 1.48;
+}
+table.sb tr:last-child td { border-bottom: none; }
+.col-area strong { display: block; color: var(--ink); margin-bottom: 4px; }
+.col-gain { color: var(--ink) !important; font-weight: 500; }
+.status-chip {
+  display: inline-block; font-family: var(--mono); font-size: 10.2px;
+  padding: 2px 7px; border-radius: 999px; background: var(--surface-alt);
+  border: 1px solid var(--rule-strong); color: var(--teal); font-weight: 600;
+}
+.sb-mobile { display: none; gap: 10px; margin-top: 12px; }
+.sb-mobile-card {
+  background: var(--surface-alt); border: 1px solid var(--rule);
+  border-radius: 10px; padding: 12px 14px;
+}
+.sb-mobile-head { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 6px; margin-bottom: 8px; }
+.sb-dl { margin: 0; font-size: 13.3px; }
+.sb-dl dt { font-family: var(--mono); font-size: 10.5px; text-transform: uppercase; color: var(--ink-muted); margin-top: 6px; }
+.sb-dl dd { margin: 2px 0 0; color: var(--ink-soft); }
+
+/* Visual tabs */
+.tab-bar { display: flex; flex-wrap: wrap; gap: 6px; margin: 14px 0 6px; }
+.tab-btn {
+  font-family: var(--mono); font-size: 11.5px; font-weight: 600;
+  padding: 6px 12px; border-radius: 999px; border: 1px solid var(--rule-strong);
+  background: var(--surface-alt); color: var(--ink-soft); cursor: pointer;
+}
+.tab-btn.active { background: var(--ink); color: var(--surface); border-color: var(--ink); }
+.tab-panel { display: none; }
+.tab-panel.active { display: block; }
+
+/* Explainer cards */
+.exp-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; margin-top: 12px; }
+.exp-card {
+  display: block; text-decoration: none; color: inherit;
+  background: var(--surface-alt); border: 1px solid var(--rule);
+  border-left: 4px solid var(--cobalt); border-radius: 12px; padding: 15px 17px;
+  transition: transform 0.14s ease, border-color 0.14s ease;
+}
+.exp-card:hover { transform: translateY(-2px); border-color: var(--rule-strong); }
+.exp-card.accent-cinnabar { border-left-color: var(--cinnabar); }
+.exp-card.accent-teal { border-left-color: var(--teal); }
+.exp-card.accent-ochre { border-left-color: var(--ochre); }
+.exp-tag { font-family: var(--mono); font-size: 10.5px; text-transform: uppercase; letter-spacing: 0.08em; color: var(--ink-muted); font-weight: 700; margin-bottom: 4px; }
+.exp-card h3 { margin: 0 0 6px; font-size: 1.04rem; color: var(--ink); }
+.exp-card p { margin: 0 0 10px; font-size: 13.5px; color: var(--ink-soft); line-height: 1.48; }
+.exp-cta { font-family: var(--mono); font-size: 11.5px; font-weight: 700; color: var(--cobalt); }
+
+/* Milestone log */
+.log-list { list-style: none; margin: 14px 0 0; padding: 0; border-left: 2px solid var(--rule-strong); }
+.log-item { position: relative; padding: 0 0 18px 20px; }
+.log-item:last-child { padding-bottom: 0; }
+.log-item::before {
+  content: ""; position: absolute; left: -6px; top: 5px;
+  width: 10px; height: 10px; border-radius: 50%;
+  background: var(--teal); border: 2px solid var(--surface);
+}
+.log-meta { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-bottom: 4px; }
+.log-meta time { font-family: var(--mono); font-size: 11.5px; font-weight: 700; color: var(--ink); }
+.log-cat {
+  font-family: var(--mono); font-size: 10.5px; padding: 1px 8px;
+  border-radius: 999px; background: var(--surface-alt); border: 1px solid var(--rule);
+  color: var(--ink-muted); font-weight: 600;
+}
+.log-body h3 { margin: 0 0 4px; font-size: 1rem; color: var(--ink); }
+.log-body p { margin: 0; font-size: 13.8px; color: var(--ink-soft); }
+
+footer {
+  margin-top: 22px; padding-top: 16px; border-top: 1px solid var(--rule);
+  font-size: 12.8px; color: var(--ink-muted);
+  display: flex; flex-wrap: wrap; justify-content: space-between; gap: 10px;
+}
+
+@media (max-width: 960px) {
+  .kpi-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .surface-grid { grid-template-columns: 1fr; }
+  .prose-cols { grid-template-columns: 1fr; }
+  .exp-grid { grid-template-columns: 1fr; }
+}
+@media (max-width: 680px) {
+  .wrap { padding: 14px 12px 44px; }
+  .hero, .section { padding: 18px 15px; border-radius: 12px; }
+  .kpi-grid { grid-template-columns: 1fr; }
+  .table-wrap { display: none; }
+  .sb-mobile { display: grid; }
+  .topbar-inner { padding: 8px 12px; }
+  .nav-links a { font-size: 10.8px; padding: 4px 8px; }
+}
+</style>
+</head>
+<body id="top">
+<header class="topbar">
+  <div class="topbar-inner">
+    <a class="brand" href="#top"><span class="brand-dot"></span>UNIONS Weak Lensing</a>
+    <div class="nav-right">
+      <nav class="nav-links" aria-label="UNIONS Weak Lensing pages">
+        <a href="index.html">Portal</a><a href="#top" class="active">Progress Story</a><a href="explainers/chromatic_megacam.html">Chromatic PSF</a><a href="explainers/jax_pixel_psf.html">GPU Pixel PSF</a><a href="explainers/pixels_to_3x2pt.html">Pixels → 3×2pt</a>
+      </nav>
+      <button type="button" class="theme-btn" id="themeToggle" aria-label="Toggle light or dark appearance">Theme: Auto</button>
+    </div>
+  </div>
+</header>
+
+<main class="wrap">
+  <section class="hero">
+    <div class="eyebrow-row">
+      <span class="eyebrow">Living Collaboration Update</span>
+      <span class="pill teal">Strictly Blinded</span>
+      <span class="pill cobalt">As of 20 Dec 2026</span>
+      <span class="pill">Cail Daley &amp; Calum Murray</span>
+    </div>
+    <h1>UNIONS Weak Lensing — Living Progress Narrative</h1>
+    <p style="margin:14px 0;padding:10px 14px;border:1px solid #C49333;border-radius:8px;font-size:15px">This page describes the work as of 20 December 2026. The current pipeline and its tests are on the pages about the <a href="shear-catalog/">new shear catalog</a>.</p>
+    <p class="lead">Physical systematics fixed across the UNIONS shape catalogue, verified before-and-after measurements on real sky, and the closed-loop roadmap toward v3 and 3×2pt.</p>
+    <div class="kpi-grid">
+      <div class="kpi-card tone-teal">
+        <div class="kpi-val">+61.8%</div>
+        <div class="kpi-lbl">Effective galaxy density (n_eff)</div>
+        <div class="kpi-det">6.94 → 11.22 arcmin⁻² across 4,295 deg² matched sky (243.4M galaxies; +48.7% shear info); 77/77 rc.2 units archived</div>
+      </div>      <div class="kpi-card tone-cobalt">
+        <div class="kpi-val">92–98%</div>
+        <div class="kpi-lbl">PSF colour slopes nulled</div>
+        <div class="kpi-det">12-parameter MegaCam WFC + DCR tensor validated across 716 exposures and 423 real stack-5 tiles (74k colour-matched stars)</div>
+      </div>      <div class="kpi-card tone-ochre">
+        <div class="kpi-val">3–6×</div>
+        <div class="kpi-lbl">Tighter 3×2pt lens n(z) priors</div>
+        <div class="kpi-det">Blind SOM + DESI DR1 clustering-z over 3,112.5 deg² + 200-draw posterior SBC pass (34 params)</div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="goal">
+    <h2>Goal and scope</h2>
+    <div class="prose-cols">
+      <div>
+        <p>UNIONS images roughly 4,800 deg² of the northern sky in <em>r</em>-band alongside five-band optical coverage (<em>u, g, r, i, z</em>). Turning those pixels into a Stage-III weak-lensing catalogue means driving optical point-spread-function (PSF) residuals, colour-dependent distortions, faint-galaxy blending, and selection biases well below the statistical floor.</p>
+        <p>Rather than treating each systematic as a post-hoc correction, we are upgrading the shape pipeline, image simulations, and calibration tools together. Every change follows a proof-first rule: trace the physical mechanism on real sky or ground-truth simulations, prove a clear paired gain on 8 to 50 tiles (or matched validation patches), and scale to the full survey only after every null test passes.</p>
+      </div>
+      <aside class="scope-box">
+        <h3>Scope &amp; Blinding Boundaries</h3>
+        <ul>
+          <li><strong>Catalogue paper:</strong> Deliver the deepest, cleanest comprehensive UNIONS shape catalogue we can; two-point checks and B-modes here are catalogue and pipeline diagnostics.</li>
+          <li><strong>3×2pt paper (Cail &amp; Calum):</strong> Independent 3×2pt analysis with our own tomography, mocks, and redshift calibration.</li>
+          <li><strong>Cosmic-shear paper:</strong> Official cosmic-shear tomography and data products belong to the Bochum group (Klara &amp; Hendrik).</li>
+          <li><strong>Blinding:</strong> Zero unblinded cosmology numbers or real-sky E-modes appear anywhere on this page.</li>
+        </ul>
+      </aside>
+    </div>
+  </section>
+
+  <section class="section" id="improvements">
+    <h2>Measured improvements on real UNIONS sky</h2>
+    <p>Below are the verified before-and-after measurements across our matched-sky release validation, 716-exposure PSF benchmarks, 40-tile real-sky Balrog injections, and 3,112.5 deg² blind redshift calibration. In the charts, <em>n</em><sub>eff</sub> is Heymans et al. (2012) effective galaxy density, <em>α</em> is the share of the PSF's ellipticity left in galaxy shapes, <em>ρ</em><sub>1</sub> is the correlation of PSF-model errors between stars (relative to v2.0.1), <em>ξ</em><sub>+</sub> is the shear correlation function, and <em>m</em> is multiplicative shear bias.</p>
+
+    <div class="tab-bar" role="tablist" aria-label="Visual comparison panels">
+      <button type="button" class="tab-btn active" role="tab" aria-selected="true" data-tab="panel-all">Show All 3 Charts</button>
+      <button type="button" class="tab-btn" role="tab" aria-selected="false" data-tab="panel-cat">Catalogue Depth &amp; PSF</button>
+      <button type="button" class="tab-btn" role="tab" aria-selected="false" data-tab="panel-psf">Chromatic PSF</button>
+      <button type="button" class="tab-btn" role="tab" aria-selected="false" data-tab="panel-3x2">Balrog &amp; 3×2pt Priors</button>
+    </div>
+
+    <div class="chart-card tab-panel active" data-group="panel-cat">
+      <svg viewBox="0 0 980 278" role="img" aria-label="Matched-sky catalogue improvements from v2.0.1 to v2.1.0-rc.2 across 4,295 square degrees" class="chart-svg">
+  <!-- Panel 1: Depth & Shear Info -->
+  <g transform="translate(18, 12)">
+    <text x="0" y="14" class="svg-eyebrow">1. MATCHED-SKY DEPTH (4,295 DEG²)</text>
+    <g transform="translate(0, 26)">
+      <rect x="0" y="0" width="10" height="10" rx="2" class="fill-muted"/>
+      <text x="15" y="9" class="svg-leg">v2.0.1</text>
+      <rect x="66" y="0" width="10" height="10" rx="2" class="fill-teal"/>
+      <text x="81" y="9" class="svg-leg fill-teal-txt">v2.1.0-rc.2</text>
+    </g>
+    <!-- Y grid -->
+    <line x1="28" y1="210" x2="290" y2="210" class="svg-axis"/>
+    <line x1="28" y1="158" x2="290" y2="158" class="svg-grid"/>
+    <line x1="28" y1="106" x2="290" y2="106" class="svg-grid"/>
+    <line x1="28" y1="54" x2="290" y2="54" class="svg-grid"/>
+    <text x="22" y="213" text-anchor="end" class="svg-tick">0</text>
+    <text x="22" y="161" text-anchor="end" class="svg-tick">5</text>
+    <text x="22" y="109" text-anchor="end" class="svg-tick">10</text>
+    <text x="22" y="57" text-anchor="end" class="svg-tick">15</text>
+    <!-- Bars: n_eff (6.94 -> 11.22), scale 10.4 px/unit -->
+    <rect x="52" y="137.8" width="38" height="72.2" rx="3" class="fill-muted"/>
+    <text x="71" y="131" text-anchor="middle" class="svg-val-muted">6.94</text>
+    <rect x="94" y="93.3" width="38" height="116.7" rx="3" class="fill-teal"/>
+    <text x="113" y="86" text-anchor="middle" class="svg-val-strong fill-teal-txt">11.22</text>
+    <text x="113" y="72" text-anchor="middle" class="svg-badge fill-teal-txt">+61.8%</text>
+    <text x="92" y="228" text-anchor="middle" class="svg-xlab">n_eff (arcmin⁻²)</text>
+    <!-- Bars: Shear info / 10 (8.31 -> 12.36) -->
+    <rect x="182" y="123.6" width="38" height="86.4" rx="3" class="fill-muted"/>
+    <text x="201" y="117" text-anchor="middle" class="svg-val-muted">83.1</text>
+    <rect x="224" y="81.5" width="38" height="128.5" rx="3" class="fill-teal"/>
+    <text x="243" y="74" text-anchor="middle" class="svg-val-strong fill-teal-txt">123.6</text>
+    <text x="243" y="60" text-anchor="middle" class="svg-badge fill-teal-txt">+48.7%</text>
+    <text x="222" y="228" text-anchor="middle" class="svg-xlab">Shear info (n_eff/σ_e²)</text>
+  </g>
+
+  <!-- Panel 2: Blinded PSF Systematic Residuals -->
+  <g transform="translate(342, 12)">
+    <text x="0" y="14" class="svg-eyebrow">2. PSF SYSTEMATICS (LOWER IS CLEANER)</text>
+    <g transform="translate(0, 26)">
+      <rect x="0" y="0" width="10" height="10" rx="2" class="fill-muted"/>
+      <text x="15" y="9" class="svg-leg">v2.0.1</text>
+      <rect x="66" y="0" width="10" height="10" rx="2" class="fill-cobalt"/>
+      <text x="81" y="9" class="svg-leg fill-cobalt-txt">v2.1.0-rc.2</text>
+    </g>
+    <line x1="94" y1="54" x2="94" y2="210" class="svg-axis"/>
+    <!-- Row 1: 2-pt alpha (0.0104 -> -0.0001), full bar width 150px = 0.011 -->
+    <text x="86" y="86" text-anchor="end" class="svg-xlab">2-pt PSF</text>
+    <text x="86" y="100" text-anchor="end" class="svg-xlab">leakage |α|</text>
+    <rect x="94" y="66" width="142" height="22" rx="3" class="fill-muted"/>
+    <text x="242" y="81" class="svg-val-muted">+0.0104</text>
+    <rect x="94" y="92" width="3" height="22" rx="1.5" class="fill-cobalt"/>
+    <text x="104" y="107" class="svg-val-strong fill-cobalt-txt">−0.0001 (nulled)</text>
+    <!-- Row 2: PSF errors' share of xi+, bin 1, 12-83 arcmin (2.2 -> 0.2 %), 142px = 2.2 -->
+    <text x="86" y="164" text-anchor="end" class="svg-xlab">PSF errors</text>
+    <text x="86" y="178" text-anchor="end" class="svg-xlab">in bin-1 ξ₊</text>
+    <rect x="94" y="144" width="142" height="22" rx="3" class="fill-muted"/>
+    <text x="242" y="159" class="svg-val-muted">2.2%</text>
+    <rect x="94" y="170" width="12.9" height="22" rx="3" class="fill-cobalt"/>
+    <text x="114" y="185" class="svg-val-strong fill-cobalt-txt">0.2 ± 0.2%</text>
+    <text x="165" y="228" text-anchor="middle" class="svg-tick">All 24 survey regressions inside 500-mock scatter</text>
+  </g>
+
+  <!-- Panel 3: Star-by-star PSF & Brighter-Fatter -->
+  <g transform="translate(682, 12)">
+    <text x="0" y="14" class="svg-eyebrow">3. STAR-BY-STAR PSF &amp; BRIGHTER-FATTER</text>
+    <text x="0" y="35" class="svg-tick">Target = 0  (1,768 deg² pure star-by-star union)</text>
+    <!-- Zero line at y=118; scale 44px/unit -->
+    <line x1="24" y1="118" x2="278" y2="118" class="svg-axis"/>
+    <line x1="24" y1="74" x2="278" y2="74" class="svg-grid"/>
+    <line x1="24" y1="162" x2="278" y2="162" class="svg-grid"/>
+    <line x1="24" y1="206" x2="278" y2="206" class="svg-grid"/>
+    <text x="18" y="77" text-anchor="end" class="svg-tick">+1</text>
+    <text x="18" y="121" text-anchor="end" class="svg-tick">0</text>
+    <text x="18" y="165" text-anchor="end" class="svg-tick">−1</text>
+    <text x="18" y="209" text-anchor="end" class="svg-tick">−2</text>
+    <!-- rho_1(2 arcmin) relative to v2.0.1 (1 -> 0.30) -->
+    <rect x="46" y="74" width="38" height="44" rx="3" class="fill-muted"/>
+    <text x="65" y="68" text-anchor="middle" class="svg-val-muted">1</text>
+    <rect x="88" y="104.8" width="38" height="13.2" rx="2" class="fill-teal"/>
+    <text x="107" y="98" text-anchor="middle" class="svg-val-strong fill-teal-txt">0.30</text>
+    <text x="86" y="228" text-anchor="middle" class="svg-xlab">PSF errors, ρ₁(2′)</text>
+    <!-- Faint BF (-1.68% -> +0.10%) -->
+    <rect x="172" y="118" width="38" height="73.9" rx="3" class="fill-muted"/>
+    <text x="191" y="206" text-anchor="middle" class="svg-val-muted">−1.68%</text>
+    <rect x="214" y="113.6" width="38" height="4.4" rx="2" class="fill-teal"/>
+    <text x="233" y="106" text-anchor="middle" class="svg-val-strong fill-teal-txt">+0.10%</text>
+    <text x="212" y="228" text-anchor="middle" class="svg-xlab">Faint BF shift (%)</text>
+    <text x="150" y="250" text-anchor="middle" class="svg-tick">10.6′/10.7′ star ring halved (not cured) vs stack 3 on 678 deg²</text>
+  </g>
+</svg>
+      <p class="chart-cap"><strong>Matched-sky leap (4,295 deg²; 77/77 rc.2 units archived):</strong> v2.1.0-rc.2 raises <em>n</em><sub>eff</sub> by +61.8% and shear information by +48.7%, zeroes the full sample's 2-pt <em>α</em> and the brighter-fatter downturn, cuts the correlation of PSF errors at 2′ by 3.3×, and on 678 deg² of common sky halves (does not cure) the 10.6′/10.7′ star-residual ring.</p>
+    </div>
+
+    <div class="chart-card tab-panel active" data-group="panel-psf">
+      <svg viewBox="0 0 640 286" style="max-width:660px" role="img" aria-label="MegaCam chromatic PSF colour slope cancellation across 716 exposures" class="chart-svg">
+  <!-- Left Panel: Chromatic PSF -->
+  <g transform="translate(18, 12)">
+    <text x="0" y="14" class="svg-eyebrow">1. CHROMATIC PSF NULLING (716 EXPOSURES, BLIND LOPO)</text>
+    <g transform="translate(0, 26)">
+      <rect x="0" y="0" width="10" height="10" rx="2" class="fill-muted"/>
+      <text x="15" y="9" class="svg-leg">Achromatic PSF (100%)</text>
+      <rect x="165" y="0" width="10" height="10" rx="2" class="fill-cobalt"/>
+      <text x="180" y="9" class="svg-leg fill-cobalt-txt">12-param WFC + DCR (0 extra DOF/exp)</text>
+    </g>
+    <line x1="142" y1="54" x2="142" y2="220" class="svg-axis"/>
+    <!-- Row 1: Maunakea DCR -->
+    <text x="134" y="76" text-anchor="end" class="svg-xlab">Maunakea DCR</text>
+    <text x="134" y="90" text-anchor="end" class="svg-tick">amplitude A_+</text>
+    <rect x="142" y="60" width="220" height="19" rx="3" class="fill-muted"/>
+    <text x="368" y="73" class="svg-val-muted">+1.13</text>
+    <rect x="142" y="83" width="13.6" height="19" rx="3" class="fill-cobalt"/>
+    <line x1="142.0" y1="92.5" x2="169.3" y2="92.5" class="svg-err"/>
+    <text x="177.3" y="96" class="svg-val-strong fill-cobalt-txt">+0.07 ± 0.07 (−94.1%)</text>
+    <!-- Row 2: dg1/d(r-i) -->
+    <text x="134" y="134" text-anchor="end" class="svg-xlab">Ellipticity slope</text>
+    <text x="134" y="148" text-anchor="end" class="svg-tick">dg₁/d(r−i) [10⁻⁴/mag]</text>
+    <rect x="142" y="118" width="220" height="19" rx="3" class="fill-muted"/>
+    <text x="368" y="131" class="svg-val-muted">+5.38</text>
+    <rect x="142" y="141" width="19.6" height="19" rx="3" class="fill-cobalt"/>
+    <line x1="142.0" y1="150.5" x2="197.2" y2="150.5" class="svg-err"/>
+    <text x="205.2" y="154" class="svg-val-strong fill-cobalt-txt">+0.48 ± 0.87 (−91.1%)</text>
+    <!-- Row 3: dT/d(r-i) -->
+    <text x="134" y="192" text-anchor="end" class="svg-xlab">Size colour slope</text>
+    <text x="134" y="206" text-anchor="end" class="svg-tick">dT/d(r−i) [%/mag]</text>
+    <rect x="142" y="176" width="220" height="19" rx="3" class="fill-muted"/>
+    <text x="368" y="189" class="svg-val-muted">−1.66%</text>
+    <rect x="142" y="199" width="4.0" height="19" rx="3" class="fill-cobalt"/>
+    <line x1="143.3" y1="208.5" x2="148.6" y2="208.5" class="svg-err"/>
+    <text x="156.7" y="212" class="svg-val-strong fill-cobalt-txt">+0.03 ± 0.02% (−98.4%)</text>
+    <text x="242" y="250" text-anchor="middle" class="svg-tick">Standalone GPU pixel PSF beats PSFEx −12.5σ below 0.60″ (0.87 s/exp H100)</text>
+  </g>
+
+</svg>
+      <p class="chart-cap"><strong>PSF physics:</strong> A 12-parameter MegaCam Wide-Field Corrector + Maunakea DCR model cancels reserve-star colour slopes by 91–98% across 716 exposures (and 92–98% across 423 stack-5 tiles).</p>
+    </div>
+
+    <div class="chart-card tab-panel active" data-group="panel-3x2">
+      <svg viewBox="0 0 980 286" role="img" aria-label="40-tile real-sky Balrog shear calibration and 3,112.5 square degree blind DESI DR1 lens redshift prior tightening" class="chart-svg">
+  <!-- Left Panel: Balrog -->
+  <g transform="translate(18, 12)">
+    <text x="0" y="14" class="svg-eyebrow">1. REAL-SKY BALROG VS SYNTHETIC SKILLS (40 SHARED TILES)</text>
+    <text x="0" y="34" class="svg-tick">Multiplicative shear bias m (10⁻³); close blends r &lt; 1.5″ (7.9%): −411.4 ± 13.0</text>
+    <line x1="468" y1="54" x2="468" y2="226" class="svg-axis"/>
+    <line x1="411.0" y1="54" x2="411.0" y2="226" class="svg-grid"/>
+    <line x1="354.0" y1="54" x2="354.0" y2="226" class="svg-grid"/>
+    <line x1="297.0" y1="54" x2="297.0" y2="226" class="svg-grid"/>
+    <text x="468" y="240" text-anchor="middle" class="svg-tick">0</text>
+    <text x="411.0" y="240" text-anchor="middle" class="svg-tick">−20</text>
+    <text x="354.0" y="240" text-anchor="middle" class="svg-tick">−40</text>
+    <text x="297.0" y="240" text-anchor="middle" class="svg-tick">−60</text>
+    
+      <text x="172" y="75" text-anchor="end" class="svg-xlab">SKiLLS (MultiBand_ImSim)</text>
+      <rect x="412.7" y="62" width="55.3" height="19" rx="3" class="fill-muted"/>
+      <line x1="407.9" y1="71.5" x2="417.6" y2="71.5" class="svg-err"/>
+      <line x1="407.9" y1="67.5" x2="407.9" y2="75.5" class="svg-err"/>
+      <line x1="417.6" y1="67.5" x2="417.6" y2="75.5" class="svg-err"/>
+      <text x="400.9" y="75" text-anchor="end" class="svg-val-strong">-19.4 ± 1.7</text>
+
+      <text x="172" y="108" text-anchor="end" class="svg-xlab">SKiLLS (narcissus)</text>
+      <rect x="412.7" y="95" width="55.3" height="19" rx="3" class="fill-cobalt"/>
+      <line x1="408.4" y1="104.5" x2="417.0" y2="104.5" class="svg-err"/>
+      <line x1="408.4" y1="100.5" x2="408.4" y2="108.5" class="svg-err"/>
+      <line x1="417.0" y1="100.5" x2="417.0" y2="108.5" class="svg-err"/>
+      <text x="401.4" y="108" text-anchor="end" class="svg-val-strong">-19.4 ± 1.5</text>
+
+      <text x="172" y="141" text-anchor="end" class="svg-xlab">Isolated Balrog (≥1.5″)</text>
+      <rect x="428.7" y="128" width="39.3" height="19" rx="3" class="fill-teal"/>
+      <line x1="408.5" y1="137.5" x2="448.9" y2="137.5" class="svg-err"/>
+      <line x1="408.5" y1="133.5" x2="408.5" y2="141.5" class="svg-err"/>
+      <line x1="448.9" y1="133.5" x2="448.9" y2="141.5" class="svg-err"/>
+      <text x="401.5" y="141" text-anchor="end" class="svg-val-strong">-13.8 ± 7.1</text>
+
+      <text x="172" y="174" text-anchor="end" class="svg-xlab">Real-sky Balrog (Bins 1–4)</text>
+      <rect x="337.4" y="161" width="130.6" height="19" rx="3" class="fill-ochre"/>
+      <line x1="325.4" y1="170.5" x2="349.5" y2="170.5" class="svg-err"/>
+      <line x1="325.4" y1="166.5" x2="325.4" y2="174.5" class="svg-err"/>
+      <line x1="349.5" y1="166.5" x2="349.5" y2="174.5" class="svg-err"/>
+      <text x="318.4" y="174" text-anchor="end" class="svg-val-strong">-45.8 ± 4.2</text>
+
+      <text x="172" y="207" text-anchor="end" class="svg-xlab">Real-sky Balrog (All)</text>
+      <rect x="312.3" y="194" width="155.7" height="19" rx="3" class="fill-cinnabar"/>
+      <line x1="299.7" y1="203.5" x2="324.9" y2="203.5" class="svg-err"/>
+      <line x1="299.7" y1="199.5" x2="299.7" y2="207.5" class="svg-err"/>
+      <line x1="324.9" y1="199.5" x2="324.9" y2="207.5" class="svg-err"/>
+      <text x="292.7" y="207" text-anchor="end" class="svg-val-strong">-54.6 ± 4.4</text>
+
+    <text x="240" y="260" text-anchor="middle" class="svg-tick">narcissus matches MultiBand_ImSim to 0.01σ; e_score adds 1.36× shear info</text>
+  </g>
+
+  <!-- Right Panel: 3x2pt Lens n(z) -->
+  <g transform="translate(520, 12)">
+    <text x="0" y="14" class="svg-eyebrow">2. BLIND 3×2PT LENS REDSHIFT PRIORS (3,112.5 DEG²)</text>
+    <g transform="translate(0, 26)">
+      <rect x="0" y="0" width="10" height="10" rx="2" class="fill-muted"/>
+      <text x="15" y="9" class="svg-leg">Forecast (8.0×10⁻³)</text>
+      <rect x="148" y="0" width="10" height="10" rx="2" class="fill-teal"/>
+      <text x="163" y="9" class="svg-leg fill-teal-txt">DESI DR1 clustering-z (3–6× tighter)</text>
+    </g>
+    <line x1="34" y1="216" x2="418" y2="216" class="svg-axis"/>
+    <line x1="34" y1="142" x2="418" y2="142" class="svg-grid"/>
+    <line x1="34" y1="68" x2="418" y2="68" class="svg-grid"/>
+    <text x="28" y="219" text-anchor="end" class="svg-tick">0</text>
+    <text x="28" y="145" text-anchor="end" class="svg-tick">4</text>
+    <text x="28" y="71" text-anchor="end" class="svg-tick">8</text>
+    <text x="4" y="140" transform="rotate(-90 4 140)" text-anchor="middle" class="svg-tick">σ(⟨z⟩) [10⁻³]</text>
+    
+      <rect x="50" y="68.0" width="20" height="148.0" rx="2.5" class="fill-muted"/>
+      <rect x="73" y="175.3" width="20" height="40.7" rx="2.5" class="fill-teal"/>
+      <text x="83" y="159.3" text-anchor="middle" class="svg-val-strong fill-teal-txt">2.2</text>
+      <text x="83" y="171.3" text-anchor="middle" class="svg-badge fill-teal-txt">3.6×</text>
+      <text x="72" y="233" text-anchor="middle" class="svg-xlab">L1</text>
+      <text x="72" y="246" text-anchor="middle" class="svg-tick">z=0.11</text>
+
+      <rect x="124" y="68.0" width="20" height="148.0" rx="2.5" class="fill-muted"/>
+      <rect x="147" y="182.7" width="20" height="33.3" rx="2.5" class="fill-teal"/>
+      <text x="157" y="166.7" text-anchor="middle" class="svg-val-strong fill-teal-txt">1.8</text>
+      <text x="157" y="178.7" text-anchor="middle" class="svg-badge fill-teal-txt">4.4×</text>
+      <text x="146" y="233" text-anchor="middle" class="svg-xlab">L2</text>
+      <text x="146" y="246" text-anchor="middle" class="svg-tick">z=0.20</text>
+
+      <rect x="198" y="68.0" width="20" height="148.0" rx="2.5" class="fill-muted"/>
+      <rect x="221" y="193.8" width="20" height="22.2" rx="2.5" class="fill-teal"/>
+      <text x="231" y="177.8" text-anchor="middle" class="svg-val-strong fill-teal-txt">1.2</text>
+      <text x="231" y="189.8" text-anchor="middle" class="svg-badge fill-teal-txt">6.7×</text>
+      <text x="220" y="233" text-anchor="middle" class="svg-xlab">L3</text>
+      <text x="220" y="246" text-anchor="middle" class="svg-tick">z=0.30</text>
+
+      <rect x="272" y="68.0" width="20" height="148.0" rx="2.5" class="fill-muted"/>
+      <rect x="295" y="191.9" width="20" height="24.1" rx="2.5" class="fill-teal"/>
+      <text x="305" y="175.9" text-anchor="middle" class="svg-val-strong fill-teal-txt">1.3</text>
+      <text x="305" y="187.9" text-anchor="middle" class="svg-badge fill-teal-txt">6.2×</text>
+      <text x="294" y="233" text-anchor="middle" class="svg-xlab">L4</text>
+      <text x="294" y="246" text-anchor="middle" class="svg-tick">z=0.39</text>
+
+      <rect x="346" y="68.0" width="20" height="148.0" rx="2.5" class="fill-muted"/>
+      <rect x="369" y="190.1" width="20" height="25.9" rx="2.5" class="fill-teal"/>
+      <text x="379" y="174.1" text-anchor="middle" class="svg-val-strong fill-teal-txt">1.4</text>
+      <text x="379" y="186.1" text-anchor="middle" class="svg-badge fill-teal-txt">5.7×</text>
+      <text x="368" y="233" text-anchor="middle" class="svg-xlab">L5</text>
+      <text x="368" y="246" text-anchor="middle" class="svg-tick">z=0.49</text>
+
+    <text x="226" y="264" text-anchor="middle" class="svg-tick">300 mock chains + 200 SBC (34 params pass): 1.30× S₈, 2.65× Ω_m</text>
+  </g>
+</svg>
+      <p class="chart-cap"><strong>Real-sky calibration &amp; 3×2pt readiness:</strong> 400-tile rc.2 sims set the interim prior <em>m</em> = −13, −14, −17.5, −25 ± 9 × 10⁻³; on 40 shared tiles <code>narcissus</code> matches <code>MultiBand_ImSim</code> to 0.01<em>σ</em>, while unsheared real neighbours (−17.7 ± 2.7) and detection matching (−4.7 ± 1.5) explain about half the Balrog gap (−13.6 ± 5.5 × 10⁻³ open). Blind DESI DR1 clustering-<em>z</em> over 3,112.5 deg² tightens all five LSx lens priors by 3.6× to 6.7×.</p>
+    </div>
+
+  </section>
+
+  <section class="section" id="closed-loop">
+    <h2>One closed loop: self-contained pipeline, forward simulations, and emulators</h2>
+    <p>Current shape runs stitch together four external UNIONS catalogues (MegaPipe detections, PhotoPipe GAaP fluxes, external BPZ photo-<em>z</em>, and external star lists). We have completed the architecture and interface contract for a five-stage self-contained ShapePipe that starts directly from calibrated exposures, six-band tile coadds, the hand-drawn star mask, and a dust map. Nothing in this full chain has run at survey scale yet; every stage is being proven on 8 to 50 real tiles and paired with six-band forward simulations (<code>narcissus</code> + <code>fast_imsim</code>) and differentiable transfer emulators before scaling to the 22,901-tile v3 footprint (measured at <strong>330 GPU-hours + 2.70 core-years</strong> in Hybrid-A on real tiles, <code>feat/shapepipe-e2e-fusion-adaptive</code>).</p>
+    <div class="chart-card">
+      <svg viewBox="0 0 980 318" role="img" aria-label="Five-stage self-contained UNIONS shape pipeline paired with six-band forward simulations and differentiable emulators" class="chart-svg">
+  <defs>
+    <marker id="arr-slate" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" class="arr-slate-fill"/>
+    </marker>
+    <marker id="arr-teal" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" class="fill-teal"/>
+    </marker>
+    <marker id="arr-cobalt" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" class="fill-cobalt"/>
+    </marker>
+    <marker id="arr-cinnabar" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" class="fill-cinnabar"/>
+    </marker>
+  </defs>
+
+  <text x="16" y="20" class="svg-eyebrow fill-cobalt-txt">SELF-CONTAINED 5-STAGE REAL-SKY PIPELINE  —  ZERO EXTERNAL UNIONS CATALOGUES (KEEPS HAND-DRAWN STAR MASK + DUST MAP)</text>
+
+  <!-- Stage 1 -->
+  <rect x="16" y="34" width="172" height="92" rx="10" class="node-cobalt"/>
+  <text x="102" y="56" text-anchor="middle" class="node-title fill-cobalt-txt">1. GPU Pixel PSF</text>
+  <text x="102" y="76" text-anchor="middle" class="node-body">Zero PSFEx</text>
+  <text x="102" y="92" text-anchor="middle" class="node-body">12-param chromatic</text>
+
+  <!-- Stage 2 -->
+  <rect x="210" y="34" width="172" height="92" rx="10" class="node-teal"/>
+  <text x="296" y="56" text-anchor="middle" class="node-title fill-teal-txt">2. Detection &amp; Seg</text>
+  <text x="296" y="76" text-anchor="middle" class="node-body">PSF-matched detect</text>
+  <text x="296" y="92" text-anchor="middle" class="node-body">Counter-stretched</text>
+  <text x="296" y="108" text-anchor="middle" class="node-body">segmentation (λ Jan test)</text>
+
+  <!-- Stage 3 -->
+  <rect x="404" y="34" width="172" height="92" rx="10" class="node-ochre"/>
+  <text x="490" y="56" text-anchor="middle" class="node-title fill-ochre-txt">3. 6-Band Tractor</text>
+  <text x="490" y="76" text-anchor="middle" class="node-body">GPU JAX forced</text>
+  <text x="490" y="92" text-anchor="middle" class="node-body">ugriz + z2 fluxes</text>
+  <text x="490" y="108" text-anchor="middle" class="node-body">&amp; blend deblending</text>
+
+  <!-- Stage 4 -->
+  <rect x="598" y="34" width="172" height="92" rx="10" class="node-cinnabar"/>
+  <text x="684" y="56" text-anchor="middle" class="node-title fill-cinnabar-txt">4. Native frostz</text>
+  <text x="684" y="76" text-anchor="middle" class="node-body">Photo-z PDFs +</text>
+  <text x="684" y="92" text-anchor="middle" class="node-body">per-galaxy chromatic</text>
+  <text x="684" y="108" text-anchor="middle" class="node-body">slopes (b_ln, V_DCR)</text>
+
+  <!-- Stage 5 -->
+  <rect x="792" y="34" width="172" height="92" rx="10" class="node-teal"/>
+  <text x="878" y="56" text-anchor="middle" class="node-title fill-teal-txt">5. Metacal Shapes</text>
+  <text x="878" y="76" text-anchor="middle" class="node-body">ngmix_jax full +</text>
+  <text x="878" y="92" text-anchor="middle" class="node-body">e_score weights</text>
+
+  <!-- Horizontal arrows between stages -->
+  <line x1="191" y1="80" x2="206" y2="80" class="edge-slate" marker-end="url(#arr-slate)"/>
+  <line x1="385" y1="80" x2="400" y2="80" class="edge-slate" marker-end="url(#arr-slate)"/>
+  <line x1="579" y1="80" x2="594" y2="80" class="edge-slate" marker-end="url(#arr-slate)"/>
+  <line x1="773" y1="80" x2="788" y2="80" class="edge-slate" marker-end="url(#arr-slate)"/>
+
+  <!-- Chromatic feedback curve 4 -> 5 -->
+  <path d="M 684 128 Q 780 162 872 130" fill="none" class="edge-cinnabar-dash" marker-end="url(#arr-cinnabar)"/>
+  <text x="774" y="160" text-anchor="middle" class="svg-badge fill-cinnabar-txt">Chromatic PSF per galaxy</text>
+
+  <!-- Bottom header -->
+  <text x="200" y="192" class="svg-eyebrow fill-teal-txt">CLOSED-LOOP VALIDATION &amp; CO-OPTIMIZATION  —  PROOF-FIRST ON 8–50 TILES BEFORE FULL 22,901-TILE V3</text>
+
+  <!-- Bottom Row Boxes -->
+  <rect x="16" y="206" width="296" height="96" rx="10" class="node-neutral"/>
+  <text x="164" y="229" text-anchor="middle" class="node-title">6-Band Forward Sims (narcissus + fast_imsim)</text>
+  <text x="164" y="250" text-anchor="middle" class="node-body">Simulates both systematics (chromatic optics,</text>
+  <text x="164" y="266" text-anchor="middle" class="node-body">blends, faint sky, seeing) &amp; mitigations through</text>
+  <text x="164" y="282" text-anchor="middle" class="node-body">the exact 5-stage pipeline (synthetic + Balrog)</text>
+
+  <rect x="342" y="206" width="296" height="96" rx="10" class="node-neutral"/>
+  <text x="490" y="229" text-anchor="middle" class="node-title">Differentiable Transfer Emulators</text>
+  <text x="490" y="250" text-anchor="middle" class="node-body">Learns joint shear, flux, blend &amp; photo-z</text>
+  <text x="490" y="266" text-anchor="middle" class="node-body">selection responses; tunes cuts &amp; weights</text>
+  <text x="490" y="282" text-anchor="middle" class="node-body">against matched-object closure pulls</text>
+
+  <rect x="668" y="206" width="296" height="96" rx="10" class="node-teal"/>
+  <text x="816" y="229" text-anchor="middle" class="node-title fill-teal-txt">Catalogue &amp; 3×2pt Deliverables</text>
+  <text x="816" y="250" text-anchor="middle" class="node-body">Comprehensive shape catalogue (catalogue paper)</text>
+  <text x="816" y="266" text-anchor="middle" class="node-body">+ joint 3×2pt mocks, SBC &amp; DESI clustering-z</text>
+  <text x="816" y="282" text-anchor="middle" class="node-body">(strictly blinded; cosmic shear stays with Bochum)</text>
+
+  <!-- Bottom horizontal arrows -->
+  <line x1="315" y1="254" x2="338" y2="254" class="edge-slate" marker-end="url(#arr-slate)"/>
+  <line x1="641" y1="254" x2="664" y2="254" class="edge-slate" marker-end="url(#arr-slate)"/>
+
+  <!-- Vertical loop-back arrows -->
+  <line x1="102" y1="202" x2="102" y2="132" class="edge-teal" marker-end="url(#arr-teal)"/>
+  <text x="112" y="164" class="svg-badge fill-teal-txt">Verified cuts &amp;</text>
+  <text x="112" y="177" class="svg-badge fill-teal-txt">mitigations</text>
+
+  <line x1="878" y1="130" x2="878" y2="200" class="edge-cobalt" marker-end="url(#arr-cobalt)"/>
+  <text x="890" y="164" class="svg-badge fill-cobalt-txt">Real-sky nulls</text>
+  <text x="890" y="177" class="svg-badge fill-cobalt-txt">&amp; Balrog</text>
+</svg>
+      <p class="chart-cap"><strong>Closed-loop design:</strong> Simulating both systematics (chromatic optics, blends, faint background, seeing) and their mitigations inside the identical five-stage pipeline guarantees that every cut, detection filter, and colour model is validated before full-sky production.</p>
+    </div>
+  </section>
+
+  <section class="section" id="explainers">
+    <h2>Interactive visual explainers</h2>
+    <p>Three standalone browser labs let collaborators inspect each physical mechanism directly with live sliders and real UNIONS diagnostics.</p>
+    <div class="exp-grid">
+      <a class="exp-card accent-cinnabar" href="explainers/chromatic_megacam.html">
+        <div class="exp-tag">PSF Physics</div>
+        <h3>MegaCam Chromatic Optics &amp; DCR</h3>
+        <p>Interactive 40-CCD blue-vs-red star and East-vs-West focal-plane simulator showing how a 7-year-stable Wide-Field Corrector tensor explains +5.7×10⁻⁴/mag colour slopes and cancels them by 91–98%.</p>
+        <span class="exp-cta">Open interactive lab →</span>
+      </a>      <a class="exp-card accent-cobalt" href="explainers/jax_pixel_psf.html">
+        <div class="exp-tag">PSF Model</div>
+        <h3>GPU Pixel PSF vs PSFEx Failure Modes</h3>
+        <p>Interactive labs for the sharp-seeing (&lt;0.60″) coma/trefoil wall, core shrinkage, and flux-linear brighter-fatter correction across 716 exposures (0.87 s/exp on H100) plus the 423-tile (6.08M-galaxy) stack-5 real-sky validation.</p>
+        <span class="exp-cta">Open interactive lab →</span>
+      </a>      <a class="exp-card accent-ochre" href="explainers/pixels_to_3x2pt.html">
+        <div class="exp-tag">Blends &amp; 3×2pt</div>
+        <h3>From Pixels to 3×2pt Cosmology</h3>
+        <p>Interactive blending &amp; real-sky Balrog aperture lab, 1.36× score shear weighting, 300 twin-mock chains, and an all-34-parameter 200-draw posterior calibration explorer.</p>
+        <span class="exp-cta">Open interactive lab →</span>
+      </a>
+    </div>
+  </section>
+
+  <section class="section" id="log">
+    <h2>Running milestone log</h2>
+    <p>Reverse-chronological record of verified milestones.</p>
+    <ol class="log-list">
+      <li class="log-item">
+        <div class="log-meta">
+          <time datetime="2026-12-20">2026-12-20</time>
+          <span class="log-cat">Production &amp; Rigor Audit</span>
+        </div>
+        <div class="log-body">
+          <h3>All 77/77 v2.1.0-rc.2 footprint units archived; 423-tile stack-5 validated and held for January m(z)</h3>
+          <p>All 77/77 v2.1.0-rc.2 footprint units (14,383 tiles) are complete, verified, and archived on Fir as the holiday baseline. Across 423 real tiles (104.7 deg², 6.08M galaxies, 74,057 colour-matched reserve stars), stack-5 (feat/stack5-unified-psf @ 8837ad37) cuts reserve-star mean size error ~70%, reserve-star d(dT/T)/d(r−i) 92–98% and intra-CCD poly_all A 27–41% at ~1% shear-info cost; both stack-5 and Calum&#x27;s v2.2 are held until January because pixel/chromatic PSF sizing shifts simulated m by Δm = +2.7 ± 0.4 × 10⁻³ (ΔR = −0.0016 to −0.0021) and requires m(z) calibration. Second-read audits settled the 400-tile rc.2 interim prior (m = −13, −14, −17.5, −25 ± 9 × 10⁻³), confirmed unsheared neighbours explain half the Balrog gap (−13.6 ± 5.5 × 10⁻³ open), and measured real-tile 5-stage Hybrid-A compute at 330 GPU-hours + 2.70 core-years.</p>
+        </div>
+      </li>      <li class="log-item">
+        <div class="log-meta">
+          <time datetime="2026-12-19">2026-12-19</time>
+          <span class="log-cat">Pipeline &amp; Forward Model</span>
+        </div>
+        <div class="log-body">
+          <h3>Self-contained 5-stage pipeline benchmarked on real tiles (330 GPU-hours + 2.70 core-years Hybrid-A)</h3>
+          <p>Finalised the single file contract removing external MegaPipe, PhotoPipe GAaP, BPZ, and star-list dependencies while keeping the hand-drawn star mask and dust map; real-tile benchmarks (feat/shapepipe-e2e-fusion-adaptive) measure 330 GPU-hours + 2.70 core-years (Hybrid-A) across 22,901 tiles. Multi-band Tractor cuts the +0.43 mag unlike-colour blend pull below ~0.05 mag, and native frostz cuts held-out photo-z scatter σ_NMAD from 0.0358 to 0.0236 (with the gain coming from frostz itself).</p>
+        </div>
+      </li>      <li class="log-item">
+        <div class="log-meta">
+          <time datetime="2026-12-19">2026-12-19</time>
+          <span class="log-cat">Diagnostics &amp; Explainers</span>
+        </div>
+        <div class="log-body">
+          <h3>Interactive visual science explainers published and close-pair / NGMIX_SNR diagnostics landed</h3>
+          <p>Built standalone interactive HTML explainers covering chromatic MegaCam optics, GPU pixel PSF, and pixels-to-3×2pt cosmology. Controlled multi-epoch narcissus injections pinpointed counter-stretched strength λ = 0.60 on simulated close pairs (cutting 1.2–2.0″ T/T_PSF &gt; 3 leakage from +0.128 to +0.005 ± 0.014; real-ShapePipe test scheduled for January) and added matched-filter NGMIX_SNR_* columns to merged catalogues.</p>
+        </div>
+      </li>      <li class="log-item">
+        <div class="log-meta">
+          <time datetime="2026-12-19">2026-12-19</time>
+          <span class="log-cat">PSF &amp; B-Modes</span>
+        </div>
+        <div class="log-body">
+          <h3>Zero-PSFEx GPU pixel PSF and 12-param chromatic tensor verified</h3>
+          <p>Across 716 exposures (199,210 reserve stars), the standalone non-affine GPU pixel PSF beats PSFEx at −12.5σ below 0.60″ seeing (0.87 s/exp H100) and the 7-year MegaCam WFC + DCR tensor cancels r−i colour slopes by 91–98%.</p>
+        </div>
+      </li>      <li class="log-item">
+        <div class="log-meta">
+          <time datetime="2026-12-19">2026-12-19</time>
+          <span class="log-cat">3×2pt &amp; Redshifts</span>
+        </div>
+        <div class="log-body">
+          <h3>Blind 3,112.5 deg² SOM + DESI DR1 clustering-z calibration and 40-tile real-sky Balrog completed</h3>
+          <p>Joint 3×2pt redshift calibration tightened LSx lens priors 3–6× (σ = 0.0012–0.0022), passed all 27 footprint-split nulls (PTE = 0.20), and isolated a −7.3σ DESI LRG→ELG fiber-assignment priority veto. Forty-tile real-sky Balrog matched MultiBand_ImSim synthetic sims to 0.01σ on identical tiles, while control injections showed unsheared real neighbours (−17.7 ± 2.7 × 10⁻³) and detection matching (−4.7 ± 1.5 × 10⁻³) explain about half the injection-vs-sim gap, leaving −13.6 ± 5.5 × 10⁻³ (2.5σ) open.</p>
+        </div>
+      </li>      <li class="log-item">
+        <div class="log-meta">
+          <time datetime="2026-12-18">2026-12-18</time>
+          <span class="log-cat">Catalogue &amp; Inference</span>
+        </div>
+        <div class="log-body">
+          <h3>4,295 deg² v2.1.0-rc.2 validation and 300 twin-mock 3×2pt chains + 200-draw SBC passed</h3>
+          <p>Matched-sky validation confirmed +61.8% n_eff, +48.7% shear information, a 3.3× lower correlation of PSF errors at 2′, and a halved (not cured) 10.6′/10.7′ star-residual ring. Three hundred Nautilus chains plus 200 independent posterior-SBC skies passed unbiased recovery across all 34 parameters (max |z_diff| = 1.79), confirming 1.30× tighter S₈ and 2.65× tighter Ω_m from 3×2pt over shear alone.</p>
+        </div>
+      </li>      <li class="log-item">
+        <div class="log-meta">
+          <time datetime="2026-12-17">2026-12-17</time>
+          <span class="log-cat">Detection &amp; Weighting</span>
+        </div>
+        <div class="log-body">
+          <h3>Decoupled PSF-matched detection + counter-stretched segmentation tested on 50 real tiles; e_score yields 1.36× info</h3>
+          <p>Calum&#x27;s 50-tile real-sky benchmark showed decoupled PSF-matched detection paired with full-strength counter-stretched segmentation shifts bin-4 PSF leakage (Δα₄ = −0.027 ± 0.009) and lowers COSEBIs B-modes (though they remain non-zero on those tiles). Radial score weighting (e_score) extracted 1.36× more shear information from existing catalogue shapes (55.6→75.7 arcmin⁻²) with clean mock calibration.</p>
+        </div>
+      </li>
+    </ol>
+  </section>
+
+  <footer>
+    <span>Joint UNIONS weak-lensing update prepared on behalf of Cail Daley and Calum Murray (AI-assisted living summary, Antigravity on behalf of Cail Daley &amp; Calum Murray).</span>
+    <span>Strictly blinded; <code>noindex, nofollow</code>; updated 20 Dec 2026</span>
+  </footer>
+</main>
+
+<script>
+(function () {
+  const root = document.documentElement;
+  const btn = document.getElementById('themeToggle');
+  const modes = ['auto', 'light', 'dark'];
+  let idx = 0;
+  function applyTheme(m) {
+    root.setAttribute('data-theme', m);
+    btn.textContent = 'Theme: ' + m.charAt(0).toUpperCase() + m.slice(1);
+  }
+  btn.addEventListener('click', function () {
+    idx = (idx + 1) % modes.length;
+    applyTheme(modes[idx]);
+  });
+
+  const tabs = document.querySelectorAll('.tab-btn');
+  const panels = document.querySelectorAll('.tab-panel');
+  tabs.forEach(function (t) {
+    t.addEventListener('click', function () {
+      tabs.forEach(function (b) { b.classList.remove('active'); b.setAttribute('aria-selected', 'false'); });
+      t.classList.add('active');
+      t.setAttribute('aria-selected', 'true');
+      const target = t.getAttribute('data-tab');
+      panels.forEach(function (p) {
+        if (target === 'panel-all' || p.getAttribute('data-group') === target) {
+          p.classList.add('active');
+        } else {
+          p.classList.remove('active');
+        }
+      });
+    });
+  });
+})();
+</script>
+</body>
+</html>
