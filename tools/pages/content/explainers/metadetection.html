@@ -3,24 +3,20 @@
 
 <h2>Dependence of detection on shear</h2>
 <p>Lensing moves the positions of galaxies as well as stretching their images. Two close neighbors can move together until the detection finds one object, or apart until it finds two. When a pair merges, both shapes are lost and the shape of the blend is measured in their place.</p>
-<figure><div class="toy"><svg id="pair" viewBox="0 0 360 220" role="img" aria-label="Two close galaxies under an adjustable shear, with the outlines that detection draws"></svg><div><label for="g">Shear, greatly exaggerated</label><input id="g" type="range" min="-30" max="30" value="0"><p id="say" aria-live="polite"></p></div></div>
-<figcaption><b>A pair of galaxies under shear.</b> The outlines show what the detection finds. Move the slider to shear the sky. This is a sketch with a fixed separation at which outlines merge.</figcaption></figure>
-<script>
-(function(){const s=document.getElementById('pair'),r=document.getElementById('g'),say=document.getElementById('say');
-function draw(){const g=r.value/100,cx=180,cy=110,x=(1+g)*37,y=(1-g)*13,two=2*Math.hypot(x,y)>76;
-const e=(px,py)=>`<ellipse cx="${px}" cy="${py}" rx="${21*(1+g)}" ry="${21*(1-g)}" fill="var(--ink)" opacity=".8"/>`;
-const o=(px,py,a,b)=>`<ellipse cx="${px}" cy="${py}" rx="${a}" ry="${b}" fill="none" stroke="var(--new)" stroke-width="2.5"/>`;
-s.innerHTML=e(cx-x,cy-y)+e(cx+x,cy+y)+(two?o(cx-x,cy-y,31*(1+g),31*(1-g))+o(cx+x,cy+y,31*(1+g),31*(1-g)):o(cx,cy,x+36*(1+g),y+36*(1-g)));
-say.textContent=two?'The detection finds two galaxies.':'The detection finds one object, and the shape of the blend is measured.';}
-r.addEventListener('input',draw);draw();})();
-</script>
+<figure><canvas id="sheared" width="600" height="226" role="img" aria-label="Two close galaxies, not sheared and sheared by equal amounts in both directions, with the detections of each method"></canvas>
+<div class="legend" style="margin-top:8px"><span><svg viewBox="0 0 14 14"><path d="M7 1V13M1 7H13" stroke="var(--old)" stroke-width="2.5"/></svg>one detection, on the image that is not sheared</span><span><svg viewBox="0 0 14 14"><circle cx="7" cy="7" r="5.5" fill="none" stroke="var(--new)" stroke-width="2.5"/></svg>metadetection, on each image</span></div>
+<div class="scroll"><table style="margin-top:8px"><thead><tr><th>objects found</th><th>−γ</th><th>0</th><th>+γ</th><th>response of the mean shape</th></tr></thead><tbody id="counts"></tbody></table></div>
+<div class="ctls">{{slider:d:Distance between the galaxies:0.5:2:0.01:1.05:2:″}}{{slider:phi:Angle of the pair:0:90:1:90:0:°}}{{slider:g:Shear γ, exaggerated:0.01:0.2:0.01:0.1:2}}{{slider:fwhm:Seeing:0.5:1:0.05:0.7:2:″}}</div>
+<figcaption><b>A pair of galaxies under artificial shear.</b> With the pair upright, positive shear moves the two together. Metadetection then finds one object with the shape of the blend, while the list from one detection still holds two. The galaxies are Gaussian and have no noise, so this is a sketch of the effect and not of its size.</figcaption></figure>
+<p>For one pair, the two responses differ strongly or not at all. The bias of a catalog is the average over pairs at all angles and with neighbors of different brightness. The next figure computes it for the same sketch. Without noise, the response of metadetection is the true one, so the curve is the bias that one detection leaves. It is negative, because the pairs that merge add shapes elongated against the shear. It vanishes where all pairs are separated or all are blended. With worse seeing it is larger and reaches farther.</p>
+<figure>{{fig:toy_m}}<figcaption><b>Bias of one detection in the sketch,</b> by distance between the galaxies, at the seeing chosen above. The dashed line is the distance chosen above. The neighbor has 0.1 to 1 times the flux of the galaxy.</figcaption></figure>
 
 <h2>Response with and without detection</h2>
 <p>Metacalibration applies a known shear of ±0.01 to the image of a galaxy, with the PSF deconvolved and then replaced by a round one. The change of the mean shape is the response <i>R</i>, and the shear estimate is ⟨<i>e</i>⟩/<i>R</i>. Selections on measured size or signal-to-noise are repeated on the sheared images, so their effect enters <i>R</i>.</p>
 <p>Detection is a selection of the same kind, but it happened before the galaxy's image was cut out. Metadetection moves it inside. We shear a patch of sky in four ways and keep it once unsheared, detect and deblend on all five versions, and fit every object that each version contains. The response is the difference of the mean shapes of the five lists. No galaxy is matched between them.</p>
 
 <h2>Bias on simulated tiles</h2>
-<p>The figure compares both methods on 220 simulated tiles with a known shear. Images, cuts and estimator are the same, and only the detection differs. Galaxies without a close neighbor give the same answer. With a neighbor at 1 to 1.5″ the shear from one detection is too low by 16%.</p>
+<p>The figure compares both methods on 220 simulated tiles with a known shear. Images, cuts and estimator are the same, and only the detection differs. Galaxies without a close neighbor give the same answer. With a neighbor at 1 to 1.5″ the shear from one detection is too low by 16%. This is the range of distances where the sketch places the bias. It is smaller here than in the sketch, because real pairs have more diverse sizes and brightness.</p>
 {{fig:once}}
 <p>These tiles were measured in <i>r</i>, with the PSF model of December's release candidate, which explains about −3 of the remaining bias. The current version gives <i>m</i>&nbsp;=&nbsp;({{pm:m.all:1}})&nbsp;×&nbsp;10⁻³ on {{v:m.pairs}} newly drawn pairs of tiles, with <i>g</i> and <i>z</i> where they exist. We are now measuring these new tiles with one detection as well.</p>
 {{fig:m}}
@@ -30,5 +26,6 @@ r.addEventListener('input',draw);draw();})();
 {{fig:excess}}
 <p>The simulation predicts the size of the effect and its dependence on the distance of the neighbor. Within 1.5″ the real sky shows more than the simulation, at about 2σ. Real galaxies have internal structure that the simulated profiles lack, and detection may split them, but we have not tested this explanation.</p>
 
+{{script:metadetection}}
 <div class="limits"><h3 style="margin-top:0">Limits of this evidence</h3><p>The comparison on the real sky tests one detection against metadetection, so an error that both share would not appear. The simulated galaxies have smooth profiles. A possible bias of galaxies with a neighbor at 1 to 3″ is being tested on 100 pairs of tiles.</p></div>
 <div class="facts"><b>Limit.</b> <i>m</i> within two standard errors of zero at <i>r</i>&nbsp;&lt;&nbsp;24.5, fixed on 28 December before the new pairs were read. <b>Version.</b> ShapePipe <code>{{v:commit}}</code> for the new pairs, the release candidate <code>v2.1.0-rc.2</code> with either detection for the 220 tiles. <b>Errors.</b> The larger of a jackknife over pairs of tiles and one over 5′ cells.</div>

@@ -6,14 +6,15 @@ pages that other programs write a link back to them.
 The numbers of the pipeline version come from data/<version>.json (default survey-2), those that don't
 depend on it from data/fixed.json, and the text from content/. In a text, {{v:key}} is a value,
 {{pm:key:digits}} a value with its error, {{abs:key:digits}} a value in percent without its sign and
-{{fig:name}} a figure of figures.py.
+{{fig:name}} a figure of figures.py, {{slider:...}} a control
+and {{script:page}} the page's script from js/.
 """
 import json
 import re
 import sys
 from pathlib import Path
 
-from figures import FIGURES, evidence
+from figures import FIGURES, evidence, script_data, slider
 
 here = Path(__file__).parent
 site = here.parent.parent
@@ -33,6 +34,9 @@ MOVED = {  # an address that has been public keeps working
     "shear-catalog/bands.html": "../explainers/bands.html",
     "shear-catalog/psf.html": "../explainers/psf.html",
     "shear-catalog/b-modes.html": "../explainers/b-modes.html",
+    "explainers/chromatic_megacam.html": "psf.html",
+    "explainers/jax_pixel_psf.html": "psf.html",
+    "explainers/pixels_to_3x2pt.html": "metadetection.html",
 }
 
 
@@ -55,6 +59,11 @@ def fill(m):
         return f"{abs(get(arg[0])[0]) / 10:.{int(arg[1])}f}"
     if kind == "fig":
         return FIGURES[arg[0]](data)
+    if kind == "slider":  # id:label:min:max:step:value:digits:unit
+        return slider(*arg)
+    if kind == "script":  # the page's interactive figures
+        known = f"<script>const DATA={json.dumps(script_data(data, arg[0]), ensure_ascii=False, separators=(',', ':'))}</script>" if arg[0] in ("psf", "b-modes") else ""
+        return f'{known}<script src="js/lib.js"></script><script src="js/{arg[0]}.js"></script>'
     if kind == "evidence":
         return evidence(data)
     if kind == "claims":
@@ -95,6 +104,9 @@ for old, new in MOVED.items():
     (site / old).parent.mkdir(exist_ok=True)
     (site / old).write_text(f'<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="robots" content="noindex, nofollow"><title>Moved</title>'
                             f'<meta http-equiv="refresh" content="0; url={new}"></head><body><a href="{new}">This page has moved.</a> <a href="/">Main page</a></body></html>\n')
+(site / "explainers/js").mkdir(exist_ok=True)
+for f in (here / "js").glob("*.js"):
+    (site / "explainers/js" / f.name).write_text(f.read_text())
 (site / "pages.css").write_text((here / "pages.css").read_text())
 
 # Before </head>: at the start of <head> it breaks the Report's React hydration (#418).

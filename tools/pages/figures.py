@@ -1,10 +1,12 @@
 """The figures of the pages. Each takes the data of a version and returns HTML."""
-from charts import points, signed, table
+import json
+
+from charts import legend, points, signed, table
 
 
-def fig(body, caption, tab=""):
+def fig(body, caption, tab="", id=""):
     more = f"<details><summary>Numbers</summary>{tab}</details>" if tab else ""
-    return f"<figure>{body}<figcaption>{caption}</figcaption>{more}</figure>"
+    return f"<figure{f' id={id}' if id else ''}>{body}<figcaption>{caption}</figcaption>{more}</figure>"
 
 
 def series(name, cls, pairs, **kw):
@@ -109,13 +111,30 @@ def by_angle(d, key, ylabel, ylim, alt, digits=2, whole=True, **kw):
                   ylabel, ylim, alt, digits=digits, height=350, **ANGLE, **kw)
 
 
+def slider(id, label, lo, hi, step, value, digits=0, unit=""):
+    return (f'<div class="ctl"><label for="{id}">{label}</label><output data-for="{id}" data-digits="{digits}" data-unit="{unit}"></output>'
+            f'<input id="{id}" type="range" min="{lo}" max="{hi}" step="{step}" value="{value}"></div>')
+
+
+def button(label, **values):
+    return f"<button type=button data-set='{json.dumps(values)}'>{label}</button>"
+
+
+def toy_m(d):
+    return '<div id="toy_m">' + points([], "m of one detection  [10⁻³]", (-600, 100), "Bias of one detection in the sketch, by distance between the galaxies", xlim=(.5, 2), xticks=(.5, 1, 1.5, 2),
+                                       xlabel="distance between the galaxies  [arcsec]", height=280) + "</div>"
+
+
 def xisys(d):
     s = lambda v: f"{v[0]:.1f} ({v[0]-v[1]:.1f} to {v[0]+v[2]:.1f})".replace("-", "−")
     rows = [[f"{t:g}", s(a), s(b), s(c)] for t, a, b, c in zip(d["psf_new"]["theta"], d["psf_v2"]["share"], d["psf_new"]["share"], d["psf_v2_whole"]["share"])]
-    return fig(by_angle(d, "share", "share of ξ₊ from the PSF  [%]", (-2, 11.5), "Share of the shear correlation that the PSF adds, from 1 to 250 arcmin"),
+    return fig(by_angle(d, "share", "share of ξ₊ from the PSF  [%]", (-2, 11.5), "Share of the shear correlation that the PSF adds, from 1 to 250 arcmin",
+                        curves=[{"name": "leakage and model errors as set below", "cls": "here"}])
+               + '<div class="ctls">' + slider("al", "Leakage α", -.03, .03, .0001, .0014, 4) + slider("er", "Errors of the PSF model, relative to v2.0.1", 0, 2, .05, 1, 2) + '</div><p class="set">'
+               + button("v2.0.1", al=.0014, er=1) + button("no leakage", al=0, er=1) + button("no model errors", al=.0014, er=0) + button("leakage at our limit, 0.015", al=.015, er=0) + "</p>",
                "<b>Contribution of the PSF to the shear correlation ξ₊ at each angle,</b> for galaxies at <i>r</i> &lt; 24.5 taken as one sample. "
-               "Filled points are both catalogs on the same 992 tiles, and open points are v2.0.1 on its whole area. Bars hold 68%. The mean ellipticity of the PSF is subtracted, and ξ₊ is a theoretical prediction.",
-               table(["θ [arcmin]", "v2.0.1, same tiles [%]", "new catalog [%]", "v2.0.1, whole survey [%]"], rows))
+               "Filled points are both catalogs on the same 992 tiles, and open points are v2.0.1 on its whole area. Bars hold 68%. The mean ellipticity of the PSF is subtracted, and ξ₊ is a theoretical prediction. The dashed line is α²ρ₀ + 2αβρ₂ + β²ρ₁ from the PSF of v2.0.1 on its whole area, and the sliders change it.",
+               table(["θ [arcmin]", "v2.0.1, same tiles [%]", "new catalog [%]", "v2.0.1, whole survey [%]"], rows), "xisys")
 
 
 def rho1(d):
@@ -148,8 +167,17 @@ def cosebis(d):
         svg = points([series("B-mode", "new", r["b"])], f"Bₙ  [10{sup[r['unit']]}]", r["ylim"], f"COSEBIs B-modes at {r['name']}",
                      x=["1", "2", "3", "4", "5"], xlabel="mode n", digits=2, height=270, W=430)
         out.append(f"<div><h4>{r['name']}, p = {r['p']:.2f}</h4>{svg}</div>")
-    return fig('<div class="pair">' + "".join(out) + "</div>",
-               f"<b>COSEBIs B-modes of the new catalog,</b> on {d['area']} deg². Each panel has its own scale.")
+    key = legend([{"name": "new catalog", "cls": "new"}], [{"name": "additive B-mode, amplitude as set below", "cls": "here"}])
+    ctl = '<div class="ctls">' + slider("amp", "Amplitude of an additive B-mode", 0, 3, .02, .76, 2) + '</div><p class="set">' + button("v2.0.0, 0.76", amp=.76) + button("none", amp=0) + button("three times larger", amp=2.28) + "</p>"
+    return fig(key + '<div class="pair">' + "".join(out) + "</div>" + ctl,
+               f"<b>COSEBIs B-modes of the new catalog,</b> on {d['area']} deg². Each panel has its own scale. The dashed line is what an additive B-mode of the kind found in v2.0.0 adds, C<sub>ℓ</sub> = A × 2.6 × 10⁻¹¹ exp(−(ℓ/2000)²).", id="cosebis")
+
+
+def script_data(d, page):
+    """What a page's script needs beside the charts."""
+    if page == "psf":
+        return dict(chips=d["chips"], psf_terms=d["psf_terms"])
+    return dict(ranges=[dict(unit=r["unit"], template=d["bmode_template"][r["name"]]) for r in d["bmodes"]["ranges"]])
 
 
 def power(d):
@@ -173,4 +201,4 @@ def evidence(d):
     return table(["test", "result", "limit", "details"], rows)
 
 
-FIGURES = {f.__name__: f for f in (once, once_short, m, bands_m, excess, leak, leak_v2, xisys, rho1, alpha, color, leak_g, cosebis, power, euclid)}
+FIGURES = {f.__name__: f for f in (toy_m, once, once_short, m, bands_m, excess, leak, leak_v2, xisys, rho1, alpha, color, leak_g, cosebis, power, euclid)}

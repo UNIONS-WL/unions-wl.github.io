@@ -1,4 +1,5 @@
 """Inline SVG charts of points with errors. Colors come from pages.css."""
+import json
 import math
 from html import escape
 
@@ -54,7 +55,7 @@ def points(series, ylabel, ylim, alt, x=None, xlabel="", xlim=None, log=False, b
 
     A series is {name, cls, y, err, shape?, x?}; None leaves a point out. `bands` are (lo, hi) or
     (lo, hi, label), shaded across the plot. A point below the plot becomes an arrow with its value.
-    `err` is a number or (down, up). `curves` are lines {name, cls, x, y, dash?}, cut at the top of the plot. Returns legend and SVG.
+    `err` is a number or (down, up). `curves` are lines {name, cls, x, y, dash?}, cut at the top of the plot; without x they are only named in the legend and a script draws them. Returns legend and SVG.
     """
     names = x if xlim is None else None
     two = any("|" in n for n in names) if names else False
@@ -69,7 +70,8 @@ def points(series, ylabel, ylim, alt, x=None, xlabel="", xlim=None, log=False, b
     else:
         f = math.log10 if log else float
         sx = lambda v: L + pw * (f(v) - f(xlim[0])) / (f(xlim[1]) - f(xlim[0]))
-    out = [f'<svg viewBox="0 0 {W} {H}" role="img" aria-label="{escape(alt)}">']
+    ax = json.dumps(dict(L=L, T=T, w=pw, h=ph, y=ylim, x=xlim, log=log, n=len(names or ())))  # for js/lib.js
+    out = [f'<svg viewBox="0 0 {W} {H}" role="img" aria-label="{escape(alt)}" data-ax=\'{ax}\'>']
     for b in bands:
         out.append(f'<rect x="{L}" y="{sy(b[1]):.1f}" width="{pw}" height="{sy(b[0])-sy(b[1]):.1f}" class="band"/>')
         if len(b) > 2:
@@ -91,7 +93,7 @@ def points(series, ylabel, ylim, alt, x=None, xlabel="", xlim=None, log=False, b
             out.append(text(sx(v), H - B + 21, num(v)))
     if xlabel:
         out.append(text(L + pw / 2, H - 5, xlabel, cls="t ax"))
-    for c in curves:
+    for c in (c for c in curves if "x" in c):
         d = "M" + "L".join(f"{sx(a):.1f} {sy(clip(b)):.1f}" for a, b in zip(c["x"], c["y"]) if b <= ylim[1])
         out.append(f'<path d="{d}" fill="none" class="line {c["cls"]}"{" stroke-dasharray='6 5'" if c.get("dash") else ""}><title>{escape(c["name"])}</title></path>')
     n = len(series)

@@ -32,8 +32,8 @@ async function visit(path, name, check) {
   await page.close();
 }
 
-const explainers = ["index", "new-catalog", "metadetection", "bands", "psf", "b-modes", "chromatic_megacam", "jax_pixel_psf", "pixels_to_3x2pt"].map((p) => `explainers/${p}.html`);
-const pages = ["", "404.html", "progress.html", "analyses.html", "status.html", ...explainers, "shear-catalog/psf.html", "production/status.html", "catalogue/status.html", "shapepipe/status.html"];
+const explainers = ["index", "new-catalog", "metadetection", "bands", "psf", "b-modes"].map((p) => `explainers/${p}.html`);
+const pages = ["", "404.html", "progress.html", "analyses.html", "status.html", ...explainers, "shear-catalog/psf.html", "explainers/chromatic_megacam.html", "explainers/jax_pixel_psf.html", "explainers/pixels_to_3x2pt.html", "production/status.html", "catalogue/status.html", "shapepipe/status.html"];
 for (const p of pages) await visit(p, p ? p.replace(/\W+/g, "-") : "landing");
 
 for (const repo of ["shapepipe", "sp_validation"]) {

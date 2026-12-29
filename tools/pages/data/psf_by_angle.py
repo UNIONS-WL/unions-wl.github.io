@@ -24,6 +24,12 @@ def curves(name):
     }
 
 
+def terms(name):
+    """The PSF's correlations as percent of the theoretical xi+, for the sliders of the PSF page."""
+    s, xi = d["by_scale"]["samples"][name], d["by_scale"]["xi_plus_theory"]
+    return {"theta": [float(f"{t:.3g}") for t in s["theta"]], **{f"rho{k}": [float(f"{100 * v / x:.4g}") for v, x in zip(s[f"rho_{k}"]["value"], xi)] for k in (0, 1, 2)}}
+
+
 def color(name):
     c = d["color"]["catalogs"][name]
     return {"x": [round(v, 2) for v in c["mean_color"]], "alpha": [[round(v, 4), round(e, 4)] for v, e in zip(c["alpha"], c["error"])],
@@ -35,5 +41,5 @@ def put(file, **new):
     f.write_text(json.dumps(json.loads(f.read_text()) | new, ensure_ascii=False, indent=1) + "\n")
 
 
-put("fixed.json", psf_v2=curves("v201_sky"), psf_v2_whole=curves("v201_whole_sky"), color_v2=color("v2.0.1, r < 24.5"))
+put("fixed.json", psf_v2=curves("v201_sky"), psf_v2_whole=curves("v201_whole_sky"), psf_terms=terms("v201_whole_sky"), color_v2=color("v2.0.1, r < 24.5"))
 put(f"{sys.argv[2]}.json", psf_new=curves("new_sky"), color_new=color("new, r < 24.5"))
