@@ -22,6 +22,7 @@ Cail approved this organization on 29 December 2026. It is fixed.
 - **Adding, moving or removing a part needs Cail's yes first.**
 - **An address that has been public keeps working.** A page that moves gets an entry in `MOVED` of `tools/pages/build.py`.
 - **PSF leakage and B-modes are shown from 1 to 250′,** as curves and data vectors. 12 to 83′ is no default range.
+- **B-mode figures use ONLY the exact Paper II version-comparison and PTE-matrix plots** (`cosebis_version_comparison`, `pure_eb_version_comparison`, `cl_version_comparison`, `config_space_pte_matrices`, `harmonic_space_pte_matrices`, rendered by `tools/pages/data/bmode_paper_plots.py` from `sp_validation/papers/non_tomographic/bmodes/scripts/`). Never invent custom B-mode plots.
 - **Every page links to the main page.** `tools/lightcone/check.mjs` tests this.
 - No redshift bins, n(z), cosmic-shear data vectors or E-modes of real sky on the site's own pages.
 

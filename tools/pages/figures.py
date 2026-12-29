@@ -191,42 +191,30 @@ def around_zero(*curves):
 
 
 def cosebis(d):
-    out, rows, sup = [], [], {-12: "⁻¹²", -11: "⁻¹¹", -10: "⁻¹⁰"}
+    rows, sup = [], {-12: "⁻¹²", -11: "⁻¹¹", -10: "⁻¹⁰"}
     for r, q in zip(d["bmodes"]["ranges"], d["bmodes_v2"]["ranges"]):
-        svg = points([series(pairs=q["b"], **V2), series(pairs=r["b"], **NEW)], f"Bₙ  [10{sup[r['unit']]}]", around_zero(r["b"], q["b"]), f"COSEBIs B-modes of both catalogs at {r['name']}",
-                     x=["1", "2", "3", "4", "5"], xlabel="mode n", digits=2, height=270, W=430, key=False)
-        out.append(f"<div><h4>{r['name']}</h4><p class=chance>p = {q['p']:.2f} for v2.0.1, {r['p']:.2f} for the new catalog</p>{svg}</div>")
         rows += [[r["name"], n + 1, f"10{sup[r['unit']]}", cell(x, 2), cell(y, 2)] for n, (x, y) in enumerate(zip(q["b"], r["b"]))]
-    return fig(legend([V2, NEW], [ADDED]) + '<div class="pair">' + "".join(out) + "</div>" + amplitude("amp"),
-               "<b>COSEBIs B-modes of both catalogs on the same tiles.</b> Each panel has its own scale. The dashed line is what an additive B-mode of the kind found in v2.0.0 and v2.0.1 adds, C<sub>ℓ</sub> = A × 2.6 × 10⁻¹¹ exp(−(ℓ/2000)²).",
+    summary = ", ".join(f"{r['name']}: p = {q['p']:.2f} (v2.0.1) vs {r['p']:.2f} (survey-2)" for r, q in zip(d["bmodes"]["ranges"][:2], d["bmodes_v2"]["ranges"][:2]))
+    return fig('<img src="bmodes-cosebis-versions.png" alt="Paper II COSEBIs B-mode version comparison (Bn/sigma) on 1 to 250 arcmin and 12 to 83 arcmin" style="width:100%">',
+               f"<b>COSEBIs B-mode version comparison on the same 992 tiles</b> (Paper II format: <i>B</i><sub>n</sub> / σ<sub>n</sub> across modes 1 to 20, with modes 1 to 6 shaded; boxes span the versions and the horizontal line marks <code>survey-2</code>). First-5-mode null tests: {summary}.",
                table(["range", "n", "unit", "v2.0.1", "new catalog"], rows), id="cosebis")
 
 
 def pure(d):
-    new, old, out, rows = d["bmodes"], d["bmodes_v2"], [], []
-    for q, t in (("xip_B", "ξ₊"), ("xim_B", "ξ₋")):
-        s = [series(pairs=old[q]["b"], x=old["theta"], dx=-3, **V2), series(pairs=new[q]["b"], x=new["theta"], dx=3, **NEW)]
-        svg = points(s, f"θ × B-mode of {t}  [10⁻⁴ arcmin]", around_zero(old[q]["b"], new[q]["b"]), f"Pure B-mode of {t} for both catalogs", digits=2, height=300, key=False, **ANGLE)
-        out.append(f"<h4>B-mode of {t}</h4><p class=chance>p = {old[q]['p']:.2f} for v2.0.1, {new[q]['p']:.2f} for the new catalog</p>{svg}")
+    new, old = d["bmodes"], d["bmodes_v2"]
     rows = [[f"{t:g}", *(cell(c[q]["b"][i], 2) for q in ("xip_B", "xim_B") for c in (old, new))] for i, t in enumerate(new["theta"])]
-    return fig(legend([V2, NEW]) + "".join(out), "<b>Pure B-modes of the shear correlation functions,</b> times the angle, in 20 bins from 1 to 250′ on the same tiles.",
+    return fig('<img src="bmodes-pure-eb-versions.png" alt="Paper II pure E/B B-mode version comparison (xi_B/sigma) from 1 to 250 arcmin" style="width:100%">'
+               '<img src="bmodes-pure-eb-pte-matrices.png" alt="Paper II configuration-space pure-B PTE matrices for v2.0.1 and survey-2" style="width:100%;max-width:680px;margin-top:16px">',
+               f"<b>Pure B-mode correlation functions and scale-cut PTE matrices on the same 992 tiles</b> (Paper II format; total ξ<sub>±</sub> is omitted to keep E-modes off this page). Top: ξ<sub>+</sub><sup>B</sup> / σ and ξ<sub>−</sub><sup>B</sup> / σ from 1 to 250′ (1 to 250′ null tests: ξ<sub>+</sub><sup>B</sup> <i>p</i> = {old['xip_B']['p']:.2f} vs {new['xip_B']['p']:.2f}, ξ<sub>−</sub><sup>B</sup> <i>p</i> = {old['xim_B']['p']:.2f} vs {new['xim_B']['p']:.2f}). Bottom: PTE across all (θ<sub>min</sub>, θ<sub>max</sub>) scale cuts with Hartlap-corrected 200-sky covariances (solid blue below 0.05, solid red above 0.95; black square marks 12 to 83′).",
                table(["θ [arcmin]", "ξ₊, v2.0.1", "ξ₊, new", "ξ₋, v2.0.1", "ξ₋, new"], rows))
-
-
-MULTIPOLES = dict(xlim=(80, 4600), log=True, xticks=(100, 200, 500, 1000, 2000, 4000), xlabel="multipole ℓ", ylabel="ℓ C(ℓ), BB  [10⁻⁸]", digits=2, height=300, key=False)
 
 
 def power(d):
     new, old, whole = d["bmodes"], d["bmodes_v2"], d["bmodes_v2_whole"]
-    chance = lambda *c: "A = " + ", ".join(f"{cell(q['additive'], 2)} for {n}" for q, n in c)
-    same = points([series(pairs=old["bb"], x=old["ell"], dx=-3, **V2), series(pairs=new["bb"], x=new["ell"], dx=3, **NEW)], ylim=around_zero(old["bb"], new["bb"]),
-                  alt="B-mode power spectrum of both catalogs on the same tiles", **MULTIPOLES)
-    all_ = points([series("v2.0.1, whole survey", "old open", whole["bb"], x=whole["ell"], shape="square")], ylim=around_zero(whole["bb"], [(1.75, 0)]),
-                  alt="B-mode power spectrum of v2.0.1 on its whole area", **MULTIPOLES)
     rows = [[a, f"{q:.3f}", f"{p:.3f}", f"{w:.3f}"] for (a, p), (_, q), (_, w) in zip(new["power"], old["power"], whole["power"])]
-    return fig(legend([V2, dict(name="v2.0.1, whole survey", cls="old open", shape="square"), NEW], [ADDED]) + f"<h4>Both catalogs on the same tiles</h4><p class=chance>{chance((old, 'v2.0.1'), (new, 'the new catalog'))}</p>{same}"
-               f"<h4>v2.0.1 on its whole area, {whole['area']:,.0f} deg²</h4><p class=chance>{chance((whole, 'v2.0.1'))}</p>{all_}" + amplitude("amp2"),
-               "<b>B-mode power spectrum,</b> times the multipole, in 12 bands. The noise and the E-mode that the mask leaks are subtracted. The dashed line is the additive B-mode with the amplitude A of the slider.", id="power") \
+    return fig('<img src="bmodes-cl-versions.png" alt="Paper II harmonic-space C_ell^BB/sigma and C_ell^EB/sigma version comparison on a square-root ell scale" style="width:100%">'
+               '<img src="bmodes-cl-pte-matrices.png" alt="Paper II harmonic-space C_ell^BB PTE matrices for v2.0.1 on 992 tiles, survey-2 on 992 tiles, and v2.0.1 on the whole survey" style="width:100%;margin-top:16px">',
+               f"<b>Harmonic-space B-mode power spectra and scale-cut PTE matrices</b> (Paper II format). Top: <i>C</i><sub>ℓ</sub><sup>BB</sup> / σ and <i>C</i><sub>ℓ</sub><sup>EB</sup> / σ on the square-root ℓ scale after subtracting simulated-sky E-to-B leakage and close-pair white noise; boxes span the versions and the horizontal line marks <code>survey-2</code>. Bottom: <i>C</i><sub>ℓ</sub><sup>BB</sup> PTE matrices over (ℓ<sub>min</sub>, ℓ<sub>max</sub>) with the black square marking 300 to 1600. Additive template amplitude <i>A</i>: {cell(old['additive'], 2)} (v2.0.1, 992 tiles), {cell(new['additive'], 2)} (<code>survey-2</code>, 992 tiles), and {cell(whole['additive'], 2)} (v2.0.1, {whole['area']:,.0f} deg²).", id="power") \
         + table(["multipoles", "<i>p</i>, v2.0.1 on the same tiles", "<i>p</i>, new catalog", "<i>p</i>, v2.0.1 on its whole area"], rows)
 
 

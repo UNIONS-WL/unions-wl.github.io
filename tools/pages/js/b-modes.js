@@ -44,17 +44,4 @@
     $('ebsay').textContent = r[1] < .01 ? 'The shear has no B-mode.' : `The B-mode has ${(100 * r[1] ** 2 / Math.max(r[0] ** 2, 1e-9)).toFixed(0)}% of the power of the E-mode.`;
   });
   presets($('ebfig'), go);
-
-  const panels = [...$('cosebis').querySelectorAll('svg[data-ax]')];
-  const second = controls(['amp'], () => {
-    const A = +$('amp').value;
-    panels.forEach((svg, r) => { const c = chart(svg), R = DATA.ranges[r]; c.curve('here', 'M' + R.template.map((v, i) => `${c.slot(i).toFixed(1)} ${c.Y(A * v / 10 ** R.unit).toFixed(1)}`).join('L')); });
-  });
-  presets($('cosebis'), second);
-
-  const third = controls(['amp2'], () => {
-    const A = +$('amp2').value;
-    $('power').querySelectorAll('svg[data-ax]').forEach(svg => { const c = chart(svg), l = Array.from({ length: 60 }, (_, i) => 80 * 50 ** (i / 59)); c.curve('here', 'M' + l.map(x => `${c.X(x).toFixed(1)} ${c.Y(2.6e-3 * x * A * Math.exp(-((x / 2000) ** 2))).toFixed(1)}`).join('L')); });
-  });
-  presets($('power'), third);
 })();
