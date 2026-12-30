@@ -1,6 +1,6 @@
 {
-  "built_at": "2026-12-30T14:55:44Z",
-  "site_inputs_sha": "8233380d3067eccc",
+  "built_at": "2026-12-30T14:58:14Z",
+  "site_inputs_sha": "3377a8afe4a03000",
   "tested": {
     "tag": "survey-3",
     "shapepipe": {
@@ -10,10 +10,10 @@
       "subject": "Pre-survey repairs: faint fallback PSF colour, refitted Subaru g law, tile log archives, missing colour file guard"
     },
     "sp_validation": {
-      "sha": "6372849fa677a8ead49c23897742a58d6d5bc044",
-      "short": "6372849f",
-      "date": "2026-12-30T07:17:05+00:00",
-      "subject": "Merge feat/default-bmodes-1-250 into edge: B-modes from 1 to 250 arcmin by default"
+      "sha": "8e4bf209db6a806b76085ee9f6b4bc5da7704f9a",
+      "short": "8e4bf209",
+      "date": "2026-12-30T12:07:35Z",
+      "subject": "Merge feat/imsim-survey-defaults into edge: simulated-pair workflow and scorer match survey defaults"
     }
   },
   "edge": {
@@ -24,10 +24,10 @@
       "subject": "Stack r coadd from our own corrected and weightmasked exposures"
     },
     "sp_validation": {
-      "sha": "6372849fa677a8ead49c23897742a58d6d5bc044",
-      "short": "6372849f",
-      "date": "2026-12-30T07:17:05+00:00",
-      "subject": "Merge feat/default-bmodes-1-250 into edge: B-modes from 1 to 250 arcmin by default"
+      "sha": "c53e9953134d66acfc57c99a6ec06b9b60bb4af1",
+      "short": "c53e9953",
+      "date": "2026-12-30T14:53:48Z",
+      "subject": "Merge feat/narcissus-one-route: donor own-r publish_exp PSFs, Gaia DR4, untrimmed CTI, and one unified route"
     }
   },
   "steps": [
@@ -570,16 +570,21 @@
       "own_outside_packages": [
         "astropy",
         "camb",
+        "cloelib",
+        "cloerun",
         "colorama",
         "cosmo_numba",
         "cs_util",
         "dask",
+        "ducc0",
+        "galsim",
         "h5py",
         "hats",
         "healpy",
         "healsparse",
         "hpgeom",
         "importlib_metadata",
+        "jax",
         "joblib",
         "lenspack",
         "lsdb",
@@ -595,9 +600,11 @@
         "sacc",
         "scipy",
         "seaborn",
+        "shapepipe",
         "shear_psf_leakage",
         "smokescreen",
         "sympy",
+        "threadpoolctl",
         "tqdm",
         "treecorr",
         "uncertainties",
@@ -607,16 +614,21 @@
       "outside_packages": [
         "astropy",
         "camb",
+        "cloelib",
+        "cloerun",
         "colorama",
         "cosmo_numba",
         "cs_util",
         "dask",
+        "ducc0",
+        "galsim",
         "h5py",
         "hats",
         "healpy",
         "healsparse",
         "hpgeom",
         "importlib_metadata",
+        "jax",
         "joblib",
         "lenspack",
         "lsdb",
@@ -632,9 +644,11 @@
         "sacc",
         "scipy",
         "seaborn",
+        "shapepipe",
         "shear_psf_leakage",
         "smokescreen",
         "sympy",
+        "threadpoolctl",
         "tqdm",
         "treecorr",
         "uncertainties",
@@ -647,33 +661,39 @@
       ],
       "commits_since_read": [
         {
-          "sha": "6372849fa677a8ead49c23897742a58d6d5bc044",
-          "short": "6372849f",
+          "sha": "f9bf4433f9e95ebfdda1c1555e75cb7bf3d51db0",
+          "short": "f9bf4433",
           "date": "2026-12-30",
-          "subject": "Merge feat/default-bmodes-1-250 into edge: B-modes from 1 to 250 arcmin by default"
+          "subject": "image_sims: support publish_exp PixelPsfField, real sky slopes, Gaia DR4 h5, and new Narcissus physics"
         },
         {
-          "sha": "4d343fcd3e7d845468765bab22a676a6abcc1123",
-          "short": "4d343fcd",
+          "sha": "bd3648bb0134661eb60977f7a5a3806df9667722",
+          "short": "bd3648bb",
           "date": "2026-12-30",
-          "subject": "Default B-mode scale cut to 1-250 arcmin across cosmo_val, full_area_3x2pt, and scorecard"
+          "subject": "Make self-staging five-band by default and align generate.py with Narcissus main"
         },
         {
-          "sha": "7c1a7885f96b74d6da2ada495c9d6b39bbaf04aa",
-          "short": "7c1a7885",
+          "sha": "5ffd0340c26cd4674f0cdf932517a4dd96354db3",
+          "short": "5ffd0340",
           "date": "2026-12-30",
-          "subject": "image_sims: add real-sky Balrog injection (bg: real) and verify on tile 182.277"
+          "subject": "Merge origin/edge (8e4bf209) into feat/balrog-multiband-and-twin"
         },
         {
-          "sha": "b1d99245f9f8e7340f295c94658928858d285059",
-          "short": "b1d99245",
-          "date": "2026-12-29",
-          "subject": "Add self-staging rule im_stage and sp_validation.image_sims.stage"
+          "sha": "e2b40f2727a95ffb43b9d77620b1437ea56d1671",
+          "short": "e2b40f27",
+          "date": "2026-12-30",
+          "subject": "image_sims: match real survey defaults (r<24.5, star masks, fit_g, g color law, photo-z bins, 96-cell R)"
+        },
+        {
+          "sha": "ea977a28060edf243afa7c4bcb08e9bfac00b4dd",
+          "short": "ea977a28",
+          "date": "2026-12-30",
+          "subject": "image_sims: exclude uninjected detections, use SFD dust map, stop on missing PSF, update Narcissus pin"
         }
       ],
-      "commits_since_read_total": 4,
-      "changed_since_tested": false,
-      "commits_since_tested_total": 0
+      "commits_since_read_total": 13,
+      "changed_since_tested": true,
+      "commits_since_tested_total": 8
     }
   ],
   "programs": {
@@ -704,17 +724,36 @@
       ],
       "role": "theory"
     },
+    "cloelib": {
+      "steps": [
+        "test"
+      ],
+      "role": ""
+    },
+    "cloerun": {
+      "steps": [
+        "test"
+      ],
+      "role": ""
+    },
     "cosmo_numba": {
       "steps": [
         "test"
       ],
       "role": "E and B modes"
     },
+    "ducc0": {
+      "steps": [
+        "test"
+      ],
+      "role": ""
+    },
     "galsim": {
       "steps": [
         "psf",
         "detect",
-        "shapes"
+        "shapes",
+        "test"
       ],
       "role": "measures the moments of stars and PSFs, and converts between pixel and sky coordinates"
     },
@@ -731,7 +770,8 @@
         "psf",
         "photometry",
         "photoz",
-        "shapes"
+        "shapes",
+        "test"
       ],
       "role": "compiles our fits for GPUs, and the PSF fit for CPUs as well"
     },
@@ -770,11 +810,23 @@
       ],
       "role": "power spectra (NaMaster)"
     },
+    "shapepipe": {
+      "steps": [
+        "test"
+      ],
+      "role": ""
+    },
     "shear_psf_leakage": {
       "steps": [
         "test"
       ],
       "role": "PSF leakage"
+    },
+    "threadpoolctl": {
+      "steps": [
+        "test"
+      ],
+      "role": ""
     },
     "treecorr": {
       "steps": [

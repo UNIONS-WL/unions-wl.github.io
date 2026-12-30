@@ -12,7 +12,7 @@ inputs:
 - name: r exposures
   text: MegaCam, detrended at CFHT, with flags, weights and flat fields
 - name: Coadds
-  text: u and r (CFHT), g and z (Subaru), i and z (Pan-STARRS)
+  text: u (CFHT), g and z (Subaru), i and z (Pan-STARRS)
 - name: Gaia stars
   text: positions, proper motions and colors, and which stars are single
 - name: Masks and dust
@@ -340,9 +340,9 @@ steps:
     note: SExtractor does not run. The output columns keep its names and definitions.
   before: SExtractor and the DR6 catalog
   text: |
-    This step first stacks the r coadd from our own corrected and masked exposures, using Lanczos-3 resampling and weightmask's inverse-variance weights (skipping any pixel whose 6×6 kernel touches a masked pixel). Because the stack is built after our masks, readout-pickup subtraction, and Gaia WCS refit, satellite trails, readout stripes, and CADC's star-core cosmic-ray clipping leave the r coadd, and MegaPipe's delivered r coadd is no longer an input.
+    We stack the r coadd ourselves, from the exposures of step 1. They are corrected, masked and aligned to Gaia, so satellite trails and readout stripes don't reach the coadd, and the cores of stars are whole. In the coadd of the archive, which we used before, the trails remain and the cores of many stars are clipped as cosmic rays.
 
-    It then produces the object list for the photometry. The coadd is filtered with its own PSF, the optimal filter for faint objects, and features above 4σ are detections. The segmentation is drawn on an image smoothed with a small round filter. A PSF-shaped segmentation would merge pairs more readily along one direction than along the other. Two peaks count as two objects if the fainter one rises 2σ above the saddle between them. The same code detects the stars for step 2.
+    The coadd gives the object list for the photometry. It is filtered with its own PSF, the optimal filter for faint objects, and features above 4σ are detections. The segmentation is drawn on an image smoothed with a small round filter. A PSF-shaped segmentation would merge pairs more readily along one direction than along the other. Two peaks count as two objects if the fainter one rises 2σ above the saddle between them. The same code detects the stars for step 2.
 
   choices:
   - name: Our own r coadd from our masked exposures

@@ -732,7 +732,7 @@ def build(
     outside_section = f'<section class="outside-code wide"><h2>Outside code</h2>{programs_p}{util_p}{pkg_list_html}{test_only_p}{absent_p}{base_p}</section>'
 
     pictures = ("The pictures follow one patch of sky that a satellite crossed during one exposure. Its trail is masked in step 1, "
-                "is still there in the coadds of steps 3 and 4, which are made elsewhere, and is gone from the shapes in step 6.")
+                "so it is in none of the images after that.")
     live_html = (
         f'<p class="live" data-sp-sha="{_esc(edge_sp_info["sha"])}" data-spv-sha="{_esc(edge_spv_info["sha"])}">'
         f"<i></i><span>Read from ShapePipe at "
