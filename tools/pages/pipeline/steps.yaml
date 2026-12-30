@@ -1,32 +1,31 @@
 lanes:
 - id: exposure
-  name: Each r exposure
-  note: 40 CCDs, with three exposures on 85% of the area
+  name: Per r exposure
+  note: 40 CCDs; three exposures over 85% of the area
 - id: tile
-  name: Each tile
-  note: half a degree on a side, with coadds in u, g, r, i and z
+  name: Per tile
+  note: 0.5° × 0.5°, coadds in u, g, r, i and z
 - id: survey
-  name: The survey
-  note: all tiles together, calibrated and tested
+  name: Full survey
+  note: all tiles combined
 inputs:
 - name: r exposures
-  text: of MegaCam, detrended at CFHT, with their flags, weights and flat fields
+  text: MegaCam, detrended at CFHT, with flags, weights and flat fields
 - name: Coadds
-  text: in u and r (CFHT), g and z (Subaru), i and z (Pan-STARRS)
+  text: u and r (CFHT), g and z (Subaru), i and z (Pan-STARRS)
 - name: Gaia stars
-  text: with their proper motions and colors, and which of them are single
-- name: Sky masks
-  text: of UNIONS, and a map of Galactic dust
+  text: positions, proper motions and colors, and which stars are single
+- name: Masks and dust
+  text: UNIONS sky masks, and the SFD map of Galactic dust
 - name: Spectroscopic redshifts
-  text: from public surveys, to train the photo-z
+  text: public surveys, to train the photo-z
 outputs:
-- name: A shear catalog
-  text: with shapes from r, g and z, fluxes in five bands, redshifts, weights and the shear response that calibrates
-    them
-- name: A star catalog
-  text: with the PSF at stars reserved from its fit, for the tests
+- name: Shear catalog
+  text: shapes from r, g and z, fluxes in five bands, photo-z, weights and shear response
+- name: Star catalog
+  text: the PSF model at stars reserved from its fit, for null tests
 - name: Maps
-  text: of pointings, exposures and defects
+  text: pointings, number of exposures and defects
 packages:
   weightmask: finds saturated pixels, cosmic rays and satellite trails, and makes the noise maps
   galsim: measures the moments of stars and PSFs, and converts between pixel and sky coordinates
@@ -47,17 +46,19 @@ packages:
 steps:
 - id: masks
   lane: exposure
-  name: Masks
-  card: Electronic pickup and serial charge trails are corrected. Bad pixels, cosmic rays and satellite trails get
-    zero weight, and a noise map is made.
+  name: Corrections and masks
+  card: Readout pickup and serial CTI are corrected in the pixels. weightmask then flags bad pixels, cosmic rays and
+    satellite trails, and makes the noise map.
   code:
     kind: outside
-    label: weightmask, with our corrections
-    note: Our corrections are applied first. weightmask is an astroai package, which we changed in one respect,
+    label: weightmask, after our corrections
+    note: The pixel corrections are ours. weightmask is an astroai package, which we changed in one respect,
       concerning cosmic rays on bright galaxies.
   before: the flags and weights delivered by CFHT
   text: |
-    The MegaCam readout leaves two artifacts that mimic galaxy shapes. Electronic pickup adds faint stripes, and serial charge-transfer inefficiency leaves a charge trail behind each source along the rows. Our code subtracts the pickup stripes, which are common to all CCDs read by one controller, and returns the trailed charge to its pixel.
+    The MegaCam readout leaves two artifacts that mimic galaxy shapes, and the detrending at CFHT removes neither. Electronic pickup adds faint stripes, at the same pixels on all 20 CCDs that one controller reads. Serial charge-transfer inefficiency (CTI) leaves a charge trail behind each source along the rows. Our code estimates the stripes from the other CCDs of the controller and subtracts them, and returns the trailed charge to its pixel with a trap density measured for each of the 80 amplifiers.
+
+    These corrections change the image, so they are applied before weightmask, which reads a detrended image and leaves its pixels as they are.
 
     The weightmask package then identifies saturated pixels, cosmic rays and satellite trails on each CCD and builds a noise map. We supply two further sources of bad pixels, the delivered flags and the flat fields. A flagged pixel has zero weight in the PSF and shape fits. The coadds used in later steps are made elsewhere. There, light that appears in one band alone, such as a ghost or a satellite trail, is masked in that band.
   choices:
@@ -637,8 +638,8 @@ steps:
 - id: shapes
   lane: tile
   name: Shapes
-  card: The images are sheared in four ways. On each of them, galaxies are detected anew and fitted jointly in r,
-    g and z.
+  card: Metadetection. Detection and a joint Gaussian fit in r, g and z are repeated on four artificially sheared
+    versions of the images.
   code:
     kind: after
     label: Ours, following ngmix

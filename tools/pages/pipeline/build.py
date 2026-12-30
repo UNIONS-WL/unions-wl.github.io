@@ -197,9 +197,16 @@ def _safe_commits_touching(repo_dir: Path, since_ref: str, until_ref: str, files
         return [], False
 
 
-def _render_io_box(title: str, items: list[dict]) -> str:
-    lis = "".join(f"<li><b>{fmt_text(it['name'])}</b> {fmt_text(it['text'])}</li>" for it in items)
-    return f'<div class="inputs"><h3>{fmt_text(title)}</h3><ul>{lis}</ul></div>'
+def _render_io(title: str, items: list[dict]) -> str:
+    lis = "".join(f"<li><b>{fmt_text(it['name'])}</b><span>{fmt_text(it['text'])}</span></li>" for it in items)
+    return f'<section class="io wide"><h2>{fmt_text(title)}</h2><ul>{lis}</ul></section>'
+
+
+def _lane_head(lane: dict, row: int, columns: int, continued: bool = False) -> str:
+    """Head of a lane over its ``columns`` in a ``row`` of the wide layout. A lane that wraps gets a second one."""
+    note = "continued" if continued else fmt_text(lane.get("note", ""))
+    tag, cls = ("div", "lane-head again") if continued else ("h3", "lane-head")
+    return f'<{tag} class="{cls}" style="--row:{2 * row};--columns:{columns}"><span>{fmt_text(lane["name"])}</span> <span class="lane-sub">{note}</span></{tag}>'
 
 
 def _step_num_links(sids: list[str], step_num: dict[str, int], step_names: dict[str, str]) -> str:
@@ -263,6 +270,7 @@ def _render_step_panel(
     tested_tag: str,
     stamp_info: dict,
     utilities: dict[str, str],
+    row: int,
 ) -> str:
     sid = step["id"]
     repo = step.get("repo", "shapepipe")
@@ -281,7 +289,7 @@ def _render_step_panel(
 
     choices_html = ""
     if step.get("choices"):
-        choices_html = "<h4>Choices in force</h4>"
+        choices_html = "<h4>Analysis choices</h4>"
         for ch, ch_fails in zip(step["choices"], meta["choice_failures"]):
             cls = "choice stale" if ch_fails else "choice"
             fail_note = (
@@ -377,11 +385,11 @@ def _render_step_panel(
         )
 
     return (
-        f'<section class="panel" id="panel-{_esc(sid)}" role="region" aria-labelledby="step-h-{_esc(sid)}">'
+        f'<section class="panel" id="panel-{_esc(sid)}" style="--row:{row}" role="region" aria-labelledby="step-h-{_esc(sid)}">'
         f'<div class="txt">{txt_html}{choices_html}</div>'
         f'<div class="fact">{cap_html}'
-        f"<h4>Takes</h4>{takes_html}"
-        f"<h4>Gives</h4>{gives_html}"
+        f"<h4>Inputs</h4>{takes_html}"
+        f"<h4>Outputs</h4>{gives_html}"
         f"<h4>Code</h4>{files_ul}{code_p}"
         f"{ev_html}"
         f"<h4>State of this text</h4>{''.join(state_parts)}"
@@ -687,15 +695,20 @@ def build(
     for s in steps_list:
         lanes_by_id.setdefault(s["lane"], []).append(s)
 
-    lanes_html = []
-    lanes_spec = steps_doc["lanes"]
-    for li, lane in enumerate(lanes_spec):
-        lid = lane["id"]
-        lsteps = lanes_by_id.get(lid, [])
-        buf = [f'<section class="lane wide"><h2><span>{fmt_text(lane["name"])}</span> <span class="lane-sub">{fmt_text(lane.get("note", ""))}</span></h2>']
-        if li == 0 and steps_doc.get("inputs"):
-            buf.append(_render_io_box("What comes in", steps_doc["inputs"]))
-        for idx, step in enumerate(lsteps):
+    # Five cards a row on a wide screen. A lane's head stands above its cards, and `--row` puts heads and cards in order there;
+    # a narrow screen follows the order of the document.
+    lanes_html = [_render_io("Inputs", steps_doc["inputs"]), '<section class="steps wide"><h2>Steps</h2>']
+    per_row, idx = 5, 0
+    for lane in steps_doc["lanes"]:
+        lsteps = lanes_by_id.get(lane["id"], [])
+        buf = []
+        for k, step in enumerate(lsteps):
+            row, col = divmod(idx, per_row)
+            idx += 1
+            if k == 0 or col == 0:
+                # The last lane's head reaches the end of the row, so that no card slips in beside it.
+                left = len(steps_list) if lane is steps_doc["lanes"][-1] else len(lsteps) - k
+                buf.append(_lane_head(lane, row, min(per_row - col, left), continued=k > 0))
             sid = step["id"]
             meta = step_meta[sid]
             sinfo = stamps_meta.get(sid) or {}
@@ -703,7 +716,7 @@ def build(
             takes_ids = sorted({x for it in (step.get("takes") or []) for x in (it.get("steps") or []) if x in step_num})
             gives_ids = sorted({x for it in (step.get("gives") or []) for x in (it.get("steps") or []) if x in step_num})
             cls = "step"
-            if idx == len(lsteps) - 1:
+            if col == per_row - 1 or idx == len(steps_list):
                 cls += " last"
             if meta["stale"]:
                 cls += " stale"
@@ -714,7 +727,7 @@ def build(
                 else ""
             )
             buf.append(
-                f'<a class="{cls}" id="{_esc(sid)}" href="#{_esc(sid)}" '
+                f'<a class="{cls}" id="{_esc(sid)}" href="#{_esc(sid)}" style="--row:{2 * row + 1}" '
                 f'aria-expanded="false" aria-controls="panel-{_esc(sid)}" '
                 f'data-takes="{_esc(",".join(takes_ids))}" data-gives="{_esc(",".join(gives_ids))}">'
                 f'<span class="stamp"><img src="pipeline/stamps/{_esc(sid)}.webp" alt="{_esc(alt)}"></span>'
@@ -726,11 +739,9 @@ def build(
                 f"{stale_html}"
                 f"</span></a>"
             )
-            buf.append(_render_step_panel(step, meta, step_num, edge_info, tested_tag, sinfo, utilities))
-        if li == len(lanes_spec) - 1 and steps_doc.get("outputs"):
-            buf.append(_render_io_box("What comes out", steps_doc["outputs"]))
-        buf.append("</section>")
+            buf.append(_render_step_panel(step, meta, step_num, edge_info, tested_tag, sinfo, utilities, row=2 * row + 1))
         lanes_html.append("".join(buf))
+    lanes_html += ["</section>", _render_io("Outputs", steps_doc["outputs"])]
 
     # Compact "Outside code" section (~10 lines).
     test_step_id = "test" if "test" in step_num else steps_list[-1]["id"]
