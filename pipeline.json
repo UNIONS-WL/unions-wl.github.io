@@ -1,6 +1,6 @@
 {
-  "built_at": "2026-12-30T13:46:07Z",
-  "site_inputs_sha": "d46f6d51d77947b8",
+  "built_at": "2026-12-30T14:39:55Z",
+  "site_inputs_sha": "48283817d96db148",
   "tested": {
     "tag": "survey-3",
     "shapepipe": {
@@ -18,10 +18,10 @@
   },
   "edge": {
     "shapepipe": {
-      "sha": "8bf84a9f1093b84ed647fe5dc80cfcc862a85757",
-      "short": "8bf84a9f1",
-      "date": "2026-12-30T13:09:56+01:00",
-      "subject": "Pre-survey repairs: faint fallback PSF colour, refitted Subaru g law, tile log archives, missing colour file guard"
+      "sha": "b2069433365a698e7a8c64d083dca8e6e8f51c03",
+      "short": "b20694333",
+      "date": "2026-12-30T14:36:44Z",
+      "subject": "Doubtful PSF stars: the final count of exposures"
     },
     "sp_validation": {
       "sha": "bd3648bb0134661eb60977f7a5a3806df9667722",
@@ -77,7 +77,6 @@
       "failed_checks": [],
       "modules": [
         "detection_runner",
-        "mask_query_runner",
         "setools_runner",
         "psfex_reg_runner",
         "psfex_interp_runner"
@@ -105,6 +104,7 @@
         "jax",
         "matplotlib",
         "modopt",
+        "ngmix",
         "numba",
         "numpy",
         "pandas",
@@ -116,15 +116,39 @@
       "programs": [],
       "commits_since_read": [
         {
+          "sha": "b60e99539cf3beaed199b90e5371728a57ae5c91",
+          "short": "b60e99539",
+          "date": "2026-12-30",
+          "subject": "Record what the doubtful stars bring on 107 exposures"
+        },
+        {
+          "sha": "73922bd69fff8781957c2ddbc43fc35df7fa7e15",
+          "short": "73922bd69",
+          "date": "2026-12-30",
+          "subject": "Catalogues never matched to Gaia keep every star certain; test the size on stars made wider"
+        },
+        {
+          "sha": "73af4dbff49251fb205d85f6f1530b07bba1b85e",
+          "short": "73af4dbff",
+          "date": "2026-12-30",
+          "subject": "The PSF's shape is fitted to every star on the locus but Gaia's binaries, its size to certain single stars"
+        },
+        {
+          "sha": "0916643c7d1525f1e5f92177807af4fa7b8c6fc1",
+          "short": "0916643c7",
+          "date": "2026-12-30",
+          "subject": "Decouple frostz_package from ShapePipe internals for standalone packaging"
+        },
+        {
           "sha": "8bf84a9f1093b84ed647fe5dc80cfcc862a85757",
           "short": "8bf84a9f1",
           "date": "2026-12-30",
           "subject": "Pre-survey repairs: faint fallback PSF colour, refitted Subaru g law, tile log archives, missing colour file guard"
         }
       ],
-      "commits_since_read_total": 1,
-      "changed_since_tested": false,
-      "commits_since_tested_total": 0
+      "commits_since_read_total": 5,
+      "changed_since_tested": true,
+      "commits_since_tested_total": 4
     },
     {
       "id": "detect",
@@ -164,10 +188,23 @@
         "sqlitedict"
       ],
       "programs": [],
-      "commits_since_read": [],
-      "commits_since_read_total": 0,
-      "changed_since_tested": false,
-      "commits_since_tested_total": 0
+      "commits_since_read": [
+        {
+          "sha": "bacad58f8c8b3ea9804f1013e2c42f660af399d0",
+          "short": "bacad58f8",
+          "date": "2026-12-30",
+          "subject": "Enable serial CTI and shape-aware CCD bounds for untrimmed image_sims"
+        },
+        {
+          "sha": "c9e052405fdde13e124cf4cdb5871c36e4ca4de6",
+          "short": "c9e052405",
+          "date": "2026-12-30",
+          "subject": "Read pixel scale from image headers for stellar halos and coadd apertures"
+        }
+      ],
+      "commits_since_read_total": 2,
+      "changed_since_tested": true,
+      "commits_since_tested_total": 2
     },
     {
       "id": "photometry",
@@ -213,10 +250,29 @@
       "programs": [
         "funpack"
       ],
-      "commits_since_read": [],
-      "commits_since_read_total": 0,
-      "changed_since_tested": false,
-      "commits_since_tested_total": 0
+      "commits_since_read": [
+        {
+          "sha": "0916643c7d1525f1e5f92177807af4fa7b8c6fc1",
+          "short": "0916643c7",
+          "date": "2026-12-30",
+          "subject": "Decouple frostz_package from ShapePipe internals for standalone packaging"
+        },
+        {
+          "sha": "50316d8283a7e7bd6035a65db5e0dda96d7ac890",
+          "short": "50316d828",
+          "date": "2026-12-30",
+          "subject": "Record commit provenance (code_head) in per-tile HDF5, Parquet, and JSON outputs"
+        },
+        {
+          "sha": "c9e052405fdde13e124cf4cdb5871c36e4ca4de6",
+          "short": "c9e052405",
+          "date": "2026-12-30",
+          "subject": "Read pixel scale from image headers for stellar halos and coadd apertures"
+        }
+      ],
+      "commits_since_read_total": 3,
+      "changed_since_tested": true,
+      "commits_since_tested_total": 3
     },
     {
       "id": "photoz",
@@ -242,7 +298,6 @@
         "cs_util",
         "fitsio",
         "galsim",
-        "genshear",
         "h5py",
         "healpy",
         "healsparse",
@@ -259,10 +314,23 @@
         "sqlitedict"
       ],
       "programs": [],
-      "commits_since_read": [],
-      "commits_since_read_total": 0,
-      "changed_since_tested": false,
-      "commits_since_tested_total": 0
+      "commits_since_read": [
+        {
+          "sha": "0916643c7d1525f1e5f92177807af4fa7b8c6fc1",
+          "short": "0916643c7",
+          "date": "2026-12-30",
+          "subject": "Decouple frostz_package from ShapePipe internals for standalone packaging"
+        },
+        {
+          "sha": "50316d8283a7e7bd6035a65db5e0dda96d7ac890",
+          "short": "50316d828",
+          "date": "2026-12-30",
+          "subject": "Record commit provenance (code_head) in per-tile HDF5, Parquet, and JSON outputs"
+        }
+      ],
+      "commits_since_read_total": 2,
+      "changed_since_tested": true,
+      "commits_since_tested_total": 2
     },
     {
       "id": "shapes",
@@ -311,6 +379,24 @@
       "programs": [],
       "commits_since_read": [
         {
+          "sha": "6208ee4bb4f017bf7f1a2e53f6e9963532b1e6ab",
+          "short": "6208ee4bb",
+          "date": "2026-12-30",
+          "subject": "Add shear-free calibration columns (NGMIX_IVAR_R/G/Z, EXP_IVAR_1..12, NGMIX_N_VISITS_G/Z)"
+        },
+        {
+          "sha": "e2a86142baba93d6be6e30a5ed28ec01644fbcc9",
+          "short": "e2a86142b",
+          "date": "2026-12-30",
+          "subject": "Remove 14 unused legacy science runners, 8 packages, and legacy-only tests"
+        },
+        {
+          "sha": "f49aafbdae3912a1f25418d6e04aed7bdb93f06d",
+          "short": "f49aafbda",
+          "date": "2026-12-30",
+          "subject": "Count all dropped epochs/patches/detections/CCDs and record defects only on kept epochs"
+        },
+        {
           "sha": "8bf84a9f1093b84ed647fe5dc80cfcc862a85757",
           "short": "8bf84a9f1",
           "date": "2026-12-30",
@@ -323,9 +409,9 @@
           "subject": "The height of a detection above the light around it is read at its centre"
         }
       ],
-      "commits_since_read_total": 2,
-      "changed_since_tested": false,
-      "commits_since_tested_total": 0
+      "commits_since_read_total": 5,
+      "changed_since_tested": true,
+      "commits_since_tested_total": 3
     },
     {
       "id": "catalog",
@@ -353,7 +439,6 @@
         "cs_util",
         "fitsio",
         "galsim",
-        "genshear",
         "h5py",
         "healpy",
         "healsparse",
@@ -374,10 +459,41 @@
         "scancel",
         "squeue"
       ],
-      "commits_since_read": [],
-      "commits_since_read_total": 0,
-      "changed_since_tested": false,
-      "commits_since_tested_total": 0
+      "commits_since_read": [
+        {
+          "sha": "6208ee4bb4f017bf7f1a2e53f6e9963532b1e6ab",
+          "short": "6208ee4bb",
+          "date": "2026-12-30",
+          "subject": "Add shear-free calibration columns (NGMIX_IVAR_R/G/Z, EXP_IVAR_1..12, NGMIX_N_VISITS_G/Z)"
+        },
+        {
+          "sha": "0916643c7d1525f1e5f92177807af4fa7b8c6fc1",
+          "short": "0916643c7",
+          "date": "2026-12-30",
+          "subject": "Decouple frostz_package from ShapePipe internals for standalone packaging"
+        },
+        {
+          "sha": "50316d8283a7e7bd6035a65db5e0dda96d7ac890",
+          "short": "50316d828",
+          "date": "2026-12-30",
+          "subject": "Record commit provenance (code_head) in per-tile HDF5, Parquet, and JSON outputs"
+        },
+        {
+          "sha": "e2a86142baba93d6be6e30a5ed28ec01644fbcc9",
+          "short": "e2a86142b",
+          "date": "2026-12-30",
+          "subject": "Remove 14 unused legacy science runners, 8 packages, and legacy-only tests"
+        },
+        {
+          "sha": "c9e052405fdde13e124cf4cdb5871c36e4ca4de6",
+          "short": "c9e052405",
+          "date": "2026-12-30",
+          "subject": "Read pixel scale from image headers for stellar halos and coadd apertures"
+        }
+      ],
+      "commits_since_read_total": 5,
+      "changed_since_tested": true,
+      "commits_since_tested_total": 5
     },
     {
       "id": "calibrate",
