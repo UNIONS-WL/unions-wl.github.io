@@ -45,19 +45,19 @@ def once_candide(d):
              series("metadetection", "new", c["mag_every"])]
     left = ("<div><h4>By true <i>r</i> magnitude</h4>"
             + points(key_s, "m  [10⁻³]", (-70, 30), "Shear bias by true r magnitude on 10 pairs of simulated tiles",
-                     x=c["mag_bins"], xlabel="true r magnitude", rule_after=0, height=320, W=W, key=False) + "</div>")
+                     x=[b.replace(" to ", "–") for b in c["mag_bins"]], xlabel="true r magnitude", rule_after=0, height=320, W=W, key=False) + "</div>")
     nb_s = [series("one detection on the coadd", "old", c["nb_once"], shape="square"),
             series("metadetection", "new", c["nb_every"])]
-    nb_x = [f"{b}|{s}" for b, s in zip(c["nb_bins"], c["nb_share"])]
+    nb_x = [f"{b.replace(' to ', '–')}|{s}" for b, s in zip(c["nb_bins"], c["nb_share"])]
     right = ("<div><h4>By distance to nearest true neighbor</h4>"
              + points(nb_s, "m  [10⁻³]", (-120, 65), "Shear bias by neighbor distance on 10 pairs of simulated tiles",
-                      x=nb_x, xlabel="distance to nearest true neighbor (r < 26), fraction of response", height=320, W=W, key=False) + "</div>")
+                      x=nb_x, xlabel="distance to the neighbor, share of the response", height=320, W=W, key=False) + "</div>")
     rows = [[b.replace("|", ", "), cell(o, 1), cell(e, 1), cell(df, 1), ""] for b, o, e, df in zip(c["mag_bins"], c["mag_once"], c["mag_every"], c["mag_diff"])]
     rows += [[f"neighbor {b} ({s})", cell(o, 1), cell(e, 1), cell(df, 1), cell(sd, 1)]
              for b, s, o, e, df, sd in zip(c["nb_bins"], c["nb_share"], c["nb_once"], c["nb_every"], c["nb_diff"], c["nb_share_diff"])]
     return fig(legend(key_s) + '<div class="pair">' + left + right + "</div>",
                f"<b>One detection and metadetection in the current pipeline on {c['pairs']} pairs of simulated tiles ({c['tiles']} tiles, <i>r</i> alone),</b> "
-               "with survey cuts, score weights and per-image <i>r</i> &lt; 24.5. The two runs differ only in whether detection is repeated on the sheared images (ShapePipe <code>087490879</code> against <code>2798a99ab</code>, identical to <code>9e0cae238</code> in <i>r</i>). "
+               "with survey cuts, score weights and per-image <i>r</i> &lt; 24.5. Neighbors are true galaxies with <i>r</i> &lt; 26. The two runs differ only in whether detection is repeated on the sheared images (ShapePipe <code>087490879</code> against <code>2798a99ab</code>, identical to <code>9e0cae238</code> in <i>r</i>). "
                f"For all galaxies, one detection gives <i>m</i> = ({cell(c['once'], 1)}) × 10⁻³ and metadetection ({cell(c['every'], 1)}) × 10⁻³, with a paired difference of ({cell(c['diff'], 1)}) × 10⁻³.",
                table(["sample", "one detection [10⁻³]", "metadetection [10⁻³]", "paired difference [10⁻³]", "contribution to difference [10⁻³]"], rows))
 
