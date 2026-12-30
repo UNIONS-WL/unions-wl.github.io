@@ -1,33 +1,33 @@
 {
-  "built_at": "2026-12-30T12:23:13Z",
-  "site_inputs_sha": "7509a04c2bccd07e",
+  "built_at": "2026-12-30T12:49:36Z",
+  "site_inputs_sha": "ffd17e2e7528caf4",
   "tested": {
-    "tag": "survey-2",
+    "tag": "survey-3",
     "shapepipe": {
-      "sha": "9e0cae238c14a022faacb71373c43df47ce1ea9c",
-      "short": "9e0cae238",
-      "date": "2026-12-28T08:55:44+01:00",
-      "subject": "The fit's PSF has the light of the coadd's stars, as the search's does"
+      "sha": "8bf84a9f1093b84ed647fe5dc80cfcc862a85757",
+      "short": "8bf84a9f1",
+      "date": "2026-12-30T13:09:56+01:00",
+      "subject": "Pre-survey repairs: faint fallback PSF colour, refitted Subaru g law, tile log archives, missing colour file guard"
     },
     "sp_validation": {
-      "sha": "720343f611e7dd3c0253a043c0cf0d56d7acc011",
-      "short": "720343f6",
-      "date": "2026-12-28T07:45:24Z",
-      "subject": "Merge remote-tracking branch 'origin/edge' into feat/score-magnitude-limit"
+      "sha": "8e4bf209db6a806b76085ee9f6b4bc5da7704f9a",
+      "short": "8e4bf209",
+      "date": "2026-12-30T12:07:35Z",
+      "subject": "Merge feat/imsim-survey-defaults into edge: simulated-pair workflow and scorer match survey defaults"
     }
   },
   "edge": {
     "shapepipe": {
-      "sha": "b32f63177864206944c5c400d8a6fc60b6ead69a",
-      "short": "b32f63177",
-      "date": "2026-12-30T02:46:12+01:00",
-      "subject": "Record centroid-rule purity and shear-bias numbers in astra.yaml"
+      "sha": "8bf84a9f1093b84ed647fe5dc80cfcc862a85757",
+      "short": "8bf84a9f1",
+      "date": "2026-12-30T13:09:56+01:00",
+      "subject": "Pre-survey repairs: faint fallback PSF colour, refitted Subaru g law, tile log archives, missing colour file guard"
     },
     "sp_validation": {
-      "sha": "5ffd0340c26cd4674f0cdf932517a4dd96354db3",
-      "short": "5ffd0340",
-      "date": "2026-12-30T12:14:08Z",
-      "subject": "Merge origin/edge (8e4bf209) into feat/balrog-multiband-and-twin"
+      "sha": "bd3648bb0134661eb60977f7a5a3806df9667722",
+      "short": "bd3648bb",
+      "date": "2026-12-30T12:27:57Z",
+      "subject": "Make self-staging five-band by default and align generate.py with Narcissus main"
     }
   },
   "steps": [
@@ -65,8 +65,8 @@
       "programs": [],
       "commits_since_read": [],
       "commits_since_read_total": 0,
-      "changed_since_tested": true,
-      "commits_since_tested_total": 1
+      "changed_since_tested": false,
+      "commits_since_tested_total": 0
     },
     {
       "id": "psf",
@@ -114,10 +114,17 @@
         "sqlitedict"
       ],
       "programs": [],
-      "commits_since_read": [],
-      "commits_since_read_total": 0,
-      "changed_since_tested": true,
-      "commits_since_tested_total": 4
+      "commits_since_read": [
+        {
+          "sha": "8bf84a9f1093b84ed647fe5dc80cfcc862a85757",
+          "short": "8bf84a9f1",
+          "date": "2026-12-30",
+          "subject": "Pre-survey repairs: faint fallback PSF colour, refitted Subaru g law, tile log archives, missing colour file guard"
+        }
+      ],
+      "commits_since_read_total": 1,
+      "changed_since_tested": false,
+      "commits_since_tested_total": 0
     },
     {
       "id": "detect",
@@ -159,8 +166,8 @@
       "programs": [],
       "commits_since_read": [],
       "commits_since_read_total": 0,
-      "changed_since_tested": true,
-      "commits_since_tested_total": 1
+      "changed_since_tested": false,
+      "commits_since_tested_total": 0
     },
     {
       "id": "photometry",
@@ -208,8 +215,8 @@
       ],
       "commits_since_read": [],
       "commits_since_read_total": 0,
-      "changed_since_tested": true,
-      "commits_since_tested_total": 9
+      "changed_since_tested": false,
+      "commits_since_tested_total": 0
     },
     {
       "id": "photoz",
@@ -304,15 +311,21 @@
       "programs": [],
       "commits_since_read": [
         {
+          "sha": "8bf84a9f1093b84ed647fe5dc80cfcc862a85757",
+          "short": "8bf84a9f1",
+          "date": "2026-12-30",
+          "subject": "Pre-survey repairs: faint fallback PSF colour, refitted Subaru g law, tile log archives, missing colour file guard"
+        },
+        {
           "sha": "aa86715423ec5b04b654b3647883b181f0c59965",
           "short": "aa8671542",
           "date": "2026-12-30",
           "subject": "The height of a detection above the light around it is read at its centre"
         }
       ],
-      "commits_since_read_total": 1,
-      "changed_since_tested": true,
-      "commits_since_tested_total": 18
+      "commits_since_read_total": 2,
+      "changed_since_tested": false,
+      "commits_since_tested_total": 0
     },
     {
       "id": "catalog",
@@ -363,8 +376,8 @@
       ],
       "commits_since_read": [],
       "commits_since_read_total": 0,
-      "changed_since_tested": true,
-      "commits_since_tested_total": 7
+      "changed_since_tested": false,
+      "commits_since_tested_total": 0
     },
     {
       "id": "calibrate",
@@ -421,8 +434,8 @@
       ],
       "commits_since_read": [],
       "commits_since_read_total": 0,
-      "changed_since_tested": true,
-      "commits_since_tested_total": 3
+      "changed_since_tested": false,
+      "commits_since_tested_total": 0
     },
     {
       "id": "test",
@@ -526,6 +539,12 @@
       ],
       "commits_since_read": [
         {
+          "sha": "bd3648bb0134661eb60977f7a5a3806df9667722",
+          "short": "bd3648bb",
+          "date": "2026-12-30",
+          "subject": "Make self-staging five-band by default and align generate.py with Narcissus main"
+        },
+        {
           "sha": "5ffd0340c26cd4674f0cdf932517a4dd96354db3",
           "short": "5ffd0340",
           "date": "2026-12-30",
@@ -548,17 +567,11 @@
           "short": "cce2dfb3",
           "date": "2026-12-30",
           "subject": "image_sims: fix twin sky pedestal, donor missing_light, single-worker pin, and Uninjected products/ path"
-        },
-        {
-          "sha": "77d8790b9151adbfd26beb20d6a1ac718939b4f2",
-          "short": "77d8790b",
-          "date": "2026-12-30",
-          "subject": "image_sims: real-sky Balrog galaxies pass every real-data correction as real ones do"
         }
       ],
-      "commits_since_read_total": 11,
+      "commits_since_read_total": 12,
       "changed_since_tested": true,
-      "commits_since_tested_total": 22
+      "commits_since_tested_total": 7
     }
   ],
   "programs": {
@@ -791,7 +804,7 @@
       "note": "A detection must rise 3σ above the light around it. A small fraction of spurious detections remains.",
       "decided": "",
       "before": "not",
-      "tested": "not",
+      "tested": "in",
       "edge": "in",
       "hand": false,
       "hand_reason": "",
@@ -804,7 +817,7 @@
       "note": "The sky is measured locally around each galaxy, the Subaru bands use Subaru PSFs, and the color aperture is wider.",
       "decided": "",
       "before": "not",
-      "tested": "not",
+      "tested": "in",
       "edge": "in",
       "hand": false,
       "hand_reason": "",
@@ -1022,7 +1035,7 @@
       "note": "Each block is one pixel of that layout.",
       "decided": "",
       "before": "not",
-      "tested": "part",
+      "tested": "in",
       "edge": "in",
       "hand": false,
       "hand_reason": "",
@@ -1177,7 +1190,7 @@
       "note": "No exposure is cut on its seeing.",
       "decided": "",
       "before": "in",
-      "tested": "part",
+      "tested": "in",
       "edge": "in",
       "hand": false,
       "hand_reason": "",
@@ -1190,13 +1203,11 @@
       "note": "Every cluster starts from the same tag. Each job records its commit, its container and any uncommitted change.",
       "decided": "",
       "before": "not",
-      "tested": "part",
-      "edge": "part",
-      "hand": true,
-      "hand_reason": "Still missing: the survey itself, which has not started",
-      "failed_checks_edge": [
-        "open: the survey itself, which has not started"
-      ]
+      "tested": "in",
+      "edge": "in",
+      "hand": false,
+      "hand_reason": "",
+      "failed_checks_edge": []
     },
     {
       "id": "survey-starts-on-candide",
@@ -1261,7 +1272,7 @@
       "note": "Narcissus now also draws Galactic dust, each tile's own set of bands and missing Subaru visits. Effects that change m by less than 10⁻⁴ are left out.",
       "decided": "",
       "before": "not",
-      "tested": "not",
+      "tested": "part",
       "edge": "part",
       "hand": true,
       "hand_reason": "Still missing: the 200 calibration tiles, which are older and will be drawn again",
@@ -1289,7 +1300,7 @@
       "note": "Lightcone makes these figures for any versions of the catalog, and no other figures of B-modes.",
       "decided": "",
       "before": "part",
-      "tested": "part",
+      "tested": "in",
       "edge": "in",
       "hand": false,
       "hand_reason": "",
@@ -1383,31 +1394,27 @@
       "id": "real-sky-balrog-in-imsims",
       "step": "test",
       "what": "Simulated galaxies drawn into real images",
-      "note": "Galaxies are drawn into the real r exposures and into the coadds of the other bands, and pass the same steps as real tiles.",
+      "note": "Galaxies are drawn into the real r exposures and into the u, g, i, z and z2 coadds, pass the same ShapePipe steps as real tiles, and are scored with the survey masks after excluding positions within 1.5″ of an uninjected detection. One five-band tile (207.257) has run and been scored.",
       "decided": "",
       "before": "not",
       "tested": "not",
-      "edge": "part",
-      "hand": true,
-      "hand_reason": "Still missing: a tile scored in all bands",
-      "failed_checks_edge": [
-        "open: a tile scored in all bands"
-      ]
+      "edge": "in",
+      "hand": false,
+      "hand_reason": "",
+      "failed_checks_edge": []
     },
     {
       "id": "self-staging-imsim-workflow",
       "step": "test",
       "what": "Simulations that fetch their own inputs from public sources",
-      "note": "A set in r alone fetches everything it needs. The other bands still need the catalog of a real tile that is not fetched.",
+      "note": "rule im_stage fetches five-band kit priors, SKiLLS, TRILEGAL stars, photo-z weights, the SFD dust map, Gaia DR3 colors, r exposures, u, g, r, i, z and z2 coadds, and donor catalogues from CADC VOSpace and public releases, building a donor catalogue from the staged r coadd when absent from the vault.",
       "decided": "",
       "before": "not",
-      "tested": "not",
-      "edge": "part",
+      "tested": "part",
+      "edge": "in",
       "hand": false,
       "hand_reason": "",
-      "failed_checks_edge": [
-        "has workflow/image_sims/examples/self_staging.yaml: pattern '(?m)^\\\\s*fit_g:\\\\s*true' not matched"
-      ]
+      "failed_checks_edge": []
     },
     {
       "id": "hats-to-fits-export-script",
@@ -1416,7 +1423,7 @@
       "note": "One self-contained script, hats_to_fits.py, writes the published catalog, a sky box or cone, or chosen columns as FITS.",
       "decided": "",
       "before": "not",
-      "tested": "not",
+      "tested": "in",
       "edge": "in",
       "hand": false,
       "hand_reason": "",
@@ -1477,7 +1484,7 @@
       "note": "The test catalogs have this limit. The default selection does not.",
       "decided": "",
       "before": "not",
-      "tested": "not",
+      "tested": "part",
       "edge": "part",
       "hand": false,
       "hand_reason": "",

@@ -584,7 +584,6 @@
   - has:
       file: workflow/scripts/shards.py
       text: 'claims:'
-  - open: the survey itself, which has not started
   note: Every cluster starts from the same tag. Each job records its commit, its container and any uncommitted change.
   part:
   - has:
