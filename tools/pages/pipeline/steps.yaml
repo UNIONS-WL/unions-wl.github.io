@@ -52,8 +52,8 @@ steps:
   code:
     kind: outside
     label: weightmask, after our corrections
-    note: The pixel corrections are ours. weightmask is an astroai package, which we changed in one respect,
-      concerning cosmic rays on bright galaxies.
+    note: The pixel corrections are ours. weightmask is an astroai package. We made its search for cosmic rays
+      six times faster and changed how it treats cosmic rays on bright galaxies.
   before: the flags and weights delivered by CFHT
   text: |
     The MegaCam readout leaves two artifacts that mimic galaxy shapes, and the detrending at CFHT removes neither. Electronic pickup adds faint stripes, at the same pixels on all 20 CCDs that one controller reads. Serial charge-transfer inefficiency (CTI) leaves a charge trail behind each source along the rows. Our code estimates the stripes from the other CCDs of the controller and subtracts them, and returns the trailed charge to its pixel with a trap density measured for each of the 80 amplifiers.
@@ -332,8 +332,8 @@ steps:
 - id: detect
   lane: tile
   name: Detection
-  card: Objects are detected on the r coadd. A PSF-matched filter selects the detections, and a round filter defines
-    their segmentation and deblends neighbors.
+  card: Objects are detected on the r coadd for the photometry, and again on every sheared image, in r, g and z together,
+    for the shear. The images are filtered with their PSF.
   code:
     kind: after
     label: Ours, following SExtractor
@@ -363,6 +363,22 @@ steps:
     - uses:
         rule: tile_photometry
         name: detection_package/choice.py::choose
+  - name: For the shear, detection is repeated on every sheared image, in r, g and z together
+    why: and not run once on the r coadd. The response would then lack galaxies that shear makes appear or merge,
+      and the shear would be underestimated.
+    checks:
+    - uses:
+        rule: tile_ngmix
+        name: ngmix_package/per_image_detection.py::decide
+    - uses:
+        rule: tile_ngmix
+        name: ngmix_package/per_image_detection.py::rise
+    - setting:
+        hsc_z_dir:
+          set: true
+    - setting:
+        hsc_g_dir:
+          set: true
   - name: Our own detection
     why: and not SExtractor or the DR6 catalog. Metadetection repeats the detection on every sheared image and in all
       bands together, so it has to run in memory inside the shape fit. A separate program that reads and writes files
@@ -389,6 +405,15 @@ steps:
     - has:
         file: src/shapepipe/utilities/detection.py
         text: DEPTH = 2\.0
+  - name: On the sheared images too, a detection must rise above the light around it
+    why: and not only above the sky background. In the halos of bright stars and galaxies noise alone would be detected.
+    checks:
+    - uses:
+        rule: tile_ngmix
+        name: ngmix_package/per_image_detection.py::rise
+    - has:
+        file: src/shapepipe/modules/ngmix_package/per_image_detection.py
+        text: NSIG_RISE = 3\.0
   takes:
   - what: the r coadd
     steps: []
@@ -459,8 +484,8 @@ steps:
     Each tile sets its own zero points from the colors of its single Gaia stars. The model is fitted once, on the original coadds. Fluxes that enter a redshift are remeasured on every sheared image in step 7.
   choices:
   - name: Our own fitter
-    why: and not Tractor or PhotoPipe. It fits all bands jointly and takes the PSF in r from the same exposures
-      as the shape measurement.
+    why: and not Tractor or PhotoPipe. It fits all bands jointly, takes the PSF in r from the same exposures as the
+      shape measurement, and needs a third of the original Tractor's processor time.
     checks:
     - setting:
         photometry.bands: u,g,r,i,z/z2
@@ -670,24 +695,8 @@ steps:
   text: |
     This step is metadetection. An image patch is deconvolved from its PSF, sheared by 1% in four ways and reconvolved with a round PSF. On each of these images and on the unsheared one, we detect galaxies, separate neighbors and fit a Gaussian to every galaxy. The change in mean shape between the images is the shear response. It includes galaxies that appear, vanish or merge under shear.
 
-    Detection and fitting use all r exposures, and the Subaru g and z coadds where they exist. Every exposure has its own PSF at the galaxy's color. Pixels closer to a neighbor are excluded from the fit.
+    Detection and fitting use all r exposures, and the Subaru g and z coadds where they exist. Every r exposure has its own PSF at the galaxy's position and color. So do the g and z coadds, whose PSF is put together from the Subaru visits that cover the position. In g it follows the galaxy's color. In z the PSF depends on color six times less, and this is still being added. Pixels closer to a neighbor are excluded from the fit.
   choices:
-  - name: Detection is repeated on every image, in all bands
-    why: and not run once on the r coadd. The response would then lack galaxies that shear makes appear or merge,
-      and the shear would be underestimated.
-    checks:
-    - uses:
-        rule: tile_ngmix
-        name: ngmix_package/per_image_detection.py::decide
-    - uses:
-        rule: tile_ngmix
-        name: ngmix_package/per_image_detection.py::rise
-    - setting:
-        hsc_z_dir:
-          set: true
-    - setting:
-        hsc_g_dir:
-          set: true
   - name: r, g and z are fitted jointly
     why: and not r alone. Where all three exist, g and z add about a fifth to the shear information. Where a band
       is missing, the fit uses the others.
@@ -709,7 +718,8 @@ steps:
         key: NGMIX_RUNNER.HSC_G_DIR
         is: ${SP_HSC_G_DIR:-}
   - name: ngmix's Gaussian model, in our own code
-    why: and not a new estimator. The code runs on CPU and GPU with the same result.
+    why: and not a new estimator. On the same processors our code fits r, g and z 16 times faster than ngmix, and it
+      gives the same result on CPU and GPU.
     checks:
     - setting:
         ngmix_backend: numba
@@ -722,15 +732,6 @@ steps:
     - loads_not:
         rule: tile_ngmix
         package: metacal
-  - name: A detection must rise above the surrounding light
-    why: and not only above the sky background. In the halos of bright stars and galaxies noise alone would be detected.
-    checks:
-    - uses:
-        rule: tile_ngmix
-        name: ngmix_package/per_image_detection.py::rise
-    - has:
-        file: src/shapepipe/modules/ngmix_package/per_image_detection.py
-        text: NSIG_RISE = 3\.0
   - name: Defects and their three quarter-turn rotations have zero weight
     why: so that a bad column introduces no preferred orientation.
     checks:

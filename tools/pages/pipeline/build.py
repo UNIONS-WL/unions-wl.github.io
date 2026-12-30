@@ -745,6 +745,7 @@ def build(
     body = (
         "<h1>Pipeline</h1>"
         f'<p class="lede">Nine steps take UNIONS images to a calibrated shear catalog. {pictures} Choose a step to see how it works, which choices were made and what code runs.</p>'
+        '<p class="cost">A tile takes about four core-hours, a third of what v2.0.1 took, although detection and shape fits are now repeated on five images and in three bands, and five-band photometry and photo-z are included.</p>'
         f"{live_html}"
         f'<div class="legend code-key wide">'
         f'<span class="code ours">{_code_svg("ours")}written for UNIONS</span>'

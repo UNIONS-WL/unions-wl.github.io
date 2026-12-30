@@ -1,5 +1,6 @@
 /* The pipeline page. Cards are postage stamps of one patch of sky; a panel opens in the row below its card. */
 main.pipe{max-width:1000px}.pipe>*{max-width:740px}.pipe>.wide{max-width:none}
+.cost{font-size:18px;line-height:1.45;margin:0 0 12px}
 .live{font:14.5px/1.5 var(--sans);color:var(--soft);display:flex;gap:9px;align-items:baseline;margin:0 0 26px}
 .live i{width:9px;height:9px;border-radius:50%;background:var(--third);flex:none;transform:translateY(-1px)}.live.behind i{background:var(--gold)}
 .io h2,.steps>h2{font:500 26px/1.15 var(--serif);margin:0 0 10px}
