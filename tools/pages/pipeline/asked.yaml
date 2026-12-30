@@ -843,13 +843,13 @@
   checks:
   - repo: sp_validation
     has:
-      file: src/sp_validation/hats.py
+      file: src/sp_validation/hats_to_fits.py
       text: def export_hats_to_fits
   - repo: sp_validation
     has:
       file: pyproject.toml
-      text: hats-to-fits = "sp_validation\.hats:main"
-  note: hats-to-fits (sp_validation.hats) exports the published catalog, a sky box or cone, or chosen columns as FITS.
+      text: hats-to-fits = "sp_validation\.hats_to_fits:main"
+  note: One self-contained script, hats_to_fits.py, writes the published catalog, a sky box or cone, or chosen columns as FITS.
 - id: tile-mask-fraction-cut
   step: calibrate
   what: A test whether heavily masked tiles should be left out
