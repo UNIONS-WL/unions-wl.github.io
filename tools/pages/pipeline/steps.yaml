@@ -184,9 +184,14 @@ steps:
       not run.
   before: PSFEx, one CCD at a time
   text: |
-    PSF errors propagate into the shear. We fit one model to the pixels of all stars in an exposure. The PSF varies smoothly across the focal plane, so a CCD with few stars benefits from stars on neighboring CCDs. The model has a brightness term, because bright stars appear broader on the detector (the brighter-fatter effect), and a color term, because the atmosphere and optics spread blue and red light differently. Galaxies are fainter than these stars and have different colors.
+    PSF errors propagate into the shear. We fit one model to the pixels of the stars on all CCDs of an exposure. The PSF varies smoothly across the focal plane, so a CCD with few stars benefits from stars on neighboring CCDs. The model has a brightness term, because bright stars appear broader on the detector (the brighter-fatter effect), and a color term, because the atmosphere and optics spread blue and red light differently. Galaxies are fainter than these stars and have different colors.
 
-    Only stars that Gaia identifies as single enter the fit. A second fit reserves a tenth of them, and a CCD whose reserved stars disagree with the model is rejected. The astrometry of each CCD is also refit to Gaia at the epoch of the exposure.
+    The candidates are stars that we detect on each exposure ourselves, at r = 18 to 22.5 and within 12% of the size of the bright stars. The fit takes those that Gaia DR4 shows to be single, about half of them. This removes unresolved binaries and compact galaxies, which make the PSF too large. It also removes nearly all stars fainter than r = 21.5, about which Gaia can't be certain.
+
+    DES Y6 uses Gaia differently. Its Gaia stars only define the stellar locus, and every object on the locus that passes cuts on color, morphology and S/N enters the fit. DES also tried to train on Gaia stars alone, and the errors were larger than in Y3 (Schutt et al. 2025). DES fits each CCD separately, while our fit shares its stars among all 40 CCDs, so the result needn't carry over. We are testing their selection with our fit.
+
+    A second fit reserves a tenth of the single stars, and a CCD whose reserved stars disagree with the model is rejected. The star catalog keeps, for every reserved star and every candidate that the fit leaves out, the second and fourth moments of the star and of the PSF model at its position, with its magnitude and position. It also keeps the fitted stars, each with the change of the model when that star is left out. The PSF models themselves are kept as well. The astrometry of each CCD is refit to Gaia at the epoch of the exposure.
+
   choices:
   - name: One joint fit to the pixels of all 40 CCDs
     why: and not PSFEx on each CCD. The CCDs share their stars.
@@ -216,7 +221,21 @@ steps:
     - has:
         file: src/shapepipe/modules/jax_psf_package/gp_kernel.py
         text: holding ``\(bf_g1, bf_g2\)`` at zero
-  - name: Galaxies use the fit to all stars
+  - name: Only stars that Gaia shows to be single are fitted
+    why: and not every object on the stellar locus, as in DES Y6. This gives the right PSF size at the price of fewer
+      stars.
+    checks:
+    - ini:
+        file: config_exp_jax_psf.ini
+        key: SETOOLS_RUNNER.SETOOLS_CONFIG_PATH
+        is: $SP_CONFIG/star_selection_gaia_single.setools
+    - has:
+        file: workflow/config/cfis/star_selection_gaia_single.setools
+        text: TRAIN_VETO = gaia_binary_veto, not_certainly_single
+    - has:
+        file: workflow/config/cfis/star_selection_gaia_single.setools
+        text: MAG_AUTO < 22\.5
+  - name: Galaxies use the fit to all of these stars
     why: and not one that leaves some out. The fit without a tenth of the stars is a test.
     checks:
     - setting:
@@ -323,7 +342,8 @@ steps:
   text: |
     This step produces the object list for the photometry. The coadd is filtered with its own PSF, the optimal filter for faint objects, and features above 4σ are detections. The segmentation is drawn on an image smoothed with a small round filter. A PSF-shaped segmentation would merge pairs more readily along one direction than along the other. Two peaks count as two objects if the fainter one rises 2σ above the saddle between them.
 
-    This list does not determine which galaxies enter the shear catalog. For the shear, detection is repeated on every sheared image in step 6. The same code detects the stars for step 2.
+    The r coadd is MegaPipe's. It is stacked at CADC before our masks exist, so a satellite trail that crossed one exposure is still in it, and parts of the trail are detected here. The shear catalog is not affected. For the shear, detection is repeated on every sheared image in step 6, on our own exposures, where the trail is masked. The same code detects the stars for step 2.
+
   choices:
   - name: Separate filters for detection and segmentation
     why: and not a single round filter, with which the faintest objects would be preferentially oriented relative
@@ -344,8 +364,9 @@ steps:
         rule: tile_photometry
         name: detection_package/choice.py::choose
   - name: Our own detection
-    why: and not SExtractor or the DR6 catalog. Metadetection must repeat detection on sheared images, which a finished
-      catalog does not allow.
+    why: and not SExtractor or the DR6 catalog. Metadetection repeats the detection on every sheared image and in all
+      bands together, so it has to run in memory inside the shape fit. A separate program that reads and writes files
+      can't do that.
     checks:
     - runs:
         rule: tile_photometry

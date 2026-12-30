@@ -1,6 +1,6 @@
 {
-  "built_at": "2026-12-30T12:02:44Z",
-  "site_inputs_sha": "d9c67e31d796aed1",
+  "built_at": "2026-12-30T12:18:25Z",
+  "site_inputs_sha": "942e49ec0d51443c",
   "tested": {
     "tag": "survey-2",
     "shapepipe": {
@@ -24,10 +24,10 @@
       "subject": "Record centroid-rule purity and shear-bias numbers in astra.yaml"
     },
     "sp_validation": {
-      "sha": "6372849fa677a8ead49c23897742a58d6d5bc044",
-      "short": "6372849f",
-      "date": "2026-12-30T07:17:05Z",
-      "subject": "Merge feat/default-bmodes-1-250 into edge: B-modes from 1 to 250 arcmin by default"
+      "sha": "5ffd0340c26cd4674f0cdf932517a4dd96354db3",
+      "short": "5ffd0340",
+      "date": "2026-12-30T12:14:08Z",
+      "subject": "Merge origin/edge (8e4bf209) into feat/balrog-multiband-and-twin"
     }
   },
   "steps": [
@@ -435,16 +435,21 @@
       "own_outside_packages": [
         "astropy",
         "camb",
+        "cloelib",
+        "cloerun",
         "colorama",
         "cosmo_numba",
         "cs_util",
         "dask",
+        "ducc0",
+        "galsim",
         "h5py",
         "hats",
         "healpy",
         "healsparse",
         "hpgeom",
         "importlib_metadata",
+        "jax",
         "joblib",
         "lenspack",
         "lsdb",
@@ -460,9 +465,11 @@
         "sacc",
         "scipy",
         "seaborn",
+        "shapepipe",
         "shear_psf_leakage",
         "smokescreen",
         "sympy",
+        "threadpoolctl",
         "tqdm",
         "treecorr",
         "uncertainties",
@@ -472,16 +479,21 @@
       "outside_packages": [
         "astropy",
         "camb",
+        "cloelib",
+        "cloerun",
         "colorama",
         "cosmo_numba",
         "cs_util",
         "dask",
+        "ducc0",
+        "galsim",
         "h5py",
         "hats",
         "healpy",
         "healsparse",
         "hpgeom",
         "importlib_metadata",
+        "jax",
         "joblib",
         "lenspack",
         "lsdb",
@@ -497,9 +509,11 @@
         "sacc",
         "scipy",
         "seaborn",
+        "shapepipe",
         "shear_psf_leakage",
         "smokescreen",
         "sympy",
+        "threadpoolctl",
         "tqdm",
         "treecorr",
         "uncertainties",
@@ -512,33 +526,39 @@
       ],
       "commits_since_read": [
         {
-          "sha": "6372849fa677a8ead49c23897742a58d6d5bc044",
-          "short": "6372849f",
+          "sha": "5ffd0340c26cd4674f0cdf932517a4dd96354db3",
+          "short": "5ffd0340",
           "date": "2026-12-30",
-          "subject": "Merge feat/default-bmodes-1-250 into edge: B-modes from 1 to 250 arcmin by default"
+          "subject": "Merge origin/edge (8e4bf209) into feat/balrog-multiband-and-twin"
         },
         {
-          "sha": "4d343fcd3e7d845468765bab22a676a6abcc1123",
-          "short": "4d343fcd",
+          "sha": "e2b40f2727a95ffb43b9d77620b1437ea56d1671",
+          "short": "e2b40f27",
           "date": "2026-12-30",
-          "subject": "Default B-mode scale cut to 1-250 arcmin across cosmo_val, full_area_3x2pt, and scorecard"
+          "subject": "image_sims: match real survey defaults (r<24.5, star masks, fit_g, g color law, photo-z bins, 96-cell R)"
         },
         {
-          "sha": "7c1a7885f96b74d6da2ada495c9d6b39bbaf04aa",
-          "short": "7c1a7885",
+          "sha": "ea977a28060edf243afa7c4bcb08e9bfac00b4dd",
+          "short": "ea977a28",
           "date": "2026-12-30",
-          "subject": "image_sims: add real-sky Balrog injection (bg: real) and verify on tile 182.277"
+          "subject": "image_sims: exclude uninjected detections, use SFD dust map, stop on missing PSF, update Narcissus pin"
         },
         {
-          "sha": "b1d99245f9f8e7340f295c94658928858d285059",
-          "short": "b1d99245",
-          "date": "2026-12-29",
-          "subject": "Add self-staging rule im_stage and sp_validation.image_sims.stage"
+          "sha": "cce2dfb3411418b255dd5d0cac9f574f70b3921d",
+          "short": "cce2dfb3",
+          "date": "2026-12-30",
+          "subject": "image_sims: fix twin sky pedestal, donor missing_light, single-worker pin, and Uninjected products/ path"
+        },
+        {
+          "sha": "77d8790b9151adbfd26beb20d6a1ac718939b4f2",
+          "short": "77d8790b",
+          "date": "2026-12-30",
+          "subject": "image_sims: real-sky Balrog galaxies pass every real-data correction as real ones do"
         }
       ],
-      "commits_since_read_total": 4,
+      "commits_since_read_total": 11,
       "changed_since_tested": true,
-      "commits_since_tested_total": 15
+      "commits_since_tested_total": 22
     }
   ],
   "programs": {
@@ -569,17 +589,36 @@
       ],
       "role": "theory"
     },
+    "cloelib": {
+      "steps": [
+        "test"
+      ],
+      "role": ""
+    },
+    "cloerun": {
+      "steps": [
+        "test"
+      ],
+      "role": ""
+    },
     "cosmo_numba": {
       "steps": [
         "test"
       ],
       "role": "E and B modes"
     },
+    "ducc0": {
+      "steps": [
+        "test"
+      ],
+      "role": ""
+    },
     "galsim": {
       "steps": [
         "psf",
         "detect",
-        "shapes"
+        "shapes",
+        "test"
       ],
       "role": "measures the moments of stars and PSFs, and converts between pixel and sky coordinates"
     },
@@ -596,7 +635,8 @@
         "psf",
         "photometry",
         "photoz",
-        "shapes"
+        "shapes",
+        "test"
       ],
       "role": "compiles our fits for GPUs, and the PSF fit for CPUs as well"
     },
@@ -635,11 +675,23 @@
       ],
       "role": "power spectra (NaMaster)"
     },
+    "shapepipe": {
+      "steps": [
+        "test"
+      ],
+      "role": ""
+    },
     "shear_psf_leakage": {
       "steps": [
         "test"
       ],
       "role": "PSF leakage"
+    },
+    "threadpoolctl": {
+      "steps": [
+        "test"
+      ],
+      "role": ""
     },
     "treecorr": {
       "steps": [
@@ -1204,12 +1256,10 @@
       "decided": "",
       "before": "not",
       "tested": "part",
-      "edge": "part",
+      "edge": "in",
       "hand": false,
       "hand_reason": "",
-      "failed_checks_edge": [
-        "has workflow/image_sims/config.yaml: pattern '(?m)^\\\\s*fit_g:\\\\s*true' not matched"
-      ]
+      "failed_checks_edge": []
     },
     {
       "id": "psf-leakage-full-range",
