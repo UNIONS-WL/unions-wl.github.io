@@ -22,7 +22,7 @@ f = here / f"{sys.argv[2] if len(sys.argv) > 2 else 'survey-2'}.json"
 g = d["gains"]
 percent = lambda p: [round(100 * v, 1) for v in p]
 gz, only = (g[k]["samples"] for k in ("tiles with g and z", "tiles with g and no z"))
-gain = dict(bins=[k.removeprefix("r < ") for k in gz], tiles_gz=len(g["tiles with g and z"]["tiles"]), tiles_g=len(g["tiles with g and no z"]["tiles"]),
+gain = dict(commit=d["commit"], bins=[k.removeprefix("r < ") for k in gz], tiles_gz=len(g["tiles with g and z"]["tiles"]), tiles_g=len(g["tiles with g and no z"]["tiles"]),
             rgz=[percent(s["r+g+z"]["gain_over_r"]) for s in gz.values()], rz=[percent(s["r+z"]["gain_over_r"]) for s in gz.values()],
             rg=[percent(s["r+g"]["gain_over_r"]) for s in gz.values()], rg_only=[percent(s["r+g"]["gain_over_r"]) for s in only.values()])
 q = "r < 24.5"
