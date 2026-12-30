@@ -99,7 +99,7 @@ def make_cosebis():
     nmodes = 20
     full_ds, fid_ds = [], []
     for k in vers:
-        for cut, target in (("1_250", full_ds), ("12_83", fid_ds)):
+        for cut, target in (("1_250", full_ds), ("1_12", fid_ds)):
             bn = norm_vec(raw[k]["cosebis"][cut])[:nmodes]
             target.append(
                 dict(
@@ -116,12 +116,16 @@ def make_cosebis():
         fiducial_datasets=fid_ds,
         full_datasets=full_ds,
         nmodes=nmodes,
-        scale_cuts={"full": (1.0, 250.0), "fiducial": (12.0, 83.0)},
+        scale_cuts={"full": (1.0, 250.0), "fiducial": (1.0, 12.0)},
         fiducial_idx=vers.index("new_r245"),
         y_limits=ylims,
         x_offsets=[-0.16, 0.0, 0.16],
         box_style=BOX_STYLE,
     )
+    # Replace Paper II's "Fiducial" panel prefix on the small-scale panel
+    for txt in fig.axes[1].texts:
+        if "Fiducial" in txt.get_text():
+            txt.set_text(txt.get_text().replace("Fiducial", "Small scales"))
     # Move the existing legend (preserving errorbar+marker handles) so it never touches the scale-cut label
     fig.axes[0].get_legend().set_loc("upper left")
     fig.savefig(out_dir / "bmodes-cosebis-versions.png", dpi=300, bbox_inches="tight")
@@ -182,8 +186,6 @@ def make_pure_eb():
                 handles.append(line)
                 labels.append(d["label"])
         ax.axhline(0, color="k", linestyle="--", alpha=0.6, linewidth=0.8)
-        ax.axvspan(1.0, 12.0, alpha=0.1, color="gray", zorder=0)
-        ax.axvspan(83.0, 250.0, alpha=0.1, color="gray", zorder=0)
         ax.set_xscale("log")
         ax.set_xlim(1, 250)
         ax.set_xlabel(r"$\theta$ [arcmin]")
@@ -259,10 +261,6 @@ def make_cl_versions():
         ax.axhline(0, color="black", linewidth=0.8, alpha=0.6)
         ax.set_xscale("squareroot")
         ax.set_xlim(ell_ref.min() * 0.9, ell_ref.max() * 1.03)
-        xlim = ax.get_xlim()
-        ax.axvspan(xlim[0], 300, alpha=0.1, color="gray", zorder=0)
-        ax.axvspan(1600, xlim[1], alpha=0.1, color="gray", zorder=0)
-        ax.set_xlim(xlim)
         ax.set_xticks(major_ticks)
         ax.set_xticks(minor_ticks, minor=True)
         ax.minorticks_on()
@@ -302,9 +300,7 @@ def make_pte_heatmaps():
     ell_all = np.asarray(raw["new_r245"]["ell"], float)
     keep = (ell_all >= 80.0) & (ell_all <= 4000.0)
     ell = ell_all[keep]
-    idx_fid_min = int(np.argmin(np.abs(ell - 300.0)))
-    idx_fid_max = int(np.argmin(np.abs(ell - 1600.0)))
-    matrices, ells, labels, fids = [], [], [], []
+    matrices, ells, labels = [], [], []
     for k in vers:
         b = raw[k]["bb"]
         vec = (np.asarray(b["value"], float) - np.asarray(b["skies_mean"], float))[keep]
@@ -312,17 +308,13 @@ def make_pte_heatmaps():
         matrices.append(pte_grid(vec, cov, n_samples=raw[k]["skies"]))
         ells.append(ell)
         labels.append(STYLES[k]["label"])
-        fids.append((idx_fid_min, idx_fid_max))
-    fig = create_npanel_composite(matrices, ells, labels, fid_indices=fids)
+    fig = create_npanel_composite(matrices, ells, labels, fid_indices=None)
     fig.savefig(out_dir / "bmodes-cl-pte-matrices.png", dpi=300, bbox_inches="tight", facecolor="white")
     plt.close(fig)
     print("wrote", out_dir / "bmodes-cl-pte-matrices.png")
 
     # Configuration-space Pure-B PTE heatmaps (2 rows x 2 cols: v2.0.1 same tiles vs new catalog same tiles)
     theta = np.asarray(raw["new_r245"]["theta"], float)
-    edges = np.geomspace(1.0, 250.0, 21)
-    fid_start = int(np.argmin(np.abs(edges[:-1] - 12.0)))
-    fid_stop = int(np.argmin(np.abs(edges[1:] - 83.0)))
     fig = plt.figure(figsize=(5.6, 5.2))
     gs = fig.add_gridspec(2, 2, wspace=0.05, hspace=0.06, left=0.11, right=0.86, bottom=0.11, top=0.95)
     im = None
@@ -334,11 +326,13 @@ def make_pte_heatmaps():
             cov = np.asarray(b["cov"], float)
             mat = pte_grid(vec, cov, n_samples=raw[k]["skies"])
             im = plot_pte_panel(
-                ax, mat, theta, fid_start, fid_stop,
+                ax, mat, theta, 0, 0,
                 rf"{short}: ${sym}$",
                 show_xticklabels=(row == 1),
                 show_yticklabels=(col == 0),
             )
+            for patch in list(ax.patches):
+                patch.remove()
     fig.canvas.draw()
     y_top = fig.axes[0].get_position().y1
     y_bot = fig.axes[2].get_position().y0

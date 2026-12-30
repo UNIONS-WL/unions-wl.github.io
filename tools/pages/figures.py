@@ -219,7 +219,7 @@ def cosebis(d):
     for r, q in zip(d["bmodes"]["ranges"], d["bmodes_v2"]["ranges"]):
         rows += [[r["name"], n + 1, f"10{sup[r['unit']]}", cell(x, 2), cell(y, 2)] for n, (x, y) in enumerate(zip(q["b"], r["b"]))]
     summary = ", ".join(f"{r['name']}: p = {q['p']:.2f} (v2.0.1) vs {r['p']:.2f} ({d['version']})" for r, q in zip(d["bmodes"]["ranges"][:2], d["bmodes_v2"]["ranges"][:2]))
-    return fig('<img src="bmodes-cosebis-versions.png" alt="Paper II COSEBIs B-mode version comparison (Bn/sigma) on 1 to 250 arcmin and 12 to 83 arcmin" style="width:100%">',
+    return fig('<img src="bmodes-cosebis-versions.png" alt="Paper II COSEBIs B-mode version comparison (Bn/sigma) on 1 to 250 arcmin and 1 to 12 arcmin" style="width:100%">',
                f"<b>COSEBIs B-mode version comparison on the same 992 tiles</b> (Paper II format: <i>B</i><sub>n</sub> / σ<sub>n</sub> across modes 1 to 20, with modes 1 to 6 shaded; boxes span the versions and the horizontal line marks <code>{d["version"]}</code>). First-5-mode null tests: {summary}.",
                table(["range", "n", "unit", "v2.0.1", "new catalog"], rows), id="cosebis")
 
@@ -229,7 +229,7 @@ def pure(d):
     rows = [[f"{t:g}", *(cell(c[q]["b"][i], 2) for q in ("xip_B", "xim_B") for c in (old, new))] for i, t in enumerate(new["theta"])]
     return fig('<img src="bmodes-pure-eb-versions.png" alt="Paper II pure E/B B-mode version comparison (xi_B/sigma) from 1 to 250 arcmin" style="width:100%">'
                '<img src="bmodes-pure-eb-pte-matrices.png" alt="Paper II configuration-space pure-B PTE matrices for v2.0.1 and the new catalog" style="width:100%;max-width:680px;margin-top:16px">',
-               f"<b>Pure B-mode correlation functions and scale-cut PTE matrices on the same 992 tiles</b> (Paper II format; total ξ<sub>±</sub> is omitted to keep E-modes off this page). Top: ξ<sub>+</sub><sup>B</sup> / σ and ξ<sub>−</sub><sup>B</sup> / σ from 1 to 250′ (1 to 250′ null tests: ξ<sub>+</sub><sup>B</sup> <i>p</i> = {old['xip_B']['p']:.2f} vs {new['xip_B']['p']:.2f}, ξ<sub>−</sub><sup>B</sup> <i>p</i> = {old['xim_B']['p']:.2f} vs {new['xim_B']['p']:.2f}). Bottom: PTE across all (θ<sub>min</sub>, θ<sub>max</sub>) scale cuts with Hartlap-corrected 200-sky covariances (solid blue below 0.05, solid red above 0.95; black square marks 12 to 83′).",
+               f"<b>Pure B-mode correlation functions and scale-cut PTE matrices on the same 992 tiles</b> (Paper II format; total ξ<sub>±</sub> is omitted to keep E-modes off this page). Top: ξ<sub>+</sub><sup>B</sup> / σ and ξ<sub>−</sub><sup>B</sup> / σ from 1 to 250′ (1 to 250′ null tests: ξ<sub>+</sub><sup>B</sup> <i>p</i> = {old['xip_B']['p']:.2f} vs {new['xip_B']['p']:.2f}, ξ<sub>−</sub><sup>B</sup> <i>p</i> = {old['xim_B']['p']:.2f} vs {new['xim_B']['p']:.2f}). Bottom: PTE across all (θ<sub>min</sub>, θ<sub>max</sub>) scale cuts with Hartlap-corrected 200-sky covariances (solid blue below 0.05, solid red above 0.95).",
                table(["θ [arcmin]", "ξ₊, v2.0.1", "ξ₊, new", "ξ₋, v2.0.1", "ξ₋, new"], rows))
 
 
@@ -238,7 +238,7 @@ def power(d):
     rows = [[a, f"{q:.3f}", f"{p:.3f}", f"{w:.3f}"] for (a, p), (_, q), (_, w) in zip(new["power"], old["power"], whole["power"])]
     return fig('<img src="bmodes-cl-versions.png" alt="Paper II harmonic-space C_ell^BB/sigma and C_ell^EB/sigma version comparison on a square-root ell scale" style="width:100%">'
                '<img src="bmodes-cl-pte-matrices.png" alt="Paper II harmonic-space C_ell^BB PTE matrices for v2.0.1 on 992 tiles, the new catalog on 992 tiles, and v2.0.1 on the whole survey" style="width:100%;margin-top:16px">',
-               f"<b>Harmonic-space B-mode power spectra and scale-cut PTE matrices</b> (Paper II format). Top: <i>C</i><sub>ℓ</sub><sup>BB</sup> / σ and <i>C</i><sub>ℓ</sub><sup>EB</sup> / σ on the square-root ℓ scale after subtracting simulated-sky E-to-B leakage and close-pair white noise; boxes span the versions and the horizontal line marks <code>{d["version"]}</code>. Bottom: <i>C</i><sub>ℓ</sub><sup>BB</sup> PTE matrices over (ℓ<sub>min</sub>, ℓ<sub>max</sub>) with the black square marking 300 to 1600. Additive template amplitude <i>A</i>: {cell(old['additive'], 2)} (v2.0.1, 992 tiles), {cell(new['additive'], 2)} (<code>{d["version"]}</code>, 992 tiles), and {cell(whole['additive'], 2)} (v2.0.1, {whole['area']:,.0f} deg²).", id="power") \
+               f"<b>Harmonic-space B-mode power spectra and scale-cut PTE matrices</b> (Paper II format). Top: <i>C</i><sub>ℓ</sub><sup>BB</sup> / σ and <i>C</i><sub>ℓ</sub><sup>EB</sup> / σ on the square-root ℓ scale after subtracting simulated-sky E-to-B leakage and close-pair white noise; boxes span the versions and the horizontal line marks <code>{d["version"]}</code>. Bottom: <i>C</i><sub>ℓ</sub><sup>BB</sup> PTE matrices over (ℓ<sub>min</sub>, ℓ<sub>max</sub>). Additive template amplitude <i>A</i>: {cell(old['additive'], 2)} (v2.0.1, 992 tiles), {cell(new['additive'], 2)} (<code>{d["version"]}</code>, 992 tiles), and {cell(whole['additive'], 2)} (v2.0.1, {whole['area']:,.0f} deg²).", id="power") \
         + table(["multipoles", "<i>p</i>, v2.0.1 on the same tiles", "<i>p</i>, new catalog", "<i>p</i>, v2.0.1 on its whole area"], rows)
 
 
