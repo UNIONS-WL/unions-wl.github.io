@@ -856,9 +856,20 @@
   - repo: sp_validation
     has:
       file: workflow/image_sims/examples/real_sky_balrog.yaml
+      text: (?m)^\s*bands:\s*"u,g,r,i,z/z2"
+  - repo: sp_validation
+    has:
+      file: workflow/image_sims/examples/real_sky_balrog.yaml
+      text: (?m)^\s*bands:\s*\["u",\s*"g",\s*"i",\s*"z",\s*"z2"\]
+  - repo: sp_validation
+    has:
+      file: workflow/image_sims/examples/real_sky_balrog.yaml
+      text: (?m)^\s*fit_z:\s*true
+  - repo: sp_validation
+    has:
+      file: workflow/image_sims/examples/real_sky_balrog.yaml
       text: (?m)^\s*fit_g:\s*true
-  - open: a tile scored in all bands
-  note: Galaxies are drawn into the real r exposures and into the coadds of the other bands, and pass the same steps as real tiles.
+  note: Galaxies are drawn into the real r exposures and into the u, g, i, z and z2 coadds, pass the same ShapePipe steps as real tiles, and are scored with the survey masks after excluding positions within 1.5″ of an uninjected detection. One five-band tile (207.257) has run and been scored.
   part:
   - repo: sp_validation
     uses:
@@ -880,8 +891,24 @@
   - repo: sp_validation
     has:
       file: workflow/image_sims/examples/self_staging.yaml
+      text: (?m)^\s*bands:\s*"u,g,r,i,z/z2"
+  - repo: sp_validation
+    has:
+      file: workflow/image_sims/examples/self_staging.yaml
+      text: (?m)^\s*bands:\s*\["u",\s*"g",\s*"i",\s*"z",\s*"z2"\]
+  - repo: sp_validation
+    has:
+      file: workflow/image_sims/examples/self_staging.yaml
+      text: (?m)^\s*fit_z:\s*true
+  - repo: sp_validation
+    has:
+      file: workflow/image_sims/examples/self_staging.yaml
       text: (?m)^\s*fit_g:\s*true
-  note: A set in r alone fetches everything it needs. The other bands still need the catalog of a real tile that is not fetched.
+  - repo: sp_validation
+    has:
+      file: src/sp_validation/image_sims/stage.py
+      text: def build_donor_catalogue_from_r_coadd\(
+  note: rule im_stage fetches five-band kit priors, SKiLLS, TRILEGAL stars, photo-z weights, the SFD dust map, Gaia DR3 colors, r exposures, u, g, r, i, z and z2 coadds, and donor catalogues from CADC VOSpace and public releases, building a donor catalogue from the staged r coadd when absent from the vault.
   part:
   - repo: sp_validation
     has:
