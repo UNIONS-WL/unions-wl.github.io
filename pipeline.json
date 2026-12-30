@@ -1,5 +1,5 @@
 {
-  "built_at": "2026-12-30T18:46:49Z",
+  "built_at": "2026-12-30T20:45:45Z",
   "site_inputs_sha": "c4bd7c43669d0a94",
   "tested": {
     "tag": "survey-3",
@@ -18,16 +18,16 @@
   },
   "edge": {
     "shapepipe": {
-      "sha": "9a641618ce717e60ae20e31f84531bd0bfbfaf72",
-      "short": "9a641618c",
-      "date": "2026-12-30T18:31:20+01:00",
-      "subject": "Subaru z PSF colour law on by default, sharing code with g"
+      "sha": "32f3f36c00df0db75c4ffde68a92602528f755c2",
+      "short": "32f3f36c0",
+      "date": "2026-12-30T19:58:48+01:00",
+      "subject": "Fix compressed-coadd HISTORY lookup and stale r-coadd shard tests"
     },
     "sp_validation": {
-      "sha": "18c1bfdcc3f5ea04538610936c594b8f373dc27e",
-      "short": "18c1bfdc",
-      "date": "2026-12-30T17:14:55Z",
-      "subject": "balrog: preserve .weight.fits.fz compression for u coadd weights"
+      "sha": "e74749387e8c9e1d0acd540bf48f9c00db045ee9",
+      "short": "e7474938",
+      "date": "2026-12-30T19:51:14Z",
+      "subject": "3x2pt config: document true 18,894-tile five-band area in unions_full_area_lsx.yaml"
     }
   },
   "steps": [
@@ -114,10 +114,17 @@
         "sqlitedict"
       ],
       "programs": [],
-      "commits_since_read": [],
-      "commits_since_read_total": 0,
+      "commits_since_read": [
+        {
+          "sha": "d586a8ad43c31d45708baf4da5518484f9d4b4da",
+          "short": "d586a8ad4",
+          "date": "2026-12-30",
+          "subject": "Held-out stars are measured without the sky the PSF fit took off them"
+        }
+      ],
+      "commits_since_read_total": 1,
       "changed_since_tested": true,
-      "commits_since_tested_total": 7
+      "commits_since_tested_total": 8
     },
     {
       "id": "detect",
@@ -410,10 +417,17 @@
       "programs": [
         "vcp"
       ],
-      "commits_since_read": [],
-      "commits_since_read_total": 0,
-      "changed_since_tested": false,
-      "commits_since_tested_total": 0
+      "commits_since_read": [
+        {
+          "sha": "85b6c48231ca69e3e2c0473e3054030f6aa3898a",
+          "short": "85b6c482",
+          "date": "2026-12-30",
+          "subject": "masks: check /home/<user>/.cache when apptainer --home hides HOME"
+        }
+      ],
+      "commits_since_read_total": 1,
+      "changed_since_tested": true,
+      "commits_since_tested_total": 1
     },
     {
       "id": "test",
