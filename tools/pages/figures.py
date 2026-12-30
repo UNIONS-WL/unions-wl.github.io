@@ -115,13 +115,14 @@ def leak(d):
 
 def euclid(d):
     out = []
-    for k, title, top in (("found", "Euclid galaxies detected  [%]", 100), ("nothing", "detections not in Euclid's catalog  [%]", 18)):
+    for k, title, top in (("found", "Euclid galaxies detected  [%]", 100), ("empty", "detections empty in Euclid VIS  [%]", 18)):
         s = [series("DR6 catalog", "old", d["dr6"][k], x=d["dr6"]["x"], shape="square", dx=-3), series("new pipeline", "new", d["euclid"][k], x=d["euclid"]["x"], dx=3)]
         out.append(f"<div><h4>{title}</h4>" + points(s, "%", (0, top), title, xlim=(18, 25.5), xticks=range(18, 26), xlabel="r magnitude", height=300, W=430) + "</div>")
-    rows = [[f"{x:g}", *(cell(d[c][k][i], 1) for k in ("found", "nothing") for c in ("dr6", "euclid"))] for i, x in enumerate(d["dr6"]["x"])]
+    ucell = lambda p, nd: f"{p[0]:.{nd}f} ± {p[1]:.{nd}f}" if p else "no galaxies"
+    rows = [[f"{x:g}", *(ucell(d[c][k][i], nd) for k, nd in (("found", 1), ("empty", 2), ("unlisted", 2)) for c in ("dr6", "euclid"))] for i, x in enumerate(d["dr6"]["x"])]
     return fig('<div class="pair">' + "".join(out) + "</div>", "<b>Comparison of both catalogs with Euclid DR1</b> on 26 tiles, before any cut and outside the star masks. "
-               "Left is the fraction of Euclid's galaxies with a detection within 1″, and right is the fraction of detections with no entry in Euclid's catalog within 1″.",
-               table(["r", "detected, DR6", "detected, new", "unmatched, DR6", "unmatched, new"], rows))
+               "The left panel shows the fraction of Euclid's galaxies with a detection within 1″. The right panel shows the fraction of empty detections, those with no entry in Euclid's catalog within 1″ and no compact source in its VIS image (excess VIS flux within 0.4″, above the surrounding annulus, below 10% of the detection's <i>r</i> flux).",
+               table(["r", "detected, DR6", "detected, new", "empty in VIS, DR6", "empty in VIS, new", "unlisted, DR6", "unlisted, new"], rows))
 
 
 def leak_v2(d):
@@ -262,7 +263,7 @@ def evidence(d):
         ["B-modes, 1 to 250′", f"<i>p</i> = {b['ranges'][0]['p']:.2f}", "<i>p</i> &gt; 0.01", '<a href="b-modes.html">B-modes</a>'],
         ["Additive B-mode, amplitude <i>A</i>", f"{cell(b['additive'], 2)} (<i>p</i> = {b['additive_p']:.2f})", f"<i>p</i> &gt; 0.01; v2.0.1 has {cell(d['bmodes_v2_whole']['additive'], 2)} on its whole area", '<a href="b-modes.html">B-modes</a>'],
         ["Euclid galaxies detected, <i>r</i> &lt; 24.5", f"{cell(d['euclid']['found_245'], 1)[1:]}%", "no more than 0.5 percentage points below the DR6 catalog’s 88.4%", '<a href="#comparison">comparison</a>'],
-        ["Detections not in Euclid's catalog, <i>r</i> &lt; 24.5", f"<b>{cell(d['euclid']['nothing_245'], 1)[1:]}%, misses limit</b>", "at most 0.5 percentage points above the DR6 catalog’s 1.1%", '<a href="#comparison">comparison</a>'],
+        ["Detections empty in Euclid's VIS image, <i>r</i> &lt; 24.5", (f"<b>{cell(d['euclid']['empty_245'], 2)[1:]}%, misses limit</b>" if d['euclid']['empty_245'][0] - d['dr6']['empty_245'][0] > 0.5 else f"{cell(d['euclid']['empty_245'], 2)[1:]}%") + f" ({cell(d['euclid']['unlisted_245'], 2)[1:]}% unlisted in Euclid's catalog)", f"at most 0.5 percentage points above the DR6 catalog’s {d['dr6']['empty_245'][0]:.2f}% ({d['dr6']['unlisted_245'][0]:.2f}% unlisted)", '<a href="#comparison">comparison</a>'],
         ["Photo-<i>z</i> scatter with the same code", cell(d["euclid"]["photoz_scatter"], 4)[1:], "not above PhotoPipe’s 0.0365", '<a href="#comparison">comparison</a>'],
         ["Scatter of faint colors between repeat measurements", "<b>misses limit</b> in <i>u</i>&nbsp;−&nbsp;<i>g</i>, <i>g</i>&nbsp;−&nbsp;<i>r</i>, <i>r</i>&nbsp;−&nbsp;<i>i</i> and <i>i</i>&nbsp;−&nbsp;<i>z</i>", "at most 5% above PhotoPipe’s", '<a href="#comparison">comparison</a>'],
     ]

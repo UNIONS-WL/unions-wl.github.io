@@ -1,5 +1,5 @@
 <h1>Progress of the UNIONS shear catalog</h1>
-<p class="by">Claude Opus on behalf of Cail Daley. The work is joint with Calum Murray. 29 December 2026.</p>
+<p class="by">Claude Opus on behalf of Cail Daley. The work is joint with Calum Murray. 30 December 2026.</p>
 <p class="lede">We are rebuilding the UNIONS shear catalog so that its systematic errors are small at every scale from 1 to 250′ and for blended galaxies too. The new pipeline has run on 995 test tiles. It has not run on the survey yet. The <a href="pipeline.html">pipeline page</a> walks through its nine steps, whose code runs at each one, and which requested changes are in.</p>
 <h2>Goal</h2>
 <p>UNIONS has the area of a Stage III lensing survey, and its catalog should not limit what can be done with it. The first cosmic-shear analysis, on 3,500&nbsp;deg², had to leave out small and large scales because of B-modes and the PSF. We want a catalog for which such cuts are not needed.</p>
@@ -17,7 +17,7 @@
 <p>When the new version has passed its tests on the 995 tiles, the survey starts. It is expected to take about eight days. Its first 4,000 tiles are the first sky that the pipeline has not been tested on, and they will show whether the results on the test tiles hold.</p>
 <h2>Log</h2>
 <dl class="log">
-<dt>30 December</dt><dd>The last run of the 995 test tiles before the survey has started. It has the repairs of the false detections beside bright objects and of the colors of faint galaxies.</dd>
+<dt>30 December</dt><dd>The last run of the 995 test tiles before the survey (<code>survey-3</code>) has started. It includes repairs for spurious detections in bright-object halos and for faint-galaxy colors. On 20 pairs of simulated tiles, the revised pipeline leaves the multiplicative shear bias <i>m</i> unchanged (−0.09&nbsp;±&nbsp;1.30&nbsp;×&nbsp;10⁻³ in <i>r</i> alone and −0.18&nbsp;±&nbsp;1.52&nbsp;×&nbsp;10⁻³ in <i>r</i>, <i>g</i>, and <i>z</i>).</dd>
 <dt>29 December</dt><dd>On ten paired simulated tiles with the current pipeline's cuts and weights (<i>r</i>&nbsp;&lt;&nbsp;24.5, <i>r</i> alone), detecting galaxies once gives <i>m</i>&nbsp;=&nbsp;−14.6&nbsp;±&nbsp;3.2&nbsp;×&nbsp;10⁻³ against +1.6&nbsp;±&nbsp;3.3&nbsp;×&nbsp;10⁻³ with metadetection (paired difference −16.1&nbsp;±&nbsp;2.6&nbsp;×&nbsp;10⁻³, −6.1σ), passing all four pre-registered limits.</dd>
 <dt>29 December</dt><dd>On 36 real tiles, <i>g</i> and <i>z</i> add 21% shear information at <i>r</i>&nbsp;&lt;&nbsp;24.5 where both exist. All 100 pairs of simulated tiles are scored, and <i>g</i> and <i>z</i> don't change the shear.</dd>
 <dt>29 December</dt><dd>The B-modes of v2.0.1 and the new catalog are measured on the same tiles, as COSEBIs, correlation functions and power spectra. The amplitude of the additive B-mode is 0.55&nbsp;±&nbsp;0.10 in v2.0.1 on its whole area and 0.06&nbsp;±&nbsp;0.21 in the new catalog on the test tiles.</dd>

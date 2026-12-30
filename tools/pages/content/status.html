@@ -11,7 +11,7 @@
 <div class="wide scroll"><table><thead><tr><th>step</th><th>state</th></tr></thead><tbody>
 <tr><td>Review of the whole code by independent readers</td><td>Done. 22 corrections are merged and being tested.</td></tr>
 <tr><td>Shear bias on 100 pairs of simulated tiles</td><td>Passed. <i>g</i> and <i>z</i> shift <i>m</i> by −0.5&nbsp;±&nbsp;1.1&nbsp;×&nbsp;10⁻³.</td></tr>
-<tr><td>False detections near bright stars and galaxies</td><td>Repair merged. On 26 test tiles at <i>r</i>&nbsp;&lt;&nbsp;24.5 the share of detections with nothing in Euclid's image falls from 1.9% to 0.65%. Its effect on the shear is being measured on simulated tiles.</td></tr>
+<tr><td>Spurious detections near bright stars and galaxies</td><td>The repair is merged (<code>aa8671542</code>). On 26 test tiles at <i>r</i>&nbsp;&lt;&nbsp;24.5, empty detections (no catalog entry or compact source in Euclid's VIS image) fall from 1.93% in <code>survey-2</code> to 0.65% (DR6 catalog: 0.40%), and their share of the shear weight falls from 0.170% to 0.074%. On 20 pairs of simulated tiles, <i>m</i> shifts by −0.09&nbsp;±&nbsp;1.30&nbsp;×&nbsp;10⁻³ in <i>r</i> alone and −0.18&nbsp;±&nbsp;1.52&nbsp;×&nbsp;10⁻³ in <i>r</i>, <i>g</i>, and <i>z</i> (within the 1.5&nbsp;×&nbsp;10⁻³ and 2σ limit).</td></tr>
 <tr><td>Sky background under the photometry</td><td>Repair merged. All four faint colors now repeat better than PhotoPipe's on 16 overlapping tiles.</td></tr>
 <tr><td>The 995 test tiles with <code>survey-3</code></td><td>Running on the Candide cluster since 30 December.</td></tr>
 <tr><td>Rehearsal of the survey run on 486 new tiles</td><td>Running on the Candide cluster.</td></tr>
