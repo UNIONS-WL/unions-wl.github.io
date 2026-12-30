@@ -28,6 +28,7 @@ outputs:
   text: pointings, number of exposures and defects
 packages:
   weightmask: finds saturated pixels, cosmic rays and satellite trails, and makes the noise maps
+  frostz: fits galaxy templates for photometric redshifts and PSF colors
   galsim: measures the moments of stars and PSFs, and converts between pixel and sky coordinates
   ngmix: provides containers and priors; its own fit does not run
   jax: compiles our fits for GPUs, and the PSF fit for CPUs as well
@@ -603,12 +604,12 @@ steps:
   card: Galaxy templates are fitted to the fluxes. They give each galaxy a redshift and the color at which its PSF
     is evaluated.
   code:
-    kind: after
-    label: Ours, following frostz
-    note: '`frostz_package` is a version of frostz inside ShapePipe.'
+    kind: outside
+    label: frostz, with our wrapper
+    note: '`frostz_package` wraps the public `frostz` package (by Calum Murray) with ShapePipe''s bands, columns and PSF moments.'
   before: none
   text: |
-    The fluxes of each object in all bands that exist there, up to u, g, r, i and z, are corrected for Galactic extinction and compared with a library of galaxy templates. This yields a probability for every redshift and type. The library was trained on our own fluxes of galaxies with public spectroscopic redshifts. The method is that of frostz, by Calum Murray.
+    The fluxes of each object in all bands that exist there, up to u, g, r, i and z, are corrected for Galactic extinction and compared with a library of galaxy templates. This yields a probability for every redshift and type. The library was trained on our own fluxes of galaxies with public spectroscopic redshifts. The fit runs the public frostz package, by Calum Murray.
 
     The same fit gives the color at which each galaxy's PSF is evaluated. Shapes are measured in g, r and z, and the PSF depends on color in all three, so the fit reports the mean wavelength of the galaxy's light within each of these bands. A galaxy with too few bands gets the average color at its magnitude. The pipeline defines no redshift bins; the 3×2pt analysis does.
   choices:
@@ -673,17 +674,22 @@ steps:
     href: explainers/psf.html
   - name: Reasons for a new catalog
     href: explainers/new-catalog.html
-  read_at: 9a641618c
+  read_at: edd9280bf
   checks:
   - setting:
       photometry.photoz_weights:
         set: true
   - setting:
       hsc_g_colour: true
+  - setting:
+      hsc_z_colour: true
   - ini:
       file: config_tile_Ph.ini
       key: TILE_PHOTOMETRY_RUNNER.FROSTZ_MIN_BANDS
       is: '2'
+  - loads:
+      rule: tile_photometry
+      package: frostz
   - uses:
       rule: tile_photometry
       name: frostz_package/frostz.py::FrostzBundle
@@ -1224,10 +1230,6 @@ absent:
 - name: metacal
   packages:
   - metacal
-  programs: []
-- name: the original frostz
-  packages:
-  - frostz
   programs: []
 utilities:
   funpack: unpacks images

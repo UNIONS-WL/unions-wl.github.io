@@ -412,6 +412,19 @@ def run(conn):
             "<i>z</i>/z2, Photo-z and <code>u, g, r</code>",
         )
 
+    def test_in_src_absolute_import_not_shadowed_by_same_name_file(self) -> None:
+        sp_root = self.base / "sp"
+        _write(sp_root, "src/shapepipe/modules/frostz_package/__init__.py", "from .frostz import fit\n")
+        _write(sp_root, "src/shapepipe/modules/frostz_package/frostz.py", "import frostz\ndef fit(): return frostz\n")
+        _write(
+            sp_root,
+            "src/shapepipe/modules/weightmask_runner.py",
+            "from shapepipe.modules.frostz_package import fit\ndef run(): return fit()\n",
+        )
+        co = pipeline_code.Checkout(sp_root, repo="shapepipe")
+        _, outside = co.rule_reachable("exp_weightmask")
+        self.assertIn("frostz", outside)
+
 
 if __name__ == "__main__":
     unittest.main()

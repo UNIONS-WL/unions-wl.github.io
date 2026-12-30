@@ -366,7 +366,7 @@ class Checkout:
             if not imports:
                 continue
 
-            cur_pkg, _ = self._module_of_file(rel)
+            cur_pkg, in_src = self._module_of_file(rel)
             cur_dir = (self.root / rel).parent
 
             for level, module, names in imports:
@@ -381,7 +381,11 @@ class Checkout:
                     base = ".".join(base_parts + ([module] if module else []))
                     self._follow_target(base, names, rel, cur_dir, visited, queue, outside)
                 elif module:
-                    self._follow_target(module, names, rel, cur_dir, visited, queue, outside)
+                    # Inside a package under src/, absolute imports never resolve
+                    # against sibling files in cur_dir (only standalone scripts do).
+                    self._follow_target(
+                        module, names, rel, None if in_src else cur_dir, visited, queue, outside
+                    )
 
         self._reach_cache[key] = (set(visited), {k: set(v) for k, v in outside.items()})
         return visited, outside
