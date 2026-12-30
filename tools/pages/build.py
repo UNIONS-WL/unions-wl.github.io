@@ -3,7 +3,7 @@ pages that other programs write a link back to them.
 
     python tools/pages/build.py [version] [--shapepipe DIR --sp-validation DIR]
 
-The numbers of the pipeline version come from data/<version>.json (default survey-2), those that don't
+The numbers of the pipeline version come from data/<version>.json (default survey-3), those that don't
 depend on it from data/fixed.json, and the text from content/. In a text, {{v:key}} is a value,
 {{pm:key:digits}} a value with its error, {{abs:key:digits}} a value in percent without its sign and
 {{fig:name}} a figure of figures.py, {{slider:...}} a control
@@ -112,7 +112,7 @@ def _fill(m, data):
     raise KeyError(m[0])
 
 
-def build_all(version="survey-2", shapepipe=None, sp_validation=None):
+def build_all(version="survey-3", shapepipe=None, sp_validation=None):
     data = json.loads((here / "data/fixed.json").read_text()) | json.loads((here / f"data/{version}.json").read_text())
 
     page("index.html", "UNIONS weak lensing", data=data)
@@ -149,7 +149,7 @@ def build_all(version="survey-2", shapepipe=None, sp_validation=None):
 
 def main(argv=None):
     ap = argparse.ArgumentParser(description="Build the UNIONS weak-lensing site pages.")
-    ap.add_argument("version", nargs="?", default="survey-2", help="Data version in tools/pages/data/")
+    ap.add_argument("version", nargs="?", default="survey-3", help="Data version in tools/pages/data/")
     ap.add_argument("--shapepipe", help="Path to ShapePipe git clone (rebuilds pipeline.html)")
     ap.add_argument("--sp-validation", help="Path to sp_validation git clone (rebuilds pipeline.html)")
     args = ap.parse_args(argv)

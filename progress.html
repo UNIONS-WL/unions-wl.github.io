@@ -8,7 +8,7 @@
 <main>
 <h1>Progress of the UNIONS shear catalog</h1>
 <p class="by">Claude Opus on behalf of Cail Daley. The work is joint with Calum Murray. 30 December 2026.</p>
-<p class="lede">We are rebuilding the UNIONS shear catalog so that its systematic errors are small at every scale from 1 to 250′ and for blended galaxies too. The new pipeline has run on 995 test tiles. It has not run on the survey yet. The <a href="pipeline.html">pipeline page</a> walks through its nine steps, whose code runs at each one, and which requested changes are in.</p>
+<p class="lede">We are rebuilding the UNIONS shear catalog so that its systematic errors are small at every scale from 1 to 250′ and for blended galaxies too. The new pipeline has run on 995 test tiles, and the run on the survey has started. The <a href="pipeline.html">pipeline page</a> walks through its nine steps, whose code runs at each one, and which requested changes are in.</p>
 <h2>Goal</h2>
 <p>UNIONS has the area of a Stage III lensing survey, and its catalog should not limit what can be done with it. The first cosmic-shear analysis, on 3,500&nbsp;deg², had to leave out small and large scales because of B-modes and the PSF. We want a catalog for which such cuts are not needed.</p>
 <h2>Changes since v2.0.1</h2>
@@ -25,6 +25,7 @@
 <p>The survey is expected to take four to five days. Its first 4,000 tiles are the first sky that the pipeline has not been tested on, and they will show whether the results on the test tiles hold.</p>
 <h2>Log</h2>
 <dl class="log">
+<dt>30 December</dt><dd>The explainers show the results of <code>survey-3</code> on the 995 test tiles. Compared with <code>survey-2</code>, spurious detections fall by a factor of three, the photo-<i>z</i> scatter falls from 0.0322 to 0.0300, and faint colors now agree between overlapping tiles at least as well as PhotoPipe's.</dd>
 <dt>30 December</dt><dd>The survey has started on Candide. The simulated tiles will be drawn again with Galactic dust and with the bands that each real tile has.</dd>
 <dt>30 December</dt><dd>The last run of the 995 test tiles before the survey (<code>survey-3</code>) has started. It includes repairs for spurious detections in bright-object halos and for faint-galaxy colors. On 20 pairs of simulated tiles, the revised pipeline leaves the multiplicative shear bias <i>m</i> unchanged (−0.09&nbsp;±&nbsp;1.30&nbsp;×&nbsp;10⁻³ in <i>r</i> alone and −0.18&nbsp;±&nbsp;1.52&nbsp;×&nbsp;10⁻³ in <i>r</i>, <i>g</i>, and <i>z</i>).</dd>
 <dt>29 December</dt><dd>On ten paired simulated tiles with the current pipeline's cuts and weights (<i>r</i>&nbsp;&lt;&nbsp;24.5, <i>r</i> alone), detecting galaxies once gives <i>m</i>&nbsp;=&nbsp;−14.6&nbsp;±&nbsp;3.2&nbsp;×&nbsp;10⁻³ against +1.6&nbsp;±&nbsp;3.3&nbsp;×&nbsp;10⁻³ with metadetection (paired difference −16.1&nbsp;±&nbsp;2.6&nbsp;×&nbsp;10⁻³, −6.1σ), passing all four pre-registered limits.</dd>

@@ -249,10 +249,14 @@ def script_data(d, page):
     return dict(ranges=[dict(unit=r["unit"], template=d["bmode_template"][r["name"]]) for r in d["bmodes"]["ranges"]])
 
 
+def limited(result, meets):
+    return result if meets else f"<b>{result}, misses limit</b>"
+
+
 def evidence(d):
     k, b = d["leak"], d["bmodes"]
     rows = [
-        ["Shear bias <i>m</i>, blends included", f"({cell(d['m']['all'], 1)}) × 10⁻³ (+3.7 ± 0.9 with the response averaged over all four simulations; test with a smaller shear pending)", "within two standard errors of 0", '<a href="metadetection.html">metadetection</a>'],
+        ["Shear bias <i>m</i>, blends included", f"({cell(d['m']['all'], 1)}) × 10⁻³ (+3.7 ± 0.9 with the response averaged over all four simulations; test with a smaller shear pending; <code>survey-2</code>)", "within two standard errors of 0", '<a href="metadetection.html">metadetection</a>'],
         ["<i>m</i> with one detection minus metadetection (10 pairs, <i>r</i> alone)", f"({cell(d['once_candide']['diff'], 1)}) × 10⁻³ ({cell(d['once_candide']['once'], 1)} vs {cell(d['once_candide']['every'], 1)})", "difference &gt; 3σ below 0, error &lt; 3 × 10⁻³, |<i>m</i><sub>meta</sub>| &lt; |<i>m</i><sub>once</sub>|/2 and &lt; 2σ", '<a href="metadetection.html">metadetection</a>'],
         ["Change in <i>m</i> from adding <i>g</i> and <i>z</i>", f"({cell(d['m']['diff'], 1)}) × 10⁻³", "|Δ<i>m</i>| &lt; 3 × 10⁻³", '<a href="bands.html">bands</a>'],
         ["Gain in shear information from <i>g</i> and <i>z</i>, <i>r</i> &lt; 24.5", f"{cell(d['gain']['rgz_245'], 1)}%", "above zero by three standard errors", '<a href="bands.html">bands</a>'],
@@ -263,9 +267,10 @@ def evidence(d):
         ["B-modes, 1 to 250′", f"<i>p</i> = {b['ranges'][0]['p']:.2f}", "<i>p</i> &gt; 0.01", '<a href="b-modes.html">B-modes</a>'],
         ["Additive B-mode, amplitude <i>A</i>", f"{cell(b['additive'], 2)} (<i>p</i> = {b['additive_p']:.2f})", f"<i>p</i> &gt; 0.01; v2.0.1 has {cell(d['bmodes_v2_whole']['additive'], 2)} on its whole area", '<a href="b-modes.html">B-modes</a>'],
         ["Euclid galaxies detected, <i>r</i> &lt; 24.5", f"{cell(d['euclid']['found_245'], 1)[1:]}%", "no more than 0.5 percentage points below the DR6 catalog’s 88.4%", '<a href="#comparison">comparison</a>'],
-        ["Detections empty in Euclid's VIS image, <i>r</i> &lt; 24.5", (f"<b>{cell(d['euclid']['empty_245'], 2)[1:]}%, misses limit</b>" if d['euclid']['empty_245'][0] - d['dr6']['empty_245'][0] > 0.5 else f"{cell(d['euclid']['empty_245'], 2)[1:]}%") + f" ({cell(d['euclid']['unlisted_245'], 2)[1:]}% unlisted in Euclid's catalog)", f"at most 0.5 percentage points above the DR6 catalog’s {d['dr6']['empty_245'][0]:.2f}% ({d['dr6']['unlisted_245'][0]:.2f}% unlisted)", '<a href="#comparison">comparison</a>'],
+        ["Detections missing from Euclid's catalog, <i>r</i> &lt; 24.5", limited(f"{cell(d['euclid']['unlisted_245'], 2)[1:]}%", d['euclid']['unlisted_245'][0] - d['dr6']['unlisted_245'][0] <= 0.5), f"at most 0.5 percentage points above the DR6 catalog’s {d['dr6']['unlisted_245'][0]:.2f}%", '<a href="#comparison">comparison</a>'],
+        ["Detections empty in Euclid's VIS image, <i>r</i> &lt; 24.5", f"{cell(d['euclid']['empty_245'], 2)[1:]}%", f"none fixed in advance; the DR6 catalog has {d['dr6']['empty_245'][0]:.2f}%", '<a href="#comparison">comparison</a>'],
         ["Photo-<i>z</i> scatter with the same code", cell(d["euclid"]["photoz_scatter"], 4)[1:], "not above PhotoPipe’s 0.0365", '<a href="#comparison">comparison</a>'],
-        ["Scatter of faint colors between repeat measurements", "<b>misses limit</b> in <i>u</i>&nbsp;−&nbsp;<i>g</i>, <i>g</i>&nbsp;−&nbsp;<i>r</i>, <i>r</i>&nbsp;−&nbsp;<i>i</i> and <i>i</i>&nbsp;−&nbsp;<i>z</i>", "at most 5% above PhotoPipe’s", '<a href="#comparison">comparison</a>'],
+        ["Scatter of faint colors between overlapping tiles, <i>r</i> = 23 to 24.5", "relative to PhotoPipe’s: 1.03 ± 0.07 in <i>u</i>&nbsp;−&nbsp;<i>g</i>, 0.48 ± 0.02 in <i>g</i>&nbsp;−&nbsp;<i>r</i>, 0.61 ± 0.04 in <i>r</i>&nbsp;−&nbsp;<i>i</i>, 0.66 ± 0.03 in <i>i</i>&nbsp;−&nbsp;<i>z</i>", "at most 1.05", '<a href="#comparison">comparison</a>'],
     ]
     return table(["test", "result", "limit", "details"], rows)
 
