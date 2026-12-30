@@ -128,8 +128,7 @@
   - has:
       file: workflow/config.yaml
       text: '^nodes:'
-  note: PSF, photometry, photo-z and shapes run on both, and a run can be given nodes of both kinds. Masks, detection
-    and apertures run on CPUs only.
+  note: PSF, photometry, photo-z and shapes run on both, and a run can be given nodes of both kinds. Masks, detection, apertures and the photo-z on sheared images run on CPUs only.
 - id: gpu-multiband-shapes
   step: shapes
   what: Multi-band shape measurement on a GPU
@@ -285,7 +284,21 @@
   - has:
       file: workflow/config/cfis/final_cat_frostz.param
       text: ^Z_PHOT$
-  note: Photo-z are trained on our own fluxes. The 3×2pt analysis defines the bins.
+  - repo: sp_validation
+    has:
+      file: config/calibration/nz/shapepipe_photometry.yaml
+      text: \A(?![\s\S]*-0\.11048889)
+  note: Photo-z are trained on our own fluxes, and the 3×2pt analysis defines the bins. One number is still PhotoPipe's, the offset between Pan-STARRS z and Subaru z.
+  part:
+  - setting:
+      photometry.photoz_weights:
+        set: true
+  - has:
+      file: workflow/scripts/run_config.py
+      text: PHOTOZ_WEIGHTS = "frostz_bundle-v3-own\.npz"
+  - has:
+      file: workflow/config/cfis/final_cat_frostz.param
+      text: ^Z_PHOT$
 - id: replace-sextractor-tractor
   step: photometry
   what: Our own code in place of SExtractor and Tractor
@@ -571,7 +584,15 @@
   - has:
       file: workflow/scripts/shards.py
       text: 'claims:'
-  note: Every job runs one commit in one container and records both.
+  - open: the survey itself, which has not started
+  note: Every cluster starts from the same tag. Each job records its commit, its container and any uncommitted change.
+  part:
+  - has:
+      file: workflow/Snakefile
+      text: SNAPSHOT_JSON
+  - has:
+      file: workflow/scripts/shards.py
+      text: 'claims:'
 - id: survey-starts-on-candide
   step: catalog
   what: The survey on Candide first, then on every free cluster
@@ -639,7 +660,17 @@
     uses:
       rule: im_mbias
       name: sp_validation/image_sims/score.py::score_runs
-  note: sp_validation runs Narcissus and ShapePipe and computes the bias.
+  - open: the calibration tiles, which were measured with a second driver in Narcissus
+  note: sp_validation calls Narcissus and ShapePipe and computes the bias.
+  part:
+  - repo: sp_validation
+    loads:
+      rule: im_generate
+      package: narcissus
+  - repo: sp_validation
+    uses:
+      rule: im_mbias
+      name: sp_validation/image_sims/score.py::score_runs
 - id: narcissus-all-effects
   step: test
   what: Simulations including all effects of the real sky together
@@ -653,12 +684,12 @@
     has:
       file: src/sp_validation/image_sims/generate.py
       text: narcissus\.images\.five_band
-  - has:
+  - repo: sp_validation
+    has:
       file: workflow/image_sims/config.yaml
       text: (?m)^\s*fit_g:\s*true
-    repo: sp_validation
-  note: The 200 calibration tiles have them all. The default configuration still leaves some out, such as g in the
-    fit.
+  - open: the 200 calibration tiles, which are older and will be drawn again
+  note: Narcissus now also draws Galactic dust, each tile's own set of bands and missing Subaru visits. Effects that change m by less than 10⁻⁴ are left out.
   part:
   - repo: sp_validation
     has:
@@ -668,6 +699,10 @@
     has:
       file: src/sp_validation/image_sims/generate.py
       text: narcissus\.images\.five_band
+  - repo: sp_validation
+    has:
+      file: workflow/image_sims/config.yaml
+      text: (?m)^\s*fit_g:\s*true
 - id: psf-leakage-full-range
   step: test
   what: PSF leakage and B-modes from 1 to 250′
@@ -689,7 +724,7 @@
       file: src/sp_validation/dashboard/versions.py
       text: \A(?![\s\S]*scale_cut=\(12\.0, 83\.0\))
     repo: sp_validation
-  note: The statistics cover this range. Some figures of B-modes still take 12 to 83′ as their default.
+  note: The statistics and the figures cover this range by default. 12 to 83′ remains for the v2.0 catalogs, whose published values use it.
   part:
   - repo: sp_validation
     has:
@@ -720,8 +755,7 @@
       file: papers/tomographic/catalog/analyses/data_vectors/astra.yaml
       text: pte_matrices
     repo: sp_validation
-  note: Its scripts are in sp_validation, and its comparison of versions is in Lightcone. Other B-mode figures are
-    still defined there.
+  note: Lightcone makes these figures for any versions of the catalog, and no other figures of B-modes.
   part:
   - repo: sp_validation
     has:
@@ -816,15 +850,24 @@
   before: false
   checks:
   - repo: sp_validation
-    has:
-      file: workflow/image_sims/config.yaml
-      text: '^  bg:'
+    uses:
+      rule: im_generate
+      name: sp_validation/image_sims/balrog.py::draw_real_sky_block
   - repo: sp_validation
     has:
-      file: src/sp_validation/image_sims/generate.py
-      text: \bbg\s*=
-  note: Setting bg=real injects sheared SKiLLS galaxies onto real CFIS single exposures with strict Balrog noise
-    ordering, coadds with SWarp, runs ShapePipe, and scores m on truth-matched injected galaxies.
+      file: workflow/image_sims/examples/real_sky_balrog.yaml
+      text: (?m)^\s*fit_g:\s*true
+  - open: a tile scored in all bands
+  note: Galaxies are drawn into the real r exposures and into the coadds of the other bands, and pass the same steps as real tiles.
+  part:
+  - repo: sp_validation
+    uses:
+      rule: im_generate
+      name: sp_validation/image_sims/balrog.py::draw_real_sky_block
+  - repo: sp_validation
+    has:
+      file: workflow/image_sims/examples/real_sky_balrog.yaml
+      text: (?m)^\s*fit_g:\s*true
 - id: self-staging-imsim-workflow
   step: test
   what: Simulations that fetch their own inputs from public sources
@@ -834,8 +877,16 @@
     has:
       file: workflow/rules/image_sims.smk
       text: ^rule im_stage
-  note: rule im_stage (sp_validation.image_sims.stage) fetches SKiLLS, five-band kit priors, photo-z weights,
-    tile headers, real exposures, and PSFEx models from CADC VOSpace and public releases into an empty directory.
+  - repo: sp_validation
+    has:
+      file: workflow/image_sims/examples/self_staging.yaml
+      text: (?m)^\s*fit_g:\s*true
+  note: A set in r alone fetches everything it needs. The other bands still need the catalog of a real tile that is not fetched.
+  part:
+  - repo: sp_validation
+    has:
+      file: workflow/rules/image_sims.smk
+      text: ^rule im_stage
 - id: hats-to-fits-export-script
   step: catalog
   what: A script in the release that writes the catalog as FITS
@@ -936,12 +987,24 @@
   - repo: sp_validation
     has:
       file: workflow/image_sims/config.yaml
-      text: 'psf_model: fitted'
+      text: (?m)^\s*psf_model:\s*fitted
   - repo: sp_validation
     has:
       file: src/sp_validation/image_sims/generate.py
       text: bright_stars=bool
-  note: The simulated images contain realistic stars, and the pipeline fits its PSF to them.
+  - has:
+      file: workflow/config.yaml
+      text: \A(?![\s\S]*psf_model:\s*fake)
+  note: The simulations contain stars, and the pipeline fits its PSF to them. ShapePipe's own default for simulated tiles is still a given PSF.
+  part:
+  - repo: sp_validation
+    has:
+      file: workflow/image_sims/config.yaml
+      text: (?m)^\s*psf_model:\s*fitted
+  - repo: sp_validation
+    has:
+      file: src/sp_validation/image_sims/generate.py
+      text: bright_stars=bool
 - id: namaster-catalog-cl-default
   step: test
   what: Power spectra from the catalog, with a map version kept

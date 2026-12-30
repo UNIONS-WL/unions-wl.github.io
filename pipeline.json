@@ -1,6 +1,6 @@
 {
-  "built_at": "2026-12-30T12:18:25Z",
-  "site_inputs_sha": "942e49ec0d51443c",
+  "built_at": "2026-12-30T12:23:13Z",
+  "site_inputs_sha": "7509a04c2bccd07e",
   "tested": {
     "tag": "survey-2",
     "shapepipe": {
@@ -814,7 +814,7 @@
       "id": "cpu-and-gpu-dynamic",
       "step": "shapes",
       "what": "Every step on CPU or GPU, scheduled on any free hardware",
-      "note": "PSF, photometry, photo-z and shapes run on both, and a run can be given nodes of both kinds. Masks, detection and apertures run on CPUs only.",
+      "note": "PSF, photometry, photo-z and shapes run on both, and a run can be given nodes of both kinds. Masks, detection, apertures and the photo-z on sheared images run on CPUs only.",
       "decided": "",
       "before": "not",
       "tested": "part",
@@ -939,14 +939,16 @@
       "id": "no-photopipe-no-bins",
       "step": "photoz",
       "what": "No PhotoPipe, and no redshift bins in the catalog",
-      "note": "Photo-z are trained on our own fluxes. The 3×2pt analysis defines the bins.",
+      "note": "Photo-z are trained on our own fluxes, and the 3×2pt analysis defines the bins. One number is still PhotoPipe's, the offset between Pan-STARRS z and Subaru z.",
       "decided": "",
       "before": "part",
-      "tested": "in",
-      "edge": "in",
+      "tested": "part",
+      "edge": "part",
       "hand": false,
       "hand_reason": "",
-      "failed_checks_edge": []
+      "failed_checks_edge": [
+        "has config/calibration/nz/shapepipe_photometry.yaml: pattern '\\\\A(?![\\\\s\\\\S]*-0\\\\.11048889)' not matched"
+      ]
     },
     {
       "id": "replace-sextractor-tractor",
@@ -1185,14 +1187,16 @@
       "id": "clean-tagged-survey-run",
       "step": "catalog",
       "what": "The survey run from one tested commit",
-      "note": "Every job runs one commit in one container and records both.",
+      "note": "Every cluster starts from the same tag. Each job records its commit, its container and any uncommitted change.",
       "decided": "",
       "before": "not",
-      "tested": "in",
-      "edge": "in",
-      "hand": false,
-      "hand_reason": "",
-      "failed_checks_edge": []
+      "tested": "part",
+      "edge": "part",
+      "hand": true,
+      "hand_reason": "Still missing: the survey itself, which has not started",
+      "failed_checks_edge": [
+        "open: the survey itself, which has not started"
+      ]
     },
     {
       "id": "survey-starts-on-candide",
@@ -1239,33 +1243,37 @@
       "id": "one-image-sim-route",
       "step": "test",
       "what": "A single workflow for image simulations",
-      "note": "sp_validation runs Narcissus and ShapePipe and computes the bias.",
+      "note": "sp_validation calls Narcissus and ShapePipe and computes the bias.",
       "decided": "",
       "before": "not",
-      "tested": "in",
-      "edge": "in",
-      "hand": false,
-      "hand_reason": "",
-      "failed_checks_edge": []
+      "tested": "part",
+      "edge": "part",
+      "hand": true,
+      "hand_reason": "Still missing: the calibration tiles, which were measured with a second driver in Narcissus",
+      "failed_checks_edge": [
+        "open: the calibration tiles, which were measured with a second driver in Narcissus"
+      ]
     },
     {
       "id": "narcissus-all-effects",
       "step": "test",
       "what": "Simulations including all effects of the real sky together",
-      "note": "The 200 calibration tiles have them all. The default configuration still leaves some out, such as g in the fit.",
+      "note": "Narcissus now also draws Galactic dust, each tile's own set of bands and missing Subaru visits. Effects that change m by less than 10⁻⁴ are left out.",
       "decided": "",
       "before": "not",
-      "tested": "part",
-      "edge": "in",
-      "hand": false,
-      "hand_reason": "",
-      "failed_checks_edge": []
+      "tested": "not",
+      "edge": "part",
+      "hand": true,
+      "hand_reason": "Still missing: the 200 calibration tiles, which are older and will be drawn again",
+      "failed_checks_edge": [
+        "open: the 200 calibration tiles, which are older and will be drawn again"
+      ]
     },
     {
       "id": "psf-leakage-full-range",
       "step": "test",
       "what": "PSF leakage and B-modes from 1 to 250′",
-      "note": "The statistics cover this range. Some figures of B-modes still take 12 to 83′ as their default.",
+      "note": "The statistics and the figures cover this range by default. 12 to 83′ remains for the v2.0 catalogs, whose published values use it.",
       "decided": "",
       "before": "part",
       "tested": "in",
@@ -1278,7 +1286,7 @@
       "id": "paper-ii-bmode-plots",
       "step": "test",
       "what": "B-mode figures of Paper II, and no others, in Lightcone",
-      "note": "Its scripts are in sp_validation, and its comparison of versions is in Lightcone. Other B-mode figures are still defined there.",
+      "note": "Lightcone makes these figures for any versions of the catalog, and no other figures of B-modes.",
       "decided": "",
       "before": "part",
       "tested": "part",
@@ -1375,27 +1383,31 @@
       "id": "real-sky-balrog-in-imsims",
       "step": "test",
       "what": "Simulated galaxies drawn into real images",
-      "note": "Setting bg=real injects sheared SKiLLS galaxies onto real CFIS single exposures with strict Balrog noise ordering, coadds with SWarp, runs ShapePipe, and scores m on truth-matched injected galaxies.",
+      "note": "Galaxies are drawn into the real r exposures and into the coadds of the other bands, and pass the same steps as real tiles.",
       "decided": "",
       "before": "not",
       "tested": "not",
-      "edge": "in",
-      "hand": false,
-      "hand_reason": "",
-      "failed_checks_edge": []
+      "edge": "part",
+      "hand": true,
+      "hand_reason": "Still missing: a tile scored in all bands",
+      "failed_checks_edge": [
+        "open: a tile scored in all bands"
+      ]
     },
     {
       "id": "self-staging-imsim-workflow",
       "step": "test",
       "what": "Simulations that fetch their own inputs from public sources",
-      "note": "rule im_stage (sp_validation.image_sims.stage) fetches SKiLLS, five-band kit priors, photo-z weights, tile headers, real exposures, and PSFEx models from CADC VOSpace and public releases into an empty directory.",
+      "note": "A set in r alone fetches everything it needs. The other bands still need the catalog of a real tile that is not fetched.",
       "decided": "",
       "before": "not",
       "tested": "not",
-      "edge": "in",
+      "edge": "part",
       "hand": false,
       "hand_reason": "",
-      "failed_checks_edge": []
+      "failed_checks_edge": [
+        "has workflow/image_sims/examples/self_staging.yaml: pattern '(?m)^\\\\s*fit_g:\\\\s*true' not matched"
+      ]
     },
     {
       "id": "hats-to-fits-export-script",
@@ -1492,14 +1504,16 @@
       "id": "self-consistent-psf-in-imsims",
       "step": "test",
       "what": "A PSF fitted to simulated stars, as on real images",
-      "note": "The simulated images contain realistic stars, and the pipeline fits its PSF to them.",
+      "note": "The simulations contain stars, and the pipeline fits its PSF to them. ShapePipe's own default for simulated tiles is still a given PSF.",
       "decided": "",
       "before": "not",
-      "tested": "in",
-      "edge": "in",
+      "tested": "part",
+      "edge": "part",
       "hand": false,
       "hand_reason": "",
-      "failed_checks_edge": []
+      "failed_checks_edge": [
+        "has workflow/config.yaml: pattern '\\\\A(?![\\\\s\\\\S]*psf_model:\\\\s*fake)' not matched"
+      ]
     },
     {
       "id": "namaster-catalog-cl-default",

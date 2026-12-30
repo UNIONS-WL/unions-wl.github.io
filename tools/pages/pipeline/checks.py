@@ -15,7 +15,7 @@ try:
 except ImportError:
     from checkout import Checkout, get_dotted
 
-CHECK_KEYS = ("setting", "ini", "runs", "loads", "loads_not", "uses", "has", "record", "version", "hand")
+CHECK_KEYS = ("setting", "ini", "runs", "loads", "loads_not", "uses", "has", "record", "version", "hand", "open")
 
 
 def check_kind(check: dict) -> str:
@@ -26,7 +26,8 @@ def check_kind(check: dict) -> str:
 
 
 def is_hand(check: dict) -> bool:
-    return "hand" in check
+    """Whether a person says so and not the code: ``hand`` that something is done, ``open`` that something is missing."""
+    return "hand" in check or "open" in check
 
 
 def evaluate(check: dict, repos: dict[str, Checkout], default_repo: str = "shapepipe") -> tuple[bool, str]:
@@ -34,6 +35,8 @@ def evaluate(check: dict, repos: dict[str, Checkout], default_repo: str = "shape
     kind = check_kind(check)
     if kind == "hand":
         return True, f"hand: {check['hand']}"
+    if kind == "open":
+        return False, f"open: {check['open']}"
 
     repo_name = check.get("repo", default_repo)
     co = repos.get(repo_name)

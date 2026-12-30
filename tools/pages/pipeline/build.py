@@ -412,7 +412,7 @@ def _render_request_row(req: dict, step_num: dict[str, int], tested_tag: str, *,
     if req.get("decided"):
         note_bits.append(f'<span class="decided-line">{_fmt_decided(req["decided"])}</span>')
     if req["hand"] and req.get("hand_reason"):
-        note_bits.append(f"Entered by hand: {fmt_text(req['hand_reason'])}")
+        note_bits.append(f"{fmt_text(req['hand_reason'])}")
     full_note = " ".join(note_bits).strip()
 
     cols = [
@@ -673,7 +673,7 @@ def build(
             tested_state, _ = chk.request_state(req, tested_repos)
             edge_state, edge_res = chk.request_state(req, edge_repos)
             all_checks = (req.get("checks") or []) + (req.get("part") or [])
-            hand_checks = [c["hand"] for c in all_checks if chk.is_hand(c)]
+            hand_checks = [f"Entered by hand: {c['hand']}" if "hand" in c else f"Still missing: {c['open']}" for c in all_checks if chk.is_hand(c)]
             req_records.append(
                 {
                     "id": req["id"],

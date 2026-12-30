@@ -291,6 +291,8 @@ class TestChecks(unittest.TestCase):
     def test_hand(self) -> None:
         self.assertCheck({"hand": "Confirmed manually, 29 December 2026"}, True)
         self.assertTrue(checks.is_hand({"hand": "x"}))
+        self.assertCheck({"open": "Has not run on a real tile yet"}, False)
+        self.assertTrue(checks.is_hand({"open": "x"}))
         self.assertFalse(checks.is_hand({"setting": {"a": 1}}))
 
     def test_request_state_and_cli(self) -> None:
