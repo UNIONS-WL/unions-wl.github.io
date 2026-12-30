@@ -15,17 +15,17 @@
 <ul>
 <li><b>Galaxies are detected again on every sheared image.</b> This removes most of the bias from blended galaxies (<a href="explainers/metadetection.html">metadetection</a>).</li>
 <li><b>Shapes use <i>g</i> and <i>z</i> as well as <i>r</i></b> (<a href="explainers/bands.html">bands</a>).</li>
-<li><b>The PSF is fitted to pixels across the whole focal plane,</b> and evaluated at each galaxy's color. Its median contribution to the shear correlation stays below 1% out to 250′ on the test tiles, though 992 tiles leave 1 to 3% errors beyond 100′ (<a href="explainers/psf.html">PSF</a>).</li>
+<li><b>The PSF is fitted to pixels across the whole focal plane,</b> and evaluated at each galaxy's color. Its median contribution to the shear correlation stays below 1% from 4 to 250′ on the test tiles, though 992 tiles leave 1 to 3% errors beyond 100′ (<a href="explainers/psf.html">PSF</a>).</li>
 <li><b>Detection and photometry are our own,</b> in one program with the shape measurement (<a href="explainers/new-catalog.html#comparison">comparison with the DR6 catalog and PhotoPipe</a>).</li>
 <li><b>No B-mode is detected</b> on the test tiles between 1 and 250′. v2.0.1 has a small one on its whole area (<a href="explainers/b-modes.html">B-modes</a>).</li>
 </ul>
 <h2>Present work</h2>
 <p>The comparison with Euclid showed false detections in the light of bright stars and galaxies, and the comparison with PhotoPipe showed that our sky background varied between overlapping tiles, changing faint galaxy colors. Both are repaired. The survey itself started on 30 December from the version <code>survey-3</code>: 22,302 tiles, first on the Candide cluster.</p>
 <h2>Next steps</h2>
-<p>The survey is expected to take four to five days. Its first 4,000 tiles are the first sky that the pipeline has not been tested on, and they will show whether the results on the test tiles hold.</p>
+<p>The survey pauses after about 4,000 tiles and will start again with further improvements. A whole run takes four to five days on Candide. The first 4,000 tiles are the first sky that the pipeline has not been tested on, and they will show whether the results on the test tiles hold.</p>
 <h2>Log</h2>
 <dl class="log">
-<dt>30 December</dt><dd>The explainers show the results of <code>survey-3</code> on the 995 test tiles. Compared with <code>survey-2</code>, spurious detections fall by a factor of three, the photo-<i>z</i> scatter falls from 0.0322 to 0.0300, and faint colors now agree between overlapping tiles at least as well as PhotoPipe's.</dd>
+<dt>30 December</dt><dd>The explainers show the results of <code>survey-3</code> on the 995 test tiles. Compared with <code>survey-2</code>, spurious detections fall by a factor of three, the photo-<i>z</i> scatter falls from 0.0322 to 0.0300, and faint colors now agree between overlapping tiles better than PhotoPipe's in three colors and equally well, within the errors, in <i>u</i>&nbsp;−&nbsp;<i>g</i>.</dd>
 <dt>30 December</dt><dd>The survey has started on Candide. The simulated tiles will be drawn again with Galactic dust and with the bands that each real tile has.</dd>
 <dt>30 December</dt><dd>The last run of the 995 test tiles before the survey (<code>survey-3</code>) has started. It includes repairs for spurious detections in bright-object halos and for faint-galaxy colors. On 20 pairs of simulated tiles, the revised pipeline leaves the multiplicative shear bias <i>m</i> unchanged (−0.09&nbsp;±&nbsp;1.30&nbsp;×&nbsp;10⁻³ in <i>r</i> alone and −0.18&nbsp;±&nbsp;1.52&nbsp;×&nbsp;10⁻³ in <i>r</i>, <i>g</i>, and <i>z</i>).</dd>
 <dt>29 December</dt><dd>On ten paired simulated tiles with the current pipeline's cuts and weights (<i>r</i>&nbsp;&lt;&nbsp;24.5, <i>r</i> alone), detecting galaxies once gives <i>m</i>&nbsp;=&nbsp;−14.6&nbsp;±&nbsp;3.2&nbsp;×&nbsp;10⁻³ against +1.6&nbsp;±&nbsp;3.3&nbsp;×&nbsp;10⁻³ with metadetection (paired difference −16.1&nbsp;±&nbsp;2.6&nbsp;×&nbsp;10⁻³, −6.1σ), passing all four pre-registered limits.</dd>

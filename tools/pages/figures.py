@@ -62,7 +62,7 @@ def once_candide(d):
                table(["sample", "one detection [10⁻³]", "metadetection [10⁻³]", "paired difference [10⁻³]", "contribution to difference [10⁻³]"], rows))
 
 
-M_CAPTION = " Bins are in true <i>r</i> magnitude, for galaxies measured at <i>r</i> &lt; 24.5."
+M_CAPTION = " Bins are in true <i>r</i> magnitude, for galaxies measured at <i>r</i> &lt; 24.5. The first point leaves out the 1.5% of galaxies for which the simulation drew a wrong Subaru PSF, and the bins contain them."
 
 
 def m(d):
@@ -256,18 +256,19 @@ def limited(result, meets):
 def evidence(d):
     k, b = d["leak"], d["bmodes"]
     rows = [
-        ["Shear bias <i>m</i>, blends included", f"({cell(d['m']['all'], 1)}) × 10⁻³ (+3.7 ± 0.9 with the response averaged over all four simulations; test with a smaller shear pending; <code>survey-2</code>)", "within two standard errors of 0", '<a href="metadetection.html">metadetection</a>'],
+        ["Shear bias <i>m</i>, blends included", f"({cell(d['m']['all'], 1)}) × 10⁻³ (<code>survey-2</code>, provisional)", "within two standard errors of 0", '<a href="metadetection.html">metadetection</a>'],
         ["<i>m</i> with one detection minus metadetection (10 pairs, <i>r</i> alone)", f"({cell(d['once_candide']['diff'], 1)}) × 10⁻³ ({cell(d['once_candide']['once'], 1)} vs {cell(d['once_candide']['every'], 1)})", "difference &gt; 3σ below 0, error &lt; 3 × 10⁻³, |<i>m</i><sub>meta</sub>| &lt; |<i>m</i><sub>once</sub>|/2 and &lt; 2σ", '<a href="metadetection.html">metadetection</a>'],
         ["Change in <i>m</i> from adding <i>g</i> and <i>z</i>", f"({cell(d['m']['diff'], 1)}) × 10⁻³", "|Δ<i>m</i>| &lt; 3 × 10⁻³", '<a href="bands.html">bands</a>'],
         ["Gain in shear information from <i>g</i> and <i>z</i>, <i>r</i> &lt; 24.5", f"{cell(d['gain']['rgz_245'], 1)}%", "above zero by three standard errors", '<a href="bands.html">bands</a>'],
         ["Additional shear information from <i>g</i> beyond <i>r</i> and <i>z</i>, <i>r</i> &lt; 24.5", f"<b>{cell(d['gain']['g_on_rz_245'], 1)}%, misses limit</b>", "at least 3%", '<a href="bands.html">bands</a>'],
-        ["PSF contribution to ξ₊, 20 to 30′", "0.3% (−0.1 to 0.8%)", "10%; 1.3% for v2.0.1", '<a href="psf.html">PSF, 1 to 250′</a>'],
-        ["PSF contribution to ξ₊, 100 to 250′", "median at most 0.8%, with 68% errors of 1 to 3%", "10%; v2.0.1 has 1.5 to 4% on the same tiles (2.5 to 4.1% on its whole area)", '<a href="psf.html">PSF, 1 to 250′</a>'],
+        ["PSF contribution to ξ₊, 20 to 30′", "0.3% (−0.1 to 0.8%)", "none for this range; 1.3% in v2.0.1 (1.0 to 2.6%, depending on the weights of the stars)", '<a href="psf.html">PSF, 1 to 250′</a>'],
+        ["PSF contribution to ξ₊, 83 to 250′", "0.2% (−0.2 to 1.5%)", "10%; 1.9% in v2.0.1", '<a href="psf.html">PSF, 1 to 250′</a>'],
         ["PSF area residual on held-out stars", f"{cell(d['psf_area'], 3)}%", "0.25%", '<a href="psf.html">PSF</a>'],
         ["B-modes, 1 to 250′", f"<i>p</i> = {b['ranges'][0]['p']:.2f}", "<i>p</i> &gt; 0.01", '<a href="b-modes.html">B-modes</a>'],
+        ["Difference of the B-modes from <code>survey-2</code>, 1 to 12′", "<b><i>p</i> ≈ 0.001, misses limit</b>", "<i>p</i> &gt; 0.005", '<a href="b-modes.html">B-modes</a>'],
         ["Additive B-mode, amplitude <i>A</i>", f"{cell(b['additive'], 2)} (<i>p</i> = {b['additive_p']:.2f})", f"<i>p</i> &gt; 0.01; v2.0.1 has {cell(d['bmodes_v2_whole']['additive'], 2)} on its whole area", '<a href="b-modes.html">B-modes</a>'],
         ["Euclid galaxies detected, <i>r</i> &lt; 24.5", f"{cell(d['euclid']['found_245'], 1)[1:]}%", "no more than 0.5 percentage points below the DR6 catalog’s 88.4%", '<a href="#comparison">comparison</a>'],
-        ["Detections missing from Euclid's catalog, <i>r</i> &lt; 24.5", limited(f"{cell(d['euclid']['unlisted_245'], 2)[1:]}%", d['euclid']['unlisted_245'][0] - d['dr6']['unlisted_245'][0] <= 0.5), f"at most 0.5 percentage points above the DR6 catalog’s {d['dr6']['unlisted_245'][0]:.2f}%", '<a href="#comparison">comparison</a>'],
+        ["Detections missing from Euclid's catalog, <i>r</i> &lt; 24.5", limited(f"{cell(d['euclid']['nothing_245'], 2)[1:]}%", d['euclid']['nothing_245'][0] - d['dr6']['nothing_245'][0] <= 0.5), f"at most 0.5 percentage points above the DR6 catalog’s {d['dr6']['nothing_245'][0]:.2f}%", '<a href="#comparison">comparison</a>'],
         ["Detections empty in Euclid's VIS image, <i>r</i> &lt; 24.5", f"{cell(d['euclid']['empty_245'], 2)[1:]}%", f"none fixed in advance; the DR6 catalog has {d['dr6']['empty_245'][0]:.2f}%", '<a href="#comparison">comparison</a>'],
         ["Photo-<i>z</i> scatter with the same code", cell(d["euclid"]["photoz_scatter"], 4)[1:], "not above PhotoPipe’s 0.0365", '<a href="#comparison">comparison</a>'],
         ["Scatter of faint colors between overlapping tiles, <i>r</i> = 23 to 24.5", "relative to PhotoPipe’s: 1.03 ± 0.07 in <i>u</i>&nbsp;−&nbsp;<i>g</i>, 0.48 ± 0.02 in <i>g</i>&nbsp;−&nbsp;<i>r</i>, 0.61 ± 0.04 in <i>r</i>&nbsp;−&nbsp;<i>i</i>, 0.66 ± 0.03 in <i>i</i>&nbsp;−&nbsp;<i>z</i>", "at most 1.05", '<a href="#comparison">comparison</a>'],

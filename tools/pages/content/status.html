@@ -4,16 +4,16 @@
 <div class="wide scroll"><table><thead><tr><th>version</th><th>area</th><th>state</th></tr></thead><tbody>
 <tr><td>v2.0.1</td><td>22,901 tiles, 5,223 deg²</td><td>In use. Shapes in <i>r</i> with one detection. <a href="production/status.html">Record of the production</a>, October 2026.</td></tr>
 <tr><td>survey-2</td><td>995 test tiles, 243 deg²</td><td>Tested, and replaced by <code>survey-3</code>. The shear bias on 100 pairs of simulated tiles was measured with it.</td></tr>
-<tr><td>survey-3</td><td>the same test tiles</td><td>Tested on 30 December, with the repairs listed below. <a href="explainers/new-catalog.html">Reasons and evidence</a>. No catalog is released from it.</td></tr>
-<tr><td>survey run</td><td>22,302 tiles</td><td>Started on 30 December on Candide, from the tag <code>survey-3</code>. It is expected to take four to five days.</td></tr>
+<tr><td>survey-3</td><td>the same test tiles</td><td>Tested on 30 December (<code>aa8671542</code>), with the repairs of detection and photometry listed below. <a href="explainers/new-catalog.html">Reasons and evidence</a>. No catalog is released from it.</td></tr>
+<tr><td>survey run</td><td>22,302 tiles</td><td>Started on 30 December on Candide and Trillium, from the tag <code>survey-3</code> (<code>8bf84a9f1</code>). It pauses after about 4,000 tiles and will start again with further improvements.</td></tr>
 </tbody></table></div>
 <h2>Steps before the survey run</h2>
 <div class="wide scroll"><table><thead><tr><th>step</th><th>state</th></tr></thead><tbody>
 <tr><td>Review of the whole code by independent readers</td><td>Done. 22 corrections are merged and tested.</td></tr>
-<tr><td>Shear bias on 100 pairs of simulated tiles</td><td>Passed. <i>g</i> and <i>z</i> shift <i>m</i> by −0.5&nbsp;±&nbsp;1.1&nbsp;×&nbsp;10⁻³.</td></tr>
+<tr><td>Shear bias on 100 pairs of simulated tiles</td><td>Passed. <i>g</i> and <i>z</i> shift <i>m</i> by −0.8&nbsp;±&nbsp;1.0&nbsp;×&nbsp;10⁻³. The value is provisional, because the simulated tiles lack Galactic dust and some combinations of bands.</td></tr>
 <tr><td>Spurious detections near bright stars and galaxies</td><td>The repair is merged (<code>aa8671542</code>). On 26 test tiles at <i>r</i>&nbsp;&lt;&nbsp;24.5, empty detections (no catalog entry or compact source in Euclid's VIS image) fall from 1.93% in <code>survey-2</code> to 0.65% (DR6 catalog: 0.40%), and their share of the shear weight falls from 0.170% to 0.074%. On 20 pairs of simulated tiles, <i>m</i> shifts by −0.09&nbsp;±&nbsp;1.30&nbsp;×&nbsp;10⁻³ in <i>r</i> alone and −0.18&nbsp;±&nbsp;1.52&nbsp;×&nbsp;10⁻³ in <i>r</i>, <i>g</i>, and <i>z</i> (within the 1.5&nbsp;×&nbsp;10⁻³ and 2σ limit).</td></tr>
 <tr><td>Sky background under the photometry</td><td>Repair merged. Faint colors agree between overlapping tiles better than PhotoPipe's in <i>g</i>&nbsp;−&nbsp;<i>r</i>, <i>r</i>&nbsp;−&nbsp;<i>i</i> and <i>i</i>&nbsp;−&nbsp;<i>z</i>, and equally well in <i>u</i>&nbsp;−&nbsp;<i>g</i>.</td></tr>
-<tr><td>The 995 test tiles with <code>survey-3</code></td><td>Done. Detection, PSF and shapes pass. At 1 to 12′ the B-modes differ from those of <code>survey-2</code> by more than on 400 simulated skies (<i>p</i> = 0.001), which is most likely chance; the survey's first 4,000 tiles will test it on new sky.</td></tr>
+<tr><td>The 995 test tiles with <code>survey-3</code></td><td>Done. Detection, PSF and shapes pass. At 1 to 12′ the B-modes differ from those of <code>survey-2</code> by more than on 400 simulated skies (<i>p</i> = 0.001), which misses our limit. Chance is the most likely cause, but it is not settled; the survey's first 4,000 tiles will test it on new sky.</td></tr>
 <tr><td>Rehearsal of the survey run on 486 new tiles</td><td>Done. All tiles finished.</td></tr>
-<tr><td>Two readings of the whole pipeline for shortcuts</td><td>Done. Galaxies seen only in <i>g</i> or <i>z</i> now get the PSF color of faint galaxies, and the color law of the Subaru <i>g</i> PSF is fitted again.</td></tr>
+<tr><td>Two readings of the whole pipeline for shortcuts</td><td>Done. Galaxies seen only in <i>g</i> or <i>z</i> now get the PSF color of faint galaxies, and the color law of the Subaru <i>g</i> PSF is fitted again. Both changes came after the run on the 995 tiles and were checked on two real tiles.</td></tr>
 </tbody></table></div>
