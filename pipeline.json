@@ -1,6 +1,6 @@
 {
-  "built_at": "2026-12-30T20:45:45Z",
-  "site_inputs_sha": "c4bd7c43669d0a94",
+  "built_at": "2026-12-30T22:48:05Z",
+  "site_inputs_sha": "ef5dfa5ad03faf25",
   "tested": {
     "tag": "survey-3",
     "shapepipe": {
@@ -18,16 +18,16 @@
   },
   "edge": {
     "shapepipe": {
-      "sha": "32f3f36c00df0db75c4ffde68a92602528f755c2",
-      "short": "32f3f36c0",
-      "date": "2026-12-30T19:58:48+01:00",
-      "subject": "Fix compressed-coadd HISTORY lookup and stale r-coadd shard tests"
+      "sha": "edd9280bffa2be37a4b6ea8678c3f67670188b92",
+      "short": "edd9280bf",
+      "date": "2026-12-30T21:11:03Z",
+      "subject": "Follow frostz main with v3-own parity gate and auto-bump workflow"
     },
     "sp_validation": {
-      "sha": "e74749387e8c9e1d0acd540bf48f9c00db045ee9",
-      "short": "e7474938",
-      "date": "2026-12-30T19:51:14Z",
-      "subject": "3x2pt config: document true 18,894-tile five-band area in unions_full_area_lsx.yaml"
+      "sha": "24138a612338cf945595218d714d9db3953d6b68",
+      "short": "24138a61",
+      "date": "2026-12-30T22:22:13Z",
+      "subject": "response: address review (scorecard columns, seeing-record error, ASTRA specs)"
     }
   },
   "steps": [
@@ -96,6 +96,7 @@
         "astropy",
         "cs_util",
         "fitsio",
+        "frostz",
         "galsim",
         "h5py",
         "healpy",
@@ -147,6 +148,7 @@
         "astropy",
         "cs_util",
         "fitsio",
+        "frostz",
         "galsim",
         "h5py",
         "healpy",
@@ -194,6 +196,7 @@
         "astropy",
         "cs_util",
         "fitsio",
+        "frostz",
         "galsim",
         "h5py",
         "healpy",
@@ -221,7 +224,7 @@
     {
       "id": "photoz",
       "repo": "shapepipe",
-      "read_at": "9a641618c",
+      "read_at": "edd9280bf",
       "read_at_found": true,
       "stale": false,
       "failed_checks": [],
@@ -241,6 +244,7 @@
         "astropy",
         "cs_util",
         "fitsio",
+        "frostz",
         "galsim",
         "h5py",
         "healpy",
@@ -261,7 +265,7 @@
       "commits_since_read": [],
       "commits_since_read_total": 0,
       "changed_since_tested": true,
-      "commits_since_tested_total": 4
+      "commits_since_tested_total": 5
     },
     {
       "id": "shapes",
@@ -291,6 +295,7 @@
         "astropy",
         "cs_util",
         "fitsio",
+        "frostz",
         "galsim",
         "h5py",
         "healpy",
@@ -338,6 +343,7 @@
         "astropy",
         "cs_util",
         "fitsio",
+        "frostz",
         "galsim",
         "h5py",
         "healpy",
@@ -367,7 +373,7 @@
     {
       "id": "calibrate",
       "repo": "sp_validation",
-      "read_at": "51ca45c0",
+      "read_at": "24138a61",
       "read_at_found": true,
       "stale": false,
       "failed_checks": [],
@@ -417,17 +423,10 @@
       "programs": [
         "vcp"
       ],
-      "commits_since_read": [
-        {
-          "sha": "85b6c48231ca69e3e2c0473e3054030f6aa3898a",
-          "short": "85b6c482",
-          "date": "2026-12-30",
-          "subject": "masks: check /home/<user>/.cache when apptainer --home hides HOME"
-        }
-      ],
-      "commits_since_read_total": 1,
+      "commits_since_read": [],
+      "commits_since_read_total": 0,
       "changed_since_tested": true,
-      "commits_since_tested_total": 1
+      "commits_since_tested_total": 3
     },
     {
       "id": "test",
@@ -531,6 +530,18 @@
       ],
       "commits_since_read": [
         {
+          "sha": "24138a612338cf945595218d714d9db3953d6b68",
+          "short": "24138a61",
+          "date": "2026-12-30",
+          "subject": "response: address review (scorecard columns, seeing-record error, ASTRA specs)"
+        },
+        {
+          "sha": "ba95c9ba1fb2bcd7ea65cd4f47ea58a680bb2af0",
+          "short": "ba95c9ba",
+          "date": "2026-12-30",
+          "subject": "response: joint-fit PSF size and 32 response cells (PSF FWHM x g-share x z)"
+        },
+        {
           "sha": "af07534aadd2b1535305b05adb07c086b970fea0",
           "short": "af07534a",
           "date": "2026-12-30",
@@ -547,23 +558,11 @@
           "short": "7234b8ac",
           "date": "2026-12-30",
           "subject": "image_sims: the injection knows real images only, and its twin is a Narcissus pair"
-        },
-        {
-          "sha": "f9bf4433f9e95ebfdda1c1555e75cb7bf3d51db0",
-          "short": "f9bf4433",
-          "date": "2026-12-30",
-          "subject": "image_sims: support publish_exp PixelPsfField, real sky slopes, Gaia DR4 h5, and new Narcissus physics"
-        },
-        {
-          "sha": "bd3648bb0134661eb60977f7a5a3806df9667722",
-          "short": "bd3648bb",
-          "date": "2026-12-30",
-          "subject": "Make self-staging five-band by default and align generate.py with Narcissus main"
         }
       ],
-      "commits_since_read_total": 16,
+      "commits_since_read_total": 18,
       "changed_since_tested": true,
-      "commits_since_tested_total": 11
+      "commits_since_tested_total": 13
     }
   ],
   "programs": {
@@ -718,8 +717,7 @@
       "the original Tractor",
       "MCCD",
       "Piff",
-      "metacal",
-      "the original frostz"
+      "metacal"
     ],
     "found": []
   }

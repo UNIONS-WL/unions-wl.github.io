@@ -956,9 +956,9 @@ steps:
     label: Ours
   before: DES weights and a single global response
   text: |
-    The sample is selected in sp_validation, a second repository. A galaxy must lie outside the masks, with S/N above 7 and an area between 0.2 and 9 times that of the PSF. The cuts are applied separately to each of the five images (one unsheared, four sheared), so that the response includes the effect of the cuts. A galaxy's weight depends on its S/N, size and ellipticity, and is chosen to maximize the information on shear.
+    The sample is selected in sp_validation, a second repository. A galaxy must lie outside the masks, with S/N above 7 and an area between 0.2 and 9 times the PSF area of its joint fit (the inverse-area mean over the fitted bands, weighted by each band's squared S/N). The cuts are applied separately to each of the five images (one unsheared, four sheared), so that the response includes the effect of the cuts. A galaxy's weight depends on its S/N, size and ellipticity, and is chosen to maximize the information on shear.
 
-    The shear response is measured in cells of r-band seeing and of the PSF area of the fitted bands relative to r, separately for galaxies fitted in r, in r and g, in r and z, and in all three. The mean shape divided by the response is the shear.
+    The shear response is measured on each image in 32 cells of the joint fit's PSF size, g's share of the squared S/N, and whether z is fitted. The mean shape divided by the response is the shear.
   choices:
   - name: Weights that depend on ellipticity, with looser cuts
     why: and not DES weights with tighter cuts, which use less of the information.
@@ -987,18 +987,21 @@ steps:
     - uses:
         rule: calibrated_sample
         name: sp_validation/response.py::accumulate
-  - name: The response depends on seeing and on the fitted bands
-    why: and not one number for the survey. Galaxies fitted without g or z respond differently.
+  - name: The response depends on the joint PSF size and on the fitted bands
+    why: and not one number for the survey. Response varies with the joint fit's PSF size, g's share of the squared S/N, and whether z is fitted.
     checks:
     - has:
         file: config/calibration/mask_per_image_detection.yaml
-        text: 'seeing_edges:'
+        text: 'psf_size_edges:'
     - has:
         file: config/calibration/mask_per_image_detection.yaml
-        text: 'psf_ratio_edges:'
+        text: 'g_share_edges:'
+    - uses:
+        rule: calibrated_sample
+        name: sp_validation/response.py::joint_psf
     - uses:
         rule: bin_responses
-        name: sp_validation/response.py::seeing_step
+        name: sp_validation/response.py::response_cell
   - name: Circular masks around bright stars and nearby galaxies
     why: in addition to the UNIONS masks, because stellar light extends farther in g and z.
     checks:
@@ -1039,7 +1042,7 @@ steps:
     href: explainers/metadetection.html
   - name: Multi-band shapes explainer
     href: explainers/bands.html
-  read_at: 51ca45c0
+  read_at: 24138a61
   checks:
   - has:
       file: config/calibration/mask_per_image_detection.yaml
