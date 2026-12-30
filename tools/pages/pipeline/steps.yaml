@@ -134,7 +134,7 @@ steps:
   evidence:
   - name: Reasons for a new catalog
     href: explainers/new-catalog.html
-  read_at: 15a034c3a
+  read_at: 9a641618c
   checks:
   - setting:
       exposure_masking: weightmask
@@ -289,7 +289,7 @@ steps:
   evidence:
   - name: PSF explainer
     href: explainers/psf.html
-  read_at: 15a034c3a
+  read_at: 9a641618c
   checks:
   - setting:
       psf_model: fitted
@@ -448,7 +448,7 @@ steps:
     href: explainers/metadetection.html
   - name: Reasons for a new catalog
     href: explainers/new-catalog.html
-  read_at: 179cfb7e5
+  read_at: 9a641618c
   checks:
   - runs:
       rule: tile_photometry
@@ -561,7 +561,7 @@ steps:
   evidence:
   - name: Reasons for a new catalog
     href: explainers/new-catalog.html
-  read_at: 15a034c3a
+  read_at: 9a641618c
   checks:
   - setting:
       photometry.bands: u,g,r,i,z/z2
@@ -610,7 +610,7 @@ steps:
   text: |
     The fluxes of each object in all bands that exist there, up to u, g, r, i and z, are corrected for Galactic extinction and compared with a library of galaxy templates. This yields a probability for every redshift and type. The library was trained on our own fluxes of galaxies with public spectroscopic redshifts. The method is that of frostz, by Calum Murray.
 
-    The same fit gives the color at which each galaxy's PSF is evaluated. Shapes are measured in r, g and z, and the PSF depends on color mainly in r and g, so the fit reports the mean wavelength of the galaxy's light within these two bands. A galaxy with too few bands gets the average color at its magnitude. The pipeline defines no redshift bins; the 3×2pt analysis does.
+    The same fit gives the color at which each galaxy's PSF is evaluated. Shapes are measured in g, r and z, and the PSF depends on color in all three, so the fit reports the mean wavelength of the galaxy's light within each of these bands. A galaxy with too few bands gets the average color at its magnitude. The pipeline defines no redshift bins; the 3×2pt analysis does.
   choices:
   - name: Redshift and PSF color come from one fit
     why: and not from PhotoPipe, so that both are based on our own fluxes.
@@ -673,7 +673,7 @@ steps:
     href: explainers/psf.html
   - name: Reasons for a new catalog
     href: explainers/new-catalog.html
-  read_at: 15a034c3a
+  read_at: 9a641618c
   checks:
   - setting:
       photometry.photoz_weights:
@@ -704,7 +704,7 @@ steps:
   text: |
     This step is metadetection. An image patch is deconvolved from its PSF, sheared by 1% in four ways and reconvolved with a round PSF. On each of these images and on the unsheared one, we detect galaxies, separate neighbors and fit a Gaussian to every galaxy. The change in mean shape between the images is the shear response. It includes galaxies that appear, vanish or merge under shear.
 
-    Detection and fitting use all r exposures, and the Subaru g and z coadds where they exist. Every r exposure has its own PSF at the galaxy's position and color. So do the g and z coadds, whose PSF is put together from the Subaru visits that cover the position. In g it follows the galaxy's color. In z the PSF depends on color six times less, and this is still being added. Pixels closer to a neighbor are excluded from the fit.
+    Detection and fitting use all r exposures, and the Subaru g and z coadds where they exist. Every r exposure has its own PSF at the galaxy's position and color. So do the g and z coadds, whose PSF is put together from the Subaru visits that cover the position. They follow the galaxy's color too. The PSF of z depends on color about six times less than that of g. Pixels closer to a neighbor are excluded from the fit.
   choices:
   - name: r, g and z are fitted jointly
     why: and not r alone. Where all three exist, g and z add about a fifth to the shear information. Where a band
@@ -718,6 +718,8 @@ steps:
           set: true
     - setting:
         hsc_g_colour: true
+    - setting:
+        hsc_z_colour: true
     - ini:
         file: config_tile_Ng.ini
         key: NGMIX_RUNNER.HSC_Z_DIR
@@ -790,7 +792,7 @@ steps:
     href: explainers/metadetection.html
   - name: Multi-band shapes explainer
     href: explainers/bands.html
-  read_at: 15a034c3a
+  read_at: 9a641618c
   checks:
   - setting:
       hsc_z_dir:
@@ -913,7 +915,7 @@ steps:
   evidence:
   - name: Reasons for a new catalog
     href: explainers/new-catalog.html
-  read_at: 15a034c3a
+  read_at: 9a641618c
   checks:
   - runs:
       rule: tile_make_cat
