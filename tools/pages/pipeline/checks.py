@@ -1,6 +1,6 @@
 """Evaluate pipeline page checks against ShapePipe and sp_validation checkouts.
 
-    python tools/pages/pipeline/checks.py --shapepipe DIR --sp-validation DIR steps.yaml asked.yaml
+    python tools/pages/pipeline/checks.py --shapepipe DIR --sp-validation DIR steps.yaml [LIST.yaml]
 """
 from __future__ import annotations
 
@@ -112,7 +112,7 @@ def evaluate_all(checks: list[dict], repos: dict[str, Checkout], default_repo: s
 
 
 def request_state(req: dict, repos: dict[str, Checkout]) -> tuple[str, list[tuple[dict, bool, str]]]:
-    """Return ('in' | 'part' | 'not', results) for one entry of asked.yaml."""
+    """Return ('in' | 'part' | 'not', results) for one request with ``checks`` and ``part``."""
     results = evaluate_all(req.get("checks") or [], repos)
     if results and all(ok for _, ok, _ in results):
         return "in", results
@@ -130,7 +130,7 @@ def main(argv: list[str] | None = None) -> int:
     ap.add_argument("--shapepipe", required=True, help="Path to ShapePipe checkout")
     ap.add_argument("--sp-validation", required=True, help="Path to sp_validation checkout")
     ap.add_argument("-v", "--verbose", action="store_true", help="Also print passing checks")
-    ap.add_argument("files", nargs="+", type=Path, help="YAML files (steps.yaml and/or asked.yaml)")
+    ap.add_argument("files", nargs="+", type=Path, help="YAML files (steps.yaml, or a list of requests with checks)")
     args = ap.parse_args(argv)
 
     repos = {
@@ -159,14 +159,18 @@ def main(argv: list[str] | None = None) -> int:
                         elif args.verbose:
                             print(f"ok   step:{sid} choice:{ch['name']!r} {c}")
         elif isinstance(doc, list):
+            states: dict[str, list[str]] = {}
             for req in doc:
                 rid = req["id"]
                 state, results = request_state(req, repos)
+                states.setdefault("decided otherwise" if state == "not" and req.get("decided") else state, []).append(rid)
                 for c, ok, detail in results:
                     if not ok:
                         print(f"FAIL asked:{rid} [{state}] {detail}")
                     elif args.verbose:
                         print(f"ok   asked:{rid} [{state}] {c}")
+            for state, ids in states.items():
+                print(f"{state} ({len(ids)}): {', '.join(ids)}")
         else:
             print(f"ERROR unrecognized YAML structure in {path}", file=sys.stderr)
             return 2

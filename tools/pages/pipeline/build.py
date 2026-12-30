@@ -66,16 +66,6 @@ CODE_ICONS = {
     "outside": '<circle cx="6" cy="6" r="4.4" fill="none" stroke="currentColor" stroke-width="2"/>',
 }
 
-MARKS = {
-    "in": ("In", '<circle cx="8" cy="8" r="6" fill="var(--ink)"/>'),
-    "part": (
-        "In part",
-        '<circle cx="8" cy="8" r="5.4" fill="none" stroke="var(--gold)" stroke-width="1.8"/>'
-        '<path d="M8 2.6a5.4 5.4 0 0 1 0 10.8z" fill="var(--gold)"/>',
-    ),
-    "not": ("Not in", '<circle cx="8" cy="8" r="5.4" fill="none" stroke="var(--grey)" stroke-width="1.5"/>'),
-}
-
 _CODE_SPAN_RE = re.compile(r"`([^`]+)`")
 _ITALIC_RE = re.compile(r"\*([^*\s](?:[^*]*[^*\s])?)\*")
 _I_TAG_RE = re.compile(r"(<i>.*?</i>)")
@@ -111,7 +101,6 @@ def fmt_text(text: str) -> str:
 def site_inputs_hash(
     *,
     steps_path: Path | None = None,
-    asked_path: Path | None = None,
     stamps_path: Path | None = None,
     stamps_dir: Path | None = None,
 ) -> str:
@@ -119,7 +108,6 @@ def site_inputs_hash(
     h = hashlib.sha256()
     files = [
         steps_path or (HERE / "steps.yaml"),
-        asked_path or (HERE / "asked.yaml"),
         stamps_path or (HERE / "stamps.json"),
         HERE / "pipeline.css",
     ]
@@ -139,11 +127,6 @@ def _code_svg(kind: str) -> str:
     return f'<svg viewBox="0 0 12 12" aria-hidden="true">{CODE_ICONS[kind]}</svg>'
 
 
-def _mark_svg(state: str, col_label: str) -> str:
-    label, body = MARKS[state]
-    return f'<svg viewBox="0 0 16 16" role="img" aria-label="{_esc(col_label)}: {label}"><title>{_esc(col_label)}: {label}</title>{body}</svg>'
-
-
 def _resolve_edge_ref(repo_dir: Path) -> str:
     for ref in ("refs/remotes/origin/edge", "HEAD"):
         res = subprocess.run(
@@ -159,14 +142,6 @@ def _resolve_edge_ref(repo_dir: Path) -> str:
 def _fmt_utc(iso_str: str) -> str:
     dt = datetime.fromisoformat(iso_str.replace("Z", "+00:00")).astimezone(timezone.utc)
     return f"{dt.day} {dt.strftime('%B %Y, %H:%M UTC')}"
-
-
-def _norm_before(val) -> str:
-    if val is True or val == "true":
-        return "in"
-    if val == "part":
-        return "part"
-    return "not"
 
 
 def _short_file(rel: str) -> str:
@@ -229,27 +204,6 @@ def _render_refs(items: list[dict], step_num: dict[str, int]) -> str:
                 text = f"{text} ({joined})"
         parts.append(text)
     return "<p>" + "; ".join(parts) + "</p>" if parts else "<p>None</p>"
-
-
-def _fmt_decided(decided) -> str:
-    """Format a `decided` field ({date, why} or string) as a short sentence."""
-    if not decided:
-        return ""
-    if isinstance(decided, dict):
-        date = str(decided.get("date") or "").strip()
-        why = str(decided.get("why") or "").strip().rstrip(".")
-        if date and why:
-            return f"Decided {fmt_text(date)}, {fmt_text(why)}."
-        if date:
-            return f"Decided {fmt_text(date)}."
-        if why:
-            return f"Decided {fmt_text(why)}."
-        return ""
-    text = str(decided).strip().rstrip(".")
-    m = re.match(r"^(.*),\s*(\d{1,2}\s+[A-Z][a-z]+\s+\d{4})$", text)
-    if m:
-        return f"Decided {fmt_text(m.group(2))}, {fmt_text(m.group(1))}."
-    return f"Decided {fmt_text(text)}."
 
 
 def _join_and(items: list[str]) -> str:
@@ -397,46 +351,6 @@ def _render_step_panel(
     )
 
 
-def _render_request_row(req: dict, step_num: dict[str, int], tested_tag: str, *, compact: bool = False) -> str:
-    sid = req.get("step", "")
-    num = step_num.get(sid)
-    num_link = f'<a class="n step-ref" href="#{_esc(sid)}" title="Step {num}">{num}</a>' if num else ""
-    hand_badge = (
-        f'<span class="hand-tag" title="{_esc(req["hand_reason"])}">by hand</span>'
-        if req["hand"]
-        else ""
-    )
-    note_bits = []
-    if req.get("note"):
-        note_bits.append(fmt_text(req["note"]))
-    if req.get("decided"):
-        note_bits.append(f'<span class="decided-line">{_fmt_decided(req["decided"])}</span>')
-    if req["hand"] and req.get("hand_reason"):
-        note_bits.append(f"{fmt_text(req['hand_reason'])}")
-    full_note = " ".join(note_bits).strip()
-
-    cols = [
-        ("v2.0.1", req["before"]),
-        (f"{tested_tag}, tested", req["tested"]),
-        ("newest code", req["edge"]),
-    ]
-    marks_html = "".join(f'<div class="m">{_mark_svg(st, lbl)}</div>' for lbl, st in cols)
-
-    if compact:
-        if full_note:
-            body = (
-                f'<div class="req-title">{num_link}'
-                f"<details><summary>{fmt_text(req['what'])}{hand_badge}</summary>"
-                f"<p>{full_note}</p></details></div>"
-            )
-        else:
-            body = f'<div class="req-title">{num_link}<b>{fmt_text(req["what"])}</b>{hand_badge}</div>'
-        return f'<div class="row">{body}{marks_html}</div>'
-
-    note_p = f"<p>{full_note}</p>" if full_note else ""
-    return f'<div class="row"><div>{num_link}<b>{fmt_text(req["what"])}</b>{hand_badge}{note_p}</div>{marks_html}</div>'
-
-
 PIPELINE_JS = """<script>
 document.documentElement.classList.add('js');
 const steps=[...document.querySelectorAll('.step')];
@@ -518,7 +432,6 @@ def build(
     sp_validation_dir: str | Path,
     *,
     steps_path: Path | None = None,
-    asked_path: Path | None = None,
     stamps_path: Path | None = None,
     out_dir: Path | None = None,
 ) -> dict:
@@ -541,10 +454,9 @@ def build(
     out_root = Path(out_dir).resolve() if out_dir else SITE_DIR
 
     steps_doc = yaml.safe_load((steps_path or HERE / "steps.yaml").read_text(encoding="utf-8"))
-    asked_doc = yaml.safe_load((asked_path or HERE / "asked.yaml").read_text(encoding="utf-8")) or []
     stamps_file = stamps_path or (HERE / "stamps.json")
     stamps_meta = json.loads(stamps_file.read_text(encoding="utf-8")) if stamps_file.is_file() else {}
-    inputs_sha = site_inputs_hash(steps_path=steps_path, asked_path=asked_path, stamps_path=stamps_path)
+    inputs_sha = site_inputs_hash(steps_path=steps_path, stamps_path=stamps_path)
 
     sp_edge_ref = _resolve_edge_ref(sp_dir)
     spv_edge_ref = _resolve_edge_ref(spv_dir)
@@ -563,10 +475,6 @@ def build(
 
     with tempfile.TemporaryDirectory(prefix="unions-pipeline-") as tmp:
         tmp_path = Path(tmp)
-        tested_repos = {
-            "shapepipe": pc.Checkout(pc.export_ref(sp_dir, tested_tag, tmp_path / "sp-tested"), repo="shapepipe"),
-            "sp_validation": pc.Checkout(pc.export_ref(spv_dir, tested_spv_sha, tmp_path / "spv-tested"), repo="sp_validation"),
-        }
         edge_repos = {
             "shapepipe": pc.Checkout(pc.export_ref(sp_dir, sp_edge_ref, tmp_path / "sp-edge"), repo="shapepipe"),
             "sp_validation": pc.Checkout(pc.export_ref(spv_dir, spv_edge_ref, tmp_path / "spv-edge"), repo="sp_validation"),
@@ -666,29 +574,6 @@ def build(
                 "changed_since_tested": bool(since_tested),
                 "commits_since_tested_total": len(since_tested),
             }
-
-        # Evaluate requests against tested and edge.
-        req_records: list[dict] = []
-        for req in asked_doc:
-            tested_state, _ = chk.request_state(req, tested_repos)
-            edge_state, edge_res = chk.request_state(req, edge_repos)
-            all_checks = (req.get("checks") or []) + (req.get("part") or [])
-            hand_checks = [f"Entered by hand: {c['hand']}" if "hand" in c else f"Still missing: {c['open']}" for c in all_checks if chk.is_hand(c)]
-            req_records.append(
-                {
-                    "id": req["id"],
-                    "step": req.get("step", ""),
-                    "what": req["what"],
-                    "note": req.get("note", ""),
-                    "decided": req.get("decided", ""),
-                    "before": _norm_before(req.get("before")),
-                    "tested": tested_state,
-                    "edge": edge_state,
-                    "hand": bool(hand_checks),
-                    "hand_reason": "; ".join(hand_checks),
-                    "failed_checks_edge": [detail for _, ok, detail in edge_res if not ok],
-                }
-            )
 
     # Render lanes.
     lanes_by_id: dict[str, list[dict]] = {}
@@ -846,68 +731,6 @@ def build(
     pkg_list_html = f'<ul class="pkg-grid wide">{"".join(catalog_pkg_items)}</ul>' if catalog_pkg_items else ""
     outside_section = f'<section class="outside-code wide"><h2>Outside code</h2>{programs_p}{util_p}{pkg_list_html}{test_only_p}{absent_p}{base_p}</section>'
 
-    # Requests grouped: Not in (without decided), In part, New since tag, In tag (2 cols), Decided otherwise.
-    g_not = [r for r in req_records if r["edge"] == "not" and not r["decided"]]
-    g_part = [r for r in req_records if r["edge"] == "part"]
-    g_new = [r for r in req_records if r["edge"] == "in" and r["tested"] != "in"]
-    g_in = [r for r in req_records if r["edge"] == "in" and r["tested"] == "in"]
-    g_decided = [r for r in req_records if r["edge"] == "not" and r["decided"]]
-
-    summary_clauses: list[str] = []
-    if g_in:
-        summary_clauses.append(
-            f"{len(g_in)} {'is' if len(g_in) == 1 else 'are'} in the tested version <code>{_esc(tested_tag)}</code>"
-        )
-    if g_new:
-        summary_clauses.append(f"{len(g_new)} came in since")
-    if g_part:
-        summary_clauses.append(f"{len(g_part)} {'is' if len(g_part) == 1 else 'are'} in part")
-    if g_not:
-        summary_clauses.append(f"{len(g_not)} {'is' if len(g_not) == 1 else 'are'} not in")
-    if g_decided:
-        summary_clauses.append(f"{len(g_decided)} {'was' if len(g_decided) == 1 else 'were'} decided otherwise")
-    if len(summary_clauses) > 1:
-        summary_body = ", ".join(summary_clauses[:-1]) + f", and {summary_clauses[-1]}"
-    elif summary_clauses:
-        summary_body = summary_clauses[0]
-    else:
-        summary_body = "none are listed"
-    req_intro = (
-        f"<p>Of {len(req_records)} requests, {summary_body}. "
-        "The two right columns are computed from the code each time this page is built.</p>"
-    )
-
-    asks_buf = [
-        '<div class="asks wide">',
-        f'<div class="row head"><div></div><div>v2.0.1</div><div>{_esc(tested_tag)}, tested</div><div>newest code</div></div>',
-    ]
-    for title, group in (
-        ("Not in", g_not),
-        ("In part", g_part),
-        (f"New since {tested_tag}", g_new),
-    ):
-        if group:
-            asks_buf.append(f"<h3>{_esc(title)} ({len(group)})</h3>")
-            asks_buf.extend(_render_request_row(r, step_num, tested_tag) for r in group)
-
-    if g_in:
-        asks_buf.append(f'<details class="fold" open><summary><h3>In {_esc(tested_tag)} ({len(g_in)})</h3></summary>')
-        mini_head = f'<div class="row mini-head"><div></div><div>v2.0.1</div><div>{_esc(tested_tag)}</div><div>newest</div></div>'
-        mini_head2 = f'<div class="row mini-head second"><div></div><div>v2.0.1</div><div>{_esc(tested_tag)}</div><div>newest</div></div>'
-        asks_buf.append('<div class="asks-two">')
-        asks_buf.append(mini_head)
-        if len(g_in) > 1:
-            asks_buf.append(mini_head2)
-        asks_buf.extend(_render_request_row(r, step_num, tested_tag, compact=True) for r in g_in)
-        asks_buf.append("</div></details>")
-
-    if g_decided:
-        asks_buf.append(f'<details class="fold" open><summary><h3>Decided otherwise ({len(g_decided)})</h3></summary>')
-        asks_buf.extend(_render_request_row(r, step_num, tested_tag) for r in g_decided)
-        asks_buf.append("</details>")
-
-    asks_buf.append("</div>")
-
     pictures = ("The pictures follow one patch of sky that a satellite crossed during one exposure. Its trail is masked in step 1, "
                 "is still there in the coadds of steps 3 and 4, which are made elsewhere, and is gone from the shapes in step 6.")
     live_html = (
@@ -928,9 +751,6 @@ def build(
         f'<span class="code after">{_code_svg("after")}written for UNIONS, following a published method</span>'
         f'<span class="code outside">{_code_svg("outside")}outside package</span></div>'
         f"{''.join(lanes_html)}"
-        "<h2>Requests and their state</h2>"
-        f"{req_intro}"
-        f"{''.join(asks_buf)}"
         f"{outside_section}"
         "<h2>How this page stays current</h2>"
         "<p>GitHub rebuilds this page within half an hour of a change to the code. Each statement about a step is tied to checks on the code. If one fails, the step says so until its text is corrected. Each step also names the commit at which its text was last read.</p>"
@@ -978,7 +798,6 @@ def build(
             "confirmed": absent_confirmed,
             "found": absent_found,
         },
-        "requests": req_records,
     }
     (out_root / "pipeline.json").write_text(json.dumps(report, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
     return report
@@ -989,13 +808,12 @@ def main(argv: list[str] | None = None) -> int:
     ap.add_argument("--shapepipe", help="Path to ShapePipe git clone")
     ap.add_argument("--sp-validation", help="Path to sp_validation git clone")
     ap.add_argument("--steps", type=Path, help="Path to steps.yaml")
-    ap.add_argument("--asked", type=Path, help="Path to asked.yaml")
     ap.add_argument("--stamps", type=Path, help="Path to stamps.json")
     ap.add_argument("--out", type=Path, help="Output directory (defaults to site root)")
     ap.add_argument("--inputs-hash", action="store_true", help="Print site inputs hash and exit")
     args = ap.parse_args(argv)
     if args.inputs_hash:
-        print(site_inputs_hash(steps_path=args.steps, asked_path=args.asked, stamps_path=args.stamps))
+        print(site_inputs_hash(steps_path=args.steps, stamps_path=args.stamps))
         return 0
     if not args.shapepipe or not args.sp_validation:
         ap.error("--shapepipe and --sp-validation are required unless --inputs-hash is set")
@@ -1003,7 +821,6 @@ def main(argv: list[str] | None = None) -> int:
         args.shapepipe,
         args.sp_validation,
         steps_path=args.steps,
-        asked_path=args.asked,
         stamps_path=args.stamps,
         out_dir=args.out,
     )
