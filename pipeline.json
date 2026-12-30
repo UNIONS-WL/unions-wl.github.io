@@ -1,5 +1,5 @@
 {
-  "built_at": "2026-12-30T14:58:14Z",
+  "built_at": "2026-12-30T16:07:00Z",
   "site_inputs_sha": "3377a8afe4a03000",
   "tested": {
     "tag": "survey-3",
@@ -18,16 +18,16 @@
   },
   "edge": {
     "shapepipe": {
-      "sha": "179cfb7e59089db21003d2442f7c4e49dac23b13",
-      "short": "179cfb7e5",
-      "date": "2026-12-30T15:51:06+01:00",
-      "subject": "Stack r coadd from our own corrected and weightmasked exposures"
+      "sha": "6b750da83f17b76f71c382a12b02493922cdb1ef",
+      "short": "6b750da83",
+      "date": "2026-12-30T17:03:02+01:00",
+      "subject": "Use utilities.detection.segment in per_image_detection.decide"
     },
     "sp_validation": {
-      "sha": "c53e9953134d66acfc57c99a6ec06b9b60bb4af1",
-      "short": "c53e9953",
-      "date": "2026-12-30T14:53:48Z",
-      "subject": "Merge feat/narcissus-one-route: donor own-r publish_exp PSFs, Gaia DR4, untrimmed CTI, and one unified route"
+      "sha": "95ee2ea2bef80f129cb641ff1aa069adadef39a5",
+      "short": "95ee2ea2",
+      "date": "2026-12-30T15:51:20Z",
+      "subject": "stage: list each tile's exposures for ShapePipe"
     }
   },
   "steps": [
@@ -65,15 +65,21 @@
       "programs": [],
       "commits_since_read": [
         {
+          "sha": "9630cf27bfb0f9b3da122269c5ed467f5ae328ca",
+          "short": "9630cf27b",
+          "date": "2026-12-30",
+          "subject": "Fix five ASTRA decision record contradictions against current code"
+        },
+        {
           "sha": "43113e120bfea4ac232d21d0a6271e8b4f939b11",
           "short": "43113e120",
           "date": "2026-12-30",
           "subject": "Normalize big-endian >i2 chips to native int16 in correct_serial_cti"
         }
       ],
-      "commits_since_read_total": 1,
+      "commits_since_read_total": 2,
       "changed_since_tested": true,
-      "commits_since_tested_total": 1
+      "commits_since_tested_total": 2
     },
     {
       "id": "psf",
@@ -123,6 +129,18 @@
       "programs": [],
       "commits_since_read": [
         {
+          "sha": "9630cf27bfb0f9b3da122269c5ed467f5ae328ca",
+          "short": "9630cf27b",
+          "date": "2026-12-30",
+          "subject": "Fix five ASTRA decision record contradictions against current code"
+        },
+        {
+          "sha": "dff659f29bcf7a42f68a627b86c939d700d4d2f3",
+          "short": "dff659f29",
+          "date": "2026-12-30",
+          "subject": "Judge PSF reserve gate strictly on certain single stars and split them directly"
+        },
+        {
           "sha": "b60e99539cf3beaed199b90e5371728a57ae5c91",
           "short": "b60e99539",
           "date": "2026-12-30",
@@ -139,23 +157,11 @@
           "short": "73af4dbff",
           "date": "2026-12-30",
           "subject": "The PSF's shape is fitted to every star on the locus but Gaia's binaries, its size to certain single stars"
-        },
-        {
-          "sha": "0916643c7d1525f1e5f92177807af4fa7b8c6fc1",
-          "short": "0916643c7",
-          "date": "2026-12-30",
-          "subject": "Decouple frostz_package from ShapePipe internals for standalone packaging"
-        },
-        {
-          "sha": "8bf84a9f1093b84ed647fe5dc80cfcc862a85757",
-          "short": "8bf84a9f1",
-          "date": "2026-12-30",
-          "subject": "Pre-survey repairs: faint fallback PSF colour, refitted Subaru g law, tile log archives, missing colour file guard"
         }
       ],
-      "commits_since_read_total": 5,
+      "commits_since_read_total": 7,
       "changed_since_tested": true,
-      "commits_since_tested_total": 4
+      "commits_since_tested_total": 6
     },
     {
       "id": "detect",
@@ -246,6 +252,12 @@
       ],
       "commits_since_read": [
         {
+          "sha": "8440f482cf826c3847d852ac2c21d1e1c58cfb6d",
+          "short": "8440f482c",
+          "date": "2026-12-30",
+          "subject": "Run sheared-image frostz on GPU via auto backend and jax gpu_server"
+        },
+        {
           "sha": "179cfb7e59089db21003d2442f7c4e49dac23b13",
           "short": "179cfb7e5",
           "date": "2026-12-30",
@@ -268,17 +280,11 @@
           "short": "50316d828",
           "date": "2026-12-30",
           "subject": "Record commit provenance (code_head) in per-tile HDF5, Parquet, and JSON outputs"
-        },
-        {
-          "sha": "c9e052405fdde13e124cf4cdb5871c36e4ca4de6",
-          "short": "c9e052405",
-          "date": "2026-12-30",
-          "subject": "Read pixel scale from image headers for stellar halos and coadd apertures"
         }
       ],
-      "commits_since_read_total": 5,
+      "commits_since_read_total": 6,
       "changed_since_tested": true,
-      "commits_since_tested_total": 5
+      "commits_since_tested_total": 6
     },
     {
       "id": "photoz",
@@ -322,6 +328,12 @@
       "programs": [],
       "commits_since_read": [
         {
+          "sha": "8440f482cf826c3847d852ac2c21d1e1c58cfb6d",
+          "short": "8440f482c",
+          "date": "2026-12-30",
+          "subject": "Run sheared-image frostz on GPU via auto backend and jax gpu_server"
+        },
+        {
           "sha": "0916643c7d1525f1e5f92177807af4fa7b8c6fc1",
           "short": "0916643c7",
           "date": "2026-12-30",
@@ -334,9 +346,9 @@
           "subject": "Record commit provenance (code_head) in per-tile HDF5, Parquet, and JSON outputs"
         }
       ],
-      "commits_since_read_total": 2,
+      "commits_since_read_total": 3,
       "changed_since_tested": true,
-      "commits_since_tested_total": 2
+      "commits_since_tested_total": 3
     },
     {
       "id": "shapes",
@@ -385,6 +397,12 @@
       "programs": [],
       "commits_since_read": [
         {
+          "sha": "6b750da83f17b76f71c382a12b02493922cdb1ef",
+          "short": "6b750da83",
+          "date": "2026-12-30",
+          "subject": "Use utilities.detection.segment in per_image_detection.decide"
+        },
+        {
           "sha": "6208ee4bb4f017bf7f1a2e53f6e9963532b1e6ab",
           "short": "6208ee4bb",
           "date": "2026-12-30",
@@ -407,17 +425,11 @@
           "short": "8bf84a9f1",
           "date": "2026-12-30",
           "subject": "Pre-survey repairs: faint fallback PSF colour, refitted Subaru g law, tile log archives, missing colour file guard"
-        },
-        {
-          "sha": "aa86715423ec5b04b654b3647883b181f0c59965",
-          "short": "aa8671542",
-          "date": "2026-12-30",
-          "subject": "The height of a detection above the light around it is read at its centre"
         }
       ],
-      "commits_since_read_total": 5,
+      "commits_since_read_total": 6,
       "changed_since_tested": true,
-      "commits_since_tested_total": 3
+      "commits_since_tested_total": 4
     },
     {
       "id": "catalog",
@@ -467,6 +479,12 @@
       ],
       "commits_since_read": [
         {
+          "sha": "8440f482cf826c3847d852ac2c21d1e1c58cfb6d",
+          "short": "8440f482c",
+          "date": "2026-12-30",
+          "subject": "Run sheared-image frostz on GPU via auto backend and jax gpu_server"
+        },
+        {
           "sha": "179cfb7e59089db21003d2442f7c4e49dac23b13",
           "short": "179cfb7e5",
           "date": "2026-12-30",
@@ -489,17 +507,11 @@
           "short": "50316d828",
           "date": "2026-12-30",
           "subject": "Record commit provenance (code_head) in per-tile HDF5, Parquet, and JSON outputs"
-        },
-        {
-          "sha": "e2a86142baba93d6be6e30a5ed28ec01644fbcc9",
-          "short": "e2a86142b",
-          "date": "2026-12-30",
-          "subject": "Remove 14 unused legacy science runners, 8 packages, and legacy-only tests"
         }
       ],
-      "commits_since_read_total": 6,
+      "commits_since_read_total": 7,
       "changed_since_tested": true,
-      "commits_since_tested_total": 6
+      "commits_since_tested_total": 7
     },
     {
       "id": "calibrate",
@@ -661,6 +673,18 @@
       ],
       "commits_since_read": [
         {
+          "sha": "395255f8b6572e54eba9e5eae8eb1b4b04832863",
+          "short": "395255f8",
+          "date": "2026-12-30",
+          "subject": "image_sims: im_uninjected finds its script from any directory"
+        },
+        {
+          "sha": "7234b8ac7279035acf4153555cb0069a4f6f46ed",
+          "short": "7234b8ac",
+          "date": "2026-12-30",
+          "subject": "image_sims: the injection knows real images only, and its twin is a Narcissus pair"
+        },
+        {
           "sha": "f9bf4433f9e95ebfdda1c1555e75cb7bf3d51db0",
           "short": "f9bf4433",
           "date": "2026-12-30",
@@ -677,23 +701,11 @@
           "short": "5ffd0340",
           "date": "2026-12-30",
           "subject": "Merge origin/edge (8e4bf209) into feat/balrog-multiband-and-twin"
-        },
-        {
-          "sha": "e2b40f2727a95ffb43b9d77620b1437ea56d1671",
-          "short": "e2b40f27",
-          "date": "2026-12-30",
-          "subject": "image_sims: match real survey defaults (r<24.5, star masks, fit_g, g color law, photo-z bins, 96-cell R)"
-        },
-        {
-          "sha": "ea977a28060edf243afa7c4bcb08e9bfac00b4dd",
-          "short": "ea977a28",
-          "date": "2026-12-30",
-          "subject": "image_sims: exclude uninjected detections, use SFD dust map, stop on missing PSF, update Narcissus pin"
         }
       ],
-      "commits_since_read_total": 13,
+      "commits_since_read_total": 15,
       "changed_since_tested": true,
-      "commits_since_tested_total": 8
+      "commits_since_tested_total": 10
     }
   ],
   "programs": {
