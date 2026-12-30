@@ -1,6 +1,6 @@
 {
-  "built_at": "2026-12-30T14:39:55Z",
-  "site_inputs_sha": "48283817d96db148",
+  "built_at": "2026-12-30T14:55:44Z",
+  "site_inputs_sha": "8233380d3067eccc",
   "tested": {
     "tag": "survey-3",
     "shapepipe": {
@@ -10,24 +10,24 @@
       "subject": "Pre-survey repairs: faint fallback PSF colour, refitted Subaru g law, tile log archives, missing colour file guard"
     },
     "sp_validation": {
-      "sha": "8e4bf209db6a806b76085ee9f6b4bc5da7704f9a",
-      "short": "8e4bf209",
-      "date": "2026-12-30T12:07:35Z",
-      "subject": "Merge feat/imsim-survey-defaults into edge: simulated-pair workflow and scorer match survey defaults"
+      "sha": "6372849fa677a8ead49c23897742a58d6d5bc044",
+      "short": "6372849f",
+      "date": "2026-12-30T07:17:05+00:00",
+      "subject": "Merge feat/default-bmodes-1-250 into edge: B-modes from 1 to 250 arcmin by default"
     }
   },
   "edge": {
     "shapepipe": {
-      "sha": "b2069433365a698e7a8c64d083dca8e6e8f51c03",
-      "short": "b20694333",
-      "date": "2026-12-30T14:36:44Z",
-      "subject": "Doubtful PSF stars: the final count of exposures"
+      "sha": "179cfb7e59089db21003d2442f7c4e49dac23b13",
+      "short": "179cfb7e5",
+      "date": "2026-12-30T15:51:06+01:00",
+      "subject": "Stack r coadd from our own corrected and weightmasked exposures"
     },
     "sp_validation": {
-      "sha": "bd3648bb0134661eb60977f7a5a3806df9667722",
-      "short": "bd3648bb",
-      "date": "2026-12-30T12:27:57Z",
-      "subject": "Make self-staging five-band by default and align generate.py with Narcissus main"
+      "sha": "6372849fa677a8ead49c23897742a58d6d5bc044",
+      "short": "6372849f",
+      "date": "2026-12-30T07:17:05+00:00",
+      "subject": "Merge feat/default-bmodes-1-250 into edge: B-modes from 1 to 250 arcmin by default"
     }
   },
   "steps": [
@@ -63,10 +63,17 @@
         "yaml"
       ],
       "programs": [],
-      "commits_since_read": [],
-      "commits_since_read_total": 0,
-      "changed_since_tested": false,
-      "commits_since_tested_total": 0
+      "commits_since_read": [
+        {
+          "sha": "43113e120bfea4ac232d21d0a6271e8b4f939b11",
+          "short": "43113e120",
+          "date": "2026-12-30",
+          "subject": "Normalize big-endian >i2 chips to native int16 in correct_serial_cti"
+        }
+      ],
+      "commits_since_read_total": 1,
+      "changed_since_tested": true,
+      "commits_since_tested_total": 1
     },
     {
       "id": "psf",
@@ -153,7 +160,7 @@
     {
       "id": "detect",
       "repo": "shapepipe",
-      "read_at": "15a034c3a",
+      "read_at": "179cfb7e5",
       "read_at_found": true,
       "stale": false,
       "failed_checks": [],
@@ -188,23 +195,10 @@
         "sqlitedict"
       ],
       "programs": [],
-      "commits_since_read": [
-        {
-          "sha": "bacad58f8c8b3ea9804f1013e2c42f660af399d0",
-          "short": "bacad58f8",
-          "date": "2026-12-30",
-          "subject": "Enable serial CTI and shape-aware CCD bounds for untrimmed image_sims"
-        },
-        {
-          "sha": "c9e052405fdde13e124cf4cdb5871c36e4ca4de6",
-          "short": "c9e052405",
-          "date": "2026-12-30",
-          "subject": "Read pixel scale from image headers for stellar halos and coadd apertures"
-        }
-      ],
-      "commits_since_read_total": 2,
+      "commits_since_read": [],
+      "commits_since_read_total": 0,
       "changed_since_tested": true,
-      "commits_since_tested_total": 2
+      "commits_since_tested_total": 3
     },
     {
       "id": "photometry",
@@ -252,6 +246,18 @@
       ],
       "commits_since_read": [
         {
+          "sha": "179cfb7e59089db21003d2442f7c4e49dac23b13",
+          "short": "179cfb7e5",
+          "date": "2026-12-30",
+          "subject": "Stack r coadd from our own corrected and weightmasked exposures"
+        },
+        {
+          "sha": "bb7c912c62ab82688c71bc541d1f79038f73abb0",
+          "short": "bb7c912c6",
+          "date": "2026-12-30",
+          "subject": "Tie gaia_zp.LOCUS_TABLES to external PS1 DR2 / SDSS DR17 AB reference"
+        },
+        {
           "sha": "0916643c7d1525f1e5f92177807af4fa7b8c6fc1",
           "short": "0916643c7",
           "date": "2026-12-30",
@@ -270,9 +276,9 @@
           "subject": "Read pixel scale from image headers for stellar halos and coadd apertures"
         }
       ],
-      "commits_since_read_total": 3,
+      "commits_since_read_total": 5,
       "changed_since_tested": true,
-      "commits_since_tested_total": 3
+      "commits_since_tested_total": 5
     },
     {
       "id": "photoz",
@@ -461,6 +467,12 @@
       ],
       "commits_since_read": [
         {
+          "sha": "179cfb7e59089db21003d2442f7c4e49dac23b13",
+          "short": "179cfb7e5",
+          "date": "2026-12-30",
+          "subject": "Stack r coadd from our own corrected and weightmasked exposures"
+        },
+        {
           "sha": "6208ee4bb4f017bf7f1a2e53f6e9963532b1e6ab",
           "short": "6208ee4bb",
           "date": "2026-12-30",
@@ -483,17 +495,11 @@
           "short": "e2a86142b",
           "date": "2026-12-30",
           "subject": "Remove 14 unused legacy science runners, 8 packages, and legacy-only tests"
-        },
-        {
-          "sha": "c9e052405fdde13e124cf4cdb5871c36e4ca4de6",
-          "short": "c9e052405",
-          "date": "2026-12-30",
-          "subject": "Read pixel scale from image headers for stellar halos and coadd apertures"
         }
       ],
-      "commits_since_read_total": 5,
+      "commits_since_read_total": 6,
       "changed_since_tested": true,
-      "commits_since_tested_total": 5
+      "commits_since_tested_total": 6
     },
     {
       "id": "calibrate",
@@ -564,21 +570,16 @@
       "own_outside_packages": [
         "astropy",
         "camb",
-        "cloelib",
-        "cloerun",
         "colorama",
         "cosmo_numba",
         "cs_util",
         "dask",
-        "ducc0",
-        "galsim",
         "h5py",
         "hats",
         "healpy",
         "healsparse",
         "hpgeom",
         "importlib_metadata",
-        "jax",
         "joblib",
         "lenspack",
         "lsdb",
@@ -594,11 +595,9 @@
         "sacc",
         "scipy",
         "seaborn",
-        "shapepipe",
         "shear_psf_leakage",
         "smokescreen",
         "sympy",
-        "threadpoolctl",
         "tqdm",
         "treecorr",
         "uncertainties",
@@ -608,21 +607,16 @@
       "outside_packages": [
         "astropy",
         "camb",
-        "cloelib",
-        "cloerun",
         "colorama",
         "cosmo_numba",
         "cs_util",
         "dask",
-        "ducc0",
-        "galsim",
         "h5py",
         "hats",
         "healpy",
         "healsparse",
         "hpgeom",
         "importlib_metadata",
-        "jax",
         "joblib",
         "lenspack",
         "lsdb",
@@ -638,11 +632,9 @@
         "sacc",
         "scipy",
         "seaborn",
-        "shapepipe",
         "shear_psf_leakage",
         "smokescreen",
         "sympy",
-        "threadpoolctl",
         "tqdm",
         "treecorr",
         "uncertainties",
@@ -655,39 +647,33 @@
       ],
       "commits_since_read": [
         {
-          "sha": "bd3648bb0134661eb60977f7a5a3806df9667722",
-          "short": "bd3648bb",
+          "sha": "6372849fa677a8ead49c23897742a58d6d5bc044",
+          "short": "6372849f",
           "date": "2026-12-30",
-          "subject": "Make self-staging five-band by default and align generate.py with Narcissus main"
+          "subject": "Merge feat/default-bmodes-1-250 into edge: B-modes from 1 to 250 arcmin by default"
         },
         {
-          "sha": "5ffd0340c26cd4674f0cdf932517a4dd96354db3",
-          "short": "5ffd0340",
+          "sha": "4d343fcd3e7d845468765bab22a676a6abcc1123",
+          "short": "4d343fcd",
           "date": "2026-12-30",
-          "subject": "Merge origin/edge (8e4bf209) into feat/balrog-multiband-and-twin"
+          "subject": "Default B-mode scale cut to 1-250 arcmin across cosmo_val, full_area_3x2pt, and scorecard"
         },
         {
-          "sha": "e2b40f2727a95ffb43b9d77620b1437ea56d1671",
-          "short": "e2b40f27",
+          "sha": "7c1a7885f96b74d6da2ada495c9d6b39bbaf04aa",
+          "short": "7c1a7885",
           "date": "2026-12-30",
-          "subject": "image_sims: match real survey defaults (r<24.5, star masks, fit_g, g color law, photo-z bins, 96-cell R)"
+          "subject": "image_sims: add real-sky Balrog injection (bg: real) and verify on tile 182.277"
         },
         {
-          "sha": "ea977a28060edf243afa7c4bcb08e9bfac00b4dd",
-          "short": "ea977a28",
-          "date": "2026-12-30",
-          "subject": "image_sims: exclude uninjected detections, use SFD dust map, stop on missing PSF, update Narcissus pin"
-        },
-        {
-          "sha": "cce2dfb3411418b255dd5d0cac9f574f70b3921d",
-          "short": "cce2dfb3",
-          "date": "2026-12-30",
-          "subject": "image_sims: fix twin sky pedestal, donor missing_light, single-worker pin, and Uninjected products/ path"
+          "sha": "b1d99245f9f8e7340f295c94658928858d285059",
+          "short": "b1d99245",
+          "date": "2026-12-29",
+          "subject": "Add self-staging rule im_stage and sp_validation.image_sims.stage"
         }
       ],
-      "commits_since_read_total": 12,
-      "changed_since_tested": true,
-      "commits_since_tested_total": 7
+      "commits_since_read_total": 4,
+      "changed_since_tested": false,
+      "commits_since_tested_total": 0
     }
   ],
   "programs": {
@@ -718,36 +704,17 @@
       ],
       "role": "theory"
     },
-    "cloelib": {
-      "steps": [
-        "test"
-      ],
-      "role": ""
-    },
-    "cloerun": {
-      "steps": [
-        "test"
-      ],
-      "role": ""
-    },
     "cosmo_numba": {
       "steps": [
         "test"
       ],
       "role": "E and B modes"
     },
-    "ducc0": {
-      "steps": [
-        "test"
-      ],
-      "role": ""
-    },
     "galsim": {
       "steps": [
         "psf",
         "detect",
-        "shapes",
-        "test"
+        "shapes"
       ],
       "role": "measures the moments of stars and PSFs, and converts between pixel and sky coordinates"
     },
@@ -764,8 +731,7 @@
         "psf",
         "photometry",
         "photoz",
-        "shapes",
-        "test"
+        "shapes"
       ],
       "role": "compiles our fits for GPUs, and the PSF fit for CPUs as well"
     },
@@ -804,23 +770,11 @@
       ],
       "role": "power spectra (NaMaster)"
     },
-    "shapepipe": {
-      "steps": [
-        "test"
-      ],
-      "role": ""
-    },
     "shear_psf_leakage": {
       "steps": [
         "test"
       ],
       "role": "PSF leakage"
-    },
-    "threadpoolctl": {
-      "steps": [
-        "test"
-      ],
-      "role": ""
     },
     "treecorr": {
       "steps": [

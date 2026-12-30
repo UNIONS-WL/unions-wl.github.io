@@ -60,7 +60,7 @@ steps:
 
     These corrections change the image, so they are applied before weightmask, which reads a detrended image and leaves its pixels as they are.
 
-    The weightmask package then identifies saturated pixels, cosmic rays and satellite trails on each CCD and builds a noise map. We supply two further sources of bad pixels, the delivered flags and the flat fields. A flagged pixel has zero weight in the PSF and shape fits. The coadds used in later steps are made elsewhere. There, light that appears in one band alone, such as a ghost or a satellite trail, is masked in that band.
+    The weightmask package then identifies saturated pixels, cosmic rays and satellite trails on each CCD and builds a noise map. We supply two further sources of bad pixels, the delivered flags and the flat fields. A flagged pixel has zero weight in our r coadd, the PSF fit, and the shape fit. The other bands' coadds are made elsewhere; there, light that appears in one band alone, such as a ghost or a satellite trail, is masked in that band.
   choices:
   - name: Pickup stripes and charge trails are corrected in the pixels
     why: because the stripes mimic elongated galaxies, and the trails alter ellipticities where the two amplifiers
@@ -340,11 +340,18 @@ steps:
     note: SExtractor does not run. The output columns keep its names and definitions.
   before: SExtractor and the DR6 catalog
   text: |
-    This step produces the object list for the photometry. The coadd is filtered with its own PSF, the optimal filter for faint objects, and features above 4σ are detections. The segmentation is drawn on an image smoothed with a small round filter. A PSF-shaped segmentation would merge pairs more readily along one direction than along the other. Two peaks count as two objects if the fainter one rises 2σ above the saddle between them.
+    This step first stacks the r coadd from our own corrected and masked exposures, using Lanczos-3 resampling and weightmask's inverse-variance weights (skipping any pixel whose 6×6 kernel touches a masked pixel). Because the stack is built after our masks, readout-pickup subtraction, and Gaia WCS refit, satellite trails, readout stripes, and CADC's star-core cosmic-ray clipping leave the r coadd, and MegaPipe's delivered r coadd is no longer an input.
 
-    The r coadd is MegaPipe's. It is stacked at CADC before our masks exist, so a satellite trail that crossed one exposure is still in it, and parts of the trail are detected here. The shear catalog is not affected. For the shear, detection is repeated on every sheared image in step 6, on our own exposures, where the trail is masked. The same code detects the stars for step 2.
+    It then produces the object list for the photometry. The coadd is filtered with its own PSF, the optimal filter for faint objects, and features above 4σ are detections. The segmentation is drawn on an image smoothed with a small round filter. A PSF-shaped segmentation would merge pairs more readily along one direction than along the other. Two peaks count as two objects if the fainter one rises 2σ above the saddle between them. The same code detects the stars for step 2.
 
   choices:
+  - name: Our own r coadd from our masked exposures
+    why: and not MegaPipe's delivered r coadd, which was stacked before our masks and readout-pickup subtraction exist
+      and kept satellite trails, readout stripes, and clipped star cores.
+    checks:
+    - uses:
+        rule: tile_photometry
+        name: detection_package/coadd_r.py::coadd_r_tile
   - name: Separate filters for detection and segmentation
     why: and not a single round filter, with which the faintest objects would be preferentially oriented relative
       to the PSF.
@@ -415,8 +422,9 @@ steps:
         file: src/shapepipe/modules/ngmix_package/per_image_detection.py
         text: NSIG_RISE = 3\.0
   takes:
-  - what: the r coadd
-    steps: []
+  - what: our masked r exposures
+    steps:
+    - masks
   - what: the PSF of its exposures
     steps:
     - psf
@@ -429,6 +437,7 @@ steps:
   rules:
   - tile_photometry
   files:
+  - src/shapepipe/modules/detection_package/coadd_r.py
   - src/shapepipe/utilities/detection.py
   - src/shapepipe/modules/detection_package/detection.py
   - src/shapepipe/modules/detection_package/choice.py
@@ -439,7 +448,7 @@ steps:
     href: explainers/metadetection.html
   - name: Reasons for a new catalog
     href: explainers/new-catalog.html
-  read_at: 15a034c3a
+  read_at: 179cfb7e5
   checks:
   - runs:
       rule: tile_photometry

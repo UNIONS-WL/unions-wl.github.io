@@ -8,12 +8,12 @@
   "alt": "Layout of the 40 MegaCam CCDs with cream line segments showing the smooth focal-plane variation of the fitted PSF ellipticity across the mosaic."
  },
  "detect": {
-  "caption": "The same patch on the r coadd, with the outlines of the detected objects. The coadd was made elsewhere and holds a remnant of the trail, and parts of it are detected. Step 6 no longer finds them.",
-  "alt": "Night-toned r-band coadd cutout of the 40-arcsecond patch with light-blue outlines drawn around each detected galaxy, star, and split pair."
+  "caption": "The same patch on our own r coadd, stacked from the masked exposures, with the outlines of the detected objects. The trail is gone.",
+  "alt": "Night-toned r-band coadd cutout of the 40-arcsecond patch with light-blue outlines drawn around each detected galaxy, star, and split pair, free of the satellite trail."
  },
  "photometry": {
-  "caption": "The patch in color, from g (Subaru), r (CFHT) and z (Subaru). The remnant of the trail is green because it is in r alone.",
-  "alt": "Color astronomical image of the 40-arcsecond patch built from g, r, and z coadds, showing blue, golden, and red galaxies and stars against a dark sky."
+  "caption": "The patch in color, from g (Subaru), r (our own stack) and z (Subaru). The trail is gone.",
+  "alt": "Color astronomical image of the 40-arcsecond patch built from g, r, and z coadds, showing blue, golden, and red galaxies and stars against a dark sky, free of the satellite trail."
  },
  "photoz": {
   "caption": "A galaxy of r = 22.7 in the patch. Above are its fluxes in u, g, r, i and z with the best template, and below is the probability of its redshift, 0.66 ± 0.05.",
