@@ -7,7 +7,10 @@ Calls the Paper II plotting utilities and layout functions in
 `sp_validation/papers/non_tomographic/bmodes/scripts/` directly so the site
 uses the exact same figures as the B-mode paper.
 
-    uv run tools/pages/data/bmode_paper_plots.py <bmodes_paper_extra.json> [sp_validation_dir]
+    uv run tools/pages/data/bmode_paper_plots.py <bmodes_paper_extra.json> [version] [paper_plots.json]
+
+The version names the new catalog in the plots (default survey-2). With paper_plots.json, which the 3x2pt seat's
+`paper_plots.py export` writes, the new catalog's curves are its entry "last".
 """
 import json
 import sys
@@ -24,7 +27,8 @@ import seaborn as sns
 here = Path(__file__).parent
 site = here.parents[2]
 extra_path = Path(sys.argv[1])
-spv_dir = Path(sys.argv[2]) if len(sys.argv) > 2 else Path("/mnt/cail/repos/sp_validation")
+version = sys.argv[2] if len(sys.argv) > 2 else "survey-2"
+spv_dir = Path("/mnt/cail/repos/sp_validation")
 scripts_dir = spv_dir / "papers/non_tomographic/bmodes/scripts"
 sys.path.insert(0, str(scripts_dir))
 # Only the pure-matplotlib plotting functions are called; avoid requiring sacc/treecorr on the web-build host.
@@ -54,6 +58,8 @@ from plotting_utils import (  # noqa: E402
 plt.style.use(PAPER_MPLSTYLE)
 
 raw = json.loads(extra_path.read_text())
+if len(sys.argv) > 3:
+    raw["new_r245"] = json.loads(Path(sys.argv[3]).read_text())["last"]
 out_dir = site / "explainers"
 
 BOX_STYLE = {
@@ -67,7 +73,7 @@ BOX_STYLE = {
 STYLES = {
     "v201_all": dict(label="v2.0.1", marker="s", fillstyle="full", alpha=1.0),
     "v201_r245": dict(label=r"v2.0.1 ($r<24.5$)", marker="D", fillstyle="none", alpha=0.85),
-    "new_r245": dict(label=r"survey-2 ($r<24.5$)", marker="o", fillstyle="full", alpha=1.0),
+    "new_r245": dict(label=version + " ($r<24.5$)", marker="o", fillstyle="full", alpha=1.0),
     "v201_whole": dict(label="v2.0.1 (whole survey)", marker="^", fillstyle="none", alpha=0.95),
 }
 PALETTE = sns.husl_palette(4, l=0.4)
@@ -291,7 +297,7 @@ def pte_grid(vec, cov, n_samples):
 
 
 def make_pte_heatmaps():
-    # Harmonic Cl^BB PTE heatmaps (3 panels: v2.0.1 same tiles, survey-2 same tiles, v2.0.1 whole survey)
+    # Harmonic Cl^BB PTE heatmaps (3 panels: v2.0.1 same tiles, new catalog same tiles, v2.0.1 whole survey)
     vers = ["v201_all", "new_r245", "v201_whole"]
     ell_all = np.asarray(raw["new_r245"]["ell"], float)
     keep = (ell_all >= 80.0) & (ell_all <= 4000.0)
@@ -312,7 +318,7 @@ def make_pte_heatmaps():
     plt.close(fig)
     print("wrote", out_dir / "bmodes-cl-pte-matrices.png")
 
-    # Configuration-space Pure-B PTE heatmaps (2 rows x 2 cols: v2.0.1 same tiles vs survey-2 same tiles)
+    # Configuration-space Pure-B PTE heatmaps (2 rows x 2 cols: v2.0.1 same tiles vs new catalog same tiles)
     theta = np.asarray(raw["new_r245"]["theta"], float)
     edges = np.geomspace(1.0, 250.0, 21)
     fid_start = int(np.argmin(np.abs(edges[:-1] - 12.0)))
@@ -320,7 +326,7 @@ def make_pte_heatmaps():
     fig = plt.figure(figsize=(5.6, 5.2))
     gs = fig.add_gridspec(2, 2, wspace=0.05, hspace=0.06, left=0.11, right=0.86, bottom=0.11, top=0.95)
     im = None
-    for row, (k, short) in enumerate((("v201_all", "v2.0.1"), ("new_r245", "survey-2"))):
+    for row, (k, short) in enumerate((("v201_all", "v2.0.1"), ("new_r245", version))):
         for col, (q, sym) in enumerate((("xip_B", r"\xi_+^{\mathrm{B}}"), ("xim_B", r"\xi_-^{\mathrm{B}}"))):
             ax = fig.add_subplot(gs[row, col])
             b = raw[k][q]
