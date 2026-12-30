@@ -454,7 +454,7 @@ steps:
     note: The folder is called `tractor_package`. The original Tractor is not loaded.
   before: PhotoPipe, run outside this pipeline
   text: |
-    Each object has one galaxy profile, common to all bands, which is convolved with the PSF of each band. Close neighbors are fitted jointly, so that overlapping light is counted only once. This is the method of Tractor, which we reimplemented to run on CPUs and GPUs.
+    Each object has one galaxy profile, common to all bands, which is convolved with the PSF of each band. Real galaxies are often redder in the center, so the profile is an approximation. It affects the total fluxes, but not the redshift bins, whose colors come from the same aperture in every band (step 7). Close neighbors are fitted jointly, so that overlapping light is counted only once. This is the method of Tractor, which we reimplemented to run on CPUs and GPUs.
 
     Each tile sets its own zero points from the colors of its single Gaia stars. The model is fitted once, on the original coadds. Fluxes that enter a redshift are remeasured on every sheared image in step 7.
   choices:
@@ -574,9 +574,9 @@ steps:
     note: '`frostz_package` is a version of frostz inside ShapePipe.'
   before: none
   text: |
-    The fluxes of each object, corrected for Galactic extinction, are compared with a library of galaxy templates. This yields a probability for every redshift and type. The library was trained on our own fluxes of galaxies with public spectroscopic redshifts. The method is that of frostz, by Calum Murray.
+    The fluxes of each object in all bands that exist there, up to u, g, r, i and z, are corrected for Galactic extinction and compared with a library of galaxy templates. This yields a probability for every redshift and type. The library was trained on our own fluxes of galaxies with public spectroscopic redshifts. The method is that of frostz, by Calum Murray.
 
-    The same fit gives each galaxy's spectral energy distribution within the r and g bands, the color that the PSF of step 2 requires. A galaxy with too few bands gets the average color at its magnitude. The pipeline defines no redshift bins; the 3×2pt analysis does.
+    The same fit gives the color at which each galaxy's PSF is evaluated. Shapes are measured in r, g and z, and the PSF depends on color mainly in r and g, so the fit reports the mean wavelength of the galaxy's light within these two bands. A galaxy with too few bands gets the average color at its magnitude. The pipeline defines no redshift bins; the 3×2pt analysis does.
   choices:
   - name: Redshift and PSF color come from one fit
     why: and not from PhotoPipe, so that both are based on our own fluxes.
