@@ -187,9 +187,9 @@ steps:
   text: |
     PSF errors propagate into the shear. We fit one model to the pixels of the stars on all CCDs of an exposure. The PSF varies smoothly across the focal plane, so a CCD with few stars benefits from stars on neighboring CCDs. The model has a brightness term, because bright stars appear broader on the detector (the brighter-fatter effect), and a color term, because the atmosphere and optics spread blue and red light differently. Galaxies are fainter than these stars and have different colors.
 
-    The candidates are stars that we detect on each exposure ourselves, at r = 18 to 23 with S/N at least 20, within 18% of the size of the bright stars, and more than 2.5″ from any other detection. Gaia DR4 binaries, galaxy candidates, and pairs within 2″ are excluded.
+    The stars are chosen in two steps, from what we detect on the exposure itself. First come the stars that Gaia DR4 shows to be single, at r = 18 to 22.5, with the size of a star and no other detection within 4″. A first PSF is fitted to them. Then every other object the size of a star, at r = 18 to 23, with S/N above 20 and no detection within 2.5″, is compared with this PSF at its own position: in size, ellipticity and pixels. Those that agree are fitted too, up to 200 stars on each CCD. Gaia's binaries stay out.
 
-    Isolated Gaia DR4 certain single stars (r = 18 to 22.5, within 12% of the bright-star size, and more than 4″ from any other detection) anchor a first PSF fit. Remaining candidates are vetted against that local PSF in size, ellipticity, and magnitude-calibrated pixel residual, keeping up to 200 stars per CCD (golden stars first). In the final fit, added stars carry one free per-magnitude-bin size offset per exposure so golden single stars anchor the PSF size zero point while added stars constrain spatial size and shape variation. CCDs with fewer than 5 isolated golden training stars fall back to single-pass selection (r = 18 to 22.5, non-single stars for shape alone).
+    A few close pairs and compact galaxies agree with the first PSF as well, and would make the final one too large. So the certain single stars alone set its size. The added stars get an offset in size for each magnitude bin, which the fit finds, and constrain the shape of the PSF and how its size changes over the field of view. With them the errors of the PSF's shape, ρ₁ at 1 to 5′, are 14% smaller than with certain single stars alone. A CCD with fewer than five certain stars takes every star on the stellar locus down to r = 22.5 instead.
 
     A second fit reserves a tenth of the single stars, and a CCD whose reserved stars disagree with the model is rejected. The star catalog keeps, for every reserved star and every candidate that the fit leaves out, the second and fourth moments of the star and of the PSF model at its position, with its magnitude and position. It also keeps the fitted stars, each with the change of the model when that star is left out. The PSF models themselves are kept as well. The astrometry of each CCD is refit to Gaia at the epoch of the exposure.
 
@@ -222,8 +222,9 @@ steps:
     - has:
         file: src/shapepipe/modules/jax_psf_package/gp_kernel.py
         text: holding ``\(bf_g1, bf_g2\)`` at zero
-  - name: Golden-seeded PSF star selection to r = 23
-    why: so isolated Gaia DR4 certain single stars anchor the PSF size while fainter vetted stars to r = 23 constrain its spatial variation across each CCD.
+  - name: Certain single stars first, then every star that agrees with them
+    why: and not only the certain ones, which are half of the stars. DES Y6 adds its fainter stars by size and color;
+      for us a cut in color would cost a third of the stars.
     checks:
     - ini:
         file: config_exp_jax_psf.ini
