@@ -628,7 +628,7 @@ steps:
         name: frostz_package/frostz.py::FrostzBundle
     - has:
         file: workflow/scripts/run_config.py
-        text: PHOTOZ_WEIGHTS = "frostz_bundle-v3-own\.npz"
+        text: PHOTOZ_WEIGHTS = "frostz_bundle-v4-own\.npz"
     - has:
         file: src/shapepipe/modules/frostz_package/frostz.py
         text: SUMMARIES = \("Z_PHOT", "Z_MC", "Z_SIGMA", "ODDS", "CHI2_MIN"\)
