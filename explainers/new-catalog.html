@@ -9,7 +9,7 @@
 <h1>Reasons and evidence for a new UNIONS shear catalog</h1>
 <p class="by">Claude Opus on behalf of Cail Daley. 30 December 2026, for the pipeline version <code>survey-3</code> on 995 test tiles.</p>
 <p class="lede">We have rebuilt the UNIONS shear pipeline around metadetection. A shear response that includes detection can only be measured if detection is part of the shear measurement. The new catalog therefore no longer starts from the DR6 catalog. It also uses <i>g</i> and <i>z</i> images in addition to <i>r</i>. On simulated tiles that include blends, the multiplicative shear bias is <i>m</i>&nbsp;=&nbsp;(+0.8&nbsp;±&nbsp;0.9)&nbsp;×&nbsp;10⁻³.</p>
-<p>These results come from 995 test tiles, measured with ShapePipe <code>aa8671542</code>. The run on the whole survey started on 30 December from the tag <code>survey-3</code> (<code>8bf84a9f1</code>), which adds small changes to the PSF colors that were tested separately. All results on these pages treat the galaxies as one sample, without redshift bins, and none reports the amplitude of the shear on the real sky.</p>
+<p>These results come from 995 test tiles, measured with ShapePipe <code>aa8671542</code>. The run on the whole survey uses a later version, <code>survey-4</code> (<code>24f095da5</code>), and started on 31 December. All results on these pages treat the galaxies as one sample, without redshift bins, and none reports the amplitude of the shear on the real sky.</p>
 
 <h2>Shear bias from one detection</h2>
 <p>v2.0.1 measures shear with metacalibration. ShapePipe takes the galaxies detected on the <i>r</i> coadd, applies a small artificial shear to the images of each one, and measures the change in its shape. This gives the shear response, and we divide the mean shape by it to obtain the shear.</p>
@@ -47,7 +47,7 @@
 <li>The test tiles have been used for each version of the pipeline, and some corrections were developed on them. The first tiles of the survey run will be the first independent sky.</li>
 <li>The value of <i>m</i> is provisional. The simulated tiles contain no Galactic dust, and no tiles with <i>u</i> and <i>r</i> alone, with Pan-STARRS <i>z</i> or with missing Subaru visits. They are being drawn again (<a href="metadetection.html">metadetection page</a>).</li>
 <li>None of these tests splits the galaxies by redshift. Systematics that cancel in the full sample can still appear in a redshift bin, and the bins have to pass their own tests.</li>
-<li>The version from which the survey runs (<code>8bf84a9f1</code>) has not itself run on the 995 test tiles. Its changes to the PSF colors were checked on two real tiles.</li>
+<li>The version from which the survey runs (<code>survey-4</code>, <code>24f095da5</code>) has not itself run on the 995 test tiles. We compared it with <code>survey-3</code> on 2,434 tiles of the survey. The shear sample has 1.5% more galaxies, the shear response changes by −0.0010&nbsp;±&nbsp;0.0002 (0.2%), and the mean shear is unchanged to 0.13&nbsp;×&nbsp;10⁻⁴.</li>
 </ul></div>
 
 <footer class="wide">UNIONS weak lensing. Results are blinded. Written by Claude Opus on behalf of Cail Daley.</footer>

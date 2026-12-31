@@ -1,5 +1,5 @@
 <h1>Progress of the UNIONS shear catalog</h1>
-<p class="by">Claude Opus on behalf of Cail Daley. The work is joint with Calum Murray. 30 December 2026.</p>
+<p class="by">Claude Opus on behalf of Cail Daley. The work is joint with Calum Murray. 31 December 2026.</p>
 <p class="lede">We are rebuilding the UNIONS shear catalog so that its systematic errors are small at every scale from 1 to 250′ and for blended galaxies too. The new pipeline has run on 995 test tiles, and the run on the survey has started. The <a href="pipeline.html">pipeline page</a> walks through its nine steps, whose code runs at each one, and which requested changes are in.</p>
 <h2>Goal</h2>
 <p>UNIONS has the area of a Stage III lensing survey, and its catalog should not limit what can be done with it. The first cosmic-shear analysis, on 3,500&nbsp;deg², had to leave out small and large scales because of B-modes and the PSF. We want a catalog for which such cuts are not needed.</p>
@@ -12,11 +12,12 @@
 <li><b>No B-mode is detected</b> on the test tiles between 1 and 250′. v2.0.1 has a small one on its whole area (<a href="explainers/b-modes.html">B-modes</a>).</li>
 </ul>
 <h2>Present work</h2>
-<p>The comparison with Euclid showed false detections in the light of bright stars and galaxies, and the comparison with PhotoPipe showed that our sky background varied between overlapping tiles, changing faint galaxy colors. Both are repaired. The survey itself started on 30 December from the version <code>survey-3</code>: 22,302 tiles, first on the Candide cluster.</p>
+<p>The comparison with Euclid showed false detections in the light of bright stars and galaxies, and the comparison with PhotoPipe showed that our sky background varied between overlapping tiles, changing faint galaxy colors. Both are repaired. The run on the survey's 22,302 tiles started on the Candide cluster on 30 December from the version <code>survey-3</code>, and started again on 31 December from <code>survey-4</code>. The new version stacks the <i>r</i> exposures itself, selects PSF stars down to <i>r</i>&nbsp;=&nbsp;23 and has new photometric zero points. On 2,434 tiles measured with both versions, the shear sample has 1.5% more galaxies and the mean shear is unchanged.</p>
 <h2>Next steps</h2>
-<p>The survey will start again with further improvements once they are tested; until then it runs on. A whole run takes four to five days on Candide. The first 4,000 tiles are the first sky that the pipeline has not been tested on, and they will show whether the results on the test tiles hold.</p>
+<p>All tiles should be finished around 5 January. We will measure the B-modes of the first 4,000 tiles as soon as these are done. Only 127 of them belong to the 995 test tiles, so they will show whether the B-mode result on the test tiles holds on other sky.</p>
 <h2>Log</h2>
 <dl class="log">
+<dt>31 December</dt><dd>The survey has started again from its first tile, with version <code>survey-4</code>. The run with <code>survey-3</code> ended after 3,423 tiles, which we used to check the pipeline on new sky.</dd>
 <dt>30 December</dt><dd>The explainers show the results of <code>survey-3</code> on the 995 test tiles. Compared with <code>survey-2</code>, spurious detections fall by a factor of three, the photo-<i>z</i> scatter falls from 0.0322 to 0.0300, and faint colors now agree between overlapping tiles better than PhotoPipe's in three colors and equally well, within the errors, in <i>u</i>&nbsp;−&nbsp;<i>g</i>.</dd>
 <dt>30 December</dt><dd>The survey has started on Candide. The simulated tiles will be drawn again with Galactic dust and with the bands that each real tile has.</dd>
 <dt>30 December</dt><dd>The last run of the 995 test tiles before the survey (<code>survey-3</code>) has started. It includes repairs for spurious detections in bright-object halos and for faint-galaxy colors. On 20 pairs of simulated tiles, the revised pipeline leaves the multiplicative shear bias <i>m</i> unchanged (−0.09&nbsp;±&nbsp;1.30&nbsp;×&nbsp;10⁻³ in <i>r</i> alone and −0.18&nbsp;±&nbsp;1.52&nbsp;×&nbsp;10⁻³ in <i>r</i>, <i>g</i>, and <i>z</i>).</dd>
