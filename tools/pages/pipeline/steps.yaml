@@ -565,7 +565,7 @@ steps:
   evidence:
   - name: Reasons for a new catalog
     href: explainers/new-catalog.html
-  read_at: 9a641618c
+  read_at: 00b369c97
   checks:
   - setting:
       photometry.bands: u,g,r,i,z/z2
