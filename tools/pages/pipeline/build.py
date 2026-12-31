@@ -745,7 +745,7 @@ def build(
     body = (
         "<h1>Pipeline</h1>"
         f'<p class="lede">Nine steps take UNIONS images to a calibrated shear catalog. {pictures} Choose a step to see how it works, which choices were made and what code runs.</p>'
-        '<p class="cost">A tile takes about four core-hours, a third of what v2.0.1 took, although detection and shape fits are now repeated on five images and in three bands, and five-band photometry and photo-z are included. The fits also run on GPUs. One L40S does the work of 11 CPU cores in the shape fit, 16 in the photometry and 20 to 30 in the photo-z. A whole tile finishes only 17% sooner with it, because masks, detection and file handling stay on the CPU.</p>'
+        '<p class="cost">A tile takes about four core-hours, a third of what v2.0.1 took, although detection and shape fits are now repeated on five images and in three bands, and five-band photometry and photo-z are included. The fits also run on GPUs. On Trillium (warm cache), one H100 does the work of 8 to 16 AMD EPYC 9654 cores in the PSF fit, 23 in the photometry (37 in Tractor\'s fit alone), 12 to 20 in the photo-z (16 on the sheared images) and 19 to 22 in the shape fit; on Candide, one L40S matches 11 EPYC 9335 cores in the shape fit, 16 in the photometry and 20 to 30 in the photo-z. A whole tile finishes only 18% sooner with an H100 (17% with an L40S), replacing about 2 net cores on one tile or 5 to 6 when a multi-tile shard keeps the GPU busy (about 6.7 tiles per H100-hour), because masks, detection and host work stay on the CPU.</p>'
         f"{live_html}"
         f'<div class="legend code-key wide">'
         f'<span class="code ours">{_code_svg("ours")}written for UNIONS</span>'

@@ -290,7 +290,7 @@ steps:
   evidence:
   - name: PSF explainer
     href: explainers/psf.html
-  read_at: 9a641618c
+  read_at: edd9280bf
   checks:
   - setting:
       psf_model: fitted
@@ -1174,7 +1174,7 @@ steps:
     href: explainers/psf.html
   - name: Analyses in Lightcone
     href: analyses.html
-  read_at: 51ca45c0
+  read_at: 24138a61
   checks:
   - loads:
       rule: im_generate
