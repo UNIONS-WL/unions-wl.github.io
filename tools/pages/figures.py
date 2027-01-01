@@ -114,12 +114,26 @@ def bands_m(d):
 
 def sim_real(d):
     x, W = d["sim_real"], 430
-    panel = lambda k, title, lim: f"<div><h4>{title}</h4>" + points([series("simulated over real, minus one", "new", x[k])], "simulated / real − 1  [%]", lim, f"{title}, simulated relative to real tiles",
-                                                                  x=[b.replace(" to ", "|to ") for b in x["bins"]], xlabel="r magnitude", height=310, W=W, key=False) + "</div>"
-    rows = [[b, f"{s:,}", f"{r:,}", cell(c, 1), cell(R, 1), cell(e, 1)] for b, (s, r), c, R, e in zip(x["bins"], x["per_tile"], x["count"], x["response"], x["ellipticity"])]
-    return fig('<div class="pair">' + panel("count", "Number of galaxies", (-20, 10)) + panel("response", "Shear response", (-6, 8)) + "</div>",
-               "<b>Galaxies on 100 simulated tiles relative to the real tiles that they copy,</b> with the same cuts and weights. Errors come from leaving out one pair of tiles at a time.",
-               table(["r", "per tile, simulated", "per tile, real", "number [%]", "response [%]", "rms ellipticity [%]"], rows), id="simulations-figure")
+    panels = [("r", "<i>r</i> magnitude", "r magnitude", (19, 24.5), False, range(19, 25)),
+              ("snr", "Signal-to-noise", "S/N of the shape fit", (7, 500), True, (10, 30, 100, 300)),
+              ("size", "Size", "area T of the galaxy over that of the PSF", (.2, 9), True, (.2, .5, 1, 2, 5)),
+              ("e", "Ellipticity", "ellipticity |g|", (0, .76), False, (0, .2, .4, .6)),
+              ("neighbor", "Close neighbors", "distance to the nearest detection  [arcsec]", (1.25, 8), False, range(2, 9))]
+    sim = dict(name="simulated over real, minus one", cls="new", shape="dot")
+    out = []
+    for k, title, label, lim, log, xt in panels:
+        q = x["panels"][k]
+        mid = [math.sqrt(a * b) if log else (a + b) / 2 for a, b in zip(q["edges"], q["edges"][1:])]
+        out.append(f"<div><h4>{title}</h4>" + points([series(**sim, pairs=q["ratio"], x=mid)], "shear weight, sim. / real − 1  [%]", (-45, 36), f"Shear weight on simulated over real tiles by {label}",
+                                                     xlim=lim, log=log, xticks=xt, xlabel=label, height=290, W=W, key=False, back=(q["edges"], q["share"])) + "</div>")
+    q = x["response"]
+    out.append("<div><h4>Shear response</h4>" + points([series(**sim, pairs=q["ratio"], x=[(a + b) / 2 for a, b in zip(q["edges"], q["edges"][1:])])], "response, sim. / real − 1  [%]", (-4, 6),
+                                                       "Shear response on simulated over real tiles by r magnitude", xlim=(18, 24.5), xticks=range(18, 25), xlabel="r magnitude", height=290, W=W, key=False) + "</div>")
+    rows = [[n, f"{s:,g}".replace("-", "−"), f"{r:,g}".replace("-", "−"), cell(diff, 2 if not unit else 1) + unit] for n, s, r, diff, unit in x["table"]]
+    return fig(legend([sim, dict(name="distribution of the shear weight on the real tiles", cls="band", shape="square")]) + '<div class="pair">' + "".join(out) + "</div>",
+               f"<b>Galaxies on {x['pairs']} simulated tiles relative to the real tiles that they copy,</b> at <i>r</i> &lt; 24.5 with the same cuts and weights. In the first five panels a point gives the shear weight of its bin in the simulation relative to the real tiles. "
+               "Errors come from leaving out one pair of tiles at a time. Bins with less than 0.25% of the weight are left out.",
+               table(["quantity", "simulated", "real", "difference"], rows) + f"<p>* From {x['exposures']} exposures of four pairs, which were drawn again for this purpose. All means and fractions of galaxies use the shear weights.</p>", id="simulations-figure")
 
 
 def injected(d):

@@ -30,6 +30,8 @@ def text(x, y, s, anchor="middle", cls="t"):
 
 
 def marker(shape, x, y, cls):
+    if shape == "dot":
+        return f'<circle cx="{x:.1f}" cy="{y:.1f}" r="3.6" class="m {cls}"/>'
     if shape == "square":
         return f'<rect x="{x-4.5:.1f}" y="{y-4.5:.1f}" width="9" height="9" class="m {cls}"/>'
     if shape == "diamond":
@@ -50,11 +52,12 @@ def legend(series, curves=()):
 
 
 def points(series, ylabel, ylim, alt, x=None, xlabel="", xlim=None, log=False, bands=(), height=330,
-           digits=1, rule_after=None, xticks=None, W=720, curves=(), key=True):
+           digits=1, rule_after=None, xticks=None, W=720, curves=(), key=True, back=None):
     """Points with errors against categories (`x` a list of names) or numbers (each series has its own `x`).
 
     A series is {name, cls, y, err, shape?, x?}; None leaves a point out. `bands` are (lo, hi) or
     (lo, hi, label), shaded across the plot. A point below the plot becomes an arrow with its value.
+    `back` is a histogram (edges, shares) drawn behind the points against numbers, its highest bar 45% of the plot.
     `err` is a number or (down, up). `curves` are lines {name, cls, x, y, dash?}, cut at the top of the plot; without x they are only named in the legend and a script draws them. Returns legend (unless `key` is false) and SVG.
     """
     names = x if xlim is None else None
@@ -76,6 +79,10 @@ def points(series, ylabel, ylim, alt, x=None, xlabel="", xlim=None, log=False, b
         out.append(f'<rect x="{L}" y="{sy(b[1]):.1f}" width="{pw}" height="{sy(b[0])-sy(b[1]):.1f}" class="band"/>')
         if len(b) > 2:
             out.append(text(W - R - 6, sy(b[1]) + 14, b[2], "end"))
+    if back:
+        bars = [(sx(a), sx(b), v / (sx(b) - sx(a))) for a, b, v in zip(back[0], back[0][1:], back[1])]
+        top = max(b[2] for b in bars)
+        out += [f'<rect x="{a:.1f}" y="{H-B-.45*ph*v/top:.1f}" width="{b-a:.1f}" height="{.45*ph*v/top:.1f}" class="band"/>' for a, b, v in bars]
     for v in ticks(*ylim):
         out.append(f'<line x1="{L}" x2="{W-R}" y1="{sy(v):.1f}" y2="{sy(v):.1f}" class="{"zero" if v == 0 else "grid"}"/>')
         out.append(text(L - 8, sy(v) + 4, num(v), "end"))
