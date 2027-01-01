@@ -29,8 +29,8 @@ PARTS = [
 TOPICS = [  # file, name, what the page shows
     ("metadetection.html", "Metadetection", "Repeating the detection on each sheared image removes most of the multiplicative bias, and what is left hardly depends on the selection of galaxies."),
     ("bands.html", "Bands", "Subaru <i>g</i> and <i>z</i> add 21% shear information where both exist. On simulated tiles they do not change the shear within the errors."),
-    ("psf.html", "PSF", "The median contribution of the <i>r</i> PSF to the shear correlation stays below 1% from 4 to 250′ on the test tiles (errors 1 to 3% beyond 100′). In v2.0.1 it grows to about 4%. Errors of the Subaru <i>g</i> PSF add up to 1.3%."),
-    ("b-modes.html", "B-modes", "The first 4,012 tiles of the survey pass the test of the B-modes paper, from 1 to 250′ by a wider margin than v2.0.1. A fit finds a small B-mode there, which does not recur on the next 1,667 tiles."),
+    ("psf.html", "PSF", "The new <i>r</i> PSF adds 0.1% to the shear correlation at 20 to 30′, compared with 1.5% in v2.0.1. With the PSFs of the Subaru images the sum is smaller than in v2.0.1 below 5′ but not beyond."),
+    ("b-modes.html", "B-modes", "The first 4,012 tiles of the survey pass the test of the B-modes paper, from 1 to 250′ by a wider margin than v2.0.1. A fit finds a small B-mode there, which is weaker and not significant on 3,599 other tiles, most of which have Subaru <i>z</i>."),
 ]
 MOVED = {  # an address that has been public keeps working
     "shear-catalog/index.html": "../explainers/new-catalog.html",

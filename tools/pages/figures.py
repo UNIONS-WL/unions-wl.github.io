@@ -228,10 +228,8 @@ def leak_v2(d):
 ANGLE = dict(xlim=(1, 260), log=True, xticks=(1, 3, 10, 30, 100, 250), xlabel="separation θ  [arcmin]")
 
 
-def by_angle(d, key, ylabel, ylim, alt, digits=2, whole=True, **kw):
-    s = [("v2.0.1, same tiles", "old", "square", d["psf_v2"], -4), ("new catalog", "new", "circle", d["psf_new"], 0)]
-    if whole:
-        s.insert(1, ("v2.0.1, whole survey", "old open", "square", d["psf_v2_whole"], 4))
+def by_angle(d, key, ylabel, ylim, alt, digits=2, samples=None, **kw):
+    s = samples or [("v2.0.1, same tiles", "old", "square", d["psf_v2"], -4), ("v2.0.1, whole survey", "old open", "square", d["psf_v2_whole"], 4), ("new catalog", "new", "circle", d["psf_new"], 0)]
     return points([{"name": n, "cls": c, "shape": m, "x": q["theta"], "y": [v[0] for v in q[key]],
                     "err": [v[1] if len(v) == 2 else v[1:] for v in q[key]], "dx": dx} for n, c, m, q, dx in s],
                   ylabel, ylim, alt, digits=digits, height=350, **ANGLE, **kw)
@@ -253,24 +251,25 @@ def toy_m(d):
 
 def xisys(d):
     s = lambda v: f"{v[0]:.1f} ({v[0]-v[1]:.1f} to {v[0]+v[2]:.1f})".replace("-", "−")
-    rows = [[f"{t:g}", s(a), s(b), s(c)] for t, a, b, c in zip(d["psf_new"]["theta"], d["psf_v2"]["share"], d["psf_new"]["share"], d["psf_v2_whole"]["share"])]
-    return fig(by_angle(d, "share", "share of ξ₊ from the PSF  [%]", (-2, 11.5), "Share of the shear correlation that the PSF adds, from 1 to 250 arcmin",
+    rows = [[f"{t:g}", s(a), s(b), s(c)] for t, a, b, c in zip(d["psf_new"]["theta"], d["psf_v2"]["share"], d["psf_new_all"]["share"], d["psf_new"]["share"])]
+    samples = [("v2.0.1", "old", "square", d["psf_v2"], -4), ("new catalog, PSFs of r, g and z", "new", "circle", d["psf_new_all"], 0), ("new catalog, r PSF alone", "new hollow", "circle", d["psf_new"], 4)]
+    return fig(by_angle(d, "share", "share of ξ₊ from the PSF  [%]", (-2, 11.5), "Share of the shear correlation that the PSF adds, from 1 to 250 arcmin", samples=samples,
                         curves=[{"name": "leakage and model errors as set below", "cls": "here"}])
-               + '<div class="ctls">' + slider("al", "Leakage α", -.03, .03, .0001, .0014, 4) + slider("er", "Errors of the PSF model, relative to v2.0.1", 0, 2, .05, 1, 2) + '</div><p class="set">'
-               + button("v2.0.1, one-point α", al=.0014, er=1) + button("no leakage", al=0, er=1) + button("no model errors", al=.0014, er=0) + button("leakage at our limit, 0.015", al=.015, er=0) + "</p>",
-               "<b>Contribution of the PSF to the shear correlation ξ₊ at each angle,</b> for galaxies taken as one sample. "
-               "Filled points are both catalogs on the same 992 tiles at <i>r</i> &lt; 24.5, and open points are v2.0.1 as released on its whole area. Bars hold 68%. The mean ellipticity of the PSF is subtracted, and ξ₊ is a theoretical prediction. The dashed line is the three-term model α²ρ₀ + 2αβρ₂ + β²ρ₁ from the PSF of v2.0.1 on its whole area (omitting the PSF size-error terms ρ₃ to ρ₅), and the sliders change it.",
-               table(["θ [arcmin]", "v2.0.1, same tiles [%]", "new catalog [%]", "v2.0.1, whole survey [%]"], rows), "xisys")
+               + '<div class="ctls">' + slider("al", "Leakage α", -.03, .03, .0001, .0015, 4) + slider("er", "Errors of the PSF model, relative to v2.0.1", 0, 2, .05, 1, 2) + '</div><p class="set">'
+               + button("v2.0.1, one-point α", al=.0015, er=1) + button("no leakage", al=0, er=1) + button("no model errors", al=.0015, er=0) + button("leakage at our limit, 0.015", al=.015, er=0) + "</p>",
+               "<b>Contribution of the PSF to the shear correlation ξ₊ at each angle,</b> on the survey's first 4,012 tiles, for galaxies taken as one sample. "
+               "Orange points are v2.0.1 as released. Blue points are the new catalog at <i>r</i> &lt; 24.5, filled for the PSFs of all three bands and open for the <i>r</i> PSF alone. Bars hold 68%. The mean ellipticity of the PSF is subtracted, and ξ₊ is a theoretical prediction. The dashed line is the three-term model α²ρ₀ + 2αβρ₂ + β²ρ₁ from the PSF of v2.0.1 on the same tiles (omitting the PSF size-error terms ρ₃ to ρ₅), and the sliders change it.",
+               table(["θ [arcmin]", "v2.0.1 [%]", "new catalog, r, g and z [%]", "new catalog, r alone [%]"], rows), "xisys")
 
 
 def rho1(d):
     return fig(by_angle(d, "theta_rho1", "θ × ρ₁  [10⁻⁶ arcmin]", (-2, 5), "Correlation of the errors of the PSF model from 1 to 250 arcmin"),
-               "<b>Correlation ρ₁ of the PSF model's ellipticity errors,</b> times the angle, on stars left out of the fit.")
+               "<b>Correlation ρ₁ of the ellipticity errors of the <i>r</i> PSF model,</b> times the angle, on stars left out of the fit. Filled points are both catalogs on the survey's first 4,012 tiles, and open points are v2.0.1 on its whole area.")
 
 
 def alpha(d):
     return fig(by_angle(d, "alpha", "leakage α(θ)", (-.04, .04), "Leakage of the PSF's ellipticity from 1 to 250 arcmin", digits=3),
-               "<b>Leakage α at each angle,</b> the correlation of the galaxies' shapes with the PSF's ellipticity over that of the PSF's ellipticity with itself.")
+               "<b>Leakage α of the <i>r</i> PSF at each angle,</b> on the same tiles as the previous figure. It is the correlation of the galaxies' shapes with the PSF's ellipticity over that of the PSF's ellipticity with itself.")
 
 
 def color(d):
@@ -278,7 +277,7 @@ def color(d):
          for n, c, m, q in (("v2.0.1", "old", "square", d["color_v2"]), ("new catalog", "new", "circle", d["color_new"]))]
     return fig(points(s, "leakage α of the r PSF", (-.03, .05), "Leakage of the r PSF by color of the galaxy", xlim=(0, 2.3), xticks=(0, .5, 1, 1.5, 2),
                       xlabel="g − i of the galaxies", digits=3, height=300),
-               "<b>Leakage by color of the galaxies,</b> on the same tiles. The bins in color are not matched in magnitude or size.")
+               "<b>Leakage of the <i>r</i> PSF by color of the galaxies,</b> on the same 992 test tiles. The bins in color are not matched in magnitude or size.")
 
 
 def leak_g(d):
@@ -333,7 +332,7 @@ def evidence(d):
         ["Shape-noise power σ²/<i>n</i><sub>eff</sub>, <i>r</i> &lt; 24.5", f"{q['gain']} times smaller than in v2.0.1 ({q['n']} against {q['n_v2']} galaxies per arcmin², σ = {q['sigma']} against {q['sigma_v2']})", f"{q['tiles']:,} survey tiles, {d['version']}", "none was set", '<a href="#precision">precision</a>'],
         ["B-modes of the first survey tiles, 1 to 250′", f"lowest of six PTEs: {lowest(d)} (v2.0.1 on the same tiles: {lowest(d, 1)}, v2.0.0: {lowest(d, 0)})", f"{s['tiles']:,} survey tiles, {d['version']}", "not below 0.003 to 0.007, the 5th percentile for catalogs without B-modes (test of the B-modes paper, limit from the test tiles)", V],
         ["Smooth B-mode fitted to the same tiles, amplitude <i>A</i>", f"{cell(s['additive'], 2)} (<i>p</i> = 0.0023); v2.0.1 on the same tiles: {cell(s['additive_v201'], 2)}", f"{s['tiles']:,} survey tiles, {d['version']}", "no separate limit; it causes our earlier test to fail at 5% (<i>p</i> = 0.0075)", V],
-        ["The same B-mode on the next 1,667 tiles, power in 10⁻¹²", "−2.4 ± 2.5 (first tiles: 7.2 ± 1.6; all 5,679 tiles: 4.4 ± 1.3, of which known errors contribute 2.4)", f"1,667 further survey tiles, {d['version']}", "no limit; expected beforehand: 7.7 if the B-mode is real, 2 if only the known PSF errors are", V],
+        ["The same B-mode on 3,599 other tiles, most of them with Subaru <i>z</i>, power in 10⁻¹²", "1.1 ± 1.7 (first tiles: 5.9 ± 1.6; all tiles: 4.0 ± 1.2, of which PSF errors contribute 1.4), without galaxies on displaced Subaru <i>g</i> chips", f"3,599 further tiles, {d['version']}", "no limit; expected beforehand on the first 1,667 of them: 7.7 if the B-mode is real, 2 if only the known PSF errors are", V],
         ["Difference of the B-modes between two versions, 1 to 12′", miss("<i>p</i> ≈ 0.001"), "992 test tiles, survey-3 and survey-2", "<i>p</i> &gt; 0.005", V],
         ["Shear bias <i>m</i>, blends included", miss(f"({cell(d['m']['all'], 2)}) × 10⁻³"), f"{pairs}, {d['version']}", "within two standard errors of 0", M],
         ["Difference in <i>m</i>, one detection minus metadetection", f"({cell(d['once_candide']['diff'], 1)}) × 10⁻³ ({cell(d['once_candide']['once'], 1)} vs {cell(d['once_candide']['every'], 1)})", "10 simulated pairs, <i>r</i> alone", "difference &gt; 3σ below 0, error &lt; 3 × 10⁻³, |<i>m</i><sub>meta</sub>| &lt; |<i>m</i><sub>once</sub>|/2 and &lt; 2σ", M],
@@ -344,9 +343,9 @@ def evidence(d):
         ["Leakage of the <i>r</i> PSF, <i>r</i> &lt; 24.5", cell(k["leak_r"], 4), f"{k['tiles']} survey tiles, {d['version']}", "|α| &lt; 0.015", P],
         ["Leakage of the <i>g</i> PSF, <i>r</i> &gt; 24.5", miss(cell(d["leak"]["faint_r_z_g"][2], 3)), f"{d['test']['tiles']} test tiles, {d['test']['version']}", "|α| &lt; 0.015", P],
         ["Residual of the <i>r</i> PSF area at held-out stars", f"{cell(k['area'], 3)}%", f"{k['tiles']} survey tiles, {d['version']}", "0.25%", P],
-        ["Contribution of the <i>r</i> PSF to ξ₊, 20 to 30′", "0.3% (−0.1 to 0.8%)", test, "none for this range; 1.3% in v2.0.1 (1.0 to 2.6%, depending on the weights of the stars)", P],
-        ["Contribution of the <i>r</i> PSF to ξ₊, 83 to 250′", "0.2% (−0.2 to 1.5%)", test, "10%; 1.9% in v2.0.1", P],
-        ["Contribution of errors of the Subaru <i>g</i> PSF to ξ₊", "0.5% at 12 to 83′, 1.3% at 83 to 250′", f"3,233 survey tiles, {d['version']}", "none was set", '<a href="psf.html#subaru">PSF</a>'],
+        ["Contribution of the <i>r</i> PSF to ξ₊, 20 to 30′", "0.1% (−0.1 to 0.3%); v2.0.1 on the same tiles: 1.5% (0.5 to 3.1%, depending on the weights of the stars)", f"{s['tiles']:,} survey tiles, {d['version']}", "none for this range", P],
+        ["Contribution of the PSFs of <i>r</i>, <i>g</i> and <i>z</i> to ξ₊, 1 to 5′", "2.4% (2.1 to 2.7%); v2.0.1: 4.2%", f"{s['tiles']:,} survey tiles, {d['version']}", "none for this range", '<a href="psf.html#by-angle">PSF</a>'],
+        ["The same at 12 to 83′ and at 83 to 250′", "2.1% (1.6 to 2.8%) and 4.5% (3.2 to 6.3%); v2.0.1: 1.7% and 2.5%", f"{s['tiles']:,} survey tiles, {d['version']}", "10% at 83 to 250′", '<a href="psf.html#by-angle">PSF</a>'],
         ["Euclid galaxies detected, <i>r</i> &lt; 24.5", f"{cell(d['euclid']['found_245'], 1)[1:]}%", euclid, "no more than 0.5 percentage points below the DR6 catalog’s 88.4%", C],
         ["Detections without an entry in Euclid's catalog, <i>r</i> &lt; 24.5", miss(f"{cell(d['euclid']['nothing_245'], 2)[1:]}%"), euclid, f"at most 0.5 percentage points above the DR6 catalog’s {d['dr6']['nothing_245'][0]:.2f}%", C],
         ["Spurious detections (also without a source in Euclid's VIS image), <i>r</i> &lt; 24.5", f"{cell(d['euclid']['empty_245'], 2)[1:]}%", euclid, f"none fixed in advance; the DR6 catalog has {d['dr6']['empty_245'][0]:.2f}%", C],

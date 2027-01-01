@@ -1,8 +1,8 @@
 """Put the PSF by angle, and by color where the file has it, measured on the same tiles, into fixed.json (v2.0.1) and <version>.json (new catalog).
 
-    python tools/pages/data/psf_by_angle.py <FILE> <version>
+    python tools/pages/data/psf_by_angle.py <FILE> <version> [ALL_BANDS]
 
-FILE is by_scale.json or data.json of the note unions/the-case-for-the-new-catalog/psf-leakage-on-the-same-sky.
+FILE is by_scale.json or data.json of the note unions/the-case-for-the-new-catalog/psf-leakage-on-the-same-sky, and ALL_BANDS its all_bands.json, the contribution of the r, g and z PSFs together.
 """
 import json
 import sys
@@ -44,8 +44,12 @@ def put(file, **new):
     f.write_text(json.dumps(json.loads(f.read_text()) | new, ensure_ascii=False, indent=1) + "\n")
 
 
-put("fixed.json", psf_v2=curves("v201_sky"), psf_v2_whole=curves("v201_whole_sky"), psf_terms=terms("v201_whole_sky"))
+put("fixed.json", psf_v2=curves("v201_sky"), psf_v2_whole=curves("v201_whole_sky"), psf_terms=terms("v201_sky"))
 put(f"{sys.argv[2]}.json", psf_new=curves("new_sky"))
+if len(sys.argv) > 3:
+    b = json.loads(Path(sys.argv[3]).read_text())
+    share = [[float(f"{v:.3g}") for v in (m, m - lo, hi - m)] for lo, m, hi in zip(*b["percent"]["r, g and z"]["quantiles_16_50_84"])]
+    put(f"{sys.argv[2]}.json", psf_new_all=dict(theta=[float(f"{t:.3g}") for t in b["theta"]], share=share))
 if "color" in d:
     put("fixed.json", color_v2=color("v2.0.1, r < 24.5"))
     put(f"{sys.argv[2]}.json", color_new=color("new, r < 24.5"))
