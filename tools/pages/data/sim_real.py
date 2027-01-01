@@ -1,9 +1,11 @@
 """How the simulated tiles differ from the real tiles that they copy, into the data file of a version.
 
-    python3 tools/pages/data/sim_real.py RESULTS [survey-4]
+    python3 tools/pages/data/sim_real.py RESULTS REWEIGHTING [survey-4]
 
 RESULTS holds galaxy_populations.json, star_psf.json and image_exposure.json, which sp_validation.image_sims.validate
 writes from pairs of simulated tiles and their real ones (unions/narcissus/show-our-simulations-against).
+REWEIGHTING is reweighting.json of unions/the-case-for-the-new-catalog/m-when-the-simulated-sky-is-wrong: how far m moves when
+the simulated galaxies get the real mix.
 """
 import json
 import sys
@@ -11,7 +13,7 @@ from pathlib import Path
 
 here = Path(__file__).parent
 results = Path(sys.argv[1])
-f = here / f"{sys.argv[2] if len(sys.argv) > 2 else 'survey-4'}.json"
+f = here / f"{sys.argv[3] if len(sys.argv) > 3 else 'survey-4'}.json"
 g, s, i = (json.loads((results / f"{n}.json").read_text()) for n in ("galaxy_populations", "star_psf", "image_exposure"))
 
 LEAST = .25  # a bin with less than this share of the shear weight, in percent, is left out
@@ -65,5 +67,10 @@ out = dict(
         row("masked area [%]", im["masked_fraction"], 1, 100),
         *(row(n, px[k], *a) for n, k, *a in (("cosmic rays per chip in 150 s*", "cr_per_ccd_150s", 0), ("dead pixels [%]*", "dead_frac", 3, 100), ("saturated pixels [%]*", "sat_frac", 3, 100), ("light in the spikes of bright stars [10⁻⁶]*", "spike_excess", 2, 1e6))),
     ])
+shifts = {v["property"]: v for v in json.loads(Path(sys.argv[2]).read_text())["pairs_10"]["shifts_20way_cell_labels"]}
+NAMES = {"r magnitude": "r magnitude", "T/T_PSF": "size", "detected neighbor (<2, 2-4, >=4; gz)": "close|neighbors", "rms |g| (by T/T_PSF bin)": "ellipticity", "combined: r + T/T_PSF + neighbor + |g|": "all four|together",
+         "combined: S/N + T/T_PSF + neighbor + |g|": "S/N, size, neighbors and ellipticity", "combined: r + S/N + T/T_PSF + nn + |g|": "all four and S/N"}
+pair = lambda v: [round(v["val"], 2), round(v["err_tot"], 2)]
+out["shift"] = dict(names=list(NAMES.values()), **{k: [pair(shifts[n][k]) for n in NAMES] for k in ("once", "meta", "diff")})
 f.write_text(json.dumps(json.loads(f.read_text()) | dict(sim_real=out), ensure_ascii=False, indent=1) + "\n")
 print(json.dumps({k: out[k] for k in ("all", "psf", "table")}, ensure_ascii=False, indent=1))

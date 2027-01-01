@@ -136,6 +136,15 @@ def sim_real(d):
                table(["quantity", "simulated", "real", "difference"], rows) + f"<p>* From {x['exposures']} exposures of four pairs, which were drawn again for this purpose. All means and fractions of galaxies use the shear weights.</p>", id="simulations-figure")
 
 
+def m_shift(d):
+    x, n = d["sim_real"]["shift"], 5
+    s = [series("one detection", "old", x["once"][:n], shape="square"), series("metadetection", "new", x["meta"][:n])]
+    return fig(points(s, "shift of m  [10⁻³]", (-7, 7), "Shift of the shear bias when the simulated galaxies get the real mix, for one detection and metadetection", x=x["names"][:n], bands=[(-6, 6, "allowed for differences between the skies")],
+                      xlabel="property in which the simulated galaxies get the real mix", rule_after=3, height=320, digits=2),
+               "<b>Shift of <i>m</i> when the simulated galaxies are weighted to the real mix,</b> on ten pairs of simulated tiles in <i>r</i>. The mix comes from the 100 tiles of the figure above. Errors include those of the mix.",
+               table(["property", "one detection [10⁻³]", "metadetection [10⁻³]", "paired difference [10⁻³]"], [[a.replace("|", " "), *(cell(x[k][i], 2) for k in ("once", "meta", "diff"))] for i, a in enumerate(x["names"])]), id="shift")
+
+
 def injected(d):
     x = d["injected"]
     return fig(points([series("real minus simulated", "new", x["diff"])], "Δm, real − simulated  [10⁻³]", (-16, 20), "Difference in shear bias between galaxies added to real and to simulated images",
@@ -324,4 +333,4 @@ def evidence(d):
     return table(["test", "result", "measured on", "limit", "details"], rows)
 
 
-FIGURES = {f.__name__: f for f in (toy_m, once, once_short, once_candide, m, m_cuts, paper_ptes, bands_m, sim_real, injected, gain, bands_map, excess, leak, leak_v2, xisys, rho1, alpha, color, leak_g, cosebis, pure, power, euclid)}
+FIGURES = {f.__name__: f for f in (toy_m, once, once_short, once_candide, m, m_cuts, m_shift, paper_ptes, bands_m, sim_real, injected, gain, bands_map, excess, leak, leak_v2, xisys, rho1, alpha, color, leak_g, cosebis, pure, power, euclid)}
