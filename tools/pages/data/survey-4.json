@@ -277,6 +277,39 @@
   "additive": [
    0.33,
    0.11
+  ],
+  "p_real": 0.0036,
+  "tests": [
+   [
+    "COSEBIs, modes 1 to 6",
+    0.16,
+    0.037
+   ],
+   [
+    "COSEBIs, modes 1 to 20",
+    0.36,
+    0.14
+   ],
+   [
+    "ξ<sub>+</sub><sup>B</sup>",
+    0.24,
+    0.23
+   ],
+   [
+    "ξ<sub>−</sub><sup>B</sup>",
+    0.12,
+    0.033
+   ],
+   [
+    "ξ<sub>+</sub><sup>B</sup> and ξ<sub>−</sub><sup>B</sup> together",
+    0.11,
+    0.06
+   ],
+   [
+    "<i>C</i><sub>ℓ</sub><sup>BB</sup>",
+    0.41,
+    0.24
+   ]
   ]
  },
  "psf_survey": {
@@ -1104,7 +1137,8 @@
   "unlisted_weight": [
    0.93,
    0.04
-  ]
+  ],
+  "density": 16.1
  },
  "psf_new": {
   "theta": [
@@ -1878,5 +1912,14 @@
     1.1
    ]
   ]
+ },
+ "precision": {
+  "source": "candide:/n23data1/cdaley/3x2pt/bmodes-4000/versions/{s4_r245,v201}/same_sky/sample.json",
+  "tiles": 4012,
+  "n": 12.1,
+  "sigma": 0.25,
+  "n_v2": 7.3,
+  "sigma_v2": 0.29,
+  "gain": 2.2
  }
 }

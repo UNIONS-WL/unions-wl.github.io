@@ -73,6 +73,22 @@ def m(d):
                table(["magnitude", "<i>m</i> [10⁻³]"], [[b.replace("|", ", "), cell(p, 2)] for b, p in zip(x["bins"], x["rgz"])]))
 
 
+def m_cuts(d):
+    c, W = d["m_cuts"], 430
+    s = lambda k: [series("one detection", "old", c["once_" + k], x=c["snr"], shape="square"), series("metadetection", "new", c["every_" + k], x=c["snr"])]
+    panel = lambda k, title: f"<div><h4>{title}</h4>" + points(s(k), "m  [10⁻³]", (-34, 6), f"Shear bias against the lower limit in S/N, {title}", xlim=(4, 16), xticks=c["snr"], xlabel="lower limit in S/N", height=320, W=W, key=False) + "</div>"
+    rows = [[n, *(cell(c[k][i], 1) for k in ("once_des", "every_des", "once_score", "every_score"))] for i, n in enumerate(c["snr"])]
+    return fig(legend(s("des")) + '<div class="pair">' + panel("des", "Weights by S/N and size, as in v2.0.1") + panel("score", "Weights of the new catalog") + "</div>",
+               f"<b>Multiplicative bias as a function of the lower S/N limit,</b> on {c['tiles']} simulated tiles in <i>r</i>, for galaxies with more than 0.4 times the area of the PSF. "
+               "The errors, 0.8 to 1.1 × 10⁻³, are about as large as the symbols. All points of a method use the same tiles, so the difference between successive points has a smaller uncertainty, 0.5 to 1.0 × 10⁻³.",
+               table(["S/N above", "one detection, weights as in v2.0.1", "metadetection, weights as in v2.0.1", "one detection, new weights", "metadetection, new weights"], rows))
+
+
+def paper_ptes(d):
+    s = d["bmodes_survey"]
+    return table(["statistic", "PTE, 1 to 250′", "PTE, 12 to 83′"], [[n, f"{a:.2f}", f"{b:.3f}" if b < .1 else f"{b:.2f}"] for n, a, b in s["tests"]])
+
+
 def bands_m(d):
     x = d["m_bands"]
     s = [series("r, g and z", "new", x["rgz"]), series("r alone", "grey", x["ronly"], shape="square")]
@@ -97,7 +113,7 @@ def injected(d):
     x = d["injected"]
     return fig(points([series("real minus simulated", "new", x["diff"])], "Δm, real − simulated  [10⁻³]", (-16, 20), "Difference in shear bias between galaxies added to real and to simulated images",
                       x=x["names"], rule_after=3, height=310),
-               "<b>Difference in <i>m</i> of the same sheared galaxies added to real images and to their simulated copies.</b> The first four points use 61 tiles in <i>r</i> alone, and points two to four use a fixed list of galaxies that are found in both. The last two use 31 other tiles in <i>r</i>, <i>g</i> and <i>z</i>.",
+               "<b>Difference in <i>m</i> between the same sheared galaxies injected into real images and into their simulated copies.</b> The first four points use 61 tiles in <i>r</i> alone, and points two to four use a fixed list of galaxies detected in both. Galaxies injected within 1.5″ of a brighter one are excluded. The last two points use 31 other tiles in <i>r</i>, <i>g</i> and <i>z</i>.",
                table(["sample", "real − simulated [10⁻³]"], [[a.replace("|", ", "), cell(v, 1)] for a, v in zip(x["names"], x["diff"])]))
 
 
@@ -252,31 +268,36 @@ def script_data(d, page):
 
 
 def evidence(d):
-    b, s, k = d["bmodes"], d["bmodes_survey"], d["psf_survey"]
+    b, s, k, q = d["bmodes"], d["bmodes_survey"], d["psf_survey"], d["precision"]
     miss = lambda x: f"<b>{x}, misses limit</b>"
     M, B, P, V, C = ('<a href="%s">%s</a>' % x for x in (("metadetection.html", "metadetection"), ("bands.html", "bands"), ("psf.html", "PSF"), ("b-modes.html", "B-modes"), ("#comparison", "comparison")))
     test, pairs, euclid = f"992 test tiles, {d['test']['version']}", f"{d['m']['pairs']} simulated pairs", "26 test tiles, survey-3"
     rows = [
-        ["B-modes of the first survey tiles, 1 to 250′", f"lowest of six PTEs: {s['pte']}", f"{s['tiles']:,} survey tiles, {d['version']}", "not below 0.003 to 0.007, where 5% of catalogs without B-modes lie (B-modes paper)", V],
-        ["Smooth B-mode fitted to the same tiles, amplitude <i>A</i>", f"{cell(s['additive'], 2)} (<i>p</i> = 0.0023)", f"{s['tiles']:,} survey tiles, {d['version']}", "none of its own; it makes our earlier test fail at 5% (<i>p</i> = 0.0075)", V],
+        ["Shape-noise power σ²/<i>n</i><sub>eff</sub>, <i>r</i> &lt; 24.5", f"{q['gain']} times smaller than in v2.0.1 ({q['n']} against {q['n_v2']} galaxies per arcmin², σ = {q['sigma']} against {q['sigma_v2']})", f"{q['tiles']:,} survey tiles, {d['version']}", "none was set", '<a href="#precision">precision</a>'],
+        ["B-modes of the first survey tiles, 1 to 250′", f"lowest of six PTEs: {s['pte']}", f"{s['tiles']:,} survey tiles, {d['version']}", "not below 0.003 to 0.007, the 5th percentile for catalogs without B-modes (test of the B-modes paper, limit from the test tiles)", V],
+        ["Smooth B-mode fitted to the same tiles, amplitude <i>A</i>", f"{cell(s['additive'], 2)} (<i>p</i> = 0.0023)", f"{s['tiles']:,} survey tiles, {d['version']}", "no separate limit; it causes our earlier test to fail at 5% (<i>p</i> = 0.0075)", V],
         ["B-modes, 1 to 250′", f"<i>p</i> = {b['ranges'][0]['p']:.2f}", test, "<i>p</i> &gt; 0.01", V],
         ["Difference of the B-modes between two versions, 1 to 12′", miss("<i>p</i> ≈ 0.001"), "992 test tiles, survey-3 and survey-2", "<i>p</i> &gt; 0.005", V],
         ["Shear bias <i>m</i>, blends included", miss(f"({cell(d['m']['all'], 2)}) × 10⁻³"), f"{pairs}, {d['version']}", "within two standard errors of 0", M],
-        ["<i>m</i> with one detection minus metadetection", f"({cell(d['once_candide']['diff'], 1)}) × 10⁻³ ({cell(d['once_candide']['once'], 1)} vs {cell(d['once_candide']['every'], 1)})", "10 simulated pairs, <i>r</i> alone", "difference &gt; 3σ below 0, error &lt; 3 × 10⁻³, |<i>m</i><sub>meta</sub>| &lt; |<i>m</i><sub>once</sub>|/2 and &lt; 2σ", M],
+        ["Difference in <i>m</i>, one detection minus metadetection", f"({cell(d['once_candide']['diff'], 1)}) × 10⁻³ ({cell(d['once_candide']['once'], 1)} vs {cell(d['once_candide']['every'], 1)})", "10 simulated pairs, <i>r</i> alone", "difference &gt; 3σ below 0, error &lt; 3 × 10⁻³, |<i>m</i><sub>meta</sub>| &lt; |<i>m</i><sub>once</sub>|/2 and &lt; 2σ", M],
+        ["Change in <i>m</i> when the lower S/N limit is lowered from 15 to 5", "−14.5 × 10⁻³ with one detection, at most 1.5 × 10⁻³ with metadetection", "220 simulated tiles, December release candidate", "none was set", '<a href="metadetection.html#selection">selection</a>'],
         ["Change in <i>m</i> from adding <i>g</i> and <i>z</i>", f"({cell(d['m_bands']['diff'], 1)}) × 10⁻³", f"{pairs}, survey-2", "|Δ<i>m</i>| &lt; 3 × 10⁻³", B],
         ["Gain in shear information from <i>g</i> and <i>z</i>, <i>r</i> &lt; 24.5", f"{cell(d['gain']['rgz_245'], 1)}%", "24 test tiles, survey-2", "above zero by three standard errors", B],
-        ["Additional gain from <i>g</i> beyond <i>r</i> and <i>z</i>, <i>r</i> &lt; 24.5", miss(f"{cell(d['gain']['g_on_rz_245'], 1)}%"), "24 test tiles, survey-2", "at least 3%", B],
+        ["Additional gain from <i>g</i> over <i>r</i> and <i>z</i>, <i>r</i> &lt; 24.5", miss(f"{cell(d['gain']['g_on_rz_245'], 1)}%"), "24 test tiles, survey-2", "at least 3%", B],
         ["Leakage of the <i>r</i> PSF, <i>r</i> &lt; 24.5", cell(k["leak_r"], 4), f"{k['tiles']} survey tiles, {d['version']}", "|α| &lt; 0.015", P],
-        ["PSF area residual on held-out stars", f"{cell(k['area'], 3)}%", f"{k['tiles']} survey tiles, {d['version']}", "0.25%", P],
-        ["PSF contribution to ξ₊, 20 to 30′", "0.3% (−0.1 to 0.8%)", test, "none for this range; 1.3% in v2.0.1 (1.0 to 2.6%, depending on the weights of the stars)", P],
-        ["PSF contribution to ξ₊, 83 to 250′", "0.2% (−0.2 to 1.5%)", test, "10%; 1.9% in v2.0.1", P],
+        ["Leakage of the <i>g</i> PSF, <i>r</i> &gt; 24.5", miss(cell(d["leak"]["faint_r_z_g"][2], 3)), f"{d['test']['tiles']} test tiles, {d['test']['version']}", "|α| &lt; 0.015", P],
+        ["Residual of the <i>r</i> PSF area at held-out stars", f"{cell(k['area'], 3)}%", f"{k['tiles']} survey tiles, {d['version']}", "0.25%", P],
+        ["Contribution of the <i>r</i> PSF to ξ₊, 20 to 30′", "0.3% (−0.1 to 0.8%)", test, "none for this range; 1.3% in v2.0.1 (1.0 to 2.6%, depending on the weights of the stars)", P],
+        ["Contribution of the <i>r</i> PSF to ξ₊, 83 to 250′", "0.2% (−0.2 to 1.5%)", test, "10%; 1.9% in v2.0.1", P],
+        ["Contribution of errors of the Subaru <i>g</i> PSF to ξ₊", "0.5% at 12 to 83′, 1.3% at 83 to 250′", f"3,233 survey tiles, {d['version']}", "none was set", '<a href="psf.html#subaru">PSF</a>'],
         ["Euclid galaxies detected, <i>r</i> &lt; 24.5", f"{cell(d['euclid']['found_245'], 1)[1:]}%", euclid, "no more than 0.5 percentage points below the DR6 catalog’s 88.4%", C],
         ["Detections missing from Euclid's catalog, <i>r</i> &lt; 24.5", miss(f"{cell(d['euclid']['nothing_245'], 2)[1:]}%"), euclid, f"at most 0.5 percentage points above the DR6 catalog’s {d['dr6']['nothing_245'][0]:.2f}%", C],
         ["Detections empty in Euclid's VIS image, <i>r</i> &lt; 24.5", f"{cell(d['euclid']['empty_245'], 2)[1:]}%", euclid, f"none fixed in advance; the DR6 catalog has {d['dr6']['empty_245'][0]:.2f}%", C],
         ["Photo-<i>z</i> scatter with the same code", cell(d["euclid"]["photoz_scatter"], 4)[1:], "test tiles, survey-3", "not above PhotoPipe’s 0.0365", C],
-        ["Scatter of faint colors between overlapping tiles, <i>r</i> = 23 to 24.5", "relative to PhotoPipe’s: 1.03 ± 0.07 in <i>u</i>&nbsp;−&nbsp;<i>g</i>, 0.48 ± 0.02 in <i>g</i>&nbsp;−&nbsp;<i>r</i>, 0.61 ± 0.04 in <i>r</i>&nbsp;−&nbsp;<i>i</i>, 0.66 ± 0.03 in <i>i</i>&nbsp;−&nbsp;<i>z</i>", "36 test tiles, survey-3", "at most 1.05", C],
+        ["Color scatter of faint galaxies between overlapping tiles, <i>r</i> = 23 to 24.5", "relative to PhotoPipe’s: 1.03 ± 0.07 in <i>u</i>&nbsp;−&nbsp;<i>g</i>, 0.48 ± 0.02 in <i>g</i>&nbsp;−&nbsp;<i>r</i>, 0.61 ± 0.04 in <i>r</i>&nbsp;−&nbsp;<i>i</i>, 0.66 ± 0.03 in <i>i</i>&nbsp;−&nbsp;<i>z</i>", "36 test tiles, survey-3", "at most 1.05", C],
+        ["The same scatter for the fluxes used for shear-sample redshifts, <i>u</i>&nbsp;−&nbsp;<i>g</i>", miss("1.19 ± 0.08"), "36 test tiles, survey-3", "at most 1.05", C],
     ]
     return table(["test", "result", "measured on", "limit", "details"], rows)
 
 
-FIGURES = {f.__name__: f for f in (toy_m, once, once_short, once_candide, m, bands_m, sim_real, injected, gain, bands_map, excess, leak, leak_v2, xisys, rho1, alpha, color, leak_g, cosebis, pure, power, euclid)}
+FIGURES = {f.__name__: f for f in (toy_m, once, once_short, once_candide, m, m_cuts, paper_ptes, bands_m, sim_real, injected, gain, bands_map, excess, leak, leak_v2, xisys, rho1, alpha, color, leak_g, cosebis, pure, power, euclid)}
