@@ -1,39 +1,54 @@
-"""B-modes of a pipeline version and of v2.0.1 on the same tiles, from the file that score.py of the fiber
-unions/the-case-for-the-new-catalog/b-modes-on-the-same-sky writes, into <version>.json and fixed.json.
+# /// script
+# dependencies = ["numpy", "scipy"]
+# ///
+"""B-modes of several catalogs on the same tiles: the five figures of the B-modes paper, and the six PTEs of its test.
 
-    python tools/pages/data/bmodes.py <bmodes.json> [survey-2]
+    uv run tools/pages/data/bmodes.py survey-4 SP_VALIDATION "v2.0.0=FILE.json" "v2.0.1=FILE.json" "survey-4, \\$r<24.5\\$=FILE.json"
+
+The files are those that compare_b_modes.py of sp_validation draws (its docstring describes them), each with one more
+statistic, xi_B: both pure modes with their joint covariance. SP_VALIDATION is a checkout of its branch edge. The figures go
+to explainers/bmodes-*.png and the numbers to bmodes_survey.catalogs of data/<version>.json.
 """
 import json
+import subprocess
 import sys
 from pathlib import Path
 
-RANGES = [("1_250", "1 to 250′", -10), ("1_12", "1 to 12′", -12), ("12_83", "12 to 83′", -11), ("83_250", "83 to 250′", -10)]
+import numpy as np
+from scipy.stats import chi2
+
 here = Path(__file__).parent
-new = here / f"{sys.argv[2] if len(sys.argv) > 2 else 'survey-2'}.json"
-cat = json.loads(Path(sys.argv[1]).read_text())["catalogs"]
+version, checkout, *specs = sys.argv[1:]
+# Range of angles in arcmin: key of its COSEBIs, and the multipoles of the power spectrum
+RANGES = {"1 to 250′": ((1, 250), "1_250", (8, 2048)), "12 to 83′": ((12, 83), "12_83", (300, 1600))}
+EDGES = np.geomspace(1, 250, 21)  # of the angular bins, arcmin
 
 
-def pairs(curve, unit, scale=None, less_mean=False):
-    """Values with errors in units of 10**unit, each times `scale`."""
-    n = range(len(curve["value"]))
-    scale, mean = scale or [1] * len(n), curve["skies_mean"] if less_mean else [0] * len(n)
-    return [[float(f"{(curve['value'][i] - mean[i]) * scale[i] / 10 ** unit:.3g}"), float(f"{curve['error'][i] * scale[i] / 10 ** unit:.3g}")] for i in n]
+def pte(statistic, bins, skies):
+    """Chi2 of these bins against zero. A covariance from n skies has Hartlap's correction."""
+    x, n = np.array(statistic["value"])[bins], statistic.get("skies", skies)
+    q = x @ np.linalg.solve(np.array(statistic["cov"])[np.ix_(bins, bins)], x)
+    return float(chi2.sf(q * ((n - len(x) - 2) / (n - 1) if n else 1), len(x)))
 
 
-def block(c):
-    k = c["C_ell_BB"]
-    w, a = k["wide_bands"], k["additive_amplitude"]
-    out = dict(galaxies=round(c["sample"]["galaxies"] / 1e6, 1), area=round(c["sample"]["occupied_area_deg2"], 1), skies=c["skies"],
-               additive=[round(a["value"], 2), round(a["error"], 2)], additive_p=a["p"],
-               ell=[round(x) for x in w["ell"]], bb=pairs(w, -8, w["ell"], less_mean=True),
-               power=[[t.replace("_", " to "), k["tests"][t]["p"]] for t in ("80_260", "300_1600", "1600_4000")])
-    if "pure" in c:
-        th = c["pure"]["theta"]
-        out |= dict(ranges=[dict(name=n, unit=u, p=c["cosebis"][r]["first_5"]["p"], b=pairs(c["cosebis"][r], u)[:5]) for r, n, u in RANGES],
-                    theta=[float(f"{t:.3g}") for t in th],
-                    **{q: dict(p=c["pure"][q]["tests"]["1_250"]["p"], b=pairs(c["pure"][q], -4, th)) for q in ("xip_B", "xim_B")})
-    return out
+def six(entry, angles, cosebis, multipoles):
+    k = np.flatnonzero((EDGES[:-1] >= angles[0] * .93) & (EDGES[1:] <= angles[1] * 1.07))
+    ell = np.array(entry["ell"])
+    bands = np.flatnonzero((ell >= multipoles[0]) & (ell <= multipoles[1]))
+    b = entry["cosebis"][cosebis]
+    return [pte(s, i, entry["skies"]) for s, i in ((b, np.arange(6)), (b, np.arange(20)), (entry["xip_B"], k), (entry["xim_B"], k), (entry["xi_B"], np.r_[k, k + 20]), (entry["bb"], bands))]
 
 
-for f, d in ((new, dict(bmodes=block(cat["new_r245"]))), (here / "fixed.json", dict(bmodes_v2=block(cat["v201_all"]), bmodes_v2_whole=block(cat["v201_whole"])))):
-    f.write_text(json.dumps(json.loads(f.read_text()) | d, ensure_ascii=False, indent=1) + "\n")
+catalogs = []
+for spec in specs:
+    name, _, path = spec.rpartition("=")
+    entry = json.loads(Path(path).read_text())
+    small = entry["cosebis"]["1_12"]
+    catalogs.append(dict(name=name.split(",")[0], skies=entry["skies"], ptes={r: [float(f"{p:.2g}") for p in six(entry, *a)] for r, a in RANGES.items()},
+                         first_modes=[[round(1e12 * small[k][n], 3) for k in ("value", "error")] for n in (0, 1)]))
+    print(catalogs[-1])
+f = here / f"{version}.json"
+data = json.loads(f.read_text())
+data["bmodes_survey"]["catalogs"] = catalogs
+f.write_text(json.dumps(data, ensure_ascii=False, indent=1) + "\n")
+subprocess.run(["uv", "run", "-q", f"{checkout}/papers/non_tomographic/bmodes/scripts/compare_b_modes.py", "draw", here.parents[2] / "explainers", *specs], check=True)

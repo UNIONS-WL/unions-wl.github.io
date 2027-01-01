@@ -1,5 +1,6 @@
 """The figures of the pages. Each takes the data of a version and returns HTML."""
 import json
+import math
 
 from charts import legend, points, signed, table
 
@@ -84,9 +85,21 @@ def m_cuts(d):
                table(["S/N above", "one detection, weights as in v2.0.1", "metadetection, weights as in v2.0.1", "one detection, new weights", "metadetection, new weights"], rows))
 
 
+def two_digits(p):
+    return f"{p:.{max(2, 1 - math.floor(math.log10(p)))}f}"
+
+
+def lowest(d, catalog=-1, angles="1 to 250′"):
+    return two_digits(min(d["bmodes_survey"]["catalogs"][catalog]["ptes"][angles]))
+
+
 def paper_ptes(d):
-    s = d["bmodes_survey"]
-    return table(["statistic", "PTE, 1 to 250′", "PTE, 12 to 83′"], [[n, f"{a:.2f}", f"{b:.3f}" if b < .1 else f"{b:.2f}"] for n, a, b in s["tests"]])
+    catalogs = d["bmodes_survey"]["catalogs"]
+    names = ["COSEBIs, modes 1 to 6", "COSEBIs, modes 1 to 20", "ξ<sub>+</sub><sup>B</sup>", "ξ<sub>−</sub><sup>B</sup>", "ξ<sub>+</sub><sup>B</sup> and ξ<sub>−</sub><sup>B</sup> together", "<i>C</i><sub>ℓ</sub><sup>BB</sup>"]
+    columns = [(r, c) for r in catalogs[0]["ptes"] for c in catalogs]
+    rows = [[n, *(two_digits(c["ptes"][r][i]) for r, c in columns)] for i, n in enumerate(names)]
+    rows.append(["<b>lowest of the six</b>", *(f"<b>{two_digits(min(c['ptes'][r]))}</b>" for r, c in columns)])
+    return table(["PTE of", *(f"{r}<br>{c['name']}" for r, c in columns)], rows)
 
 
 def bands_m(d):
@@ -234,32 +247,30 @@ def leak_g(d):
                "<b>Leakage of the PSF of each band at <i>r</i> &gt; 24.5,</b> fitted together for galaxies that have all three.")
 
 
+def bmode_image(name, alt, width=""):
+    return f'<img src="bmodes-{name}.png" alt="{alt}" style="width:100%{width and f";max-width:{width}"};margin-top:12px">'
+
+
+BOXES = "Each box spans the values of the three catalogs, and its thick line marks that of the new catalog."
+
+
 def cosebis(d):
-    rows, sup = [], {-12: "⁻¹²", -11: "⁻¹¹", -10: "⁻¹⁰"}
-    for r, q in zip(d["bmodes"]["ranges"], d["bmodes_v2"]["ranges"]):
-        rows += [[r["name"], n + 1, f"10{sup[r['unit']]}", cell(x, 2), cell(y, 2)] for n, (x, y) in enumerate(zip(q["b"], r["b"]))]
-    summary = ", ".join(f"{r['name']}: p = {q['p']:.2f} (v2.0.1) vs {r['p']:.2f} ({d['test']['version']})" for r, q in zip(d["bmodes"]["ranges"][:2], d["bmodes_v2"]["ranges"][:2]))
-    return fig('<img src="bmodes-cosebis-versions.png" alt="Paper II COSEBIs B-mode version comparison (Bn/sigma) on 1 to 250 arcmin and 1 to 12 arcmin" style="width:100%">',
-               f"<b>COSEBIs B-mode version comparison on the same 992 tiles</b> (Paper II format: <i>B</i><sub>n</sub> / σ<sub>n</sub> across modes 1 to 20, with modes 1 to 6 shaded; boxes span the versions and the horizontal line marks <code>{d["test"]["version"]}</code>). First-5-mode null tests: {summary}.",
-               table(["range", "n", "unit", "v2.0.1", "new catalog"], rows), id="cosebis")
+    return fig(bmode_image("cosebis-versions", "B-mode COSEBIs of v2.0.0, v2.0.1 and survey-4 in units of their errors, modes 1 to 20, from 1 to 250 and from 1 to 12 arcmin"),
+               f"<b>B-mode COSEBIs of three catalogs on the survey's first 4,012 tiles,</b> divided by their errors. The upper panel uses angles from 1 to 250′ and the lower panel angles from 1 to 12′. Modes 1 to 6 are shaded. {BOXES} The errors include only shape noise.", id="cosebis")
 
 
 def pure(d):
-    new, old = d["bmodes"], d["bmodes_v2"]
-    rows = [[f"{t:g}", *(cell(c[q]["b"][i], 2) for q in ("xip_B", "xim_B") for c in (old, new))] for i, t in enumerate(new["theta"])]
-    return fig('<img src="bmodes-pure-eb-versions.png" alt="Paper II pure E/B B-mode version comparison (xi_B/sigma) from 1 to 250 arcmin" style="width:100%">'
-               '<img src="bmodes-pure-eb-pte-matrices.png" alt="Paper II configuration-space pure-B PTE matrices for v2.0.1 and the new catalog" style="width:100%;max-width:680px;margin-top:16px">',
-               f"<b>Pure B-mode correlation functions and scale-cut PTE matrices on the same 992 tiles</b> (Paper II format; total ξ<sub>±</sub> is omitted to keep E-modes off this page). Top: ξ<sub>+</sub><sup>B</sup> / σ and ξ<sub>−</sub><sup>B</sup> / σ from 1 to 250′ (1 to 250′ null tests: ξ<sub>+</sub><sup>B</sup> <i>p</i> = {old['xip_B']['p']:.2f} vs {new['xip_B']['p']:.2f}, ξ<sub>−</sub><sup>B</sup> <i>p</i> = {old['xim_B']['p']:.2f} vs {new['xim_B']['p']:.2f}). Bottom: PTE across all (θ<sub>min</sub>, θ<sub>max</sub>) scale cuts with Hartlap-corrected 200-sky covariances (solid blue below 0.05, solid red above 0.95).",
-               table(["θ [arcmin]", "ξ₊, v2.0.1", "ξ₊, new", "ξ₋, v2.0.1", "ξ₋, new"], rows))
+    return fig(bmode_image("pure-eb-versions", "Pure B-modes of the two correlation functions of v2.0.0, v2.0.1 and survey-4 in units of their errors, from 1 to 250 arcmin")
+               + bmode_image("pure-eb-pte-matrices", "PTE of the pure B-modes for every angular range in the three catalogs", "680px"),
+               f"<b>Pure B-mode correlation functions on the same tiles.</b> Top: ξ<sub>+</sub><sup>B</sup> and ξ<sub>−</sub><sup>B</sup> divided by their errors, which include only shape noise. {BOXES} "
+               "Bottom: PTE for every angular range from θ<sub>min</sub> to θ<sub>max</sub>. Fully saturated blue marks a PTE below 0.05, and fully saturated red a PTE above 0.95.")
 
 
 def power(d):
-    new, old, whole = d["bmodes"], d["bmodes_v2"], d["bmodes_v2_whole"]
-    rows = [[a, f"{q:.3f}", f"{p:.3f}", f"{w:.3f}"] for (a, p), (_, q), (_, w) in zip(new["power"], old["power"], whole["power"])]
-    return fig('<img src="bmodes-cl-versions.png" alt="Paper II harmonic-space C_ell^BB/sigma and C_ell^EB/sigma version comparison on a square-root ell scale" style="width:100%">'
-               '<img src="bmodes-cl-pte-matrices.png" alt="Paper II harmonic-space C_ell^BB PTE matrices for v2.0.1 on 992 tiles, the new catalog on 992 tiles, and v2.0.1 on the whole survey" style="width:100%;margin-top:16px">',
-               f"<b>Harmonic-space B-mode power spectra and scale-cut PTE matrices</b> (Paper II format). Top: <i>C</i><sub>ℓ</sub><sup>BB</sup> / σ and <i>C</i><sub>ℓ</sub><sup>EB</sup> / σ on the square-root ℓ scale after subtracting simulated-sky E-to-B leakage and close-pair white noise; boxes span the versions and the horizontal line marks <code>{d["test"]["version"]}</code>. Bottom: <i>C</i><sub>ℓ</sub><sup>BB</sup> PTE matrices over (ℓ<sub>min</sub>, ℓ<sub>max</sub>). Additive template amplitude <i>A</i>: {cell(old['additive'], 2)} (v2.0.1, 992 tiles), {cell(new['additive'], 2)} (<code>{d["test"]["version"]}</code>, 992 tiles), and {cell(whole['additive'], 2)} (v2.0.1, {whole['area']:,.0f} deg²).", id="power") \
-        + table(["multipoles", "<i>p</i>, v2.0.1 on the same tiles", "<i>p</i>, new catalog", "<i>p</i>, v2.0.1 on its whole area"], rows)
+    return fig(bmode_image("cl-versions", "B-mode and EB power spectra of v2.0.0, v2.0.1 and survey-4 in units of their errors")
+               + bmode_image("cl-pte-matrices", "PTE of the B-mode power spectrum for every range of multipoles in the three catalogs"),
+               f"<b>B-mode and EB power spectra on the same tiles.</b> Top: <i>C</i><sub>ℓ</sub><sup>BB</sup> and <i>C</i><sub>ℓ</sub><sup>EB</sup> divided by their errors, after subtracting the mean of the simulated skies. {BOXES} "
+               "The errors are the scatter among 100 simulated skies for each older catalog and 166 for the new catalog. Bottom: PTE of <i>C</i><sub>ℓ</sub><sup>BB</sup> for every range of multipoles from ℓ<sub>min</sub> to ℓ<sub>max</sub>.", id="power")
 
 
 def script_data(d, page):
@@ -268,15 +279,14 @@ def script_data(d, page):
 
 
 def evidence(d):
-    b, s, k, q = d["bmodes"], d["bmodes_survey"], d["psf_survey"], d["precision"]
+    s, k, q = d["bmodes_survey"], d["psf_survey"], d["precision"]
     miss = lambda x: f"<b>{x}, misses limit</b>"
     M, B, P, V, C = ('<a href="%s">%s</a>' % x for x in (("metadetection.html", "metadetection"), ("bands.html", "bands"), ("psf.html", "PSF"), ("b-modes.html", "B-modes"), ("#comparison", "comparison")))
     test, pairs, euclid = f"992 test tiles, {d['test']['version']}", f"{d['m']['pairs']} simulated pairs", "26 test tiles, survey-3"
     rows = [
         ["Shape-noise power σ²/<i>n</i><sub>eff</sub>, <i>r</i> &lt; 24.5", f"{q['gain']} times smaller than in v2.0.1 ({q['n']} against {q['n_v2']} galaxies per arcmin², σ = {q['sigma']} against {q['sigma_v2']})", f"{q['tiles']:,} survey tiles, {d['version']}", "none was set", '<a href="#precision">precision</a>'],
-        ["B-modes of the first survey tiles, 1 to 250′", f"lowest of six PTEs: {s['pte']}", f"{s['tiles']:,} survey tiles, {d['version']}", "not below 0.003 to 0.007, the 5th percentile for catalogs without B-modes (test of the B-modes paper, limit from the test tiles)", V],
-        ["Smooth B-mode fitted to the same tiles, amplitude <i>A</i>", f"{cell(s['additive'], 2)} (<i>p</i> = 0.0023)", f"{s['tiles']:,} survey tiles, {d['version']}", "no separate limit; it causes our earlier test to fail at 5% (<i>p</i> = 0.0075)", V],
-        ["B-modes, 1 to 250′", f"<i>p</i> = {b['ranges'][0]['p']:.2f}", test, "<i>p</i> &gt; 0.01", V],
+        ["B-modes of the first survey tiles, 1 to 250′", f"lowest of six PTEs: {lowest(d)} (v2.0.1 on the same tiles: {lowest(d, 1)}, v2.0.0: {lowest(d, 0)})", f"{s['tiles']:,} survey tiles, {d['version']}", "not below 0.003 to 0.007, the 5th percentile for catalogs without B-modes (test of the B-modes paper, limit from the test tiles)", V],
+        ["Smooth B-mode fitted to the same tiles, amplitude <i>A</i>", f"{cell(s['additive'], 2)} (<i>p</i> = 0.0023); v2.0.1 on the same tiles: {cell(s['additive_v201'], 2)}", f"{s['tiles']:,} survey tiles, {d['version']}", "no separate limit; it causes our earlier test to fail at 5% (<i>p</i> = 0.0075)", V],
         ["Difference of the B-modes between two versions, 1 to 12′", miss("<i>p</i> ≈ 0.001"), "992 test tiles, survey-3 and survey-2", "<i>p</i> &gt; 0.005", V],
         ["Shear bias <i>m</i>, blends included", miss(f"({cell(d['m']['all'], 2)}) × 10⁻³"), f"{pairs}, {d['version']}", "within two standard errors of 0", M],
         ["Difference in <i>m</i>, one detection minus metadetection", f"({cell(d['once_candide']['diff'], 1)}) × 10⁻³ ({cell(d['once_candide']['once'], 1)} vs {cell(d['once_candide']['every'], 1)})", "10 simulated pairs, <i>r</i> alone", "difference &gt; 3σ below 0, error &lt; 3 × 10⁻³, |<i>m</i><sub>meta</sub>| &lt; |<i>m</i><sub>once</sub>|/2 and &lt; 2σ", M],
