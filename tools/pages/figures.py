@@ -185,16 +185,33 @@ def leak(d):
                f"<b>Leakage of the <i>r</i> PSF</b> on {d['test']['tiles']} real tiles.")
 
 
-def euclid(d):
+def euclid_panels(new, dr6, x, where, full=True):
     out = []
-    for k, title, top in (("found", "Euclid galaxies detected  [%]", 100), ("empty", "detections empty in Euclid VIS  [%]", 18)):
-        s = [series("DR6 catalog", "old", d["dr6"][k], x=d["dr6"]["x"], shape="square", dx=-3), series("new pipeline", "new", d["euclid"][k], x=d["euclid"]["x"], dx=3)]
+    for k, title, top in (("found", "Euclid galaxies detected  [%]", 100), ("empty", "Spurious detections  [%]", 18)):
+        s = [series("DR6 catalog", "old", dr6[k], x=x, shape="square", dx=-3), series("new pipeline", "new", new[k], x=x, dx=3)]
         out.append(f"<div><h4>{title}</h4>" + points(s, "%", (0, top), title, xlim=(18, 25.5), xticks=range(18, 26), xlabel="r magnitude", height=300, W=430) + "</div>")
-    ucell = lambda p, nd: f"{p[0]:.{nd}f} ± {p[1]:.{nd}f}" if p else "no galaxies"
-    rows = [[f"{x:g}", *(ucell(d[c][k][i], nd) for k, nd in (("found", 1), ("empty", 2), ("unlisted", 2)) for c in ("dr6", "euclid"))] for i, x in enumerate(d["dr6"]["x"])]
-    return fig('<div class="pair">' + "".join(out) + "</div>", "<b>Comparison of both catalogs with Euclid DR1</b> on 26 tiles, before any cut and outside the star masks. "
-               "The left panel shows the fraction of Euclid's galaxies with a detection within 1″. The right panel shows the fraction of empty detections, those with no entry in Euclid's catalog within 1″ and no compact source in its VIS image (excess VIS flux within 0.4″, above the surrounding annulus, below 10% of the detection's <i>r</i> flux).",
-               table(["r", "detected, DR6", "detected, new", "empty in VIS, DR6", "empty in VIS, new", "unlisted, DR6", "unlisted, new"], rows))
+    c = lambda p, nd: f"{p[0]:.{nd}f} ± {p[1]:.{nd}f}" if p else "no galaxies"
+    rows = [[f"{v:g}", *(c(q[k][i], nd) for k, nd in (("found", 1), ("empty", 2), ("nothing", 2)) for q in (dr6, new))] for i, v in enumerate(x)]
+    return fig('<div class="pair">' + "".join(out) + "</div>", f"<b>Comparison of both catalogs with Euclid DR1</b> on {where}, before any cut and outside the star masks."
+               + (" The left panel shows the fraction of Euclid's galaxies with a detection within 1″. The right panel shows the fraction of spurious detections, those with no entry in Euclid's catalog within 1″ and no compact source in its VIS image (excess VIS flux within 0.4″, above the surrounding annulus, below 10% of the detection's <i>r</i> flux)." if full else ""),
+               table(["r", "detected, DR6", "detected, new", "spurious, DR6", "spurious, new", "not in Euclid's catalog, DR6", "not in Euclid's catalog, new"], rows))
+
+
+def euclid(d):
+    return euclid_panels(d["euclid"], d["dr6"], d["dr6"]["x"], "26 test tiles")
+
+
+def euclid_new_sky(d):
+    q = d["new_sky"]
+    return euclid_panels(q["new"], q["dr6"], q["x"], f"{q['tiles']} tiles that were drawn before the survey had measured them")
+
+
+def photometry(d):
+    x = d["photometry"]
+    s = [series("fluxes fitted on the coadds", "new", x["coadd"]), series("aperture fluxes on the metacalibrated images", "third", x["aperture"], shape="square")]
+    return fig(points(s, "scatter relative to PhotoPipe", (0, 1.5), "Scatter of photometric redshifts and colors with our fluxes, relative to PhotoPipe", x=x["names"], bands=[(0, 1.05)], rule_after=0, height=300, digits=2),
+               "<b>Scatter with our fluxes relative to that with PhotoPipe's,</b> for the same galaxies of <i>r</i> = 23 to 24.5. The first point is the scatter of photometric redshifts about spectroscopic ones. The others are the scatter of a color between two overlapping tiles. We had allowed values up to 1.05 for the colors (shaded).",
+               table(["quantity", "fitted on the coadds", "aperture on the metacalibrated images"], [[n, *(f"{v[0]:.2f} ± {v[1]:.2f}" if v else "not measured" for v in (a, b))] for n, a, b in zip(x["names"], x["coadd"], x["aperture"])]))
 
 
 def leak_v2(d):
@@ -324,8 +341,8 @@ def evidence(d):
         ["Contribution of the <i>r</i> PSF to ξ₊, 83 to 250′", "0.2% (−0.2 to 1.5%)", test, "10%; 1.9% in v2.0.1", P],
         ["Contribution of errors of the Subaru <i>g</i> PSF to ξ₊", "0.5% at 12 to 83′, 1.3% at 83 to 250′", f"3,233 survey tiles, {d['version']}", "none was set", '<a href="psf.html#subaru">PSF</a>'],
         ["Euclid galaxies detected, <i>r</i> &lt; 24.5", f"{cell(d['euclid']['found_245'], 1)[1:]}%", euclid, "no more than 0.5 percentage points below the DR6 catalog’s 88.4%", C],
-        ["Detections missing from Euclid's catalog, <i>r</i> &lt; 24.5", miss(f"{cell(d['euclid']['nothing_245'], 2)[1:]}%"), euclid, f"at most 0.5 percentage points above the DR6 catalog’s {d['dr6']['nothing_245'][0]:.2f}%", C],
-        ["Detections empty in Euclid's VIS image, <i>r</i> &lt; 24.5", f"{cell(d['euclid']['empty_245'], 2)[1:]}%", euclid, f"none fixed in advance; the DR6 catalog has {d['dr6']['empty_245'][0]:.2f}%", C],
+        ["Detections without an entry in Euclid's catalog, <i>r</i> &lt; 24.5", miss(f"{cell(d['euclid']['nothing_245'], 2)[1:]}%"), euclid, f"at most 0.5 percentage points above the DR6 catalog’s {d['dr6']['nothing_245'][0]:.2f}%", C],
+        ["Spurious detections (also without a source in Euclid's VIS image), <i>r</i> &lt; 24.5", f"{cell(d['euclid']['empty_245'], 2)[1:]}%", euclid, f"none fixed in advance; the DR6 catalog has {d['dr6']['empty_245'][0]:.2f}%", C],
         ["Photo-<i>z</i> scatter with the same code", cell(d["euclid"]["photoz_scatter"], 4)[1:], "test tiles, survey-3", "not above PhotoPipe’s 0.0365", C],
         ["Color scatter of faint galaxies between overlapping tiles, <i>r</i> = 23 to 24.5", "relative to PhotoPipe’s: 1.03 ± 0.07 in <i>u</i>&nbsp;−&nbsp;<i>g</i>, 0.48 ± 0.02 in <i>g</i>&nbsp;−&nbsp;<i>r</i>, 0.61 ± 0.04 in <i>r</i>&nbsp;−&nbsp;<i>i</i>, 0.66 ± 0.03 in <i>i</i>&nbsp;−&nbsp;<i>z</i>", "36 test tiles, survey-3", "at most 1.05", C],
         ["The same scatter for the fluxes used for shear-sample redshifts, <i>u</i>&nbsp;−&nbsp;<i>g</i>", miss("1.19 ± 0.08"), "36 test tiles, survey-3", "at most 1.05", C],
@@ -333,4 +350,4 @@ def evidence(d):
     return table(["test", "result", "measured on", "limit", "details"], rows)
 
 
-FIGURES = {f.__name__: f for f in (toy_m, once, once_short, once_candide, m, m_cuts, m_shift, paper_ptes, bands_m, sim_real, injected, gain, bands_map, excess, leak, leak_v2, xisys, rho1, alpha, color, leak_g, cosebis, pure, power, euclid)}
+FIGURES = {f.__name__: f for f in (toy_m, once, once_short, once_candide, m, m_cuts, m_shift, paper_ptes, bands_m, sim_real, injected, gain, bands_map, excess, leak, leak_v2, xisys, rho1, alpha, color, leak_g, cosebis, pure, power, euclid, euclid_new_sky, photometry)}

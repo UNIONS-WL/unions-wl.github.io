@@ -91,7 +91,8 @@ def _get(data, key):
 def _fill(m, data):
     kind, *arg = m[1].split(":")
     if kind == "v":
-        return str(_get(data, arg[0]))
+        v = _get(data, arg[0])
+        return f"{v:,}" if isinstance(v, int) else str(v)
     if kind == "pm":
         (v, e), d = _get(data, arg[0]), int(arg[1])
         sign = "" if arg[0].startswith(("euclid", "dr6")) else "+"  # shares and widths have no sign
