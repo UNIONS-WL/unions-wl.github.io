@@ -313,6 +313,12 @@ def power(d):
                "The errors are the scatter among 100 simulated skies for each older catalog and 166 for the new catalog. Bottom: PTE of <i>C</i><sub>ℓ</sub><sup>BB</sup> for every range of multipoles from ℓ<sub>min</sub> to ℓ<sub>max</sub>.", id="power")
 
 
+def displaced_chip(d):
+    return fig('<img src="displaced-chip.png" alt="Five sources in a Subaru g coadd, four of them double, and the distance between the two images of each source" style="width:100%;max-width:760px;mix-blend-mode:multiply">',
+               "<b>Sources on a displaced chip in a Subaru <i>g</i> coadd.</b> This coadd combines two exposures of 2016 with one of 2024. Left: four sources appear double, and a star that moved by 0.74″ between the exposures appears single. "
+               "Right: distance between the two images of each source. The exposure of 2024 was aligned on the moving star as if it had stayed in place, which displaced all other sources.")
+
+
 def script_data(d, page):
     """What a page's script needs beside the charts."""
     return dict(chips=d["chips"], psf_terms=d["psf_terms"]) if page == "psf" else None
@@ -327,7 +333,7 @@ def evidence(d):
         ["Shape-noise power σ²/<i>n</i><sub>eff</sub>, <i>r</i> &lt; 24.5", f"{q['gain']} times smaller than in v2.0.1 ({q['n']} against {q['n_v2']} galaxies per arcmin², σ = {q['sigma']} against {q['sigma_v2']})", f"{q['tiles']:,} survey tiles, {d['version']}", "none was set", '<a href="#precision">precision</a>'],
         ["B-modes of the first survey tiles, 1 to 250′", f"lowest of six PTEs: {lowest(d)} (v2.0.1 on the same tiles: {lowest(d, 1)}, v2.0.0: {lowest(d, 0)})", f"{s['tiles']:,} survey tiles, {d['version']}", "not below 0.003 to 0.007, the 5th percentile for catalogs without B-modes (test of the B-modes paper, limit from the test tiles)", V],
         ["Smooth B-mode fitted to the same tiles, amplitude <i>A</i>", f"{cell(s['additive'], 2)} (<i>p</i> = 0.0023); v2.0.1 on the same tiles: {cell(s['additive_v201'], 2)}", f"{s['tiles']:,} survey tiles, {d['version']}", "no separate limit; it causes our earlier test to fail at 5% (<i>p</i> = 0.0075)", V],
-        ["The same B-mode on the next 1,667 tiles, power in 10⁻¹²", "−2.4 ± 2.5 (first tiles: 7.2 ± 1.6)", f"1,667 further survey tiles, {d['version']}", "no limit; expected beforehand: 7.7 if the B-mode is real, 2 if only the known PSF errors are", V],
+        ["The same B-mode on the next 1,667 tiles, power in 10⁻¹²", "−2.4 ± 2.5 (first tiles: 7.2 ± 1.6; all 5,679 tiles: 4.4 ± 1.3, of which known errors contribute 2.4)", f"1,667 further survey tiles, {d['version']}", "no limit; expected beforehand: 7.7 if the B-mode is real, 2 if only the known PSF errors are", V],
         ["Difference of the B-modes between two versions, 1 to 12′", miss("<i>p</i> ≈ 0.001"), "992 test tiles, survey-3 and survey-2", "<i>p</i> &gt; 0.005", V],
         ["Shear bias <i>m</i>, blends included", miss(f"({cell(d['m']['all'], 2)}) × 10⁻³"), f"{pairs}, {d['version']}", "within two standard errors of 0", M],
         ["Difference in <i>m</i>, one detection minus metadetection", f"({cell(d['once_candide']['diff'], 1)}) × 10⁻³ ({cell(d['once_candide']['once'], 1)} vs {cell(d['once_candide']['every'], 1)})", "10 simulated pairs, <i>r</i> alone", "difference &gt; 3σ below 0, error &lt; 3 × 10⁻³, |<i>m</i><sub>meta</sub>| &lt; |<i>m</i><sub>once</sub>|/2 and &lt; 2σ", M],
@@ -351,4 +357,4 @@ def evidence(d):
     return table(["test", "result", "measured on", "limit", "details"], rows)
 
 
-FIGURES = {f.__name__: f for f in (toy_m, once, once_short, once_candide, m, m_cuts, m_shift, paper_ptes, bands_m, sim_real, injected, gain, bands_map, excess, leak, leak_v2, xisys, rho1, alpha, color, leak_g, cosebis, pure, power, euclid, euclid_new_sky, photometry)}
+FIGURES = {f.__name__: f for f in (toy_m, once, once_short, once_candide, m, m_cuts, m_shift, paper_ptes, bands_m, sim_real, injected, gain, bands_map, excess, leak, leak_v2, xisys, rho1, alpha, color, leak_g, cosebis, pure, power, displaced_chip, euclid, euclid_new_sky, photometry)}
