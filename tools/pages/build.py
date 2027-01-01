@@ -3,7 +3,7 @@ pages that other programs write a link back to them.
 
     python tools/pages/build.py [version] [--shapepipe DIR --sp-validation DIR]
 
-The numbers of the pipeline version come from data/<version>.json (default survey-3), those that don't
+The numbers of the pipeline version come from data/<version>.json (default survey-4), those that don't
 depend on it from data/fixed.json, and the text from content/. In a text, {{v:key}} is a value,
 {{pm:key:digits}} a value with its error, {{abs:key:digits}} a value in percent without its sign and
 {{fig:name}} a figure of figures.py, {{slider:...}} a control
@@ -28,9 +28,9 @@ PARTS = [
 ]
 TOPICS = [  # file, name, what the page shows
     ("metadetection.html", "Metadetection", "Repeating the detection on each sheared image removes most of the multiplicative bias."),
-    ("bands.html", "Bands", "Subaru <i>g</i> and <i>z</i> add 21% shear information where both exist and don't change the shear."),
+    ("bands.html", "Bands", "Subaru <i>g</i> and <i>z</i> add 21% shear information where both exist. Galaxies whose shapes come mostly from <i>g</i> have a B-mode."),
     ("psf.html", "PSF", "The PSF's median contribution to the shear correlation stays below 1% from 4 to 250′ on the test tiles (errors 1 to 3% beyond 100′). In v2.0.1 it grows to about 4%."),
-    ("b-modes.html", "B-modes", "No B-mode is detected between 1 and 250′ on the test tiles. v2.0.1 has a small one on its whole area."),
+    ("b-modes.html", "B-modes", "The first 4,012 tiles of the survey have a small B-mode. Its cause is not known yet."),
 ]
 MOVED = {  # an address that has been public keeps working
     "shear-catalog/index.html": "../explainers/new-catalog.html",
@@ -103,7 +103,7 @@ def _fill(m, data):
     if kind == "slider":  # id:label:min:max:step:value:digits:unit
         return slider(*arg)
     if kind == "script":  # the page's interactive figures
-        known = f"<script>const DATA={json.dumps(script_data(data, arg[0]), ensure_ascii=False, separators=(',', ':'))}</script>" if arg[0] in ("psf", "b-modes") else ""
+        known = f"<script>const DATA={json.dumps(script_data(data, arg[0]), ensure_ascii=False, separators=(',', ':'))}</script>" if arg[0] == "psf" else ""
         return f'{known}<script src="js/lib.js"></script><script src="js/{arg[0]}.js"></script>'
     if kind == "evidence":
         return evidence(data)
@@ -112,7 +112,7 @@ def _fill(m, data):
     raise KeyError(m[0])
 
 
-def build_all(version="survey-3", shapepipe=None, sp_validation=None):
+def build_all(version="survey-4", shapepipe=None, sp_validation=None):
     data = json.loads((here / "data/fixed.json").read_text()) | json.loads((here / f"data/{version}.json").read_text())
 
     page("index.html", "UNIONS weak lensing", data=data)
@@ -149,7 +149,7 @@ def build_all(version="survey-3", shapepipe=None, sp_validation=None):
 
 def main(argv=None):
     ap = argparse.ArgumentParser(description="Build the UNIONS weak-lensing site pages.")
-    ap.add_argument("version", nargs="?", default="survey-3", help="Data version in tools/pages/data/")
+    ap.add_argument("version", nargs="?", default="survey-4", help="Data version in tools/pages/data/")
     ap.add_argument("--shapepipe", help="Path to ShapePipe git clone (rebuilds pipeline.html)")
     ap.add_argument("--sp-validation", help="Path to sp_validation git clone (rebuilds pipeline.html)")
     args = ap.parse_args(argv)
