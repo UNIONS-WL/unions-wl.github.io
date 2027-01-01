@@ -1,6 +1,8 @@
-"""Put the PSF by angle and by color, measured on the same tiles, into fixed.json (v2.0.1) and <version>.json (new catalog).
+"""Put the PSF by angle, and by color where the file has it, measured on the same tiles, into fixed.json (v2.0.1) and <version>.json (new catalog).
 
-    python tools/pages/data/psf_by_angle.py <data.json of unions/the-case-for-the-new-catalog/psf-leakage-on-the-same-sky> <version>
+    python tools/pages/data/psf_by_angle.py <FILE> <version>
+
+FILE is by_scale.json or data.json of the note unions/the-case-for-the-new-catalog/psf-leakage-on-the-same-sky.
 """
 import json
 import sys
@@ -8,10 +10,11 @@ from pathlib import Path
 
 here = Path(__file__).parent
 d = json.loads(Path(sys.argv[1]).read_text())
+by_scale = d.get("by_scale", d)
 
 
 def curves(name):
-    s = d["by_scale"]["samples"][name]
+    s = by_scale["samples"][name]
     th = s["theta"]
     q = s["xi_sys_percent"]["means_off"]["quantiles_16_50_84_95"]
     a, r = s["alpha"]["r"], s["rho_1"]
@@ -26,7 +29,7 @@ def curves(name):
 
 def terms(name):
     """The PSF's correlations as percent of the theoretical xi+, for the sliders of the PSF page."""
-    s, xi = d["by_scale"]["samples"][name], d["by_scale"]["xi_plus_theory"]
+    s, xi = by_scale["samples"][name], by_scale["xi_plus_theory"]
     return {"theta": [float(f"{t:.3g}") for t in s["theta"]], **{f"rho{k}": [float(f"{100 * v / x:.4g}") for v, x in zip(s[f"rho_{k}"]["value"], xi)] for k in (0, 1, 2)}}
 
 
@@ -41,5 +44,8 @@ def put(file, **new):
     f.write_text(json.dumps(json.loads(f.read_text()) | new, ensure_ascii=False, indent=1) + "\n")
 
 
-put("fixed.json", psf_v2=curves("v201_sky"), psf_v2_whole=curves("v201_whole_sky"), psf_terms=terms("v201_whole_sky"), color_v2=color("v2.0.1, r < 24.5"))
-put(f"{sys.argv[2]}.json", psf_new=curves("new_sky"), color_new=color("new, r < 24.5"))
+put("fixed.json", psf_v2=curves("v201_sky"), psf_v2_whole=curves("v201_whole_sky"), psf_terms=terms("v201_whole_sky"))
+put(f"{sys.argv[2]}.json", psf_new=curves("new_sky"))
+if "color" in d:
+    put("fixed.json", color_v2=color("v2.0.1, r < 24.5"))
+    put(f"{sys.argv[2]}.json", color_new=color("new, r < 24.5"))
