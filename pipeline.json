@@ -1,33 +1,33 @@
 {
-  "built_at": "2026-12-31T04:12:02Z",
-  "site_inputs_sha": "c4e0a4428d22cbcf",
+  "built_at": "2027-01-01T13:01:52Z",
+  "site_inputs_sha": "43fa82e4085ccb14",
   "tested": {
-    "tag": "survey-3",
+    "tag": "survey-4",
     "shapepipe": {
-      "sha": "8bf84a9f1093b84ed647fe5dc80cfcc862a85757",
-      "short": "8bf84a9f1",
-      "date": "2026-12-30T13:09:56+01:00",
-      "subject": "Pre-survey repairs: faint fallback PSF colour, refitted Subaru g law, tile log archives, missing colour file guard"
+      "sha": "24f095da5b5c58405807b7e4320bfa13e6525ba6",
+      "short": "24f095da",
+      "date": "2026-12-31T06:53:44+01:00",
+      "subject": "Include JPSF_NTR, JPSF_NGL, JPSF_2P in published psf_headers.json"
     },
     "sp_validation": {
-      "sha": "8e4bf209db6a806b76085ee9f6b4bc5da7704f9a",
-      "short": "8e4bf209",
-      "date": "2026-12-30T12:07:35+00:00",
-      "subject": "Merge feat/imsim-survey-defaults into edge: simulated-pair workflow and scorer match survey defaults"
+      "sha": "0164498080213dd8a4ecebd863fdfd1aa9b11250",
+      "short": "01644980",
+      "date": "2026-12-31T05:30:28+00:00",
+      "subject": "stage: each pair takes its own patch of SKiLLS, and published PSFs are required where named"
     }
   },
   "edge": {
     "shapepipe": {
-      "sha": "edd9280bffa2be37a4b6ea8678c3f67670188b92",
-      "short": "edd9280bf",
-      "date": "2026-12-30T21:11:03+00:00",
-      "subject": "Follow frostz main with v3-own parity gate and auto-bump workflow"
+      "sha": "cb1e62cb68f4e8011a7d3cadf1370c6c02d701c4",
+      "short": "cb1e62cb",
+      "date": "2027-01-01T11:59:16+01:00",
+      "subject": "Merge fix/deliver-large-blocks: blocks above 5 GiB reach the vault in parts"
     },
     "sp_validation": {
-      "sha": "24138a612338cf945595218d714d9db3953d6b68",
-      "short": "24138a61",
-      "date": "2026-12-30T22:22:13+00:00",
-      "subject": "response: address review (scorecard columns, seeing-record error, ASTRA specs)"
+      "sha": "f7ee61c25eabd8a01309eac198421660158f489c",
+      "short": "f7ee61c2",
+      "date": "2027-01-01T09:53:11+00:00",
+      "subject": "Sort two imports"
     }
   },
   "steps": [
@@ -65,13 +65,13 @@
       "programs": [],
       "commits_since_read": [],
       "commits_since_read_total": 0,
-      "changed_since_tested": true,
-      "commits_since_tested_total": 2
+      "changed_since_tested": false,
+      "commits_since_tested_total": 0
     },
     {
       "id": "psf",
       "repo": "shapepipe",
-      "read_at": "edd9280bf",
+      "read_at": "99fe8bf46",
       "read_at_found": true,
       "stale": false,
       "failed_checks": [],
@@ -117,8 +117,8 @@
       "programs": [],
       "commits_since_read": [],
       "commits_since_read_total": 0,
-      "changed_since_tested": true,
-      "commits_since_tested_total": 8
+      "changed_since_tested": false,
+      "commits_since_tested_total": 0
     },
     {
       "id": "detect",
@@ -161,13 +161,13 @@
       "programs": [],
       "commits_since_read": [],
       "commits_since_read_total": 0,
-      "changed_since_tested": true,
-      "commits_since_tested_total": 3
+      "changed_since_tested": false,
+      "commits_since_tested_total": 0
     },
     {
       "id": "photometry",
       "repo": "shapepipe",
-      "read_at": "9a641618c",
+      "read_at": "00b369c97",
       "read_at_found": true,
       "stale": false,
       "failed_checks": [],
@@ -212,12 +212,12 @@
       "commits_since_read": [],
       "commits_since_read_total": 0,
       "changed_since_tested": true,
-      "commits_since_tested_total": 6
+      "commits_since_tested_total": 1
     },
     {
       "id": "photoz",
       "repo": "shapepipe",
-      "read_at": "edd9280bf",
+      "read_at": "99fe8bf46",
       "read_at_found": true,
       "stale": false,
       "failed_checks": [],
@@ -257,8 +257,8 @@
       "programs": [],
       "commits_since_read": [],
       "commits_since_read_total": 0,
-      "changed_since_tested": true,
-      "commits_since_tested_total": 5
+      "changed_since_tested": false,
+      "commits_since_tested_total": 0
     },
     {
       "id": "shapes",
@@ -308,8 +308,8 @@
       "programs": [],
       "commits_since_read": [],
       "commits_since_read_total": 0,
-      "changed_since_tested": true,
-      "commits_since_tested_total": 5
+      "changed_since_tested": false,
+      "commits_since_tested_total": 0
     },
     {
       "id": "catalog",
@@ -360,13 +360,13 @@
       ],
       "commits_since_read": [],
       "commits_since_read_total": 0,
-      "changed_since_tested": true,
-      "commits_since_tested_total": 7
+      "changed_since_tested": false,
+      "commits_since_tested_total": 0
     },
     {
       "id": "calibrate",
       "repo": "sp_validation",
-      "read_at": "24138a61",
+      "read_at": "463506d1",
       "read_at_found": true,
       "stale": false,
       "failed_checks": [],
@@ -383,6 +383,7 @@
         "importlib_metadata",
         "joblib",
         "lsdb",
+        "numba",
         "numpy",
         "pandas",
         "pyarrow",
@@ -404,6 +405,7 @@
         "importlib_metadata",
         "joblib",
         "lsdb",
+        "numba",
         "numpy",
         "pandas",
         "pyarrow",
@@ -416,15 +418,34 @@
       "programs": [
         "vcp"
       ],
-      "commits_since_read": [],
-      "commits_since_read_total": 0,
+      "commits_since_read": [
+        {
+          "sha": "4c2e7e59e31d9df0631e78ed12dc3a1c384b4c7c",
+          "short": "4c2e7e59",
+          "date": "2027-01-01",
+          "subject": "Circles for Willman 1, UGC 6446, UGC 4277 and A 1026+70A, and a wider one for NGC 2419"
+        },
+        {
+          "sha": "3bd56d2f42879bd75cb085b2f2fcc09ea2c459f9",
+          "short": "3bd56d2f",
+          "date": "2027-01-01",
+          "subject": "Unify shear calibration across released shear sample, 3x2pt sources, and tile/chip means"
+        },
+        {
+          "sha": "3361fe5ab2a29d50c149e60db703a2f346eb4d9a",
+          "short": "3361fe5a",
+          "date": "2027-01-01",
+          "subject": "Circles cover every resolved dwarf galaxy of the Local Volume on the survey"
+        }
+      ],
+      "commits_since_read_total": 3,
       "changed_since_tested": true,
-      "commits_since_tested_total": 3
+      "commits_since_tested_total": 8
     },
     {
       "id": "test",
       "repo": "sp_validation",
-      "read_at": "24138a61",
+      "read_at": "463506d1",
       "read_at_found": true,
       "stale": false,
       "failed_checks": [],
@@ -453,6 +474,7 @@
         "matplotlib",
         "mpl_toolkits",
         "narcissus",
+        "numba",
         "numpy",
         "pandas",
         "pyarrow",
@@ -497,6 +519,7 @@
         "matplotlib",
         "mpl_toolkits",
         "narcissus",
+        "numba",
         "numpy",
         "pandas",
         "pyarrow",
@@ -521,10 +544,17 @@
         "rsync",
         "vcp"
       ],
-      "commits_since_read": [],
-      "commits_since_read_total": 0,
+      "commits_since_read": [
+        {
+          "sha": "3bd56d2f42879bd75cb085b2f2fcc09ea2c459f9",
+          "short": "3bd56d2f",
+          "date": "2027-01-01",
+          "subject": "Unify shear calibration across released shear sample, 3x2pt sources, and tile/chip means"
+        }
+      ],
+      "commits_since_read_total": 1,
       "changed_since_tested": true,
-      "commits_since_tested_total": 13
+      "commits_since_tested_total": 5
     }
   ],
   "programs": {
@@ -625,7 +655,9 @@
         "detect",
         "photometry",
         "photoz",
-        "shapes"
+        "shapes",
+        "calibrate",
+        "test"
       ],
       "role": "compiles our detection and fits for CPUs"
     },

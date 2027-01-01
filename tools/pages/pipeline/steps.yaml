@@ -339,14 +339,17 @@ steps:
   card: Objects are detected on the r coadd for the photometry, and again on every sheared image, in r, g and z together,
     for the shear. The images are filtered with their PSF.
   code:
-    kind: after
-    label: Ours, following SExtractor
-    note: SExtractor does not run. The output columns keep its names and definitions.
+    kind: ours
+    label: Ours, sourcier
+    note: The detection code is published as the package `sourcier`. The survey runs the same code from inside ShapePipe.
+      SExtractor does not run; only its column names and definitions are kept.
   before: SExtractor and the DR6 catalog
   text: |
     We stack the r coadd ourselves, from the exposures of step 1. They are corrected, masked and aligned to Gaia, so satellite trails and readout stripes don't reach the coadd, and the cores of stars are whole. In the coadd of the archive, which we used before, the trails remain and the cores of many stars are clipped as cosmic rays.
 
-    The coadd gives the object list for the photometry. It is filtered with its own PSF, the optimal filter for faint objects, and features above 4σ are detections. The segmentation is drawn on an image smoothed with a small round filter. A PSF-shaped segmentation would merge pairs more readily along one direction than along the other. Two peaks count as two objects if the fainter one rises 2σ above the saddle between them. The same code detects the stars for step 2.
+    The coadd gives the object list for the photometry. It is filtered with its own PSF, the optimal filter for faint point-like objects, and features above 4σ are detections. The filter follows the PSF as it changes across the tile. The segmentation is drawn on a second image, smoothed with a small round filter. A PSF-shaped segmentation would merge pairs more readily along one direction than along the other. Two peaks count as two objects if the fainter one rises 2σ above the saddle between them. The same code detects the stars for step 2.
+
+    Filtering with the PSF is not new, and SExtractor can be given a PSF as its filter. But one run of SExtractor uses one filter for the whole image, both to find objects and to outline them. Our code separates the two.
 
   choices:
   - name: Our own r coadd from our masked exposures
@@ -448,6 +451,8 @@ steps:
   - src/shapepipe/modules/detection_package/psf_filter.py
   - src/shapepipe/modules/detection_package/native_detection.py
   evidence:
+  - name: The `sourcier` code
+    href: https://github.com/calumhrmurray/sourcier
   - name: Metadetection explainer
     href: explainers/metadetection.html
   - name: Reasons for a new catalog
