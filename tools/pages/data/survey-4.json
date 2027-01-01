@@ -986,8 +986,9 @@
     "close|neighbors",
     "ellipticity",
     "all four|together",
-    "S/N, size, neighbors and ellipticity",
-    "all four and S/N"
+    "all four, with magnitude and size from each sheared image",
+    "S/N and size, on 220 tiles",
+    "S/N, size and ellipticity, on 220 tiles"
    ],
    "once": [
     [
@@ -1011,12 +1012,16 @@
      0.52
     ],
     [
-     -1.18,
-     0.54
+     0.21,
+     0.65
     ],
     [
-     -1.96,
-     0.58
+     2.86,
+     0.27
+    ],
+    [
+     3.26,
+     0.35
     ]
    ],
    "meta": [
@@ -1041,12 +1046,16 @@
      0.47
     ],
     [
-     -2.38,
-     0.63
+     -0.74,
+     0.6
     ],
     [
-     -2.88,
-     0.71
+     -0.37,
+     0.21
+    ],
+    [
+     0.17,
+     0.34
     ]
    ],
    "diff": [
@@ -1071,12 +1080,16 @@
      0.52
     ],
     [
-     1.2,
-     0.5
+     0.95,
+     0.33
     ],
     [
-     0.93,
-     0.45
+     3.23,
+     0.27
+    ],
+    [
+     3.09,
+     0.34
     ]
    ]
   }

@@ -67,10 +67,16 @@ out = dict(
         row("masked area [%]", im["masked_fraction"], 1, 100),
         *(row(n, px[k], *a) for n, k, *a in (("cosmic rays per chip in 150 s*", "cr_per_ccd_150s", 0), ("dead pixels [%]*", "dead_frac", 3, 100), ("saturated pixels [%]*", "sat_frac", 3, 100), ("light in the spikes of bright stars [10⁻⁶]*", "spike_excess", 2, 1e6))),
     ])
-shifts = {v["property"]: v for v in json.loads(Path(sys.argv[2]).read_text())["pairs_10"]["shifts_20way_cell_labels"]}
-NAMES = {"r magnitude": "r magnitude", "T/T_PSF": "size", "detected neighbor (<2, 2-4, >=4; gz)": "close|neighbors", "rms |g| (by T/T_PSF bin)": "ellipticity", "combined: r + T/T_PSF + neighbor + |g|": "all four|together",
-         "combined: S/N + T/T_PSF + neighbor + |g|": "S/N, size, neighbors and ellipticity", "combined: r + S/N + T/T_PSF + nn + |g|": "all four and S/N"}
-pair = lambda v: [round(v["val"], 2), round(v["err_tot"], 2)]
-out["shift"] = dict(names=list(NAMES.values()), **{k: [pair(shifts[n][k]) for n in NAMES] for k in ("once", "meta", "diff")})
+W = json.loads(Path(sys.argv[2]).read_text())
+named = lambda rows, start: next(v for v in rows if v["property"].startswith(start))
+ten, many = W["pairs_10"]["shifts_20way_cell_labels"], "survey_radial_7_0.2"
+# The first five are drawn, with every galaxy labeled by its mean over the sheared images. An S/N averaged in this way biases the bin at the S/N limit, so the last three label each image by its own S/N, magnitude and size.
+SHIFTS = {"r magnitude": named(ten, "r magnitude"), "size": named(ten, "T/T_PSF"), "close|neighbors": named(ten, "detected neighbor"), "ellipticity": named(ten, "rms |g| (by T/T_PSF bin)"),
+          "all four|together": named(ten, "combined: r + T/T_PSF + neighbor + |g|"),
+          "all four, with magnitude and size from each sheared image": W["ellipticity_followups"]["pairs_10_g_mode_checks"]["HYBRID per-branch(r,size)+20way(nn,|g| BY SIZE)"],
+          "S/N and size, on 220 tiles": named(W["tiles_220"]["configs"][many]["shifts"], "combined"),
+          "S/N, size and ellipticity, on 220 tiles": named(W["ellipticity_followups"]["tiles_220_with_g"][many], "S/N + T/T_PSF + |g| by size (inverted)")}
+pair = lambda v: [round(v["val"], 2), round(v.get("err_tot", v["err_tile"]), 2)]
+out["shift"] = dict(names=list(SHIFTS), **{k: [pair(v[k]) for v in SHIFTS.values()] for k in ("once", "meta", "diff")})
 f.write_text(json.dumps(json.loads(f.read_text()) | dict(sim_real=out), ensure_ascii=False, indent=1) + "\n")
 print(json.dumps({k: out[k] for k in ("all", "psf", "table")}, ensure_ascii=False, indent=1))
