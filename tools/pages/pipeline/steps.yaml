@@ -135,7 +135,7 @@ steps:
   evidence:
   - name: Reasons for a new catalog
     href: explainers/new-catalog.html
-  read_at: 9a641618c
+  read_at: 52eab2770
   checks:
   - setting:
       exposure_masking: weightmask
@@ -457,7 +457,7 @@ steps:
     href: explainers/metadetection.html
   - name: Reasons for a new catalog
     href: explainers/new-catalog.html
-  read_at: 9a641618c
+  read_at: 52eab2770
   checks:
   - runs:
       rule: tile_photometry
@@ -806,7 +806,7 @@ steps:
     href: explainers/metadetection.html
   - name: Multi-band shapes explainer
     href: explainers/bands.html
-  read_at: 9a641618c
+  read_at: 52eab2770
   checks:
   - setting:
       hsc_z_dir:
@@ -858,7 +858,7 @@ steps:
   text: |
     Every galaxy has a row with its shape on each of the five images, one unsheared and four sheared. Aperture fluxes in every band are measured on the same images, and each image has its own photo-z. A cut on redshift or color is a selection, whose shear response can be measured from these columns.
 
-    Sky masks, exposure counts and quality flags are written as columns. No galaxy is removed here, so a different sample requires no rerun. The survey is processed in blocks of about 13 tiles, one HEALPix pixel each. A job downloads the images of its block and deletes them when it finishes.
+    Sky masks, exposure counts and quality flags are written as columns. No galaxy is removed here, so a different sample requires no rerun. The survey is processed in blocks of about 13 tiles, one HEALPix pixel each. A job downloads the images of its block and deletes them when it finishes. On mixed CPU and GPU clusters, `sp stream` can decouple CPU-only exposure preparation into a shared compressed store (`shards.phase: prep|tile|auto`) and hold GPU jobs until enough prepared blocks are ready to keep persistent GPU servers busy.
   choices:
   - name: Masks and flags are columns
     why: and not cuts. The sample is selected in step 8.
@@ -893,6 +893,15 @@ steps:
     - has:
         file: workflow/scripts/shards.py
         text: HEALPix pixel
+  - name: Exposure preparation and GPU tile stages can be decoupled across nodes
+    why: so GPU allocations launch only once prepared blocks reach a watermark (`min_ready`) and run tiles back-to-back on persistent GPU servers without idling through exposure masking.
+    checks:
+    - has:
+        file: workflow/scripts/prep_store.py
+        text: def save_exposures\(
+    - has:
+        file: workflow/config.yaml
+        text: 'min_ready:'
   takes:
   - what: shapes and fluxes on the five images
     steps:
@@ -929,7 +938,7 @@ steps:
   evidence:
   - name: Reasons for a new catalog
     href: explainers/new-catalog.html
-  read_at: 9a641618c
+  read_at: 52eab2770
   checks:
   - runs:
       rule: tile_make_cat
@@ -966,7 +975,7 @@ steps:
   text: |
     The sample is selected in sp_validation, a second repository. A galaxy must lie outside the masks, with S/N above 7 (and at least 2 in r on each image, leaving out Subaru g and z asteroids), an area between 0.2 and 9 times the PSF area of its joint fit (the inverse-area mean over the fitted bands, weighted by each band's squared S/N), and a star probability below 0.05 (assigned from size, magnitude and colors trained on Euclid DR1 at the survey's own depths; objects fainter than r = 24.5 stay). The cuts are applied separately to each of the five images (one unsheared, four sheared), so that the response includes the effect of the cuts. A galaxy's weight depends on its S/N, size and ellipticity, and is chosen to maximize the information on shear.
 
-    The shear response is measured on each image in 32 cells of the joint fit's PSF size, g's share of the squared S/N, and whether z is fitted. The mean shape divided by the response is the shear.
+    The shear response is measured on each image in 32 cells of the joint fit's PSF size, g's share of the squared S/N, and whether z is fitted. The mean shape divided by the response is the shear. Early `survey-4` diagnostics show a B-mode in galaxies whose shapes come mostly from Subaru g, so the calibrated shear sample includes `G_SHARE` (g's share of squared S/N) per galaxy for tracking or cutting on Subaru g's weight share.
   choices:
   - name: Weights that depend on ellipticity, with looser cuts
     why: and not DES weights with tighter cuts, which use less of the information.
