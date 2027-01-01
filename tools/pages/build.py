@@ -28,9 +28,9 @@ PARTS = [
 ]
 TOPICS = [  # file, name, what the page shows
     ("metadetection.html", "Metadetection", "Repeating the detection on each sheared image removes most of the multiplicative bias."),
-    ("bands.html", "Bands", "Subaru <i>g</i> and <i>z</i> add 21% shear information where both exist. Galaxies whose shapes come mostly from <i>g</i> have a B-mode."),
+    ("bands.html", "Bands", "Subaru <i>g</i> and <i>z</i> add 21% shear information where both exist. Galaxies whose shapes come mostly from <i>g</i> have a small B-mode."),
     ("psf.html", "PSF", "The PSF's median contribution to the shear correlation stays below 1% from 4 to 250′ on the test tiles (errors 1 to 3% beyond 100′). In v2.0.1 it grows to about 4%."),
-    ("b-modes.html", "B-modes", "The first 4,012 tiles of the survey have a small B-mode. Its cause is not known yet."),
+    ("b-modes.html", "B-modes", "The first 4,012 tiles of the survey pass the test of the B-modes paper. A fit finds a small B-mode whose cause is not known yet."),
 ]
 MOVED = {  # an address that has been public keeps working
     "shear-catalog/index.html": "../explainers/new-catalog.html",

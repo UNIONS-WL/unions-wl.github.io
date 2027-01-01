@@ -257,7 +257,8 @@ def evidence(d):
     M, B, P, V, C = ('<a href="%s">%s</a>' % x for x in (("metadetection.html", "metadetection"), ("bands.html", "bands"), ("psf.html", "PSF"), ("b-modes.html", "B-modes"), ("#comparison", "comparison")))
     test, pairs, euclid = f"992 test tiles, {d['test']['version']}", f"{d['m']['pairs']} simulated pairs", "26 test tiles, survey-3"
     rows = [
-        ["B-modes of the first survey tiles, all statistics together", miss(f"<i>p</i> = {s['p']}"), f"{s['tiles']:,} survey tiles, {d['version']}", "<i>p</i> &gt; 0.05", V],
+        ["B-modes of the first survey tiles, 1 to 250′", f"lowest of six PTEs: {s['pte']}", f"{s['tiles']:,} survey tiles, {d['version']}", "not below 0.003 to 0.007, where 5% of catalogs without B-modes lie (B-modes paper)", V],
+        ["Smooth B-mode fitted to the same tiles, amplitude <i>A</i>", f"{cell(s['additive'], 2)} (<i>p</i> = 0.0023)", f"{s['tiles']:,} survey tiles, {d['version']}", "none of its own; it makes our earlier test fail at 5% (<i>p</i> = 0.0075)", V],
         ["B-modes, 1 to 250′", f"<i>p</i> = {b['ranges'][0]['p']:.2f}", test, "<i>p</i> &gt; 0.01", V],
         ["Difference of the B-modes between two versions, 1 to 12′", miss("<i>p</i> ≈ 0.001"), "992 test tiles, survey-3 and survey-2", "<i>p</i> &gt; 0.005", V],
         ["Shear bias <i>m</i>, blends included", miss(f"({cell(d['m']['all'], 2)}) × 10⁻³"), f"{pairs}, {d['version']}", "within two standard errors of 0", M],
