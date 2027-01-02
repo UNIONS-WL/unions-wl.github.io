@@ -1,5 +1,5 @@
 {
-  "built_at": "2027-01-02T06:09:50Z",
+  "built_at": "2027-01-02T12:09:11Z",
   "site_inputs_sha": "2dbc8451e730bdc3",
   "tested": {
     "tag": "survey-4",
@@ -18,16 +18,16 @@
   },
   "edge": {
     "shapepipe": {
-      "sha": "97fb33b55919eb06da4575340451f976d040c033",
-      "short": "97fb33b55",
-      "date": "2027-01-02T05:47:22Z",
-      "subject": "Mask misplaced Subaru g and z chips in prepare_hsc and flag in HATS"
+      "sha": "2c6462bee6105b40bbe0d4d71920fd3e021808d3",
+      "short": "2c6462bee",
+      "date": "2027-01-02T12:58:20+01:00",
+      "subject": "Add UNIONS-footprint visit filtering to Subaru sp stream"
     },
     "sp_validation": {
-      "sha": "d3c9b810a05e7ea21be0f861b30f251ddfe1ea56",
-      "short": "d3c9b810",
-      "date": "2027-01-02T05:47:22Z",
-      "subject": "Mask misplaced Subaru g and z chips via sky polygon list"
+      "sha": "2218836ad67a08a351ae7aa85fda314ad83d1263",
+      "short": "2218836a",
+      "date": "2027-01-02T11:49:31+01:00",
+      "subject": "image_sims.stage: pin uncapped MegaCam cosmic-ray library (cosmic_rays_uncapped_202701.npz)"
     }
   },
   "steps": [
@@ -346,15 +346,21 @@
       "programs": [],
       "commits_since_read": [
         {
+          "sha": "7e14f68484129f903b78aec762bfb2535399e88e",
+          "short": "7e14f6848",
+          "date": "2027-01-02",
+          "subject": "Fix outer-chip tael PSF clamping and NoConvergence in Subaru visit cutouts"
+        },
+        {
           "sha": "97fb33b55919eb06da4575340451f976d040c033",
           "short": "97fb33b55",
           "date": "2027-01-02",
           "subject": "Mask misplaced Subaru g and z chips in prepare_hsc and flag in HATS"
         }
       ],
-      "commits_since_read_total": 1,
+      "commits_since_read_total": 2,
       "changed_since_tested": true,
-      "commits_since_tested_total": 7
+      "commits_since_tested_total": 8
     },
     {
       "id": "catalog",
@@ -405,10 +411,23 @@
         "scancel",
         "squeue"
       ],
-      "commits_since_read": [],
-      "commits_since_read_total": 0,
+      "commits_since_read": [
+        {
+          "sha": "c6305804c658a4b2dcc7e93d75c3e21bb40d79e7",
+          "short": "c6305804c",
+          "date": "2027-01-01",
+          "subject": "Redirect Apptainer cache/tmp/cwd off read-only HOME in cmd_take and run_unit"
+        },
+        {
+          "sha": "f4cc90bb62b1c1fb85e84771a6570965419fe034",
+          "short": "f4cc90bb6",
+          "date": "2027-01-02",
+          "subject": "Add unified ExposureKind registry and Subaru visit streaming to sp stream"
+        }
+      ],
+      "commits_since_read_total": 2,
       "changed_since_tested": true,
-      "commits_since_tested_total": 3
+      "commits_since_tested_total": 5
     },
     {
       "id": "calibrate",
