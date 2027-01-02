@@ -28,6 +28,7 @@ outputs:
   text: pointings, number of exposures and defects
 packages:
   weightmask: finds saturated pixels, cosmic rays and satellite trails, and makes the noise maps
+  sourcier: detects and segments sources with a varying PSF filter (our own package, by Calum Murray)
   frostz: fits galaxy templates for photometric redshifts and PSF colors
   galsim: measures the moments of stars and PSFs, and converts between pixel and sky coordinates
   ngmix: provides containers and priors; its own fit does not run
@@ -341,7 +342,7 @@ steps:
   code:
     kind: ours
     label: Ours, sourcier
-    note: The detection code is published as the package `sourcier`. The survey runs the same code from inside ShapePipe.
+    note: ShapePipe loads the external `sourcier` package for detection (`survey-4` ran the same code vendored inside ShapePipe).
       SExtractor does not run; only its column names and definitions are kept.
   before: SExtractor and the DR6 catalog
   text: |
@@ -374,9 +375,9 @@ steps:
     - uses:
         rule: tile_photometry
         name: detection_package/psf_filter.py::tile_filtered
-    - uses:
-        rule: tile_photometry
-        name: detection_package/choice.py::choose
+    - has:
+        file: src/shapepipe/modules/detection_package/choice.py
+        text: from sourcier import choice
   - name: For the shear, detection is repeated on every sheared image, in r, g and z together
     why: and not run once on the r coadd. The response would then lack galaxies that shear makes appear or merge,
       and the shear would be underestimated.
@@ -401,24 +402,27 @@ steps:
     - runs:
         rule: tile_photometry
         module: tile_photometry_runner
-    - uses:
+    - loads:
         rule: tile_photometry
-        name: utilities/detection.py::detect
-    - uses:
+        package: sourcier
+    - loads:
         rule: exp_psf
-        name: utilities/detection.py::detect
+        package: sourcier
+    - has:
+        file: src/shapepipe/utilities/detection.py
+        text: from sourcier import core
   - name: Peaks on brighter objects must rise above their light
     why: because a threshold above the sky background alone would accept noise in a halo as an object.
     checks:
-    - uses:
+    - loads:
         rule: tile_photometry
-        name: utilities/detection.py::segment
-    - uses:
-        rule: tile_photometry
-        name: utilities/detection.py::wings
+        package: sourcier
     - has:
         file: src/shapepipe/utilities/detection.py
         text: DEPTH = 2\.0
+    - has:
+        file: src/shapepipe/utilities/detection.py
+        text: WING_BETA = 2\.0
   - name: On the sheared images too, a detection must rise above the light around it
     why: and not only above the sky background. In the halos of bright stars and galaxies noise alone would be detected.
     checks:
@@ -457,11 +461,17 @@ steps:
     href: explainers/metadetection.html
   - name: Reasons for a new catalog
     href: explainers/new-catalog.html
-  read_at: 52eab2770
+  read_at: 97c0f7b75
   checks:
   - runs:
       rule: tile_photometry
       module: tile_photometry_runner
+  - loads:
+      rule: tile_photometry
+      package: sourcier
+  - loads:
+      rule: exp_psf
+      package: sourcier
   - ini:
       file: config_tile_Ph.ini
       key: TILE_PHOTOMETRY_RUNNER.PSF_FILTERED_THRESHOLD
@@ -474,15 +484,18 @@ steps:
       file: config_tile_Ph.ini
       key: TILE_PHOTOMETRY_RUNNER.MIN_AREA
       is: '3'
-  - uses:
-      rule: tile_photometry
-      name: detection_package/detection.py::detect_image
+  - has:
+      file: src/shapepipe/modules/detection_package/detection.py
+      text: from sourcier\.image import
+  - has:
+      file: src/shapepipe/modules/tile_photometry_runner.py
+      text: detection\.detect_image\(
   - uses:
       rule: tile_photometry
       name: detection_package/psf_filter.py::tile_filtered
-  - uses:
-      rule: tile_photometry
-      name: detection_package/choice.py::choose
+  - has:
+      file: src/shapepipe/modules/detection_package/choice.py
+      text: from sourcier import choice
   - uses:
       rule: tile_photometry
       name: detection_package/native_detection.py::native_columns
@@ -570,7 +583,7 @@ steps:
   evidence:
   - name: Reasons for a new catalog
     href: explainers/new-catalog.html
-  read_at: 00b369c97
+  read_at: 97c0f7b75
   checks:
   - setting:
       photometry.bands: u,g,r,i,z/z2
@@ -682,7 +695,7 @@ steps:
     href: explainers/psf.html
   - name: Reasons for a new catalog
     href: explainers/new-catalog.html
-  read_at: 99fe8bf46
+  read_at: 97c0f7b75
   checks:
   - setting:
       photometry.photoz_weights:
@@ -806,11 +819,14 @@ steps:
     href: explainers/metadetection.html
   - name: Multi-band shapes explainer
     href: explainers/bands.html
-  read_at: 52eab2770
+  read_at: 97c0f7b75
   checks:
   - setting:
       hsc_z_dir:
         set: true
+  - has:
+      file: src/shapepipe/modules/ngmix_package/exposures.py
+      text: COADD_NOISE_DIAG =
   - setting:
       hsc_g_dir:
         set: true
@@ -975,7 +991,7 @@ steps:
   text: |
     The sample is selected in sp_validation, a second repository. A galaxy must lie outside the masks, with S/N above 7 (and at least 2 in r on each image, leaving out Subaru g and z asteroids), an area between 0.2 and 9 times the PSF area of its joint fit (the inverse-area mean over the fitted bands, weighted by each band's squared S/N), and a star probability below 0.05 (assigned from size, magnitude and colors trained on Euclid DR1 at the survey's own depths; objects fainter than r = 24.5 stay). The cuts are applied separately to each of the five images (one unsheared, four sheared), so that the response includes the effect of the cuts. A galaxy's weight depends on its S/N, size and ellipticity, and is chosen to maximize the information on shear.
 
-    The shear response is measured on each image in 32 cells of the joint fit's PSF size, g's share of the squared S/N, and whether z is fitted. The mean shape divided by the response is the shear. Early `survey-4` diagnostics show a B-mode in galaxies whose shapes come mostly from Subaru g, so the calibrated shear sample includes `G_SHARE` (g's share of squared S/N) per galaxy for tracking or cutting on Subaru g's weight share.
+    The shear response is measured on each image in 32 cells of the joint fit's PSF size, g's share of the squared S/N, and whether z is fitted. The mean shape divided by the response is the shear. The calibrated shear sample keeps `G_SHARE` (g's share of squared S/N) as a diagnostic column; cutting on it induces a large-scale B-mode and is not applied.
   choices:
   - name: Weights that depend on ellipticity, with looser cuts
     why: and not DES weights with tighter cuts, which use less of the information.
@@ -1076,7 +1092,7 @@ steps:
     href: explainers/metadetection.html
   - name: Multi-band shapes explainer
     href: explainers/bands.html
-  read_at: 3146da71
+  read_at: 05f9bb2d
   checks:
   - has:
       file: config/calibration/mask_per_image_detection.yaml
@@ -1217,7 +1233,7 @@ steps:
     href: explainers/psf.html
   - name: Analyses in Lightcone
     href: analyses.html
-  read_at: 463506d1
+  read_at: 05f9bb2d
   checks:
   - loads:
       rule: im_generate

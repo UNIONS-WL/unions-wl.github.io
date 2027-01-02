@@ -1,40 +1,40 @@
 {
-  "built_at": "2027-01-01T13:01:52Z",
-  "site_inputs_sha": "43fa82e4085ccb14",
+  "built_at": "2027-01-02T05:24:07Z",
+  "site_inputs_sha": "99e73db59976c6d6",
   "tested": {
     "tag": "survey-4",
     "shapepipe": {
       "sha": "24f095da5b5c58405807b7e4320bfa13e6525ba6",
-      "short": "24f095da",
+      "short": "24f095da5",
       "date": "2026-12-31T06:53:44+01:00",
       "subject": "Include JPSF_NTR, JPSF_NGL, JPSF_2P in published psf_headers.json"
     },
     "sp_validation": {
       "sha": "0164498080213dd8a4ecebd863fdfd1aa9b11250",
       "short": "01644980",
-      "date": "2026-12-31T05:30:28+00:00",
+      "date": "2026-12-31T05:30:28Z",
       "subject": "stage: each pair takes its own patch of SKiLLS, and published PSFs are required where named"
     }
   },
   "edge": {
     "shapepipe": {
-      "sha": "cb1e62cb68f4e8011a7d3cadf1370c6c02d701c4",
-      "short": "cb1e62cb",
-      "date": "2027-01-01T11:59:16+01:00",
-      "subject": "Merge fix/deliver-large-blocks: blocks above 5 GiB reach the vault in parts"
+      "sha": "97c0f7b75d8b64a2832fd11ab2e55c1ff5e33293",
+      "short": "97c0f7b75",
+      "date": "2027-01-02T01:10:27+01:00",
+      "subject": "Include nearest-diagonal correlation in Subaru COADD_NOISE filter"
     },
     "sp_validation": {
-      "sha": "f7ee61c25eabd8a01309eac198421660158f489c",
-      "short": "f7ee61c2",
-      "date": "2027-01-01T09:53:11+00:00",
-      "subject": "Sort two imports"
+      "sha": "05f9bb2d7b05e319d5486c49dceed5d9eed73767",
+      "short": "05f9bb2d",
+      "date": "2027-01-02T03:26:04Z",
+      "subject": "stage: record each chip's white noise beside its scatter"
     }
   },
   "steps": [
     {
       "id": "masks",
       "repo": "shapepipe",
-      "read_at": "9a641618c",
+      "read_at": "52eab2770",
       "read_at_found": true,
       "stale": false,
       "failed_checks": [],
@@ -90,7 +90,8 @@
         "matplotlib",
         "numba",
         "numpy",
-        "scipy"
+        "scipy",
+        "sourcier"
       ],
       "outside_packages": [
         "astropy",
@@ -112,6 +113,7 @@
         "pyarrow",
         "pylab",
         "scipy",
+        "sourcier",
         "sqlitedict"
       ],
       "programs": [],
@@ -123,7 +125,7 @@
     {
       "id": "detect",
       "repo": "shapepipe",
-      "read_at": "9a641618c",
+      "read_at": "97c0f7b75",
       "read_at_found": true,
       "stale": false,
       "failed_checks": [],
@@ -132,10 +134,10 @@
       ],
       "own_outside_packages": [
         "astropy",
-        "galsim",
         "numba",
         "numpy",
-        "scipy"
+        "scipy",
+        "sourcier"
       ],
       "outside_packages": [
         "astropy",
@@ -156,18 +158,19 @@
         "pyarrow",
         "pylab",
         "scipy",
+        "sourcier",
         "sqlitedict"
       ],
       "programs": [],
       "commits_since_read": [],
       "commits_since_read_total": 0,
-      "changed_since_tested": false,
-      "commits_since_tested_total": 0
+      "changed_since_tested": true,
+      "commits_since_tested_total": 5
     },
     {
       "id": "photometry",
       "repo": "shapepipe",
-      "read_at": "00b369c97",
+      "read_at": "97c0f7b75",
       "read_at_found": true,
       "stale": false,
       "failed_checks": [],
@@ -204,6 +207,7 @@
         "pyarrow",
         "pylab",
         "scipy",
+        "sourcier",
         "sqlitedict"
       ],
       "programs": [
@@ -212,12 +216,12 @@
       "commits_since_read": [],
       "commits_since_read_total": 0,
       "changed_since_tested": true,
-      "commits_since_tested_total": 1
+      "commits_since_tested_total": 2
     },
     {
       "id": "photoz",
       "repo": "shapepipe",
-      "read_at": "99fe8bf46",
+      "read_at": "97c0f7b75",
       "read_at_found": true,
       "stale": false,
       "failed_checks": [],
@@ -226,6 +230,7 @@
         "make_cat_runner"
       ],
       "own_outside_packages": [
+        "astropy",
         "h5py",
         "jax",
         "numba",
@@ -252,18 +257,19 @@
         "pyarrow",
         "pylab",
         "scipy",
+        "sourcier",
         "sqlitedict"
       ],
       "programs": [],
       "commits_since_read": [],
       "commits_since_read_total": 0,
-      "changed_since_tested": false,
-      "commits_since_tested_total": 0
+      "changed_since_tested": true,
+      "commits_since_tested_total": 1
     },
     {
       "id": "shapes",
       "repo": "shapepipe",
-      "read_at": "9a641618c",
+      "read_at": "97c0f7b75",
       "read_at_found": true,
       "stale": false,
       "failed_checks": [],
@@ -303,18 +309,19 @@
         "pyarrow",
         "pylab",
         "scipy",
+        "sourcier",
         "sqlitedict"
       ],
       "programs": [],
       "commits_since_read": [],
       "commits_since_read_total": 0,
-      "changed_since_tested": false,
-      "commits_since_tested_total": 0
+      "changed_since_tested": true,
+      "commits_since_tested_total": 2
     },
     {
       "id": "catalog",
       "repo": "shapepipe",
-      "read_at": "9a641618c",
+      "read_at": "52eab2770",
       "read_at_found": true,
       "stale": false,
       "failed_checks": [],
@@ -351,22 +358,24 @@
         "pyarrow",
         "pylab",
         "scipy",
+        "sourcier",
         "sqlitedict"
       ],
       "programs": [
+        "apptainer",
         "sacct",
         "scancel",
         "squeue"
       ],
       "commits_since_read": [],
       "commits_since_read_total": 0,
-      "changed_since_tested": false,
-      "commits_since_tested_total": 0
+      "changed_since_tested": true,
+      "commits_since_tested_total": 3
     },
     {
       "id": "calibrate",
       "repo": "sp_validation",
-      "read_at": "463506d1",
+      "read_at": "05f9bb2d",
       "read_at_found": true,
       "stale": false,
       "failed_checks": [],
@@ -418,34 +427,15 @@
       "programs": [
         "vcp"
       ],
-      "commits_since_read": [
-        {
-          "sha": "4c2e7e59e31d9df0631e78ed12dc3a1c384b4c7c",
-          "short": "4c2e7e59",
-          "date": "2027-01-01",
-          "subject": "Circles for Willman 1, UGC 6446, UGC 4277 and A 1026+70A, and a wider one for NGC 2419"
-        },
-        {
-          "sha": "3bd56d2f42879bd75cb085b2f2fcc09ea2c459f9",
-          "short": "3bd56d2f",
-          "date": "2027-01-01",
-          "subject": "Unify shear calibration across released shear sample, 3x2pt sources, and tile/chip means"
-        },
-        {
-          "sha": "3361fe5ab2a29d50c149e60db703a2f346eb4d9a",
-          "short": "3361fe5a",
-          "date": "2027-01-01",
-          "subject": "Circles cover every resolved dwarf galaxy of the Local Volume on the survey"
-        }
-      ],
-      "commits_since_read_total": 3,
+      "commits_since_read": [],
+      "commits_since_read_total": 0,
       "changed_since_tested": true,
-      "commits_since_tested_total": 8
+      "commits_since_tested_total": 11
     },
     {
       "id": "test",
       "repo": "sp_validation",
-      "read_at": "463506d1",
+      "read_at": "05f9bb2d",
       "read_at_found": true,
       "stale": false,
       "failed_checks": [],
@@ -544,20 +534,16 @@
         "rsync",
         "vcp"
       ],
-      "commits_since_read": [
-        {
-          "sha": "3bd56d2f42879bd75cb085b2f2fcc09ea2c459f9",
-          "short": "3bd56d2f",
-          "date": "2027-01-01",
-          "subject": "Unify shear calibration across released shear sample, 3x2pt sources, and tile/chip means"
-        }
-      ],
-      "commits_since_read_total": 1,
+      "commits_since_read": [],
+      "commits_since_read_total": 0,
       "changed_since_tested": true,
-      "commits_since_tested_total": 5
+      "commits_since_tested_total": 7
     }
   ],
   "programs": {
+    "apptainer": [
+      "catalog"
+    ],
     "funpack": [
       "photometry"
     ],
@@ -612,7 +598,6 @@
     "galsim": {
       "steps": [
         "psf",
-        "detect",
         "shapes",
         "test"
       ],
@@ -684,6 +669,13 @@
         "test"
       ],
       "role": "PSF leakage"
+    },
+    "sourcier": {
+      "steps": [
+        "psf",
+        "detect"
+      ],
+      "role": "detects and segments sources with a varying PSF filter (our own package, by Calum Murray)"
     },
     "threadpoolctl": {
       "steps": [

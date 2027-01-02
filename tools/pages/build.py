@@ -58,7 +58,7 @@ def page(
     extra_head="",
     main_class="",
     after_main="",
-    footer_by="Claude Opus",
+    footer_by="Claude Opus and Gemini Neon",
 ):
     topic = name.removeprefix("explainers/") if name.startswith("explainers/") else ""
     root = "../" if topic else ""
