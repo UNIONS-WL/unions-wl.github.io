@@ -1,6 +1,6 @@
 {
-  "built_at": "2027-01-02T05:24:07Z",
-  "site_inputs_sha": "99e73db59976c6d6",
+  "built_at": "2027-01-02T05:28:45Z",
+  "site_inputs_sha": "2dbc8451e730bdc3",
   "tested": {
     "tag": "survey-4",
     "shapepipe": {
@@ -18,10 +18,10 @@
   },
   "edge": {
     "shapepipe": {
-      "sha": "97c0f7b75d8b64a2832fd11ab2e55c1ff5e33293",
-      "short": "97c0f7b75",
-      "date": "2027-01-02T01:10:27+01:00",
-      "subject": "Include nearest-diagonal correlation in Subaru COADD_NOISE filter"
+      "sha": "f08828cea655c7ea8fc6339a16ebb7a3e2e8f6a7",
+      "short": "f08828cea",
+      "date": "2027-01-02T05:26:10Z",
+      "subject": "Merge feat/subaru-visit-psfs (tael #1072 and Subaru visit PSFs) into edge"
     },
     "sp_validation": {
       "sha": "05f9bb2d7b05e319d5486c49dceed5d9eed73767",
@@ -71,7 +71,7 @@
     {
       "id": "psf",
       "repo": "shapepipe",
-      "read_at": "99fe8bf46",
+      "read_at": "f08828cea",
       "read_at_found": true,
       "stale": false,
       "failed_checks": [],
@@ -83,7 +83,6 @@
       ],
       "own_outside_packages": [
         "astropy",
-        "cs_util",
         "galsim",
         "h5py",
         "jax",
@@ -91,11 +90,11 @@
         "numba",
         "numpy",
         "scipy",
-        "sourcier"
+        "sourcier",
+        "tael"
       ],
       "outside_packages": [
         "astropy",
-        "cs_util",
         "fitsio",
         "frostz",
         "galsim",
@@ -114,13 +113,14 @@
         "pylab",
         "scipy",
         "sourcier",
-        "sqlitedict"
+        "sqlitedict",
+        "tael"
       ],
       "programs": [],
       "commits_since_read": [],
       "commits_since_read_total": 0,
-      "changed_since_tested": false,
-      "commits_since_tested_total": 0
+      "changed_since_tested": true,
+      "commits_since_tested_total": 5
     },
     {
       "id": "detect",
@@ -141,7 +141,6 @@
       ],
       "outside_packages": [
         "astropy",
-        "cs_util",
         "fitsio",
         "frostz",
         "galsim",
@@ -159,7 +158,8 @@
         "pylab",
         "scipy",
         "sourcier",
-        "sqlitedict"
+        "sqlitedict",
+        "tael"
       ],
       "programs": [],
       "commits_since_read": [],
@@ -186,11 +186,11 @@
         "numba",
         "numpy",
         "pyarrow",
-        "scipy"
+        "scipy",
+        "tael"
       ],
       "outside_packages": [
         "astropy",
-        "cs_util",
         "fitsio",
         "frostz",
         "galsim",
@@ -208,20 +208,46 @@
         "pylab",
         "scipy",
         "sourcier",
-        "sqlitedict"
+        "sqlitedict",
+        "tael"
       ],
       "programs": [
         "funpack"
       ],
-      "commits_since_read": [],
-      "commits_since_read_total": 0,
+      "commits_since_read": [
+        {
+          "sha": "889163fad12d3d4068758a1a6012209bec4f9a89",
+          "short": "889163fad",
+          "date": "2027-01-01",
+          "subject": "Merge origin/edge into feat/subaru-visit-psfs"
+        },
+        {
+          "sha": "4d51d097932f884602bf1a3bf93110cb1a322024",
+          "short": "4d51d0979",
+          "date": "2027-01-01",
+          "subject": "Only pass visit_psfs to HscCoadd when set"
+        },
+        {
+          "sha": "10ca003720dd12b2d3dac62ce4b28027f1ca89b9",
+          "short": "10ca00372",
+          "date": "2027-01-01",
+          "subject": "Subaru's coadds can take PSF models fitted to whole visits"
+        },
+        {
+          "sha": "3c51764b3d96fc724e6a07a151fc5bff464af1e5",
+          "short": "3c51764b3",
+          "date": "2027-01-01",
+          "subject": "Point ShapePipe callers directly at tael and delete old alias modules"
+        }
+      ],
+      "commits_since_read_total": 4,
       "changed_since_tested": true,
-      "commits_since_tested_total": 2
+      "commits_since_tested_total": 6
     },
     {
       "id": "photoz",
       "repo": "shapepipe",
-      "read_at": "97c0f7b75",
+      "read_at": "f08828cea",
       "read_at_found": true,
       "stale": false,
       "failed_checks": [],
@@ -230,17 +256,15 @@
         "make_cat_runner"
       ],
       "own_outside_packages": [
-        "astropy",
         "h5py",
         "jax",
         "numba",
         "numpy",
         "pyarrow",
-        "scipy"
+        "tael"
       ],
       "outside_packages": [
         "astropy",
-        "cs_util",
         "fitsio",
         "frostz",
         "galsim",
@@ -258,18 +282,19 @@
         "pylab",
         "scipy",
         "sourcier",
-        "sqlitedict"
+        "sqlitedict",
+        "tael"
       ],
       "programs": [],
       "commits_since_read": [],
       "commits_since_read_total": 0,
       "changed_since_tested": true,
-      "commits_since_tested_total": 1
+      "commits_since_tested_total": 4
     },
     {
       "id": "shapes",
       "repo": "shapepipe",
-      "read_at": "97c0f7b75",
+      "read_at": "f08828cea",
       "read_at_found": true,
       "stale": false,
       "failed_checks": [],
@@ -279,7 +304,6 @@
       ],
       "own_outside_packages": [
         "astropy",
-        "cs_util",
         "fitsio",
         "galsim",
         "jax",
@@ -288,11 +312,11 @@
         "numba",
         "numpy",
         "scipy",
-        "sqlitedict"
+        "sqlitedict",
+        "tael"
       ],
       "outside_packages": [
         "astropy",
-        "cs_util",
         "fitsio",
         "frostz",
         "galsim",
@@ -310,13 +334,14 @@
         "pylab",
         "scipy",
         "sourcier",
-        "sqlitedict"
+        "sqlitedict",
+        "tael"
       ],
       "programs": [],
       "commits_since_read": [],
       "commits_since_read_total": 0,
       "changed_since_tested": true,
-      "commits_since_tested_total": 2
+      "commits_since_tested_total": 6
     },
     {
       "id": "catalog",
@@ -341,7 +366,6 @@
       ],
       "outside_packages": [
         "astropy",
-        "cs_util",
         "fitsio",
         "frostz",
         "galsim",
@@ -359,7 +383,8 @@
         "pylab",
         "scipy",
         "sourcier",
-        "sqlitedict"
+        "sqlitedict",
+        "tael"
       ],
       "programs": [
         "apptainer",
@@ -676,6 +701,15 @@
         "detect"
       ],
       "role": "detects and segments sources with a varying PSF filter (our own package, by Calum Murray)"
+    },
+    "tael": {
+      "steps": [
+        "psf",
+        "photometry",
+        "photoz",
+        "shapes"
+      ],
+      "role": "fits and evaluates the joint multi-CCD chromatic pixel-PSF model (our own package, by Calum Murray)"
     },
     "threadpoolctl": {
       "steps": [
