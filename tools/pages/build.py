@@ -95,7 +95,7 @@ def _fill(m, data):
         return f"{v:,}" if isinstance(v, int) else str(v)
     if kind == "pm":
         (v, e), d = _get(data, arg[0]), int(arg[1])
-        sign = "" if arg[0].startswith(("euclid", "dr6")) else "+"  # shares and widths have no sign
+        sign = "" if arg[0].startswith(("euclid", "dr6", "new_sky.new", "new_sky.dr6")) else "+"  # shares and widths have no sign
         return f"{v:{sign}.{d}f}&nbsp;±&nbsp;{e:.{d}f}".replace("-", "−")
     if kind == "abs":
         return f"{abs(_get(data, arg[0])[0]) / 10:.{int(arg[1])}f}"

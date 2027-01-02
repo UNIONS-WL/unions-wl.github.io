@@ -185,9 +185,9 @@ def leak(d):
                f"<b>Leakage of the <i>r</i> PSF</b> on {d['test']['tiles']} real tiles.")
 
 
-def euclid_panels(new, dr6, x, where, full=True):
+def euclid_panels(new, dr6, x, where, full=True, empty_top=18):
     out = []
-    for k, title, top in (("found", "Euclid galaxies detected  [%]", 100), ("empty", "Spurious detections  [%]", 18)):
+    for k, title, top in (("found", "Euclid galaxies detected  [%]", 100), ("empty", "Spurious detections  [%]", empty_top)):
         s = [series("DR6 catalog", "old", dr6[k], x=x, shape="square", dx=-3), series("new pipeline", "new", new[k], x=x, dx=3)]
         out.append(f"<div><h4>{title}</h4>" + points(s, "%", (0, top), title, xlim=(18, 25.5), xticks=range(18, 26), xlabel="r magnitude", height=300, W=430) + "</div>")
     c = lambda p, nd: f"{p[0]:.{nd}f} ± {p[1]:.{nd}f}" if p else "no galaxies"
@@ -203,7 +203,7 @@ def euclid(d):
 
 def euclid_new_sky(d):
     q = d["new_sky"]
-    return euclid_panels(q["new"], q["dr6"], q["x"], f"{q['tiles']} tiles that were drawn before the survey had measured them")
+    return euclid_panels(q["new"], q["dr6"], q["x"], f"{q['tiles']} survey tiles drawn before they were measured", empty_top=20)
 
 
 def photometry(d):
@@ -327,7 +327,8 @@ def evidence(d):
     s, k, q = d["bmodes_survey"], d["psf_survey"], d["precision"]
     miss = lambda x: f"<b>{x}, misses limit</b>"
     M, B, P, V, C = ('<a href="%s">%s</a>' % x for x in (("metadetection.html", "metadetection"), ("bands.html", "bands"), ("psf.html", "PSF"), ("b-modes.html", "B-modes"), ("#comparison", "comparison")))
-    test, pairs, euclid = f"992 test tiles, {d['test']['version']}", f"{d['m']['pairs']} simulated pairs", "26 test tiles, survey-3"
+    ns = d["new_sky"]
+    test, pairs, new_sky_where = f"992 test tiles, {d['test']['version']}", f"{d['m']['pairs']} simulated pairs", f"{ns['tiles']} independent survey tiles, {d['version']}"
     rows = [
         ["Shape-noise power σ²/<i>n</i><sub>eff</sub>, <i>r</i> &lt; 24.5", f"{q['gain']} times smaller than in v2.0.1 ({q['n']} against {q['n_v2']} galaxies per arcmin², σ = {q['sigma']} against {q['sigma_v2']})", f"{q['tiles']:,} survey tiles, {d['version']}", "none was set", '<a href="#precision">precision</a>'],
         ["Two-point response calibration (32 cells), 1 to 250′", "|<i>m</i><sub>cal</sub>(θ)| &lt; 0.4 × 10⁻³ across 1.1 to 250′ (both all tiles and 3,387 new tiles)", f"6,779 survey tiles, {d['version']}", "none was set", '<a href="../status.html">status</a>'],
@@ -347,9 +348,10 @@ def evidence(d):
         ["Contribution of the <i>r</i> PSF to ξ₊, 20 to 30′", "0.1% (−0.1 to 0.3%); v2.0.1 on the same tiles: 1.5% (0.5 to 3.1%, depending on the weights of the stars)", f"{s['tiles']:,} survey tiles, {d['version']}", "none for this range", P],
         ["Contribution of the PSFs of <i>r</i>, <i>g</i> and <i>z</i> to ξ₊, 1 to 5′", "2.4% (2.1 to 2.7%); v2.0.1: 4.2%", f"{s['tiles']:,} survey tiles, {d['version']}", "none for this range", '<a href="psf.html#by-angle">PSF</a>'],
         ["The same at 12 to 83′ and at 83 to 250′", "2.1% (1.6 to 2.8%) and 4.5% (3.2 to 6.3%); v2.0.1: 1.7% and 2.5%", f"{s['tiles']:,} survey tiles, {d['version']}", "10% at 83 to 250′", '<a href="psf.html#by-angle">PSF</a>'],
-        ["Euclid galaxies detected, <i>r</i> &lt; 24.5", f"{cell(d['euclid']['found_245'], 1)[1:]}%", euclid, "no more than 0.5 percentage points below the DR6 catalog’s 88.4%", C],
-        ["Detections without an entry in Euclid's catalog, <i>r</i> &lt; 24.5", miss(f"{cell(d['euclid']['nothing_245'], 2)[1:]}%"), euclid, f"at most 0.5 percentage points above the DR6 catalog’s {d['dr6']['nothing_245'][0]:.2f}%", C],
-        ["Spurious detections (also without a source in Euclid's VIS image), <i>r</i> &lt; 24.5", f"{cell(d['euclid']['empty_245'], 2)[1:]}%", euclid, f"none fixed in advance; the DR6 catalog has {d['dr6']['empty_245'][0]:.2f}%", C],
+        ["Euclid galaxies detected, <i>r</i> &lt; 24.5", f"{cell(ns['new']['found_245'], 1)[1:]}% (DR6: {cell(ns['dr6']['found_245'], 1)[1:]}%)", new_sky_where, "no more than 0.5 percentage points below the DR6 catalog", C],
+        ["Detections without an entry in Euclid's catalog, <i>r</i> &lt; 24.5", miss(f"{cell(ns['new']['nothing_245'], 2)[1:]}%") + f" (DR6: {cell(ns['dr6']['nothing_245'], 2)[1:]}%)", new_sky_where, "at most 0.5 percentage points above the DR6 catalog", C],
+        ["Spurious detections (also without a source in Euclid's VIS image), <i>r</i> &lt; 24.5", miss(f"{cell(ns['new']['empty_245'], 2)[1:]}%") + f" (DR6: {cell(ns['dr6']['empty_245'], 2)[1:]}%; 0.85% on the 28 tiles with <i>A</i><sub><i>r</i></sub> &lt; 0.12; 0.65% on 26 test tiles)", new_sky_where, "at most 0.5 percentage points above the DR6 catalog, and within 0.2 points or 3σ of the 26 test tiles", C],
+        ["Shear weight on spurious detections, <i>r</i> &lt; 24.5", f"{cell(ns['new']['empty_weight'], 3)[1:]}% (v2.0.1: {cell(ns['dr6']['empty_weight'], 3)[1:]}%; 0.32% on the 6 tiles with <i>A</i><sub><i>r</i></sub> ≥ 0.25)", new_sky_where, "below 0.15%", C],
         ["Stellar contamination in the shear sample, <i>r</i> &lt; 24.5", "0.135 ± 0.003% of shear weight (0.214% without star cut)", f"182 survey tiles under Euclid DR1 (lat. 36–48°), {d['version']}", "none was set", C],
         ["Photo-<i>z</i> scatter with the same code", cell(d["euclid"]["photoz_scatter"], 4)[1:], "test tiles, survey-3", "not above PhotoPipe’s 0.0365", C],
         ["Color scatter of faint galaxies between overlapping tiles, <i>r</i> = 23 to 24.5", "relative to PhotoPipe’s: 1.03 ± 0.07 in <i>u</i>&nbsp;−&nbsp;<i>g</i>, 0.48 ± 0.02 in <i>g</i>&nbsp;−&nbsp;<i>r</i>, 0.61 ± 0.04 in <i>r</i>&nbsp;−&nbsp;<i>i</i>, 0.66 ± 0.03 in <i>i</i>&nbsp;−&nbsp;<i>z</i>", "36 test tiles, survey-3", "at most 1.05", C],

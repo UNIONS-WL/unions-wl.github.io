@@ -1,5 +1,5 @@
 {
-  "built_at": "2027-01-02T05:28:45Z",
+  "built_at": "2027-01-02T06:09:50Z",
   "site_inputs_sha": "2dbc8451e730bdc3",
   "tested": {
     "tag": "survey-4",
@@ -18,16 +18,16 @@
   },
   "edge": {
     "shapepipe": {
-      "sha": "f08828cea655c7ea8fc6339a16ebb7a3e2e8f6a7",
-      "short": "f08828cea",
-      "date": "2027-01-02T05:26:10Z",
-      "subject": "Merge feat/subaru-visit-psfs (tael #1072 and Subaru visit PSFs) into edge"
+      "sha": "97fb33b55919eb06da4575340451f976d040c033",
+      "short": "97fb33b55",
+      "date": "2027-01-02T05:47:22Z",
+      "subject": "Mask misplaced Subaru g and z chips in prepare_hsc and flag in HATS"
     },
     "sp_validation": {
-      "sha": "05f9bb2d7b05e319d5486c49dceed5d9eed73767",
-      "short": "05f9bb2d",
-      "date": "2027-01-02T03:26:04Z",
-      "subject": "stage: record each chip's white noise beside its scatter"
+      "sha": "d3c9b810a05e7ea21be0f861b30f251ddfe1ea56",
+      "short": "d3c9b810",
+      "date": "2027-01-02T05:47:22Z",
+      "subject": "Mask misplaced Subaru g and z chips via sky polygon list"
     }
   },
   "steps": [
@@ -216,6 +216,18 @@
       ],
       "commits_since_read": [
         {
+          "sha": "97fb33b55919eb06da4575340451f976d040c033",
+          "short": "97fb33b55",
+          "date": "2027-01-02",
+          "subject": "Mask misplaced Subaru g and z chips in prepare_hsc and flag in HATS"
+        },
+        {
+          "sha": "7e103abbfd1b3f9b9dffbd6a6071dddabb0bd3f5",
+          "short": "7e103abbf",
+          "date": "2027-01-02",
+          "subject": "Unify lone_light_masks for sliced trails, dark chip-gap strips, and narrow Radon ridges"
+        },
+        {
           "sha": "889163fad12d3d4068758a1a6012209bec4f9a89",
           "short": "889163fad",
           "date": "2027-01-01",
@@ -232,17 +244,11 @@
           "short": "10ca00372",
           "date": "2027-01-01",
           "subject": "Subaru's coadds can take PSF models fitted to whole visits"
-        },
-        {
-          "sha": "3c51764b3d96fc724e6a07a151fc5bff464af1e5",
-          "short": "3c51764b3",
-          "date": "2027-01-01",
-          "subject": "Point ShapePipe callers directly at tael and delete old alias modules"
         }
       ],
-      "commits_since_read_total": 4,
+      "commits_since_read_total": 6,
       "changed_since_tested": true,
-      "commits_since_tested_total": 6
+      "commits_since_tested_total": 8
     },
     {
       "id": "photoz",
@@ -338,10 +344,17 @@
         "tael"
       ],
       "programs": [],
-      "commits_since_read": [],
-      "commits_since_read_total": 0,
+      "commits_since_read": [
+        {
+          "sha": "97fb33b55919eb06da4575340451f976d040c033",
+          "short": "97fb33b55",
+          "date": "2027-01-02",
+          "subject": "Mask misplaced Subaru g and z chips in prepare_hsc and flag in HATS"
+        }
+      ],
+      "commits_since_read_total": 1,
       "changed_since_tested": true,
-      "commits_since_tested_total": 6
+      "commits_since_tested_total": 7
     },
     {
       "id": "catalog",
@@ -452,10 +465,17 @@
       "programs": [
         "vcp"
       ],
-      "commits_since_read": [],
-      "commits_since_read_total": 0,
+      "commits_since_read": [
+        {
+          "sha": "d3c9b810a05e7ea21be0f861b30f251ddfe1ea56",
+          "short": "d3c9b810",
+          "date": "2027-01-02",
+          "subject": "Mask misplaced Subaru g and z chips via sky polygon list"
+        }
+      ],
+      "commits_since_read_total": 1,
       "changed_since_tested": true,
-      "commits_since_tested_total": 11
+      "commits_since_tested_total": 12
     },
     {
       "id": "test",
@@ -559,10 +579,17 @@
         "rsync",
         "vcp"
       ],
-      "commits_since_read": [],
-      "commits_since_read_total": 0,
+      "commits_since_read": [
+        {
+          "sha": "d3c9b810a05e7ea21be0f861b30f251ddfe1ea56",
+          "short": "d3c9b810",
+          "date": "2027-01-02",
+          "subject": "Mask misplaced Subaru g and z chips via sky polygon list"
+        }
+      ],
+      "commits_since_read_total": 1,
       "changed_since_tested": true,
-      "commits_since_tested_total": 7
+      "commits_since_tested_total": 8
     }
   ],
   "programs": {
